@@ -626,3 +626,42 @@ test('cantidades en piezas: texto y plurales', () => {
   assert.equal(nut.pluralUnit('tortilla mediana', 2), 'tortillas medianas'); assert.equal(nut.pluralUnit('pieza', 3), 'piezas'); assert.equal(nut.pluralUnit('cucharada', 1), 'cucharada'); assert.equal(nut.pluralUnit('pan', 2), 'panes');
   assert.equal(nut.describeFoodAmount({ grams: 100 }, { name: 'x' }), '100 g');
 });
+
+test('sync: fusión LWW, lápidas, idempotencia y bandeja de salida', async () => {
+  const m = await import('../js/syncmerge.js');
+  const local = [{ id: 'a', v: 1, updated_at: '2026-01-02T00:00:00Z' }, { id: 'b', v: 1, updated_at: '2026-01-02T00:00:00Z' }, { id: 'c', v: 1 }];
+  const remote = [{ id: 'a', v: 2, updated_at: '2026-01-01T00:00:00Z' }, { id: 'b', v: 3, updated_at: '2026-01-03T00:00:00Z' }, { id: 'c', v: 9, updated_at: '2026-01-01T00:00:00Z' }, { id: 'd', v: 4, updated_at: '2026-01-01T00:00:00Z' }, { id: 'e', deleted_at: '2026-01-05T00:00:00Z' }];
+  let r = m.mergeRows(local, remote);
+  assert.deepEqual(r.upsert.map((x) => x.id), ['b', 'c', 'd']); // a: la local es más nueva
+  assert.deepEqual(r.remove, []); // e no existe localmente
+  r = m.mergeRows([...local, { id: 'e', v: 1 }], remote); assert.deepEqual(r.remove, ['e']); // lápida
+  r = m.mergeRows(local, remote, { pending: new Set(['b']) }); assert.ok(!r.upsert.some((x) => x.id === 'b')); // cambio local pendiente gana
+  const again = m.mergeRows(local.map((x) => remote.find((y) => y.id === x.id && !y.deleted_at) || x), remote); // aplicar dos veces: sin cambios nuevos de valor
+  assert.ok(again.upsert.every((x) => remote.some((y) => y.id === x.id && y.v === x.v)));
+  assert.equal(m.maxTs(remote), '2026-01-03T00:00:00Z');
+  const ops = [{ seq: 1, table: 't', id: 'x', op: 'upsert', n: 1 }, { seq: 2, table: 't', id: 'y', op: 'upsert' }, { seq: 3, table: 't', id: 'x', op: 'upsert', n: 2 }, { seq: 4, table: 't', id: 'y', op: 'delete' }];
+  assert.deepEqual(m.compactOutbox(ops).map((o) => `${o.id}${o.op}${o.n || ''}`), ['xupsert2', 'ydelete']);
+  assert.equal(m.backoffMs(1), 2000); assert.equal(m.backoffMs(4), 16000); assert.equal(m.backoffMs(30), 300000);
+  // reintentos: error de red detiene y conserva; otros errores cuentan intentos; reintento idempotente (mismo id dos veces = una fila)
+  const remoteDb = new Map(); let calls = 0, online = false;
+  const handler = async (o) => { calls++; if (!online) throw new TypeError('Failed to fetch'); if (o.id === 'bad') throw new Error('check violation'); remoteDb.set(o.id, o.data); };
+  const q = [{ seq: 1, id: 'a', data: 1 }, { seq: 2, id: 'bad', data: 2 }, { seq: 3, id: 'c', data: 3 }];
+  let res = await m.runOutbox(q, handler, { isNetwork: (e) => e instanceof TypeError });
+  assert.equal(calls, 1); assert.ok(res.stopped); assert.equal(res.keep.length, 3); assert.equal(remoteDb.size, 0);
+  online = true; res = await m.runOutbox(res.keep, handler, { isNetwork: (e) => e instanceof TypeError });
+  assert.deepEqual(res.done.map((o) => o.id), ['a', 'c']); assert.equal(res.keep.length, 1); assert.equal(res.keep[0].tries, 1);
+  let rest = res.keep; for (let i = 0; i < 10; i++) rest = (await m.runOutbox(rest, handler)).keep;
+  assert.equal(rest.length, 0); // tras MAX_TRIES se descarta
+  await m.runOutbox(q.filter((o) => o.id !== 'bad'), handler); assert.equal(remoteDb.size, 2); // reenviar no duplica
+});
+
+test('sw.js: la lista de precaché incluye todos los archivos de la app', async () => {
+  const { readFileSync, readdirSync, statSync } = await import('node:fs');
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const root = new URL('../', import.meta.url).pathname;
+  const walk = (d) => readdirSync(root + d).flatMap((f) => (statSync(`${root}${d}/${f}`).isDirectory() ? walk(`${d}/${f}`) : [`${d}/${f}`]));
+  const need = ['index.html', 'manifest.webmanifest', ...walk('js').filter((f) => f.endsWith('.js')), ...walk('css'), ...walk('icons'), ...readdirSync(root + 'data').filter((f) => f.endsWith('.json')).map((f) => `data/${f}`)];
+  const missing = need.filter((f) => !sw.includes(`'${f}'`));
+  assert.deepEqual(missing, [], `Faltan en sw.js (ejecuta: python3 tools/build_sw_manifest.py): ${missing.join(', ')}`);
+  assert.match(sw, /const VERSION = 'gt-[0-9a-f]{10}'/);
+});
