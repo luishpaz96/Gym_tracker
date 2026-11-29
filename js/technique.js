@@ -9,6 +9,12 @@ export function safeHttpsUrl(u) {
   try { const x = new URL(u); return x.protocol === 'https:' ? x.href : null; } catch { return null; }
 }
 
+// URLs de los cuadros de animación de un ejercicio (para descargarlos sin conexión)
+export function framesOf(ex) {
+  const id = ex?.fedb && /^[A-Za-z0-9_\-().']+$/.test(ex.fedb) ? ex.fedb : null;
+  return id ? [`${FRAMES_BASE}${id}/0.jpg`, `${FRAMES_BASE}${id}/1.jpg`] : [];
+}
+
 export async function getTechnique(exerciseId) {
   const { exById } = await loadData();
   const ex = exById[exerciseId];

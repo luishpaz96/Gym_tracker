@@ -2,6 +2,7 @@ import { el, toast, confirmWord, confirmDialog , pageHead } from '../ui.js';
 import { renderProfileForm } from './onboarding.js';
 import { regenerate, usePreset, PRESET_NAME, goalOf } from '../planctl.js';
 import { GOAL_LABEL, goalNotes } from '../plan-generator.js';
+import { allFrameUrls, estimateMB, cachedCount, downloadFrames, clearFrames, storageInfo, requestPersist, fmtBytes, hasCaches } from '../offline.js';
 
 function download(name, obj) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }));
@@ -43,12 +44,8 @@ export async function render(ctx, root) {
     } } }, `Usar "${PRESET_NAME}"`));
   root.append(planCard);
 
-  // Cola sin conexión
-  const pend = api.pendingCount();
-  if (pend) {
-    const b = el('button', { class: 'btn', type: 'button', on: { click: async () => { const n = await api.flush(); await ctx.refresh(); toast(n ? `Se subieron ${n} sesiones` : 'Aún sin conexión'); location.reload(); } } }, 'Reintentar subida');
-    root.append(el('section', { class: 'card' }, el('h2', { text: 'Pendientes de subir' }), el('p', { text: `${pend} sesión(es) guardadas en este dispositivo.` }), b));
-  }
+  // Uso sin internet
+  root.append(await offlineCard(ctx));
 
   // Datos
   root.append(el('section', { class: 'card' }, el('h2', { text: 'Mis datos' }),
@@ -60,11 +57,47 @@ export async function render(ctx, root) {
     return;
   }
   root.append(el('section', { class: 'card' },
-    el('button', { class: 'btn block', type: 'button', on: { click: async () => { await api.signOut(); location.hash = '#/track'; } } }, 'Cerrar sesión'),
+    el('button', { class: 'btn block', type: 'button', on: { click: async () => {
+      if (api.pendingCount() > 0) { try { await api.flush(); } catch { /* sin red */ } }
+      const n = api.pendingCount();
+      if (n > 0 && !(await confirmDialog('Cambios sin sincronizar', `Hay ${n} cambio(s) guardados solo en este teléfono. Si cierras sesión ahora se perderán.`, 'Cerrar sesión igual', true))) return;
+      await api.signOut({ force: true }); location.hash = '#/track';
+    } } }, 'Cerrar sesión'),
     el('h2', { class: 'danger-t', text: 'Zona de peligro' }),
     el('p', { class: 'muted small', text: 'Borra tu cuenta y todos tus entrenamientos de forma permanente. No se puede deshacer.' }),
     el('button', { class: 'btn danger block', type: 'button', on: { click: async () => {
       if (!(await confirmWord('Borrar cuenta', 'Se eliminarán tu cuenta y todos tus datos de forma permanente.', 'BORRAR', 'Borrar todo'))) return;
       try { await api.deleteAccount(); toast('Cuenta eliminada'); location.hash = '#/track'; } catch { toast('No se pudo borrar la cuenta', 'bad'); }
     } } }, 'Borrar mi cuenta y datos')));
+}
+
+async function offlineCard(ctx) {
+  const urls = allFrameUrls(ctx.data.exercises);
+  const info = el('p', { class: 'muted small' }), prog = el('p', { class: 'muted small', 'aria-live': 'polite' });
+  const dl = el('button', { class: 'btn block', type: 'button' }, `Descargar animaciones de ejercicios (~${estimateMB(urls.length)} MB)`);
+  const del = el('button', { class: 'btn danger-o block', type: 'button' }, 'Borrar animaciones descargadas');
+  const persist = el('button', { class: 'btn block', type: 'button' }, 'Proteger los datos del teléfono');
+  let ctl = null;
+  async function paint() {
+    const [n, st] = await Promise.all([hasCaches() ? cachedCount(urls) : 0, storageInfo()]);
+    info.textContent = `Animaciones guardadas: ${n} de ${urls.length}. Almacenamiento usado: ${fmtBytes(st.usage)} de ${fmtBytes(st.quota)}.${st.persisted ? ' Protegido contra borrado automático.' : ''}`;
+    del.classList.toggle('hidden', !n); persist.classList.toggle('hidden', st.persisted !== false);
+    dl.textContent = ctl ? 'Cancelar descarga' : n >= urls.length ? 'Animaciones descargadas ✓' : `Descargar animaciones de ejercicios (~${estimateMB(urls.length - n)} MB)`;
+    dl.disabled = !ctl && n >= urls.length;
+  }
+  dl.addEventListener('click', async () => {
+    if (!hasCaches()) return toast('Este navegador no permite guardar archivos sin conexión', 'bad');
+    if (ctl) { ctl.abort(); return; }
+    ctl = new AbortController(); requestPersist(); paint();
+    const r = await downloadFrames(urls, { signal: ctl.signal, onProgress: (d, t) => { prog.textContent = `Descargando… ${d} de ${t}`; } });
+    ctl = null; prog.textContent = '';
+    toast(r.aborted ? 'Descarga cancelada' : r.failed ? `Listo, pero ${r.failed} no se pudieron descargar` : 'Animaciones listas para usar sin internet', r.failed ? 'bad' : 'info');
+    paint();
+  });
+  del.addEventListener('click', async () => { if (await confirmDialog('Borrar animaciones', 'Se liberará el espacio; podrás volver a descargarlas.', 'Borrar', true)) { await clearFrames(); paint(); } });
+  persist.addEventListener('click', async () => { toast((await requestPersist()) ? 'Datos protegidos' : 'El sistema no lo permitió', 'info'); paint(); });
+  const card = el('section', { class: 'card' }, el('h2', { text: 'Uso sin internet' }),
+    el('p', { class: 'muted small', text: 'La app, tus ejercicios, comidas y recetas funcionan sin conexión. Lo que registres se guarda en el teléfono y se sincroniza al reconectar.' }), info, dl, prog, del, persist);
+  paint();
+  return card;
 }

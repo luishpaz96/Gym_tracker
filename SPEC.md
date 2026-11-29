@@ -93,7 +93,16 @@ Comida → Proteínas → "Proteína en polvo" (`data/protein_powders.json`, val
 - **Summary** suma adherencia (días con kcal ±10 % y proteína ≥90 %), comidas registradas, gráficas de 14 días y consejos de nutrición.
 
 ## Datos de usuario (Supabase)
-`profiles` (unit, display_name, birth_year, sex, height_cm, goal_weight_kg, days_per_week), `workouts`, `workout_exercises`, `sets`, `food_logs`, `body_weights` (único por usuario y fecha), `user_plans` (plan jsonb + source generated|preset). Todo con RLS por `user_id`.
+`profiles` (unit, display_name, birth_year, sex, height_cm, goal_weight_kg, days_per_week), `workouts`, `workout_exercises`, `sets`, `food_logs`, `body_weights` (único por usuario y fecha; `updated_at` en todas y `deleted_at` en `food_logs`/`workouts` para sincronizar), `user_plans` (plan jsonb + source generated|preset). Todo con RLS por `user_id`.
+
+## Offline-first
+- **Service worker** (`sw.js`): precachea todos los archivos propios (`index.html`, `css/`, `icons/`, `js/**`, `data/*.json`) y los dos scripts CDN fijados. La lista y la versión (`VERSION` = hash del contenido) se generan con `python3 tools/build_sw_manifest.py` (ejecutar antes de cada commit; un test falla si falta algún archivo). Cache-first para archivos propios; una versión nueva queda en espera y la app muestra «Hay una actualización · Recargar» (no mezcla versiones).
+- **Animaciones de ejercicios**: Cuenta → «Uso sin internet» las descarga a la caché `gt-media` (progreso, borrar, uso de almacenamiento, `storage.persist()`). Las fotos de recetas ya vistas van a `gt-photos` (máx. 300, LRU).
+- **Datos locales** (`js/idb.js`): IndexedDB es la fuente de verdad (perfil, plan, entrenamientos con ejercicios/series/drops, pesos, comidas, polvos). La UI solo lee de IDB; cada escritura va a IDB y a la bandeja de salida (`outbox`).
+- **Sincronización** (`js/sync.js`, `js/syncmerge.js`): al abrir, `online`, `visibilitychange` y cada 5 min. Primero sube la bandeja (upserts idempotentes con UUID de cliente, reintentos con backoff) y luego baja filas con `updated_at > cursor`. Gana el cambio local pendiente; si no, gana el `updated_at` más reciente (LWW). Borrados = lápida `deleted_at`.
+- **Sesión**: se conserva el último usuario; sin red (o con token vencido) la app abre igual y renueva el token al volver la conexión. Cerrar sesión limpia IDB y bandeja solo si no hay pendientes (si los hay, avisa).
+- **Indicador** en el encabezado: «Sin conexión · cambios guardados en el teléfono (N pendientes)», «Sincronizando…», «Al día ✓»; al tocarlo, detalle y «Sincronizar ahora».
+- Los datos legados de localStorage (cola, caché) se migran a IDB/bandeja la primera vez.
 
 ## Seguridad (obligatorio)
 - RLS activado en todas las tablas; políticas `user_id = auth.uid()` para select/insert/update/delete. Ningún service key en el cliente.
@@ -107,4 +116,4 @@ Comida → Proteínas → "Proteína en polvo" (`data/protein_powders.json`, val
 - Funcion `delete_my_account()` SECURITY DEFINER con `search_path` fijo que borra solo los datos de `auth.uid()`.
 
 ## Diseño
-Mobile first (360–430 px), barra de navegación inferior (Track, Summary, Biblioteca), modo oscuro por defecto con tema claro, botones grandes (≥ 44 px), tipografía del sistema, colores del semáforo accesibles con etiqueta de texto (no solo color). Funciona offline para consultar la biblioteca; el registro sin conexión se guarda en cola local y se sube al reconectar.
+Mobile first (360–430 px), barra de navegación inferior (Track, Summary, Biblioteca), modo oscuro por defecto con tema claro, botones grandes (≥ 44 px), tipografía del sistema, colores del semáforo accesibles con etiqueta de texto (no solo color). Offline-first: ver la sección «Offline-first».

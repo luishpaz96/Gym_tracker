@@ -72,6 +72,8 @@ La app ya incluye el flujo de código SMS, apagado por defecto.
 - [ ] Prueba con dos cuentas: la cuenta B no debe ver los entrenamientos de la cuenta A.
 
 ## 7. Notas
+- **Offline-first**: tras actualizar la app **vuelve a ejecutar `schema.sql`** completo en el SQL Editor (es re-ejecutable): añade `updated_at`/`deleted_at` y triggers que usa la sincronización. Sin esto la app sigue funcionando pero muestra el aviso de esquema desactualizado y no puede sincronizar cambios entre dispositivos.
+- Al publicar cambios en archivos de la app ejecuta `python3 tools/build_sw_manifest.py` para regenerar el precaché del service worker.
 - **frame-ancestors**: GitHub Pages no permite enviar cabeceras HTTP propias y `frame-ancestors` no funciona en `<meta>`. La app no puede impedir que otro sitio la incruste en un iframe; es un riesgo de *clickjacking* que Pages no deja mitigar. Si necesitas esa protección, sirve el sitio tras Cloudflare/Netlify con cabecera `Content-Security-Policy: frame-ancestors 'none'`.
 - **Borrar cuenta**: el botón *Borrar mi cuenta y datos* llama a la función `delete_my_account()` (SECURITY DEFINER, `search_path` fijo) que elimina únicamente al usuario autenticado y todos sus datos.
 - **Exportar datos**: *Cuenta → Exportar mis datos* descarga un JSON con todo lo guardado.

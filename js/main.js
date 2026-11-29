@@ -10,6 +10,7 @@ import { profileComplete } from './profile.js';
 import { ensurePlan } from './planctl.js';
 import { renderOnboarding } from './screens/onboarding.js';
 import { renderIntro, introSeen } from './screens/intro.js';
+import { createSyncIndicator } from './syncui.js';
 
 const demo = new URLSearchParams(location.search).get('demo') === '1';
 const viewEl = () => $('#view');
@@ -43,6 +44,7 @@ function shell(ctx) {
   NAV.forEach(([id, label]) => nav.append(el('a', { class: 'nav-item', href: `#/${id}`, dataset: { route: id } }, icon(id), el('span', { text: label }))));
   const head = $('#app-header'); clear(head);
   head.append(...[el('span', { class: 'brand-sm', text: 'Gym Tracker' }), ctx.api.mode === 'demo' ? el('span', { class: 'demo-badge', text: 'MODO DEMO · datos de muestra' }) : null,
+    ctx.api.startSync ? createSyncIndicator(ctx.api) : null,
     el('a', { class: 'icon-btn', href: '#/cuenta', 'aria-label': 'Cuenta y ajustes' }, icon('cuenta'))].filter(Boolean));
 }
 
@@ -79,11 +81,16 @@ async function startApp(api, data) {
     if (!introSeen(api.user?.id)) await new Promise((done) => renderIntro(clear(viewEl()), api.user?.id, done));
   }
   try { await ensurePlan(ctx); } catch (e) { console.warn(e?.message); }
-  try { await api.flush(); } catch { /* sin conexión */ }
   try { await ctx.refreshFood(); } catch (e) { console.warn(e?.message); }
   try { await ctx.refresh(); } catch (e) { console.warn(e?.message); toast('No se pudieron cargar tus entrenamientos', 'bad'); }
   shell(ctx);
-  window.addEventListener('online', async () => { const n = await api.flush().catch(() => 0); if (n) { toast(`Se subieron ${n} sesión(es) pendientes`); await ctx.refresh(); } });
+  if (api.startSync) { // sincronización en segundo plano (no bloquea la interfaz)
+    api.onDataChange(async () => {
+      try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; ctx.weights = await api.listBodyWeights(); await ctx.refresh(); await ctx.refreshFood(); const r = await api.getPlan(); if (r?.plan) { ctx.plan = r.plan; ctx.planSource = r.source; } } catch { /* se verá en la próxima visita */ }
+      toast('Datos actualizados desde la nube');
+    });
+    api.startSync();
+  }
   window.addEventListener('hashchange', () => route(ctx));
   await route(ctx);
 }
@@ -121,6 +128,21 @@ async function boot() {
 }
 
 boot();
+// Service worker: la app abre sin red; una versión nueva espera a que la persona toque "Recargar"
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('sw.js').catch(() => { /* sin SW: la app sigue funcionando */ });
+  let wantReload = false;
+  const offerUpdate = (worker) => {
+    if (document.getElementById('update-bar')) return;
+    document.body.append(el('div', { id: 'update-bar', class: 'update-bar', role: 'status' }, el('span', { text: 'Hay una actualización' }),
+      el('button', { class: 'btn small primary', type: 'button', on: { click: () => { wantReload = true; worker.postMessage('SKIP_WAITING'); } } }, 'Recargar')));
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (wantReload) location.reload(); });
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(w); });
+    });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => { /* sin SW: la app sigue funcionando con red */ });
 }

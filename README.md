@@ -37,3 +37,6 @@ python3 -m http.server 8000
 CSP en `<meta>` sin scripts ni estilos en línea, SRI en las librerías del CDN, sin `innerHTML` con datos, RLS en todas las tablas, restricciones CHECK en la base, contraseña mínima de 10 caracteres y confirmación de correo obligatoria. Detalles y límites (p. ej. `frame-ancestors`) en `supabase/README.md`.
 
 Animaciones de ejercicios: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense). Los videos de Fitwill solo se enlazan (no se incrustan).
+
+## Offline
+Tras cambiar archivos de la app: `python3 tools/build_sw_manifest.py` (regenera el precaché y la versión del service worker). E2E sin red: `NODE_PATH=$(npm root -g) node tests/e2e/offline.cjs`.
