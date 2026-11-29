@@ -1,0 +1,4043 @@
+[
+ {
+  "id": "anto_taco_pastor",
+  "name": "Taco de pastor",
+  "aliases": [
+   "tacos de pastor",
+   "taco al pastor",
+   "tacos al pastor"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 45
+   },
+   {
+    "food": "pina",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "picante"
+  ]
+ },
+ {
+  "id": "anto_taco_suadero",
+  "name": "Taco de suadero",
+  "aliases": [
+   "tacos de suadero",
+   "suadero en taco",
+   "taco de suadero con cebolla"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "suadero_res",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_taco_bistec",
+  "name": "Taco de bistec",
+  "aliases": [
+   "tacos de bistec",
+   "bistec en taco",
+   "taco de bistec de res"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "res_bistec",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "anto_taco_tripa",
+  "name": "Taco de tripa",
+  "aliases": [
+   "tacos de tripa",
+   "tripa en taco",
+   "tacos de tripa dorada"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "tripa_res_frita",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_taco_longaniza",
+  "name": "Taco de longaniza",
+  "aliases": [
+   "tacos de longaniza",
+   "longaniza en taco",
+   "taco de longaniza asada"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "longaniza_cerdo",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "anto_taco_campechano",
+  "name": "Taco campechano",
+  "aliases": [
+   "tacos campechanos",
+   "campechano de suadero",
+   "taco de suadero con chorizo"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "suadero_res",
+    "g": 30
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_taco_carnitas",
+  "name": "Taco de carnitas",
+  "aliases": [
+   "tacos de carnitas",
+   "carnitas en taco",
+   "taco de carnitas de puesto"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "carnitas",
+    "g": 45
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_taco_carnitas_maciza",
+  "name": "Taco de carnitas maciza",
+  "aliases": [
+   "tacos de carnitas maciza",
+   "carnitas maciza en taco",
+   "taco de maciza"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 3
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_taco_carnitas_surtida",
+  "name": "Taco de carnitas surtida",
+  "aliases": [
+   "tacos de carnitas surtidas",
+   "carnitas surtidas en taco",
+   "taco de carnitas con cuero"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "carnitas",
+    "g": 30
+   },
+   {
+    "food": "chicharron",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_taco_cabeza",
+  "name": "Taco de cabeza",
+  "aliases": [
+   "tacos de cabeza",
+   "cabeza de res en taco",
+   "tacos de cabeza de res"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "cabeza_res_cocida",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_taco_lengua",
+  "name": "Taco de lengua",
+  "aliases": [
+   "tacos de lengua",
+   "lengua en taco",
+   "tacos de lengua de res"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "lengua_res_cocida",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera"
+  ]
+ },
+ {
+  "id": "anto_taco_barbacoa",
+  "name": "Taco de barbacoa",
+  "aliases": [
+   "tacos de barbacoa",
+   "barbacoa en taco",
+   "tacos de barbacoa de res"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "barbacoa_res",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_taco_birria",
+  "name": "Taco de birria",
+  "aliases": [
+   "tacos de birria",
+   "birria en taco",
+   "tacos de birria de res"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "birria_res",
+    "g": 45
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_taco_quesabirria",
+  "name": "Taco de quesabirria",
+  "aliases": [
+   "tacos de quesabirria",
+   "quesabirria en taco",
+   "quesabirria de res"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "birria_res",
+    "g": 35
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_taco_cochinita",
+  "name": "Taco de cochinita pibil",
+  "aliases": [
+   "tacos de cochinita",
+   "cochinita en taco",
+   "tacos de cochinita pibil"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "cochinita_pibil",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "salsa_habanero",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "picante"
+  ]
+ },
+ {
+  "id": "anto_taco_arrachera",
+  "name": "Taco de arrachera",
+  "aliases": [
+   "tacos de arrachera",
+   "arrachera en taco",
+   "tacos de arrachera asada"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "arrachera_asada",
+    "g": 45
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_taco_pollo_asado",
+  "name": "Taco de pollo asado",
+  "aliases": [
+   "tacos de pollo asado",
+   "pollo asado en taco",
+   "tacos de pollo al carbón"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "pollo_rostizado",
+    "g": 45
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_taco_costilla",
+  "name": "Taco de costilla",
+  "aliases": [
+   "tacos de costilla",
+   "costilla de res en taco",
+   "tacos de costilla en salsa"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "res_costilla",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_taco_chorizo",
+  "name": "Taco de chorizo",
+  "aliases": [
+   "tacos de chorizo",
+   "chorizo en taco",
+   "taco de chorizo frito"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_taco_arabe",
+  "name": "Taco árabe de pastor",
+  "aliases": [
+   "tacos árabes",
+   "taco arabe de pastor",
+   "árabe de pastor"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_pita",
+    "g": 60
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_taco_canasta_frijol",
+  "name": "Taco de canasta de frijol",
+  "aliases": [
+   "tacos de canasta de frijol",
+   "taco de frijol de canasta",
+   "canasta de frijol"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "anto_taco_canasta_papa",
+  "name": "Taco de canasta de papa",
+  "aliases": [
+   "tacos de canasta de papa",
+   "taco de papa de canasta",
+   "papa de canasta"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "papa_cocida",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "anto_taco_canasta_chicharron",
+  "name": "Taco de canasta de chicharrón",
+  "aliases": [
+   "tacos de canasta de chicharrón",
+   "chicharrón de canasta",
+   "taco de chicharrón de canasta"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "chicharron_prensado",
+    "g": 30
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_taco_canasta_adobo",
+  "name": "Taco de canasta de adobo",
+  "aliases": [
+   "tacos de canasta de adobo",
+   "adobo de canasta",
+   "taco de adobo de cerdo"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 50
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_taco_chicharron_verde",
+  "name": "Taco de chicharrón en salsa verde",
+  "aliases": [
+   "tacos de chicharrón en salsa verde",
+   "chicharrón en salsa verde en taco",
+   "tacos de chicharrón verde"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "chicharron_prensado",
+    "g": 35
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_taco_rajas_crema",
+  "name": "Taco de rajas con crema",
+  "aliases": [
+   "tacos de rajas con crema",
+   "rajas con crema en taco",
+   "taco de rajas"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "chile_poblano",
+    "g": 50
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 4
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_taco_papa_chorizo",
+  "name": "Taco de papa con chorizo",
+  "aliases": [
+   "tacos de papa con chorizo",
+   "taco de papa y chorizo",
+   "papa con chorizo en taco"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "papa_cocida",
+    "g": 50
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 25
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_taco_tinga",
+  "name": "Taco de tinga",
+  "aliases": [
+   "tacos de tinga",
+   "tinga en taco",
+   "tacos de tinga de pollo"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "tinga_pollo_preparada",
+    "g": 45
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera"
+  ]
+ },
+ {
+  "id": "anto_taco_cecina",
+  "name": "Taco de cecina",
+  "aliases": [
+   "tacos de cecina",
+   "cecina en taco",
+   "tacos de cecina enchilada"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 36
+   },
+   {
+    "food": "cecina_res",
+    "g": 45
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_gringa_pastor",
+  "name": "Gringa de pastor",
+  "aliases": [
+   "gringas de pastor",
+   "gringa al pastor",
+   "gringa de pastor con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "pina",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_gringa_asada",
+  "name": "Gringa de carne asada",
+  "aliases": [
+   "gringas de asada",
+   "gringa de asada con queso",
+   "gringa de res"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "carne_asada_res",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_volcan_pastor",
+  "name": "Volcán de pastor",
+  "aliases": [
+   "volcanes de pastor",
+   "volcán al pastor",
+   "volcan de pastor"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 80
+   },
+   {
+    "food": "pina",
+    "g": 15
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_volcan_bistec",
+  "name": "Volcán de bistec",
+  "aliases": [
+   "volcanes de bistec",
+   "volcán de res",
+   "volcan de bistec"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "res_bistec",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_costra_pastor",
+  "name": "Costra de pastor",
+  "aliases": [
+   "costras de pastor",
+   "costra al pastor",
+   "costra de queso con pastor"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 60
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_costra_asada",
+  "name": "Costra de carne asada",
+  "aliases": [
+   "costras de asada",
+   "costra de asada",
+   "costra de res"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 60
+   },
+   {
+    "food": "carne_asada_res",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_dorados_papa",
+  "name": "Tacos dorados de papa",
+  "aliases": [
+   "dorados de papa",
+   "dorados de papa con crema",
+   "tacos dorados de papa con queso"
+  ],
+  "portion": {
+   "name": "orden de 3 tacos dorados",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 54
+   },
+   {
+    "food": "papa_cocida",
+    "g": 120
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_cotija",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_dorados_pollo",
+  "name": "Tacos dorados de pollo",
+  "aliases": [
+   "dorados de pollo",
+   "dorados de pollo con crema",
+   "tacos dorados con pollo"
+  ],
+  "portion": {
+   "name": "orden de 3 tacos dorados",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 54
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_cotija",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_dorados_res",
+  "name": "Tacos dorados de res",
+  "aliases": [
+   "dorados de res",
+   "dorados de carne deshebrada",
+   "tacos dorados de carne"
+  ],
+  "portion": {
+   "name": "orden de 3 tacos dorados",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 54
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_cotija",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_flautas_pollo",
+  "name": "Flautas de pollo",
+  "aliases": [
+   "flautas con pollo",
+   "flautas de pollo con crema",
+   "flautas de pollo fritas"
+  ],
+  "portion": {
+   "name": "orden de 3 flautas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_taquitos_papa",
+  "name": "Taquitos de papa",
+  "aliases": [
+   "taquitos de papa con salsa",
+   "taquitos de papa fritos",
+   "orden de taquitos de papa"
+  ],
+  "portion": {
+   "name": "orden de 4 taquitos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_taquera",
+    "g": 72
+   },
+   {
+    "food": "papa_cocida",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_queso",
+  "name": "Quesadilla de queso de comal",
+  "aliases": [
+   "quesadillas de queso de comal",
+   "quesadilla de maíz con queso",
+   "quesadilla de comal"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "a la plancha",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_flor",
+  "name": "Quesadilla de flor de calabaza",
+  "aliases": [
+   "quesadillas de flor de calabaza",
+   "quesadilla de flor",
+   "flor de calabaza con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "calabacita",
+    "g": 40
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_huitlacoche",
+  "name": "Quesadilla de huitlacoche",
+  "aliases": [
+   "quesadillas de huitlacoche",
+   "huitlacoche con queso",
+   "quesadilla de huitlacoche con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "champinon",
+    "g": 40
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_champinones",
+  "name": "Quesadilla de champiñones",
+  "aliases": [
+   "quesadillas de champiñones",
+   "quesadilla de hongos",
+   "champiñones con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "champinon",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_chicharron",
+  "name": "Quesadilla de chicharrón prensado",
+  "aliases": [
+   "quesadillas de chicharrón",
+   "quesadilla de chicharrón con queso",
+   "chicharrón prensado en quesadilla"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "chicharron_prensado",
+    "g": 50
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_tinga",
+  "name": "Quesadilla de tinga",
+  "aliases": [
+   "quesadillas de tinga",
+   "tinga con queso en quesadilla",
+   "quesadilla de tinga de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "tinga_pollo_preparada",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_papa",
+  "name": "Quesadilla de papa",
+  "aliases": [
+   "quesadillas de papa",
+   "quesadilla de papa con queso",
+   "papa con queso en comal"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_quesadilla_sin_queso",
+  "name": "Quesadilla sin queso de rajas",
+  "aliases": [
+   "quesadillas sin queso",
+   "quesadilla sin queso de rajas",
+   "rajas en tortilla sin queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 45
+   },
+   {
+    "food": "chile_poblano",
+    "g": 50
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_sope_frijol",
+  "name": "Sope de frijol con queso",
+  "aliases": [
+   "sopes de frijol",
+   "sope de frijol con queso",
+   "sopes de frijol con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sope_base",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_sope_tinga",
+  "name": "Sope de tinga de pollo",
+  "aliases": [
+   "sopes de tinga",
+   "sope de tinga",
+   "sopes de pollo con tinga"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sope_base",
+    "g": 60
+   },
+   {
+    "food": "tinga_pollo_preparada",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_sope_carne_asada",
+  "name": "Sope de carne asada",
+  "aliases": [
+   "sopes de carne asada",
+   "sope de asada",
+   "sopes de asada"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sope_base",
+    "g": 60
+   },
+   {
+    "food": "carne_asada_res",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_huarache_bistec",
+  "name": "Huarache de bistec",
+  "aliases": [
+   "huaraches de bistec",
+   "huarache de res",
+   "huarache con bistec"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sope_base",
+    "g": 100
+   },
+   {
+    "food": "res_bistec",
+    "g": 80
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_huarache_frijol",
+  "name": "Huarache de frijol con queso",
+  "aliases": [
+   "huaraches de frijol",
+   "huarache de frijol",
+   "huaraches con frijol y queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sope_base",
+    "g": 100
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tlacoyo_frijol",
+  "name": "Tlacoyo de frijol",
+  "aliases": [
+   "tlacoyos de frijol",
+   "tlacoyo con frijol",
+   "tlacoyo de frijol con salsa"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sope_base",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 45
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "anto_tlacoyo_nopal",
+  "name": "Tlacoyo de nopal",
+  "aliases": [
+   "tlacoyos de nopal",
+   "tlacoyo con nopal",
+   "tlacoyo de nopal con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sope_base",
+    "g": 60
+   },
+   {
+    "food": "nopal",
+    "g": 40
+   },
+   {
+    "food": "queso_fresco",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_gordita_chicharron",
+  "name": "Gordita de chicharrón",
+  "aliases": [
+   "gorditas de chicharrón",
+   "gordita de chicharrón en salsa verde",
+   "gorditas de chicharrón prensado"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gordita_maiz",
+    "g": 70
+   },
+   {
+    "food": "chicharron_prensado",
+    "g": 50
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_gordita_frijol",
+  "name": "Gordita de frijol con queso",
+  "aliases": [
+   "gorditas de frijol con queso",
+   "gordita de frijol",
+   "gorditas de frijol"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gordita_maiz",
+    "g": 70
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_gordita_deshebrada",
+  "name": "Gordita deshebrada",
+  "aliases": [
+   "gorditas deshebradas",
+   "gordita de carne deshebrada",
+   "gorditas de deshebrada"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gordita_maiz",
+    "g": 70
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 60
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_gordita_rajas",
+  "name": "Gordita de rajas",
+  "aliases": [
+   "gorditas de rajas",
+   "gordita de rajas con queso",
+   "gorditas de rajas con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gordita_maiz",
+    "g": 70
+   },
+   {
+    "food": "chile_poblano",
+    "g": 50
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tostada_tinga",
+  "name": "Tostada de tinga",
+  "aliases": [
+   "tostadas de tinga",
+   "tostada de tinga de pollo",
+   "tostadas de tinga de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_frita",
+    "g": 15
+   },
+   {
+    "food": "tinga_pollo_preparada",
+    "g": 70
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tostada_pata",
+  "name": "Tostada de pata",
+  "aliases": [
+   "tostadas de pata",
+   "tostada de pata de res",
+   "tostadas de pata de res"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_frita",
+    "g": 15
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 70
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tostada_pollo",
+  "name": "Tostada de pollo",
+  "aliases": [
+   "tostadas de pollo",
+   "tostada de pollo deshebrado",
+   "tostadas de pollo con crema"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_frita",
+    "g": 15
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 70
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tamal_verde_pollo",
+  "name": "Tamal verde de pollo",
+  "aliases": [
+   "tamales verdes",
+   "tamal verde con pollo",
+   "tamales verdes de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 40
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "al vapor"
+  ]
+ },
+ {
+  "id": "anto_tamal_rojo_cerdo",
+  "name": "Tamal rojo de cerdo",
+  "aliases": [
+   "tamales rojos",
+   "tamal rojo",
+   "tamal de cerdo en salsa roja"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "carnitas",
+    "g": 35
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "al vapor",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_tamal_rajas_queso",
+  "name": "Tamal de rajas con queso",
+  "aliases": [
+   "tamales de rajas con queso",
+   "tamal de rajas",
+   "tamal de rajas y queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "chile_poblano",
+    "g": 40
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "al vapor",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tamal_oaxaqueno",
+  "name": "Tamal oaxaqueño de mole",
+  "aliases": [
+   "tamales oaxaqueños",
+   "tamal oaxaqueño de mole",
+   "tamal de mole negro"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 90
+   },
+   {
+    "food": "pasta_mole",
+    "g": 20
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "al vapor"
+  ]
+ },
+ {
+  "id": "anto_tamal_dulce",
+  "name": "Tamal dulce",
+  "aliases": [
+   "tamales dulces",
+   "tamal dulce de pasas",
+   "tamal de dulce"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "pasas",
+    "g": 5
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "al vapor",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_guajolota_tamal",
+  "name": "Guajolota de tamal verde",
+  "aliases": [
+   "guajolotas",
+   "guajolota de tamal",
+   "guajolota de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 60
+   },
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 40
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "casera"
+  ]
+ },
+ {
+  "id": "anto_torta_milanesa",
+  "name": "Torta de milanesa",
+  "aliases": [
+   "tortas de milanesa",
+   "torta de milanesa de res",
+   "milanesa en telera"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "res_milanesa",
+    "g": 150
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_torta_cubana",
+  "name": "Torta cubana",
+  "aliases": [
+   "tortas cubanas",
+   "torta cubana con todo",
+   "cubana de milanesa"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 100
+   },
+   {
+    "food": "res_milanesa",
+    "g": 120
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 30
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 50
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_torta_jamon",
+  "name": "Torta de jamón",
+  "aliases": [
+   "tortas de jamón",
+   "torta de jamón con queso",
+   "jamón en telera"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_torta_ahogada",
+  "name": "Torta ahogada",
+  "aliases": [
+   "tortas ahogadas",
+   "torta ahogada de carnitas",
+   "ahogada de carnitas"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "carnitas",
+    "g": 100
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "picante",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_torta_pierna",
+  "name": "Torta de pierna",
+  "aliases": [
+   "tortas de pierna",
+   "torta de pierna adobada",
+   "pierna en bolillo"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 70
+   },
+   {
+    "food": "carnitas",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 20
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_torta_cochinita",
+  "name": "Torta de cochinita pibil",
+  "aliases": [
+   "tortas de cochinita",
+   "torta de cochinita pibil",
+   "cochinita en telera"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "cochinita_pibil",
+    "g": 110
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "salsa_habanero",
+    "g": 5
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "picante"
+  ]
+ },
+ {
+  "id": "anto_torta_pastor",
+  "name": "Torta de pastor",
+  "aliases": [
+   "tortas de pastor",
+   "torta de pastor con piña",
+   "pastor en telera"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 110
+   },
+   {
+    "food": "pina",
+    "g": 25
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_torta_lomo",
+  "name": "Torta de lomo",
+  "aliases": [
+   "tortas de lomo",
+   "torta de lomo de cerdo",
+   "lomo en telera"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 100
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_pambazo_chorizo",
+  "name": "Pambazo de chorizo con papa",
+  "aliases": [
+   "pambazos de chorizo",
+   "pambazo de chorizo",
+   "pambazos de papa con chorizo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 40
+   },
+   {
+    "food": "papa_cocida",
+    "g": 50
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 40
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_pambazo_tinga",
+  "name": "Pambazo de tinga",
+  "aliases": [
+   "pambazos de tinga",
+   "pambazo con tinga",
+   "pambazos de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "telera",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 40
+   },
+   {
+    "food": "tinga_pollo_preparada",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tlayuda_asiento",
+  "name": "Tlayuda con asiento",
+  "aliases": [
+   "tlayudas con asiento",
+   "tlayuda de asiento",
+   "tlayuda oaxaqueña"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 90
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_tlayuda_sencilla",
+  "name": "Tlayuda sencilla",
+  "aliases": [
+   "tlayudas sencillas",
+   "tlayuda de frijol con queso",
+   "tlayudas con frijol"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz_grande",
+    "g": 90
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 30
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_molote_papa_chorizo",
+  "name": "Molote de papa con chorizo",
+  "aliases": [
+   "molotes de papa con chorizo",
+   "molotes de chorizo",
+   "molote de chorizo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "papa_cocida",
+    "g": 50
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "anto_molote_frijol",
+  "name": "Molote de frijol con queso",
+  "aliases": [
+   "molotes de frijol",
+   "molote de frijol",
+   "molotes de frijol con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 50
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_empanada_queso",
+  "name": "Empanada frita de queso",
+  "aliases": [
+   "empanadas fritas de queso",
+   "empanadas de queso fritas",
+   "empanada de queso frita"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_empanada_pollo",
+  "name": "Empanada frita de pollo",
+  "aliases": [
+   "empanadas fritas de pollo",
+   "empanadas de pollo fritas",
+   "empanada de pollo frita"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tamal_masa",
+    "g": 80
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_elote_mayonesa",
+  "name": "Elote con mayonesa y queso",
+  "aliases": [
+   "elotes con mayonesa",
+   "elote con mayonesa",
+   "elote asado con queso"
+  ],
+  "portion": {
+   "name": "elote",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "elote_cocido",
+    "g": 150
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "queso_cotija",
+    "g": 20
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_elote_loco",
+  "name": "Elote loco",
+  "aliases": [
+   "elotes locos",
+   "elote loco con papitas",
+   "elote loco con chamoy"
+  ],
+  "portion": {
+   "name": "elote",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "elote_cocido",
+    "g": 150
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "queso_cotija",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 5
+   },
+   {
+    "food": "papitas",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "picante",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_esquites",
+  "name": "Esquites",
+  "aliases": [
+   "esquite",
+   "esquites con mayonesa",
+   "vaso de esquites"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "elote_cocido",
+    "g": 150
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "queso_cotija",
+    "g": 20
+   },
+   {
+    "food": "chile_polvo",
+    "g": 1
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_tostilocos",
+  "name": "Tostilocos",
+  "aliases": [
+   "tostiloco",
+   "tostilocos de pepino",
+   "tostilocos con chamoy"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papitas",
+    "g": 45
+   },
+   {
+    "food": "pepino",
+    "g": 50
+   },
+   {
+    "food": "mango",
+    "g": 30
+   },
+   {
+    "food": "salsa_chamoy",
+    "g": 15
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "cacahuate",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "picante",
+   "dulce"
+  ]
+ },
+ {
+  "id": "anto_doriesquites",
+  "name": "Doriesquites",
+  "aliases": [
+   "doriesquite",
+   "esquites con totopos",
+   "esquites con botana de maíz"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "elote_cocido",
+    "g": 120
+   },
+   {
+    "food": "totopos",
+    "g": 30
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "queso_cotija",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "picante"
+  ]
+ },
+ {
+  "id": "anto_papas_locas",
+  "name": "Papas locas",
+  "aliases": [
+   "papas locas con queso",
+   "papas locas con chorizo",
+   "papas locas de la calle"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 200
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 60
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "frito",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "anto_chicharrones_harina",
+  "name": "Chicharrones de harina preparados",
+  "aliases": [
+   "chicharrón de harina",
+   "chicharrones de harina",
+   "chicharrón de harina con salsa"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "picante"
+  ]
+ },
+ {
+  "id": "anto_burrito_machaca",
+  "name": "Burrito norteño de machaca",
+  "aliases": [
+   "burritos de machaca",
+   "burrito de machaca con queso",
+   "burritos norteños de machaca"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "machaca_res_guisada",
+    "g": 100
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_burrito_deshebrada",
+  "name": "Burrito norteño de carne deshebrada",
+  "aliases": [
+   "burritos de deshebrada",
+   "burrito de carne deshebrada",
+   "burritos norteños de res"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 100
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_burrito_asada",
+  "name": "Burrito norteño de asada",
+  "aliases": [
+   "burritos de asada",
+   "burrito de carne asada",
+   "burritos norteños de asada"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "carne_asada_res",
+    "g": 120
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_burrito_frijol",
+  "name": "Burrito norteño de frijol con queso",
+  "aliases": [
+   "burritos de frijol con queso",
+   "burrito de frijoles con queso",
+   "burrito norteño de frijol"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 80
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_burrito_chile_colorado",
+  "name": "Burrito norteño de chile colorado",
+  "aliases": [
+   "burritos de chile colorado",
+   "burrito de chile colorado",
+   "chile colorado en burrito"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "res_bistec",
+    "g": 100
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 50
+   },
+   {
+    "food": "papa_cocida",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "anto_lonche_jamon",
+  "name": "Lonche de jamón",
+  "aliases": [
+   "lonches de jamón",
+   "lonche de jamón con queso",
+   "lonches de jamon"
+  ],
+  "portion": {
+   "name": "lonche",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 70
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_lonche_pollo",
+  "name": "Lonche de pollo empanizado",
+  "aliases": [
+   "lonches de pollo empanizado",
+   "lonche de pollo frito",
+   "lonches de pollo"
+  ],
+  "portion": {
+   "name": "lonche",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 70
+   },
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 120
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "anto_lonche_salchicha",
+  "name": "Lonche de salchicha",
+  "aliases": [
+   "lonches de salchicha",
+   "lonche de salchicha con queso",
+   "lonches de salchicha viena"
+  ],
+  "portion": {
+   "name": "lonche",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 70
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 80
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "anto_lonche_milanesa",
+  "name": "Lonche de milanesa",
+  "aliases": [
+   "lonches de milanesa",
+   "lonche de milanesa de res",
+   "lonches de milanesa con frijoles"
+  ],
+  "portion": {
+   "name": "lonche",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 70
+   },
+   {
+    "food": "res_milanesa",
+    "g": 120
+   },
+   {
+    "food": "mayonesa",
+    "g": 13
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ }
+]

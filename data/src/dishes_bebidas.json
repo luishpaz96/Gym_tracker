@@ -1,0 +1,2872 @@
+[
+ {
+  "id": "beb_horchata",
+  "name": "Agua de horchata",
+  "aliases": [
+   "horchata",
+   "agua de horchata natural",
+   "horchata de fonda"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "horchata",
+    "g": 500
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_jamaica",
+  "name": "Agua de jamaica",
+  "aliases": [
+   "agua de jamaica con azúcar",
+   "jamaica",
+   "agua de flor de jamaica"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_jamaica_azucar",
+    "g": 500
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_tamarindo",
+  "name": "Agua de tamarindo",
+  "aliases": [
+   "agua de tamarindo con azúcar",
+   "tamarindo",
+   "agua tamarindo"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_tamarindo",
+    "g": 500
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_limon",
+  "name": "Agua de limón",
+  "aliases": [
+   "agua de limón con azúcar",
+   "limonada natural",
+   "limonada de fonda"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_limon_azucar",
+    "g": 500
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_limon_chia",
+  "name": "Agua de limón con chía",
+  "aliases": [
+   "agua de chía con limón",
+   "limón con chía",
+   "agua de chía"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_limon_azucar",
+    "g": 480
+   },
+   {
+    "food": "chia",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_pepino_limon",
+  "name": "Agua de pepino con limón",
+  "aliases": [
+   "agua de pepino",
+   "agua de pepino y limón",
+   "pepino con limón"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_simple",
+    "g": 425
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "limon",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_sandia",
+  "name": "Agua de sandía",
+  "aliases": [
+   "agua fresca de sandía",
+   "aguas de sandía",
+   "agua de sandía con azúcar"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_sandia",
+    "g": 480
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_pina",
+  "name": "Agua de piña",
+  "aliases": [
+   "agua fresca de piña",
+   "agua de piña con azúcar",
+   "aguas de piña"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pina",
+    "g": 150
+   },
+   {
+    "food": "agua_simple",
+    "g": 325
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_melon",
+  "name": "Agua de melón",
+  "aliases": [
+   "agua fresca de melón",
+   "agua de melón con azúcar",
+   "aguas de melón"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "melon",
+    "g": 150
+   },
+   {
+    "food": "agua_simple",
+    "g": 325
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_fresa_agua",
+  "name": "Agua de fresa",
+  "aliases": [
+   "agua fresca de fresa",
+   "agua de fresa con azúcar",
+   "aguas de fresa"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fresa",
+    "g": 150
+   },
+   {
+    "food": "agua_simple",
+    "g": 320
+   },
+   {
+    "food": "azucar",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_mango_agua",
+  "name": "Agua de mango",
+  "aliases": [
+   "agua fresca de mango",
+   "agua de mango con azúcar",
+   "aguas de mango"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mango",
+    "g": 150
+   },
+   {
+    "food": "agua_simple",
+    "g": 325
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_cola_lata",
+  "name": "Refresco de cola en lata",
+  "aliases": [
+   "coca cola",
+   "refresco de cola",
+   "coca cola lata"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_cola",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "con cafeína",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_cola_botella",
+  "name": "Refresco de cola en botella",
+  "aliases": [
+   "coca cola 600 ml",
+   "coca cola botella",
+   "refresco de cola de 600 ml"
+  ],
+  "portion": {
+   "name": "botella de 600 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_cola",
+    "g": 600
+   }
+  ],
+  "tags": [
+   "empacado",
+   "con cafeína",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_cola_zero",
+  "name": "Refresco de cola sin azúcar",
+  "aliases": [
+   "coca cola zero",
+   "refresco de cola light",
+   "coca light"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_cola_sin_azucar",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "con cafeína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_naranja_lata",
+  "name": "Refresco de naranja en lata",
+  "aliases": [
+   "fanta de naranja",
+   "refresco de naranja",
+   "fanta"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_naranja",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_toronja_lata",
+  "name": "Refresco de toronja en lata",
+  "aliases": [
+   "squirt",
+   "refresco de toronja",
+   "toronja en lata"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_lima_limon",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_lima_limon_lata",
+  "name": "Refresco de lima-limón en lata",
+  "aliases": [
+   "sprite",
+   "refresco de lima limón",
+   "refresco de limón"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_lima_limon",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_manzana_lata",
+  "name": "Refresco de manzana en lata",
+  "aliases": [
+   "manzanita sol",
+   "refresco de manzana",
+   "manzanita"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_naranja",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_jarritos_tamarindo",
+  "name": "Jarritos de tamarindo",
+  "aliases": [
+   "jarritos tamarindo",
+   "refresco de tamarindo",
+   "jarrito de tamarindo"
+  ],
+  "portion": {
+   "name": "botella de 370 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_naranja",
+    "g": 370
+   }
+  ],
+  "tags": [
+   "empacado",
+   "mexicana",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_jarritos_mandarina",
+  "name": "Jarritos de mandarina",
+  "aliases": [
+   "jarritos mandarina",
+   "refresco de mandarina",
+   "jarrito de mandarina"
+  ],
+  "portion": {
+   "name": "botella de 370 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_naranja",
+    "g": 370
+   }
+  ],
+  "tags": [
+   "empacado",
+   "mexicana",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_ginger_ale",
+  "name": "Ginger ale",
+  "aliases": [
+   "gingerale",
+   "refresco de jengibre",
+   "ginger ale en lata"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_lima_limon",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_agua_tonica",
+  "name": "Agua tónica",
+  "aliases": [
+   "tonic water",
+   "agua tónica con gas",
+   "tónica de lata"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_mineral",
+    "g": 330
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_jugo_naranja",
+  "name": "Jugo de naranja natural",
+  "aliases": [
+   "jugo de naranja",
+   "jugo de naranja recién exprimido",
+   "naranja exprimida"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jugo_naranja",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "fonda",
+   "vegano",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_jugo_verde",
+  "name": "Jugo verde natural",
+  "aliases": [
+   "green juice",
+   "jugo verde de pepino",
+   "jugo verde de licuadora"
+  ],
+  "portion": {
+   "name": "vaso de 350 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "espinaca",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 100
+   },
+   {
+    "food": "manzana",
+    "g": 120
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "agua_simple",
+    "g": 85
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_jugo_zanahoria",
+  "name": "Jugo de zanahoria natural",
+  "aliases": [
+   "jugo de zanahoria",
+   "zanahoria licuada",
+   "jugo de zanahoria y naranja"
+  ],
+  "portion": {
+   "name": "vaso de 350 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "zanahoria",
+    "g": 200
+   },
+   {
+    "food": "naranja",
+    "g": 70
+   },
+   {
+    "food": "agua_simple",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_jugo_toronja",
+  "name": "Jugo de toronja natural",
+  "aliases": [
+   "jugo de toronja",
+   "toronja exprimida",
+   "jugo de pomelo"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jugo_naranja",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "fonda",
+   "vegano",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_nectar_durazno",
+  "name": "Néctar de durazno en caja",
+  "aliases": [
+   "néctar de durazno",
+   "nectar en caja",
+   "jugo de durazno en caja"
+  ],
+  "portion": {
+   "name": "caja de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "durazno",
+    "g": 120
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "agua_simple",
+    "g": 115
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_jugo_uva",
+  "name": "Jugo de uva natural",
+  "aliases": [
+   "jugo de uva",
+   "uva licuada",
+   "jugo de uva con agua"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "uva",
+    "g": 200
+   },
+   {
+    "food": "agua_simple",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "fonda",
+   "vegano",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_jugo_manzana",
+  "name": "Jugo de manzana natural",
+  "aliases": [
+   "jugo de manzana",
+   "manzana exprimida",
+   "jugo de manzana embotellado"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jugo_manzana",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "empacado",
+   "vegano",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_licuado_platano",
+  "name": "Licuado de plátano",
+  "aliases": [
+   "licuado de plátano con leche",
+   "banana shake",
+   "licuado de banana"
+  ],
+  "portion": {
+   "name": "vaso de 350 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "licuado_platano_leche",
+    "g": 350
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_licuado_fresa",
+  "name": "Licuado de fresa",
+  "aliases": [
+   "licuado de fresa con leche",
+   "batido de fresa",
+   "strawberry shake"
+  ],
+  "portion": {
+   "name": "vaso de 350 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fresa",
+    "g": 150
+   },
+   {
+    "food": "leche_entera",
+    "g": 180
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_licuado_chocolate",
+  "name": "Licuado de chocolate",
+  "aliases": [
+   "licuado de cacao",
+   "batido de chocolate",
+   "chocolate licuado"
+  ],
+  "portion": {
+   "name": "vaso de 350 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 300
+   },
+   {
+    "food": "cacao_polvo",
+    "g": 8
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_licuado_avena",
+  "name": "Licuado de avena",
+  "aliases": [
+   "licuado de avena con leche",
+   "avena licuada",
+   "batido de avena"
+  ],
+  "portion": {
+   "name": "vaso de 350 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 280
+   },
+   {
+    "food": "avena_hojuelas",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "beb_licuado_papaya",
+  "name": "Licuado de papaya",
+  "aliases": [
+   "licuado de papaya con leche",
+   "papaya licuada",
+   "batido de papaya"
+  ],
+  "portion": {
+   "name": "vaso de 350 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papaya",
+    "g": 180
+   },
+   {
+    "food": "leche_entera",
+    "g": 150
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "desayuno",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_smoothie_frutos_rojos",
+  "name": "Smoothie de frutos rojos",
+  "aliases": [
+   "smoothie de frutas rojas",
+   "batido de frutos rojos",
+   "berry smoothie"
+  ],
+  "portion": {
+   "name": "vaso de 400 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frambuesa",
+    "g": 60
+   },
+   {
+    "food": "fresa",
+    "g": 60
+   },
+   {
+    "food": "zarzamora",
+    "g": 40
+   },
+   {
+    "food": "yogur_griego",
+    "g": 100
+   },
+   {
+    "food": "miel",
+    "g": 10
+   },
+   {
+    "food": "jugo_naranja",
+    "g": 130
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_cafe_americano",
+  "name": "Café americano",
+  "aliases": [
+   "americano",
+   "café negro americano",
+   "americano de cafetería"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cafe_espresso",
+    "g": 60
+   },
+   {
+    "food": "agua_simple",
+    "g": 413
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "con cafeína",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_espresso",
+  "name": "Espresso solo",
+  "aliases": [
+   "espresso",
+   "shot de espresso",
+   "café expreso"
+  ],
+  "portion": {
+   "name": "shot de 30 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cafe_espresso",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "con cafeína",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_latte",
+  "name": "Café latte",
+  "aliases": [
+   "latte",
+   "caffè latte",
+   "latte de cafetería"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 320
+   },
+   {
+    "food": "cafe_espresso",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "beb_capuchino",
+  "name": "Capuchino",
+  "aliases": [
+   "cappuccino",
+   "capuchino de cafetería",
+   "capuccino"
+  ],
+  "portion": {
+   "name": "vaso mediano de 354 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 230
+   },
+   {
+    "food": "cafe_espresso",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "beb_mocha",
+  "name": "Café mocha",
+  "aliases": [
+   "mocha",
+   "café moka",
+   "mocha de chocolate"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cafe_mocha",
+    "g": 473
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_frappe_caramelo",
+  "name": "Frappé de caramelo",
+  "aliases": [
+   "frappuccino de caramelo",
+   "caramel frappuccino",
+   "frappé de caramelo grande"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frappe_cafe",
+    "g": 420
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_frappe_moka",
+  "name": "Frappé de moka",
+  "aliases": [
+   "frappuccino moka",
+   "moka frappé",
+   "frappé mocha"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frappe_cafe",
+    "g": 420
+   },
+   {
+    "food": "cacao_polvo",
+    "g": 10
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_cafe_olla",
+  "name": "Café de olla",
+  "aliases": [
+   "café de olla con piloncillo",
+   "café de olla con canela",
+   "café de olla tradicional"
+  ],
+  "portion": {
+   "name": "taza de 240 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cafe_negro",
+    "g": 240
+   },
+   {
+    "food": "piloncillo",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "con cafeína",
+   "dulce",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_cold_brew",
+  "name": "Cold brew",
+  "aliases": [
+   "cold brew negro",
+   "café frío de cafetería",
+   "cold brew de cadena"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cafe_negro",
+    "g": 473
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_latte_avena",
+  "name": "Latte de avena",
+  "aliases": [
+   "oat milk latte",
+   "latte con leche de avena",
+   "latte con avena"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bebida_avena",
+    "g": 400
+   },
+   {
+    "food": "cafe_espresso",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_chai",
+  "name": "Chai latte",
+  "aliases": [
+   "chai",
+   "té chai con leche",
+   "chai tea latte"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chai_latte",
+    "g": 473
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "lácteos",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_matcha",
+  "name": "Matcha latte",
+  "aliases": [
+   "matcha",
+   "té matcha con leche",
+   "matcha latte de cafetería"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "te_verde",
+    "g": 60
+   },
+   {
+    "food": "leche_entera",
+    "g": 360
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "cadena",
+   "con cafeína",
+   "lácteos",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_cafe_leche",
+  "name": "Café con leche en taza",
+  "aliases": [
+   "café con leche",
+   "café con leche caliente",
+   "café con leche de taza"
+  ],
+  "portion": {
+   "name": "taza de 240 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cafe_con_leche",
+    "g": 240
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "con cafeína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "beb_carajillo",
+  "name": "Carajillo",
+  "aliases": [
+   "carajillo con licor",
+   "café carajillo",
+   "carajillo de café"
+  ],
+  "portion": {
+   "name": "vaso chico de 90 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cafe_espresso",
+    "g": 30
+   },
+   {
+    "food": "whisky",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "bebida alcohólica",
+   "con cafeína",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_te_helado",
+  "name": "Té helado endulzado",
+  "aliases": [
+   "té helado",
+   "té frío",
+   "iced tea"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "te_helado_endulzado",
+    "g": 500
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "fonda",
+   "con cafeína",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_te_verde",
+  "name": "Té verde en taza",
+  "aliases": [
+   "té verde",
+   "green tea",
+   "té verde natural"
+  ],
+  "portion": {
+   "name": "taza de 240 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "te_verde",
+    "g": 240
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "con cafeína",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_atole_masa",
+  "name": "Atole de masa",
+  "aliases": [
+   "atole de maíz",
+   "atole de masa con azúcar",
+   "atole"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atole_maiz",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_atole_vainilla",
+  "name": "Atole de vainilla",
+  "aliases": [
+   "atole vainillado",
+   "atole de vainilla con agua",
+   "atole de vainilla natural"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atole_maiz",
+    "g": 240
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_champurrado",
+  "name": "Champurrado",
+  "aliases": [
+   "champurrado de olla",
+   "champurrado con piloncillo",
+   "champurrado de vaso"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "champurrado",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_chocolate_leche",
+  "name": "Chocolate caliente con leche",
+  "aliases": [
+   "chocolate caliente",
+   "chocolate de mesa con leche",
+   "chocolate con leche caliente"
+  ],
+  "portion": {
+   "name": "taza de 240 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_caliente",
+    "g": 240
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "beb_tejuino",
+  "name": "Tejuino con limón",
+  "aliases": [
+   "tejuino",
+   "tejuino de pueblo",
+   "tejuino de masa"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_simple",
+    "g": 460
+   },
+   {
+    "food": "piloncillo",
+    "g": 25
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "masa_maiz",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_tepache",
+  "name": "Tepache",
+  "aliases": [
+   "tepache de piña",
+   "tepache de piloncillo",
+   "tepache natural"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pina",
+    "g": 100
+   },
+   {
+    "food": "piloncillo",
+    "g": 30
+   },
+   {
+    "food": "agua_simple",
+    "g": 370
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_cerveza_clara",
+  "name": "Cerveza clara en lata",
+  "aliases": [
+   "cerveza clara",
+   "corona",
+   "lata de cerveza"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerveza_clara",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "empacado"
+  ]
+ },
+ {
+  "id": "beb_caguama",
+  "name": "Caguama de cerveza clara",
+  "aliases": [
+   "caguama",
+   "caguama de 940 ml",
+   "cerveza caguama"
+  ],
+  "portion": {
+   "name": "caguama de 940 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerveza_clara",
+    "g": 940
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "mexicana",
+   "empacado"
+  ]
+ },
+ {
+  "id": "beb_cerveza_light",
+  "name": "Cerveza light en lata",
+  "aliases": [
+   "cerveza light",
+   "light beer",
+   "cerveza ligera"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerveza_clara",
+    "g": 200
+   },
+   {
+    "food": "cerveza_sin_alcohol",
+    "g": 155
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "empacado",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_cerveza_oscura",
+  "name": "Cerveza oscura",
+  "aliases": [
+   "cerveza negra",
+   "stout",
+   "cerveza stout"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerveza_oscura",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "empacado"
+  ]
+ },
+ {
+  "id": "beb_cerveza_ipa",
+  "name": "Cerveza IPA artesanal",
+  "aliases": [
+   "IPA artesanal",
+   "cerveza ipa",
+   "IPA de barril"
+  ],
+  "portion": {
+   "name": "vaso de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerveza_clara",
+    "g": 473
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "beb_michelada",
+  "name": "Michelada",
+  "aliases": [
+   "cerveza michelada",
+   "micheladas",
+   "michelada con salsas"
+  ],
+  "portion": {
+   "name": "vaso de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerveza_clara",
+    "g": 355
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 120
+   },
+   {
+    "food": "limon",
+    "g": 30
+   },
+   {
+    "food": "salsa_inglesa",
+    "g": 5
+   },
+   {
+    "food": "salsa_picante",
+    "g": 5
+   },
+   {
+    "food": "chile_polvo",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "bebida alcohólica"
+  ]
+ },
+ {
+  "id": "beb_chelada",
+  "name": "Chelada",
+  "aliases": [
+   "cerveza con limón",
+   "chelada con limón y sal",
+   "chelada de lata"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerveza_clara",
+    "g": 355
+   },
+   {
+    "food": "limon",
+    "g": 25
+   },
+   {
+    "food": "sal",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "bebida alcohólica"
+  ]
+ },
+ {
+  "id": "beb_vino_tinto",
+  "name": "Vino tinto por copa",
+  "aliases": [
+   "vino tinto",
+   "copa de vino tinto",
+   "red wine"
+  ],
+  "portion": {
+   "name": "copa de 150 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "vino_tinto",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "bebida alcohólica",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_vino_blanco",
+  "name": "Vino blanco por copa",
+  "aliases": [
+   "vino blanco",
+   "copa de vino blanco",
+   "white wine"
+  ],
+  "portion": {
+   "name": "copa de 150 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "vino_blanco",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "bebida alcohólica",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_tequila",
+  "name": "Tequila en caballito",
+  "aliases": [
+   "tequila",
+   "caballito de tequila",
+   "shot de tequila"
+  ],
+  "portion": {
+   "name": "caballito de 45 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tequila",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "bebida alcohólica",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_mezcal",
+  "name": "Mezcal en caballito",
+  "aliases": [
+   "mezcal",
+   "caballito de mezcal",
+   "shot de mezcal"
+  ],
+  "portion": {
+   "name": "caballito de 45 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mezcal",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "bebida alcohólica",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_whisky",
+  "name": "Whisky solo",
+  "aliases": [
+   "whisky",
+   "whiskey",
+   "whisky en las rocas"
+  ],
+  "portion": {
+   "name": "caballito de 45 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "whisky",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_ron",
+  "name": "Ron blanco solo",
+  "aliases": [
+   "ron",
+   "caballito de ron",
+   "ron blanco"
+  ],
+  "portion": {
+   "name": "caballito de 45 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ron_blanco",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_cuba_libre",
+  "name": "Cuba libre",
+  "aliases": [
+   "ron con cola",
+   "ron y refresco",
+   "cuba"
+  ],
+  "portion": {
+   "name": "vaso de 300 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ron_blanco",
+    "g": 45
+   },
+   {
+    "food": "refresco_cola",
+    "g": 240
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_vodka_tonic",
+  "name": "Vodka tonic",
+  "aliases": [
+   "vodka con tónica",
+   "vodka con agua tónica",
+   "vodka tonica con limón"
+  ],
+  "portion": {
+   "name": "vaso de 300 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "vodka",
+    "g": 45
+   },
+   {
+    "food": "refresco_lima_limon",
+    "g": 220
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_gin_tonic",
+  "name": "Gin tonic",
+  "aliases": [
+   "ginebra con tónica",
+   "gin con agua tónica",
+   "ginebra tonic"
+  ],
+  "portion": {
+   "name": "vaso de 300 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "vodka",
+    "g": 45
+   },
+   {
+    "food": "refresco_lima_limon",
+    "g": 220
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_paloma",
+  "name": "Paloma",
+  "aliases": [
+   "paloma de tequila",
+   "tequila con toronja",
+   "paloma clásica"
+  ],
+  "portion": {
+   "name": "vaso de 300 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tequila",
+    "g": 45
+   },
+   {
+    "food": "refresco_lima_limon",
+    "g": 180
+   },
+   {
+    "food": "limon",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "bebida alcohólica",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_margarita",
+  "name": "Margarita",
+  "aliases": [
+   "margarita clásica",
+   "margarita de limón",
+   "margarita con sal"
+  ],
+  "portion": {
+   "name": "copa",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tequila",
+    "g": 45
+   },
+   {
+    "food": "limon",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 30
+   },
+   {
+    "food": "whisky",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "bebida alcohólica",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_mojito",
+  "name": "Mojito",
+  "aliases": [
+   "mojito de ron",
+   "mojito clásico",
+   "mojito de hierbabuena"
+  ],
+  "portion": {
+   "name": "vaso de 300 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ron_blanco",
+    "g": 45
+   },
+   {
+    "food": "limon",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   },
+   {
+    "food": "agua_mineral",
+    "g": 150
+   },
+   {
+    "food": "albahaca",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_pina_colada",
+  "name": "Piña colada",
+  "aliases": [
+   "colada de piña",
+   "piña colada de ron",
+   "coco y piña con ron"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ron_blanco",
+    "g": 45
+   },
+   {
+    "food": "pina",
+    "g": 100
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "bebida alcohólica",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "beb_sangria",
+  "name": "Sangría",
+  "aliases": [
+   "sangría de vino tinto",
+   "sangría de vino",
+   "sangría tinta"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "vino_tinto",
+    "g": 150
+   },
+   {
+    "food": "jugo_naranja",
+    "g": 50
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "manzana",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "bebida alcohólica",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_clamato",
+  "name": "Clamato preparado",
+  "aliases": [
+   "clamato",
+   "clamato con limón",
+   "clamato con salsas"
+  ],
+  "portion": {
+   "name": "vaso de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jugo_tomate",
+    "g": 300
+   },
+   {
+    "food": "limon",
+    "g": 25
+   },
+   {
+    "food": "salsa_inglesa",
+    "g": 5
+   },
+   {
+    "food": "salsa_picante",
+    "g": 5
+   },
+   {
+    "food": "sal",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "beb_cantarito",
+  "name": "Cantarito",
+  "aliases": [
+   "cantarito de tequila",
+   "cantarito jalisco",
+   "cantarito de toronja"
+  ],
+  "portion": {
+   "name": "vaso de barro de 500 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tequila",
+    "g": 45
+   },
+   {
+    "food": "refresco_lima_limon",
+    "g": 250
+   },
+   {
+    "food": "jugo_naranja",
+    "g": 60
+   },
+   {
+    "food": "limon",
+    "g": 20
+   },
+   {
+    "food": "agua_mineral",
+    "g": 125
+   },
+   {
+    "food": "sal",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "bebida alcohólica",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_energetica_355",
+  "name": "Bebida energética en lata",
+  "aliases": [
+   "energizante",
+   "bebida energizante",
+   "energizante en lata"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bebida_energetica",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "con cafeína",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_energetica_473",
+  "name": "Bebida energética lata grande",
+  "aliases": [
+   "monster",
+   "energizante grande",
+   "energizante de 473 ml"
+  ],
+  "portion": {
+   "name": "lata de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bebida_energetica",
+    "g": 473
+   }
+  ],
+  "tags": [
+   "empacado",
+   "con cafeína",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_energetica_cero",
+  "name": "Bebida energética sin azúcar",
+  "aliases": [
+   "energizante sin azúcar",
+   "energizante zero",
+   "bebida energizante cero"
+  ],
+  "portion": {
+   "name": "lata de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "refresco_cola_sin_azucar",
+    "g": 355
+   }
+  ],
+  "tags": [
+   "empacado",
+   "con cafeína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_isotonica",
+  "name": "Bebida isotónica",
+  "aliases": [
+   "isotónica",
+   "gatorade",
+   "bebida de electrolitos"
+  ],
+  "portion": {
+   "name": "botella de 600 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bebida_isotonica",
+    "g": 600
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_agua_mineral",
+  "name": "Agua mineral con gas",
+  "aliases": [
+   "agua mineral",
+   "agua con gas",
+   "topo chico"
+  ],
+  "portion": {
+   "name": "botella de 600 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_mineral",
+    "g": 600
+   }
+  ],
+  "tags": [
+   "empacado",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_agua_coco",
+  "name": "Agua de coco natural",
+  "aliases": [
+   "agua de coco",
+   "coco natural",
+   "agua de coco fresca"
+  ],
+  "portion": {
+   "name": "coco natural de 330 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_coco",
+    "g": 330
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "beb_leche_entera",
+  "name": "Leche entera",
+  "aliases": [
+   "vaso de leche",
+   "leche entera fría",
+   "leche natural"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "lácteos",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "beb_leche_deslactosada",
+  "name": "Leche deslactosada",
+  "aliases": [
+   "leche sin lactosa",
+   "leche deslactosada entera",
+   "leche sin lactosa entera"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_deslactosada",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "lácteos",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "beb_leche_light",
+  "name": "Leche light descremada",
+  "aliases": [
+   "leche light",
+   "leche descremada",
+   "leche baja en grasa"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_descremada",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_leche_chocolate",
+  "name": "Leche con chocolate",
+  "aliases": [
+   "leche chocolatada",
+   "leche con cacao",
+   "chocolate con leche frío"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 235
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_bebida_almendra",
+  "name": "Bebida de almendra sin azúcar",
+  "aliases": [
+   "leche de almendra",
+   "almond milk",
+   "bebida de almendra"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_almendra",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_bebida_avena",
+  "name": "Bebida de avena sin azúcar",
+  "aliases": [
+   "leche de avena",
+   "oat milk",
+   "bebida de avena"
+  ],
+  "portion": {
+   "name": "vaso de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bebida_avena",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "beb_yogur_bebible",
+  "name": "Yogur bebible de fresa",
+  "aliases": [
+   "yogur bebible",
+   "yogurt para tomar",
+   "yogur para beber"
+  ],
+  "portion": {
+   "name": "botella de 250 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_natural",
+    "g": 150
+   },
+   {
+    "food": "fresa",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "lácteos",
+   "dulce"
+  ]
+ },
+ {
+  "id": "beb_proteina_lista",
+  "name": "Proteína lista para beber",
+  "aliases": [
+   "bebida de proteína",
+   "shake de proteína",
+   "proteína líquida"
+  ],
+  "portion": {
+   "name": "botella de 330 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bebida_proteina",
+    "g": 330
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "beb_malteada_vainilla",
+  "name": "Malteada de vainilla",
+  "aliases": [
+   "malteada vainilla",
+   "milkshake de vainilla",
+   "malteada de vainilla grande"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 180
+   },
+   {
+    "food": "leche_entera",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_malteada_chocolate",
+  "name": "Malteada de chocolate",
+  "aliases": [
+   "malteada chocolate",
+   "milkshake de chocolate",
+   "malteada de chocolate grande"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_chocolate",
+    "g": 160
+   },
+   {
+    "food": "leche_entera",
+    "g": 250
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_malteada_fresa",
+  "name": "Malteada de fresa",
+  "aliases": [
+   "malteada fresa",
+   "milkshake de fresa",
+   "malteada de fresa grande"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 160
+   },
+   {
+    "food": "fresa",
+    "g": 60
+   },
+   {
+    "food": "leche_entera",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_bubble_taro",
+  "name": "Bubble tea de taro",
+  "aliases": [
+   "taro bubble tea",
+   "boba de taro",
+   "té de burbujas de taro"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 200
+   },
+   {
+    "food": "camote_cocido",
+    "g": 40
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "maicena",
+    "g": 30
+   },
+   {
+    "food": "te_helado_endulzado",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_bubble_te_negro",
+  "name": "Bubble tea de té negro con leche",
+  "aliases": [
+   "té negro con perlas",
+   "boba de té negro",
+   "bubble tea con leche"
+  ],
+  "portion": {
+   "name": "vaso grande de 473 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "te_helado_endulzado",
+    "g": 300
+   },
+   {
+    "food": "leche_entera",
+    "g": 120
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "maicena",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "con cafeína",
+   "lácteos",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "beb_kombucha",
+  "name": "Kombucha natural",
+  "aliases": [
+   "kombucha",
+   "té kombucha",
+   "kombucha embotellada"
+  ],
+  "portion": {
+   "name": "botella de 355 ml",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "te_verde",
+    "g": 340
+   },
+   {
+    "food": "azucar",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "empacado",
+   "con cafeína",
+   "ligero",
+   "vegano"
+  ]
+ }
+]

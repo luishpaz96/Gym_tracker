@@ -3706,11 +3706,11 @@
   "id": "bebida_proteina",
   "name": "Bebida de proteína lista para tomar",
   "cat": "Suplementos",
-  "kcal": 115,
-  "p": 10.0,
-  "c": 12.0,
-  "f": 3.0,
-  "fiber": 0.0,
+  "kcal": 51,
+  "p": 8.5,
+  "c": 2.0,
+  "f": 1.0,
+  "fiber": 0.3,
   "unit": {
    "name": "botella",
    "g": 330
@@ -7484,10 +7484,10 @@
   "id": "flan_napolitano",
   "name": "Flan napolitano (casero)",
   "cat": "Otros",
-  "kcal": 130,
-  "p": 3.4,
-  "c": 17.5,
-  "f": 5,
+  "kcal": 225,
+  "p": 6.0,
+  "c": 33.0,
+  "f": 7.5,
   "fiber": 0,
   "unit": {
    "name": "porción",
@@ -8710,6 +8710,109 @@
   "keywords": [
    "agua de tamarindo",
    "tamarind drink"
+  ]
+ },
+ {
+  "id": "leche_coco",
+  "name": "Leche de coco (lata)",
+  "cat": "Grasas y semillas",
+  "kcal": 197,
+  "p": 2.0,
+  "c": 2.8,
+  "f": 21.3,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "leche de coco",
+   "coconut milk",
+   "curry"
+  ]
+ },
+ {
+  "id": "caldo_casero",
+  "name": "Caldo de res o pollo casero (sin carne)",
+  "cat": "Otros",
+  "kcal": 15,
+  "p": 1.5,
+  "c": 0.5,
+  "f": 0.8,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "caldo",
+   "caldo de res",
+   "caldo de pollo",
+   "consomé",
+   "broth"
+  ]
+ },
+ {
+  "id": "pancita_res_cocida",
+  "name": "Pancita o panza de res cocida (menudo)",
+  "cat": "Proteína animal",
+  "kcal": 94,
+  "p": 11.7,
+  "c": 2.0,
+  "f": 4.1,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pancita",
+   "panza",
+   "menudo",
+   "tripe"
+  ]
+ },
+ {
+  "id": "pato_rostizado",
+  "name": "Pato rostizado con piel",
+  "cat": "Proteína animal",
+  "kcal": 337,
+  "p": 19.0,
+  "c": 0,
+  "f": 28.4,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pato",
+   "pato pekín",
+   "roast duck"
+  ]
+ },
+ {
+  "id": "tostada_frita",
+  "name": "Tostada de maíz frita",
+  "cat": "Cereales y tubérculos",
+  "kcal": 480,
+  "p": 6.5,
+  "c": 62.0,
+  "f": 23.0,
+  "fiber": 6.0,
+  "unit": {
+   "name": "tostada",
+   "g": 13
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tostada frita",
+   "tostadas",
+   "fried tostada"
   ]
  }
 ]

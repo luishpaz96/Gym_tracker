@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera data/dishes.json y data/dishes_index.json desde data/src/dishes_<cat>.json y data/foods.json.
 Calcula macros por porción y por 100 g, y valida todo (ids de alimentos, gramos, alias únicos).
-Uso: python3 tools/build_dishes.py [--check-only] [cat ...]"""
+Uso: python3 tools/build_dishes.py [--check-only] [--show] [cat ...]"""
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +24,7 @@ def norm(s):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     check_only = "--check-only" in sys.argv
+    show = "--show" in sys.argv  # imprime gramos y macros por porción de cada platillo para revisarlos
     foods = {f["id"]: f for f in load(os.path.join(ROOT, "data", "foods.json"))}
     errors, out, cats_out = [], [], []
     seen_ids, seen_names = set(), {}
@@ -62,12 +63,17 @@ def main():
                 g_tot += g
                 for k in tot: tot[k] += fd.get(k, 0) * g / 100
             if g_tot <= 0: continue
-            if not 5 <= tot["kcal"] <= 2500: errors.append(f"{where}: {round(tot['kcal'])} kcal por porción (fuera de 5–2500)")
+            lo = 0 if cat == "bebidas" else 5  # agua mineral, café negro o refresco sin azúcar tienen 0 kcal de verdad
+            if not lo <= tot["kcal"] <= 2500: errors.append(f"{where}: {round(tot['kcal'])} kcal por porción (fuera de {lo}–2500)")
             o = dict(d); o["cat"] = cat
             o["portion_g"] = round(g_tot)
             o["per_portion"] = {k: (round(v) if k == "kcal" else round(v, 1)) for k, v in tot.items()}
             o["per_100g"] = {k: round(v * 100 / g_tot, 1) for k, v in tot.items()}
             out.append(o)
+            if show:
+                pp = o["per_portion"]
+                print(f"{did:38} {str(por.get('count', 1)) + ' ' + str(por.get('name', '')):22} {o['portion_g']:5} g "
+                      f"{pp['kcal']:5} kcal  P {pp['p']:5}  C {pp['c']:5}  G {pp['f']:5}  {d.get('name', '')}")
         cats_out.append({"id": cat, "prefix": pre, "name": cname, "count": len(items)})
     for e in errors: print("ERROR", e)
     print(f"{len(out)} platillos, {len(errors)} errores")

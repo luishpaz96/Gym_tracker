@@ -1,0 +1,74 @@
+[
+ {
+  "id": "antojitos",
+  "prefix": "anto",
+  "name": "Antojitos y tacos",
+  "count": 100
+ },
+ {
+  "id": "guisos",
+  "prefix": "guis",
+  "name": "Guisos y platos fuertes mexicanos",
+  "count": 100
+ },
+ {
+  "id": "desayunos_fonda",
+  "prefix": "dfon",
+  "name": "Desayunos de fonda",
+  "count": 100
+ },
+ {
+  "id": "mariscos",
+  "prefix": "mar",
+  "name": "Mariscos",
+  "count": 100
+ },
+ {
+  "id": "comida_rapida",
+  "prefix": "rap",
+  "name": "Comida rápida",
+  "count": 100
+ },
+ {
+  "id": "asiatica_rest",
+  "prefix": "asr",
+  "name": "Asiática de restaurante",
+  "count": 100
+ },
+ {
+  "id": "italiana_rest",
+  "prefix": "itr",
+  "name": "Italiana de restaurante",
+  "count": 100
+ },
+ {
+  "id": "internacional",
+  "prefix": "int",
+  "name": "Internacional",
+  "count": 100
+ },
+ {
+  "id": "bebidas",
+  "prefix": "beb",
+  "name": "Bebidas",
+  "count": 100
+ },
+ {
+  "id": "postres_pan",
+  "prefix": "ppan",
+  "name": "Postres y pan dulce",
+  "count": 100
+ },
+ {
+  "id": "snacks_empaque",
+  "prefix": "semp",
+  "name": "Snacks y productos empacados",
+  "count": 100
+ },
+ {
+  "id": "saludable_rest",
+  "prefix": "srest",
+  "name": "Saludable de restaurante",
+  "count": 100
+ }
+]

@@ -1,0 +1,2903 @@
+[
+ {
+  "id": "semp_papas_fritas_sal",
+  "name": "Papas fritas sabor sal (tipo Sabritas)",
+  "aliases": [
+   "sabritas",
+   "papitas sabor sal",
+   "papas fritas de bolsa",
+   "papitas de bolsa"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papitas",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_papas_fritas_adobadas",
+  "name": "Papas fritas sabor adobadas (tipo Sabritas Adobadas)",
+  "aliases": [
+   "sabritas adobadas",
+   "papitas adobadas",
+   "papas adobadas de bolsa"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papitas",
+    "g": 42
+   },
+   {
+    "food": "chile_polvo",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_papas_fritas_limon",
+  "name": "Papas fritas sabor limón (tipo Sabritas Limón)",
+  "aliases": [
+   "sabritas limon",
+   "papitas limon"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papitas",
+    "g": 44
+   },
+   {
+    "food": "limon",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_papas_fritas_queso",
+  "name": "Papas fritas sabor queso (tipo Sabritas Queso)",
+  "aliases": [
+   "sabritas queso",
+   "papitas de queso"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papitas",
+    "g": 40
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_totopos_nacho",
+  "name": "Totopos sabor nacho (tipo Doritos)",
+  "aliases": [
+   "doritos",
+   "doritos nacho",
+   "totopos de queso nacho"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 40
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_frituras_queso_cheetos",
+  "name": "Frituras de maíz sabor queso (tipo Cheetos)",
+  "aliases": [
+   "cheetos",
+   "cheetos de queso",
+   "frituras de queso"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "botana_maiz_queso",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_frituras_flamin_hot",
+  "name": "Frituras de maíz sabor chile (tipo Flamin' Hot)",
+  "aliases": [
+   "flamin hot",
+   "cheetos flamin hot",
+   "frituras picantes"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "botana_maiz_queso",
+    "g": 42
+   },
+   {
+    "food": "chile_polvo",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_rollitos_maiz_enchilados",
+  "name": "Rollitos de maíz enchilados (tipo Takis Fuego)",
+  "aliases": [
+   "takis",
+   "takis fuego",
+   "rollitos enchilados"
+  ],
+  "portion": {
+   "name": "bolsa de 56 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 50
+   },
+   {
+    "food": "chile_polvo",
+    "g": 3
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_churritos_maiz_chile",
+  "name": "Churritos de maíz con chile (tipo Churrumais)",
+  "aliases": [
+   "churrumais",
+   "churritos con chile",
+   "churritos de maiz"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "botana_maiz_queso",
+    "g": 34
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_sabritones_chile_limon",
+  "name": "Botanas de maíz sabor chile y limón (tipo Sabritones)",
+  "aliases": [
+   "sabritones",
+   "sabritones chile limon"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 36
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_rancheritos",
+  "name": "Botanas de maíz con chile (tipo Rancheritos)",
+  "aliases": [
+   "rancheritos",
+   "rancheritos de maiz"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "botana_maiz_queso",
+    "g": 36
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_papas_onduladas",
+  "name": "Papas fritas onduladas (tipo Ruffles)",
+  "aliases": [
+   "ruffles",
+   "papas onduladas",
+   "papitas onduladas"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papitas",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_maiz_frito_original",
+  "name": "Maíz frito sabor original (tipo Fritos)",
+  "aliases": [
+   "fritos",
+   "maiz frito",
+   "fritos originales"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 36
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_totopos_natural",
+  "name": "Totopos de maíz natural (tipo Tostitos)",
+  "aliases": [
+   "tostitos",
+   "totopos tostitos",
+   "tortilla chips"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_totopos_salsa_verde",
+  "name": "Totopos con salsa verde de bolsa (tipo Tostitos Salsa Verde)",
+  "aliases": [
+   "tostitos salsa verde",
+   "totopos con salsa verde",
+   "chips con salsa verde"
+  ],
+  "portion": {
+   "name": "bolsa de 60 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 36
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 24
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_chicharrines_harina",
+  "name": "Chicharrones de harina de bolsa (tipo Chicharrines)",
+  "aliases": [
+   "chicharrines",
+   "chicharrones de harina de bolsa",
+   "chicharrones de bolsa"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "botana_maiz_queso",
+    "g": 28
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "picante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_palomitas_microondas",
+  "name": "Palomitas de microondas con mantequilla",
+  "aliases": [
+   "palomitas de microondas",
+   "palomitas",
+   "popcorn"
+  ],
+  "portion": {
+   "name": "bolsa de 85 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "palomitas_microondas",
+    "g": 85
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_palomitas_queso",
+  "name": "Palomitas de microondas sabor queso",
+  "aliases": [
+   "palomitas con queso",
+   "cheese popcorn",
+   "palomitas de queso"
+  ],
+  "portion": {
+   "name": "bolsa de 85 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "palomitas_microondas",
+    "g": 73
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_palomitas_acarameladas",
+  "name": "Palomitas acarameladas con cacahuate (tipo Cracker Jack)",
+  "aliases": [
+   "cracker jack",
+   "palomitas caramelizadas",
+   "palomitas con caramelo"
+  ],
+  "portion": {
+   "name": "bolsa de 60 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "palomitas",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   },
+   {
+    "food": "cacahuate",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_pretzels_sal",
+  "name": "Pretzels con sal (tipo Snyder's)",
+  "aliases": [
+   "pretzels",
+   "pretzel",
+   "snyders"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_horneada",
+    "g": 28
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "horneado",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_chicharron_cerdo_bolsa",
+  "name": "Chicharrón de cerdo en bolsa con limón y chile",
+  "aliases": [
+   "chicharron en bolsa",
+   "chicharron de cerdo en bolsa"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chicharron",
+    "g": 29
+   },
+   {
+    "food": "chile_polvo",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "cerdo",
+   "alto en proteína",
+   "alto en grasa",
+   "picante"
+  ]
+ },
+ {
+  "id": "semp_cacahuate_japones",
+  "name": "Cacahuates japoneses (fritos con harina)",
+  "aliases": [
+   "cacahuates japoneses",
+   "japoneses",
+   "cacahuate japones"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cacahuate_japones",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "empacado",
+   "frito",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_cacahuate_enchilado",
+  "name": "Cacahuates enchilados (con chile y limón)",
+  "aliases": [
+   "cacahuates enchilados",
+   "cacahuate enchilado",
+   "cacahuates picantes"
+  ],
+  "portion": {
+   "name": "bolsa de 35 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cacahuate",
+    "g": 33
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "picante",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_cacahuate_salado",
+  "name": "Cacahuates tostados con sal",
+  "aliases": [
+   "cacahuates salados",
+   "cacahuate con sal"
+  ],
+  "portion": {
+   "name": "bolsa de 35 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cacahuate",
+    "g": 34
+   },
+   {
+    "food": "sal",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "alto en proteína",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_pepitas_tostadas",
+  "name": "Pepitas de calabaza tostadas con sal",
+  "aliases": [
+   "pepitas",
+   "semillas de calabaza",
+   "pepitas tostadas"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pepita",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_girasol_sal",
+  "name": "Semillas de girasol con sal",
+  "aliases": [
+   "semillas de girasol",
+   "girasol con sal",
+   "pipas de girasol"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "girasol",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_nueces_mixtas",
+  "name": "Nueces mixtas sin sal",
+  "aliases": [
+   "mix de nueces",
+   "nueces mixtas",
+   "trail mix"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nuez_castilla",
+    "g": 10
+   },
+   {
+    "food": "almendra",
+    "g": 8
+   },
+   {
+    "food": "cacahuate",
+    "g": 6
+   },
+   {
+    "food": "nuez_india",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_almendras_tostadas",
+  "name": "Almendras naturales tostadas",
+  "aliases": [
+   "almendras",
+   "almendras tostadas",
+   "almendras naturales"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "almendra",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "alto en proteína",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_pistaches_sal",
+  "name": "Pistaches tostados con sal",
+  "aliases": [
+   "pistaches",
+   "pistachos",
+   "pistaches con sal"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pistache",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "alto en proteína",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_nuez_india_tostada",
+  "name": "Nuez de la India tostada con sal (cajú)",
+  "aliases": [
+   "cajú",
+   "nuez de la india",
+   "nuez de india"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nuez_india",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_nuez_castilla_pelada",
+  "name": "Nuez de Castilla pelada",
+  "aliases": [
+   "nuez de castilla",
+   "nueces peladas"
+  ],
+  "portion": {
+   "name": "porción de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nuez_castilla",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_galletas_maria",
+  "name": "Galletas María empacadas",
+  "aliases": [
+   "galletas maria",
+   "galletas marias"
+  ],
+  "portion": {
+   "name": "paquete de 4 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 28
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce"
+  ]
+ },
+ {
+  "id": "semp_galletas_oreo",
+  "name": "Galletas de chocolate con crema (tipo Oreo)",
+  "aliases": [
+   "oreo",
+   "oreos",
+   "galletas oreo"
+  ],
+  "portion": {
+   "name": "porción de 3 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_crema",
+    "g": 33
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_galletas_emperador",
+  "name": "Galletas de chocolate con cubierta (tipo Emperador)",
+  "aliases": [
+   "emperador",
+   "galletas emperador",
+   "emperadores"
+  ],
+  "portion": {
+   "name": "paquete de 4 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_crema",
+    "g": 25
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_galletas_chokis",
+  "name": "Galletas de chocolate con relleno (tipo Chokis)",
+  "aliases": [
+   "chokis",
+   "galletas chokis"
+  ],
+  "portion": {
+   "name": "paquete de 4 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_crema",
+    "g": 24
+   },
+   {
+    "food": "chocolate_oscuro",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_galletas_ritz_queso",
+  "name": "Galletas saladas con queso untable (tipo Ritz)",
+  "aliases": [
+   "ritz",
+   "galletas ritz",
+   "ritz con queso"
+  ],
+  "portion": {
+   "name": "porción de 6 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_saladas",
+    "g": 25
+   },
+   {
+    "food": "queso_crema",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "empacado",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_galletas_saladitas",
+  "name": "Galletas saladas (tipo Saladitas)",
+  "aliases": [
+   "saladitas",
+   "galletas saladitas",
+   "galletas saladas"
+  ],
+  "portion": {
+   "name": "paquete de 10 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_saladas",
+    "g": 35
+   }
+  ],
+  "tags": [
+   "empacado"
+  ]
+ },
+ {
+  "id": "semp_galletas_avena_chispas",
+  "name": "Galletas de avena con chispas de chocolate",
+  "aliases": [
+   "galletas de avena con chocolate",
+   "cookies de chispas"
+  ],
+  "portion": {
+   "name": "paquete de 2 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galleta_chispas_chocolate",
+    "g": 40
+   },
+   {
+    "food": "avena_hojuelas",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_barritas_fresa",
+  "name": "Barritas de galleta con relleno de fresa (tipo Barritas)",
+  "aliases": [
+   "barritas de fresa",
+   "barritas marinela"
+  ],
+  "portion": {
+   "name": "paquete de 3 barritas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 25
+   },
+   {
+    "food": "fresa",
+    "g": 8
+   },
+   {
+    "food": "azucar",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_galletas_animalitos",
+  "name": "Galletas de animalitos (tipo Animalitos)",
+  "aliases": [
+   "animalitos",
+   "galletas animalitos"
+  ],
+  "portion": {
+   "name": "bolsa de 35 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_galletas_habaneras",
+  "name": "Galletas habaneras",
+  "aliases": [
+   "habaneras",
+   "galletas de habanera"
+  ],
+  "portion": {
+   "name": "paquete de 6 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_habaneras",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado"
+  ]
+ },
+ {
+  "id": "semp_galletas_danesas",
+  "name": "Galletas de mantequilla tipo danesas",
+  "aliases": [
+   "danesas",
+   "galletas danesas"
+  ],
+  "portion": {
+   "name": "paquete de 6 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 24
+   },
+   {
+    "food": "mantequilla",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_galletas_limon",
+  "name": "Galletas de limón empacadas",
+  "aliases": [
+   "galletas de limon",
+   "galletas limon"
+  ],
+  "portion": {
+   "name": "paquete de 4 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_pastelito_gansito",
+  "name": "Pastelito relleno de crema sabor fresa (tipo Gansito)",
+  "aliases": [
+   "gansito",
+   "gansitos",
+   "pastelito gansito"
+  ],
+  "portion": {
+   "name": "pieza de 50 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 40
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_pinguinos",
+  "name": "Pastelito de chocolate con crema (tipo Pingüinos)",
+  "aliases": [
+   "pinguinos",
+   "pastelito pinguino"
+  ],
+  "portion": {
+   "name": "pieza de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastelito_chocolate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_submarinos",
+  "name": "Pastelito de chocolate relleno de cajeta (tipo Submarinos)",
+  "aliases": [
+   "submarinos",
+   "submarino",
+   "pastelito submarino"
+  ],
+  "portion": {
+   "name": "pieza de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastelito_chocolate",
+    "g": 35
+   },
+   {
+    "food": "cajeta",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_mantecadas_empacadas",
+  "name": "Mantecada empacada de vainilla",
+  "aliases": [
+   "mantecadas empacadas",
+   "mantecadas bimbo",
+   "mantecada de vainilla empacada"
+  ],
+  "portion": {
+   "name": "pieza de 60 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_donitas",
+  "name": "Dona empacada glaseada (tipo Donitas)",
+  "aliases": [
+   "donitas",
+   "donas empacadas",
+   "donitas glaseadas"
+  ],
+  "portion": {
+   "name": "pieza de 50 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "dona_glaseada",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_choco_roles",
+  "name": "Rollito de chocolate relleno de crema (tipo Choco Roles)",
+  "aliases": [
+   "choco roles",
+   "choco rol",
+   "choco rolls"
+  ],
+  "portion": {
+   "name": "pieza de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastelito_chocolate",
+    "g": 30
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_twinkies",
+  "name": "Pastelito de vainilla relleno de crema (tipo Twinkies)",
+  "aliases": [
+   "twinkies",
+   "twinkie",
+   "pastelito twinkies"
+  ],
+  "portion": {
+   "name": "pieza de 42 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 34
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_nito",
+  "name": "Pastelito de vainilla con cubierta de chocolate (tipo Nito)",
+  "aliases": [
+   "nito",
+   "pastelito nito",
+   "nitos"
+  ],
+  "portion": {
+   "name": "pieza de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 30
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_muffin_chocolate",
+  "name": "Muffin de chocolate empacado",
+  "aliases": [
+   "muffin de chocolate",
+   "muffin empacado"
+  ],
+  "portion": {
+   "name": "pieza de 60 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastelito_chocolate",
+    "g": 55
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_barra_quest",
+  "name": "Barra de proteína sabor chocolate (tipo Quest)",
+  "aliases": [
+   "quest",
+   "barra quest",
+   "barra de proteina chocolate"
+  ],
+  "portion": {
+   "name": "barra de 52 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "whey_aislado",
+    "g": 20
+   },
+   {
+    "food": "almendra",
+    "g": 10
+   },
+   {
+    "food": "chocolate_oscuro",
+    "g": 8
+   },
+   {
+    "food": "linaza",
+    "g": 6
+   },
+   {
+    "food": "agua_simple",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína",
+   "dulce"
+  ]
+ },
+ {
+  "id": "semp_barra_one",
+  "name": "Barra de proteína sabor galleta (tipo ONE)",
+  "aliases": [
+   "one bar",
+   "barra one",
+   "barra one cookies"
+  ],
+  "portion": {
+   "name": "barra de 52 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "whey_aislado",
+    "g": 20
+   },
+   {
+    "food": "almendra",
+    "g": 10
+   },
+   {
+    "food": "chocolate_blanco",
+    "g": 8
+   },
+   {
+    "food": "avena_hojuelas",
+    "g": 6
+   },
+   {
+    "food": "agua_simple",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína",
+   "dulce"
+  ]
+ },
+ {
+  "id": "semp_barra_pure_protein",
+  "name": "Barra de proteína sabor cacahuate (tipo Pure Protein)",
+  "aliases": [
+   "pure protein",
+   "barra pure protein",
+   "barra de cacahuate proteina"
+  ],
+  "portion": {
+   "name": "barra de 50 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "whey_concentrado",
+    "g": 20
+   },
+   {
+    "food": "crema_cacahuate",
+    "g": 10
+   },
+   {
+    "food": "chocolate_oscuro",
+    "g": 6
+   },
+   {
+    "food": "agua_simple",
+    "g": 14
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína",
+   "dulce"
+  ]
+ },
+ {
+  "id": "semp_barra_barebells",
+  "name": "Barra suave de proteína sabor chocolate (tipo Barebells)",
+  "aliases": [
+   "barebells",
+   "barebell",
+   "barra barebells"
+  ],
+  "portion": {
+   "name": "barra de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "whey_aislado",
+    "g": 20
+   },
+   {
+    "food": "almendra",
+    "g": 8
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 10
+   },
+   {
+    "food": "coco_rallado",
+    "g": 4
+   },
+   {
+    "food": "agua_simple",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_built_puff",
+  "name": "Barquillo de proteína con chocolate (tipo Built Puff)",
+  "aliases": [
+   "built puff",
+   "built",
+   "puff de proteina"
+  ],
+  "portion": {
+   "name": "pieza de 36 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "whey_aislado",
+    "g": 18
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 8
+   },
+   {
+    "food": "cereal_maiz",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_barra_nature_valley",
+  "name": "Barra de granola con miel y almendra (tipo Nature Valley)",
+  "aliases": [
+   "nature valley",
+   "barra nature valley",
+   "granola bar"
+  ],
+  "portion": {
+   "name": "barra de 42 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avena_hojuelas",
+    "g": 22
+   },
+   {
+    "food": "miel",
+    "g": 8
+   },
+   {
+    "food": "azucar",
+    "g": 4
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 3
+   },
+   {
+    "food": "almendra",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_barra_cereal_chocolate",
+  "name": "Barra de cereal con chocolate (tipo Special K)",
+  "aliases": [
+   "special k",
+   "barra special k",
+   "barra de cereal"
+  ],
+  "portion": {
+   "name": "barra de 25 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cereal_maiz",
+    "g": 15
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_barra_amaranto",
+  "name": "Barra de amaranto con miel y cacahuate",
+  "aliases": [
+   "barra de amaranto",
+   "amaranto con miel"
+  ],
+  "portion": {
+   "name": "barra de 35 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "miel",
+    "g": 12
+   },
+   {
+    "food": "cacahuate",
+    "g": 10
+   },
+   {
+    "food": "avena_hojuelas",
+    "g": 10
+   },
+   {
+    "food": "azucar",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_barra_datil_almendra",
+  "name": "Barra de dátil y almendra (tipo Larabar)",
+  "aliases": [
+   "larabar",
+   "barra larabar",
+   "barra de datil"
+  ],
+  "portion": {
+   "name": "barra de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "datil",
+    "g": 25
+   },
+   {
+    "food": "almendra",
+    "g": 12
+   },
+   {
+    "food": "crema_cacahuate",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "empacado",
+   "vegano",
+   "dulce"
+  ]
+ },
+ {
+  "id": "semp_snickers",
+  "name": "Barra de chocolate con cacahuate, caramelo y nougat (tipo Snickers)",
+  "aliases": [
+   "snickers",
+   "barra snickers",
+   "snickers de cacahuate"
+  ],
+  "portion": {
+   "name": "barra de 50 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 20
+   },
+   {
+    "food": "cacahuate",
+    "g": 12
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 4
+   },
+   {
+    "food": "leche_condensada",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_milky_way",
+  "name": "Barra de chocolate con caramelo y nougat (tipo Milky Way)",
+  "aliases": [
+   "milky way",
+   "milkyway",
+   "milky"
+  ],
+  "portion": {
+   "name": "barra de 50 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 22
+   },
+   {
+    "food": "azucar",
+    "g": 12
+   },
+   {
+    "food": "leche_condensada",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_kit_kat",
+  "name": "Barra de chocolate con galleta crujiente (tipo Kit Kat)",
+  "aliases": [
+   "kit kat",
+   "kitkat",
+   "kit kat chocolate"
+  ],
+  "portion": {
+   "name": "barra de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 18
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 22
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_carlos_v",
+  "name": "Chocolate con caramelo (tipo Carlos V)",
+  "aliases": [
+   "carlos v",
+   "carlos 5",
+   "carlosv"
+  ],
+  "portion": {
+   "name": "barra de 35 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 25
+   },
+   {
+    "food": "leche_condensada",
+    "g": 8
+   },
+   {
+    "food": "mantequilla",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_crunch",
+  "name": "Chocolate con cereal inflado (tipo Crunch)",
+  "aliases": [
+   "crunch",
+   "chocolate crunch"
+  ],
+  "portion": {
+   "name": "barra de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 30
+   },
+   {
+    "food": "cereal_maiz",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_mms",
+  "name": "Chocolates con cubierta de colores (tipo M&M's)",
+  "aliases": [
+   "m&m's",
+   "mms",
+   "chocolates m&m"
+  ],
+  "portion": {
+   "name": "bolsa de 45 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 40
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_hersheys",
+  "name": "Barra de chocolate con leche (tipo Hershey's)",
+  "aliases": [
+   "hershey's",
+   "hersheys",
+   "chocolate hersheys"
+  ],
+  "portion": {
+   "name": "barra de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_ferrero_rocher",
+  "name": "Bombón de chocolate con avellana (tipo Ferrero Rocher)",
+  "aliases": [
+   "ferrero",
+   "ferrero rocher",
+   "bombon ferrero"
+  ],
+  "portion": {
+   "name": "pieza de 13 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avellana",
+    "g": 4
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 6
+   },
+   {
+    "food": "galletas_maria",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_kinder_bueno",
+  "name": "Barra de chocolate con crema de avellana y galleta (tipo Kinder Bueno)",
+  "aliases": [
+   "kinder bueno",
+   "kinder"
+  ],
+  "portion": {
+   "name": "pieza de 43 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 15
+   },
+   {
+    "food": "crema_avellana_cacao",
+    "g": 12
+   },
+   {
+    "food": "galletas_maria",
+    "g": 16
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_mazapan",
+  "name": "Mazapán de cacahuate",
+  "aliases": [
+   "mazapan",
+   "mazapan de la rosa",
+   "mazapanes"
+  ],
+  "portion": {
+   "name": "pieza de 20 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mazapan",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_duvalin",
+  "name": "Dulce de leche con chocolate (tipo Duvalín)",
+  "aliases": [
+   "duvalin",
+   "dulce duvalin"
+  ],
+  "portion": {
+   "name": "pieza de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_condensada",
+    "g": 15
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 10
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_paleta_payaso",
+  "name": "Paleta de caramelo con chocolate (tipo Paleta Payaso)",
+  "aliases": [
+   "paleta payaso",
+   "payaso"
+  ],
+  "portion": {
+   "name": "paleta de 16 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "azucar",
+    "g": 12
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_gomitas",
+  "name": "Gomitas de frutas (dulces de goma)",
+  "aliases": [
+   "gomitas",
+   "ositos de goma",
+   "dulces de goma"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gomitas",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_skwinkles",
+  "name": "Dulce masticable de fruta (tipo Skwinkles)",
+  "aliases": [
+   "skwinkles",
+   "skwinkle",
+   "masticable"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gomitas",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_pulparindo",
+  "name": "Dulce de tamarindo enchilado (tipo Pulparindo)",
+  "aliases": [
+   "pulparindo",
+   "pulparindo enchilado",
+   "dulce de tamarindo"
+  ],
+  "portion": {
+   "name": "barra de 25 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gomitas",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   },
+   {
+    "food": "salsa_chamoy",
+    "g": 5
+   },
+   {
+    "food": "chile_polvo",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "picante",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_mango_enchilado",
+  "name": "Mango deshidratado enchilado",
+  "aliases": [
+   "mango enchilado",
+   "mango enchilado deshidratado",
+   "mango con chile"
+  ],
+  "portion": {
+   "name": "bolsa de 60 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mango",
+    "g": 35
+   },
+   {
+    "food": "pasas",
+    "g": 10
+   },
+   {
+    "food": "azucar",
+    "g": 8
+   },
+   {
+    "food": "salsa_chamoy",
+    "g": 6
+   },
+   {
+    "food": "chile_polvo",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "picante",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_oblea_cajeta",
+  "name": "Oblea rellena de cajeta",
+  "aliases": [
+   "obleas con cajeta",
+   "oblea de cajeta"
+  ],
+  "portion": {
+   "name": "pieza de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 20
+   },
+   {
+    "food": "cajeta",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_bubu_lubu",
+  "name": "Malvavisco cubierto de chocolate (tipo Bubu Lubu)",
+  "aliases": [
+   "bubu lubu",
+   "bubulubu",
+   "malvavisco con chocolate"
+  ],
+  "portion": {
+   "name": "pieza de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 14
+   },
+   {
+    "food": "grenetina",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_cacahuates_chocolate",
+  "name": "Cacahuates cubiertos de chocolate",
+  "aliases": [
+   "cacahuates con chocolate",
+   "cacahuate con chocolate"
+  ],
+  "portion": {
+   "name": "bolsa de 35 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cacahuate",
+    "g": 20
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_chocolate_almendra",
+  "name": "Chocolate con leche y almendra entera",
+  "aliases": [
+   "chocolate con almendra",
+   "almendras con chocolate"
+  ],
+  "portion": {
+   "name": "barra de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chocolate_leche",
+    "g": 25
+   },
+   {
+    "food": "almendra",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_yogur_fresa_vasito",
+  "name": "Yogur de vasito sabor fresa (tipo Yoplait)",
+  "aliases": [
+   "yoplait",
+   "yogur de fresa de vasito",
+   "yogur de vasito fresa"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_fresa",
+    "g": 125
+   }
+  ],
+  "tags": [
+   "empacado",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_yogur_natural_vasito",
+  "name": "Yogur natural de vasito",
+  "aliases": [
+   "yogur natural de vasito",
+   "yogur de vasito natural"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_natural",
+    "g": 125
+   }
+  ],
+  "tags": [
+   "empacado",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_yogur_griego_vasito",
+  "name": "Yogur griego natural de vasito",
+  "aliases": [
+   "yogur griego de vasito",
+   "griego natural de vasito"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_griego",
+    "g": 125
+   }
+  ],
+  "tags": [
+   "empacado",
+   "lácteos",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "semp_yogur_griego_fresa",
+  "name": "Yogur griego con fresa de vasito",
+  "aliases": [
+   "yogur griego fresa",
+   "yogur griego de fresa"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_griego",
+    "g": 100
+   },
+   {
+    "food": "fresa",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "empacado",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "semp_yogur_descremado_fresa",
+  "name": "Yogur descremado de vasito sabor fresa",
+  "aliases": [
+   "yogur light de fresa",
+   "yogur bajo en grasa"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_descremado",
+    "g": 110
+   },
+   {
+    "food": "fresa",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "empacado",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "semp_gelatina_vasito",
+  "name": "Gelatina de vasito de sabor",
+  "aliases": [
+   "gelatina de vasito",
+   "gelatina kenya",
+   "gelatina de vaso"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gelatina_sabor",
+    "g": 125
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_pudin_vainilla_vasito",
+  "name": "Pudín de vasito de vainilla",
+  "aliases": [
+   "pudin de vasito",
+   "pudin de vainilla"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 100
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "maicena",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_pudin_chocolate_vasito",
+  "name": "Pudín de vasito de chocolate",
+  "aliases": [
+   "pudin de chocolate",
+   "pudin de chocolate de vasito"
+  ],
+  "portion": {
+   "name": "vaso de 125 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 100
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "maicena",
+    "g": 6
+   },
+   {
+    "food": "cacao_polvo",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "semp_pure_manzana_bolsita",
+  "name": "Puré de manzana en bolsita",
+  "aliases": [
+   "pure de manzana",
+   "manzana en bolsita"
+  ],
+  "portion": {
+   "name": "bolsita de 100 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "manzana",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "empacado",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "semp_jerky_res",
+  "name": "Carne seca de res tipo jerky",
+  "aliases": [
+   "jerky de res",
+   "jerky",
+   "carne seca empacada"
+  ],
+  "portion": {
+   "name": "bolsa de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_seca_res",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "semp_mezcla_fruta_deshidratada",
+  "name": "Mezcla de fruta deshidratada",
+  "aliases": [
+   "fruta deshidratada",
+   "frutas secas",
+   "mix de frutas secas"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasas",
+    "g": 15
+   },
+   {
+    "food": "datil",
+    "g": 10
+   },
+   {
+    "food": "mango",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "semp_arandanos_deshidratados",
+  "name": "Arándanos deshidratados endulzados",
+  "aliases": [
+   "arandanos deshidratados",
+   "arandanos secos",
+   "cranberries"
+  ],
+  "portion": {
+   "name": "bolsa de 40 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasas",
+    "g": 30
+   },
+   {
+    "food": "arandano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_pasas_caja",
+  "name": "Pasas empacadas",
+  "aliases": [
+   "pasas",
+   "pasitas",
+   "pasas en caja"
+  ],
+  "portion": {
+   "name": "caja de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasas",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_cereal_azucarado_caja",
+  "name": "Cereal azucarado de hojuelas (en seco)",
+  "aliases": [
+   "cereal azucarado",
+   "hojuelas azucaradas",
+   "cereal de caja"
+  ],
+  "portion": {
+   "name": "porción de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cereal_azucarado",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "semp_cereal_maiz_caja",
+  "name": "Cereal de maíz tostado en hojuelas (en seco)",
+  "aliases": [
+   "corn flakes",
+   "cereal de maiz",
+   "hojuelas de maiz"
+  ],
+  "portion": {
+   "name": "porción de 30 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cereal_maiz",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "empacado",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_galletas_arroz_inflado",
+  "name": "Galletas de arroz inflado (tipo Quaker)",
+  "aliases": [
+   "quaker",
+   "galletas de arroz",
+   "rice cakes"
+  ],
+  "portion": {
+   "name": "paquete de 4 galletas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_horneada",
+    "g": 36
+   }
+  ],
+  "tags": [
+   "empacado",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "semp_sopa_camaron",
+  "name": "Sopa instantánea sabor camarón (tipo Maruchan)",
+  "aliases": [
+   "maruchan",
+   "sopa maruchan",
+   "sopa instantanea de camaron"
+  ],
+  "portion": {
+   "name": "paquete de 85 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fideo_sopa",
+    "g": 65
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "consome_pollo",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "semp_sopa_pollo",
+  "name": "Sopa instantánea sabor pollo (tipo Maruchan)",
+  "aliases": [
+   "sopa maruchan de pollo",
+   "maruchan pollo"
+  ],
+  "portion": {
+   "name": "paquete de 85 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fideo_sopa",
+    "g": 65
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "consome_pollo",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "semp_sopa_res",
+  "name": "Sopa instantánea sabor res (tipo Maruchan)",
+  "aliases": [
+   "sopa de res instantanea",
+   "maruchan res"
+  ],
+  "portion": {
+   "name": "paquete de 85 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fideo_sopa",
+    "g": 65
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "consome_pollo",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "empacado",
+   "alto en grasa"
+  ]
+ }
+]

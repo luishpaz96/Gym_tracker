@@ -1,0 +1,3350 @@
+[
+ {
+  "id": "ppan_concha_vainilla",
+  "name": "Concha de vainilla",
+  "aliases": [
+   "conchas de vainilla",
+   "concha",
+   "concha dulce"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "concha",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_concha_chocolate",
+  "name": "Concha de chocolate",
+  "aliases": [
+   "conchas de chocolate",
+   "concha de chocolate",
+   "concha cubierta"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "concha",
+    "g": 80
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_cuerno_mantequilla",
+  "name": "Cuerno de mantequilla",
+  "aliases": [
+   "cuernito",
+   "cuernitos",
+   "cuerno"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cuernito",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_croissant_mantequilla",
+  "name": "Croissant de mantequilla",
+  "aliases": [
+   "croissant",
+   "cruasán",
+   "croissant francés"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "croissant",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "horneado",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_oreja_hojaldre",
+  "name": "Oreja de hojaldre",
+  "aliases": [
+   "orejas",
+   "oreja",
+   "oreja con azúcar"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "oreja_hojaldra",
+    "g": 70
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_dona_glaseada",
+  "name": "Dona glaseada",
+  "aliases": [
+   "dona glaseada",
+   "dona de azúcar glas",
+   "donut glaseado"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "dona_glaseada",
+    "g": 70
+   }
+  ],
+  "tags": [
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_dona_chocolate",
+  "name": "Dona de chocolate",
+  "aliases": [
+   "dona de chocolate",
+   "donut de chocolate",
+   "dona con chocolate"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "dona_glaseada",
+    "g": 70
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_polvoron_manteca",
+  "name": "Polvorón de manteca",
+  "aliases": [
+   "polvorón",
+   "polvorones",
+   "polvorón de nuez"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "polvoron",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "alto en grasa",
+   "cerdo",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_bisquet",
+  "name": "Bisquet",
+  "aliases": [
+   "bisquets",
+   "bisquet dulce",
+   "bisquet de manteca"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   },
+   {
+    "food": "azucar",
+    "g": 12
+   },
+   {
+    "food": "huevo_entero",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_mantecada",
+  "name": "Mantecada",
+  "aliases": [
+   "mantecadas",
+   "mantecada de vainilla",
+   "mantecada dulce"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_cocol",
+  "name": "Cocol",
+  "aliases": [
+   "cocoles",
+   "cocol de anís",
+   "cocol dulce"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 45
+   },
+   {
+    "food": "azucar",
+    "g": 12
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   },
+   {
+    "food": "huevo_entero",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_garibaldi",
+  "name": "Garibaldi",
+  "aliases": [
+   "garibaldis",
+   "garibaldi de pasas",
+   "pan garibaldi"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 50
+   },
+   {
+    "food": "pasas",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_bigote",
+  "name": "Bigote",
+  "aliases": [
+   "bigotes",
+   "pan bigote",
+   "bigote de azúcar"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 55
+   },
+   {
+    "food": "azucar",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_rol_canela",
+  "name": "Rol de canela",
+  "aliases": [
+   "rollo de canela",
+   "roles de canela",
+   "cinnamon roll"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "rollo_canela",
+    "g": 75
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_panque_nata",
+  "name": "Panqué de nata",
+  "aliases": [
+   "panqué de nata",
+   "panque de nata",
+   "pan de nata"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 60
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_panque_platano",
+  "name": "Panqué de plátano",
+  "aliases": [
+   "panqué de plátano",
+   "panque de platano",
+   "pan de plátano"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 60
+   },
+   {
+    "food": "platano",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_pan_muerto",
+  "name": "Pan de muerto",
+  "aliases": [
+   "pan de muerto",
+   "pan de muertos",
+   "pan de muerto de azúcar"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_muerto",
+    "g": 70
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_rosca_reyes",
+  "name": "Rebanada de rosca de reyes",
+  "aliases": [
+   "rosca de reyes",
+   "rebanada de rosca",
+   "rosca de reyes dulce"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_muerto",
+    "g": 100
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_empanada_pina",
+  "name": "Empanada de piña",
+  "aliases": [
+   "empanadas de piña",
+   "empanada de piña",
+   "empanadita de piña"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 35
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   },
+   {
+    "food": "pina",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "ppan_empanada_cajeta",
+  "name": "Empanada de cajeta",
+  "aliases": [
+   "empanadas de cajeta",
+   "empanada de cajeta",
+   "empanadita de cajeta"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 35
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   },
+   {
+    "food": "cajeta",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "cerdo",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_churro_canela",
+  "name": "Churro con azúcar y canela",
+  "aliases": [
+   "churro",
+   "churros",
+   "churro de canela"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "churro",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_churro_relleno",
+  "name": "Churro relleno de cajeta",
+  "aliases": [
+   "churro relleno",
+   "churros rellenos",
+   "churro de cajeta"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "churro",
+    "g": 40
+   },
+   {
+    "food": "cajeta",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_banderilla",
+  "name": "Banderilla",
+  "aliases": [
+   "banderillas",
+   "banderilla dulce",
+   "pan banderilla"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pan_elote",
+  "name": "Pan de elote",
+  "aliases": [
+   "pan de elote",
+   "pan de elote con mantequilla",
+   "pan de elote dulce"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "elote_cocido",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "huevo_entero",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_gordita_nata",
+  "name": "Gordita de nata",
+  "aliases": [
+   "gorditas de nata",
+   "gordita dulce de nata",
+   "gordita con nata"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gordita_maiz",
+    "g": 70
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_novia",
+  "name": "Novia",
+  "aliases": [
+   "pan novia",
+   "novias",
+   "pan de novia"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_chilindrina",
+  "name": "Chilindrina",
+  "aliases": [
+   "chilindrinas",
+   "pan chilindrina",
+   "chilindrina de azúcar"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 35
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 12
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "cerdo",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_ojo_buey",
+  "name": "Ojo de buey",
+  "aliases": [
+   "ojos de buey",
+   "pan ojo de buey",
+   "ojo de buey de cajeta"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 60
+   },
+   {
+    "food": "cajeta",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_cuerno_chocolate",
+  "name": "Cuerno de chocolate",
+  "aliases": [
+   "cuernito de chocolate",
+   "cuernos de chocolate",
+   "cuerno relleno de chocolate"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cuernito",
+    "g": 60
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_dona_azucar",
+  "name": "Dona de azúcar",
+  "aliases": [
+   "dona de azúcar",
+   "donas de azúcar",
+   "donut de azúcar"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "dona_glaseada",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_pan_yema",
+  "name": "Pan de yema",
+  "aliases": [
+   "pan de yema",
+   "pan de yemas",
+   "pan amarillo dulce"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 35
+   },
+   {
+    "food": "yema_huevo",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 12
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   },
+   {
+    "food": "leche_entera",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_dona_cajeta",
+  "name": "Dona rellena de cajeta",
+  "aliases": [
+   "dona de cajeta",
+   "donas rellenas de cajeta",
+   "dona rellena"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "dona_glaseada",
+    "g": 70
+   },
+   {
+    "food": "cajeta",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_mantecada_nuez",
+  "name": "Mantecada de nuez",
+  "aliases": [
+   "mantecada con nuez",
+   "mantecadas de nuez",
+   "mantecada de nuez castilla"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mantecada",
+    "g": 60
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_concha_cafe",
+  "name": "Concha de café",
+  "aliases": [
+   "concha de cafe",
+   "conchas de café",
+   "concha de moka"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "concha",
+    "g": 80
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_pan_polvo",
+  "name": "Pan de polvo",
+  "aliases": [
+   "pan de polvo",
+   "pan de polvos",
+   "panecito de polvo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "polvoron",
+    "g": 25
+   },
+   {
+    "food": "mantecada",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_pastel_tres_leches",
+  "name": "Pastel tres leches",
+  "aliases": [
+   "pastel de tres leches",
+   "tres leches",
+   "pastel tres leches"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastel_tres_leches",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pastel_chocolate",
+  "name": "Pastel de chocolate",
+  "aliases": [
+   "pastel de chocolate",
+   "pastel de chocolate con betún",
+   "pastel de chocolate con cubierta"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastel_chocolate",
+    "g": 130
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pastel_zanahoria",
+  "name": "Pastel de zanahoria",
+  "aliases": [
+   "pastel de zanahoria",
+   "carrot cake",
+   "pastel de zanahoria con queso"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 110
+   },
+   {
+    "food": "zanahoria",
+    "g": 25
+   },
+   {
+    "food": "queso_crema",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pastel_red_velvet",
+  "name": "Pastel red velvet",
+  "aliases": [
+   "red velvet",
+   "pastel rojo terciopelo",
+   "pastel red velvet con queso"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastel_chocolate",
+    "g": 100
+   },
+   {
+    "food": "queso_crema",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pastel_vainilla",
+  "name": "Pastel de vainilla",
+  "aliases": [
+   "pastel de vainilla",
+   "pastel vainilla con crema",
+   "vanilla cake"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 120
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pastel_fresa",
+  "name": "Pastel de fresa",
+  "aliases": [
+   "pastel de fresas",
+   "pastel de fresa con crema",
+   "strawberry cake"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 100
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 25
+   },
+   {
+    "food": "fresa",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pastel_limon",
+  "name": "Pastel de limón",
+  "aliases": [
+   "pastel de limón",
+   "pastel de limon",
+   "lemon cake"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 100
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_cheesecake_queso_crema",
+  "name": "Cheesecake de queso crema",
+  "aliases": [
+   "cheesecake",
+   "cheesecake de queso",
+   "tarta de queso"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_crema",
+    "g": 60
+   },
+   {
+    "food": "galletas_maria",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "huevo_entero",
+    "g": 15
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "ppan_pay_queso",
+  "name": "Pay de queso",
+  "aliases": [
+   "pay de queso",
+   "pay de queso con zarzamora",
+   "pay de queso filadelfia"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pay_queso",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pay_limon",
+  "name": "Pay de limón",
+  "aliases": [
+   "pay de limón",
+   "pay de limon",
+   "lemon pie"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   },
+   {
+    "food": "leche_condensada",
+    "g": 50
+   },
+   {
+    "food": "yema_huevo",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pay_manzana",
+  "name": "Pay de manzana",
+  "aliases": [
+   "pay de manzana",
+   "pie de manzana",
+   "apple pie"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "manzana",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pay_nuez",
+  "name": "Pay de nuez",
+  "aliases": [
+   "pay de nuez",
+   "pecan pie",
+   "pie de nuez"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 30
+   },
+   {
+    "food": "huevo_entero",
+    "g": 20
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pay_pina",
+  "name": "Pay de piña",
+  "aliases": [
+   "pay de piña",
+   "pay de pina",
+   "pie de piña"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "pina",
+    "g": 60
+   },
+   {
+    "food": "huevo_entero",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_chocoflan",
+  "name": "Chocoflan",
+  "aliases": [
+   "chocoflan",
+   "pastel volteado",
+   "pastel chocoflan"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastel_chocolate",
+    "g": 90
+   },
+   {
+    "food": "flan_napolitano",
+    "g": 70
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_pastel_elote",
+  "name": "Pastel de elote",
+  "aliases": [
+   "pastel de elote",
+   "pastel de elote dulce",
+   "pastel de elote con crema"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "elote_cocido",
+    "g": 60
+   },
+   {
+    "food": "harina_trigo",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "huevo_entero",
+    "g": 20
+   },
+   {
+    "food": "leche_entera",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_carlota_limon",
+  "name": "Carlota de limón",
+  "aliases": [
+   "carlota de limón",
+   "carlota de limon",
+   "carlota"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 40
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 60
+   },
+   {
+    "food": "leche_condensada",
+    "g": 40
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_carlota_fresa",
+  "name": "Carlota de fresa",
+  "aliases": [
+   "carlota de fresa",
+   "carlota de fresas",
+   "carlota dulce"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galletas_maria",
+    "g": 40
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 60
+   },
+   {
+    "food": "fresa",
+    "g": 40
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_flan_napolitano",
+  "name": "Flan napolitano",
+  "aliases": [
+   "flan napolitano",
+   "flan",
+   "flan de vainilla"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "flan_napolitano",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_gelatina_leche",
+  "name": "Gelatina de leche",
+  "aliases": [
+   "gelatina de leche",
+   "gelatina de leche con canela",
+   "leche de gelatina"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 100
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "grenetina",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_gelatina_agua",
+  "name": "Gelatina de agua",
+  "aliases": [
+   "gelatina de agua",
+   "gelatina de sabor",
+   "gelatina"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gelatina_sabor",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "ligero",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_gelatina_mosaico",
+  "name": "Gelatina mosaico",
+  "aliases": [
+   "mosaico de gelatina",
+   "mosaico",
+   "gelatina de mosaico"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gelatina_sabor",
+    "g": 80
+   },
+   {
+    "food": "leche_condensada",
+    "g": 20
+   },
+   {
+    "food": "leche_entera",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_arroz_leche",
+  "name": "Arroz con leche",
+  "aliases": [
+   "arroz con leche",
+   "arroz con leche de canela",
+   "arroz con leche mexicano"
+  ],
+  "portion": {
+   "name": "taza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_con_leche",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_capirotada",
+  "name": "Capirotada",
+  "aliases": [
+   "capirotada",
+   "capirotada de pan",
+   "capirotada con queso"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "piloncillo",
+    "g": 30
+   },
+   {
+    "food": "queso_asadero",
+    "g": 20
+   },
+   {
+    "food": "pasas",
+    "g": 10
+   },
+   {
+    "food": "cacahuate",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_bunuelos_piloncillo",
+  "name": "Buñuelos con piloncillo",
+  "aliases": [
+   "buñuelos",
+   "buñuelo con piloncillo",
+   "buñuelos de piloncillo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bunuelo",
+    "g": 40
+   },
+   {
+    "food": "piloncillo",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_jericalla",
+  "name": "Jericalla",
+  "aliases": [
+   "jericalla",
+   "jericalla de vainilla",
+   "jericalla de leche"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 120
+   },
+   {
+    "food": "huevo_entero",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 40
+   },
+   {
+    "food": "canela",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "horneado",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_fresas_crema",
+  "name": "Fresas con crema",
+  "aliases": [
+   "fresas con crema",
+   "fresas con crema chantilly",
+   "fresas con crema y azúcar"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fresa",
+    "g": 150
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 40
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_platanos_lechera",
+  "name": "Plátanos fritos con lechera",
+  "aliases": [
+   "plátanos fritos con lechera",
+   "platanos fritos con leche condensada",
+   "plátano frito con lechera"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "platano",
+    "g": 118
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "leche_condensada",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "frito",
+   "dulce",
+   "alto en azúcar",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_mangonada",
+  "name": "Mangonada",
+  "aliases": [
+   "mangonada",
+   "mangonada con chamoy",
+   "mango con chamoy"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mango",
+    "g": 150
+   },
+   {
+    "food": "nieve_limon",
+    "g": 60
+   },
+   {
+    "food": "salsa_chamoy",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_chongos_zamoranos",
+  "name": "Chongos zamoranos",
+  "aliases": [
+   "chongos",
+   "chongos zamoranos",
+   "chongos de leche"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 150
+   },
+   {
+    "food": "azucar",
+    "g": 40
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 20
+   },
+   {
+    "food": "canela",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_ate_queso",
+  "name": "Ate con queso",
+  "aliases": [
+   "ate con queso",
+   "ate de guayaba con queso",
+   "ate de guayaba"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "guayaba",
+    "g": 120
+   },
+   {
+    "food": "azucar",
+    "g": 30
+   },
+   {
+    "food": "queso_panela",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_cocada",
+  "name": "Cocada",
+  "aliases": [
+   "cocada",
+   "cocadas",
+   "cocada de coco"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "coco_rallado",
+    "g": 30
+   },
+   {
+    "food": "leche_condensada",
+    "g": 40
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_pudin_pan",
+  "name": "Pudín de pan",
+  "aliases": [
+   "pudín de pan",
+   "pudin de pan",
+   "budín de pan"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "leche_entera",
+    "g": 100
+   },
+   {
+    "food": "huevo_entero",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   },
+   {
+    "food": "canela",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_flan_coco",
+  "name": "Flan de coco",
+  "aliases": [
+   "flan de coco",
+   "flan de coco casero",
+   "flan con coco"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_condensada",
+    "g": 50
+   },
+   {
+    "food": "leche_entera",
+    "g": 60
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "coco_rallado",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_bola_helado_cono",
+  "name": "Bola de helado en cono",
+  "aliases": [
+   "helado en cono",
+   "bola de nieve en cono",
+   "nieve en cono"
+  ],
+  "portion": {
+   "name": "bola",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 60
+   },
+   {
+    "food": "galletas_maria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "callejera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_bola_helado_vaso",
+  "name": "Bola de helado en vaso",
+  "aliases": [
+   "helado en vaso",
+   "bola de nieve en vaso",
+   "nieve en vaso"
+  ],
+  "portion": {
+   "name": "bola",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "callejera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_nieve_garrafa",
+  "name": "Nieve de garrafa",
+  "aliases": [
+   "nieve de garrafa",
+   "nieve casera",
+   "nieve de crema"
+  ],
+  "portion": {
+   "name": "porción de 120 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 60
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_paleta_hielo",
+  "name": "Paleta de hielo",
+  "aliases": [
+   "paleta de hielo",
+   "paleta de agua",
+   "nieve de paleta"
+  ],
+  "portion": {
+   "name": "paleta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "paleta_hielo_fruta",
+    "g": 70
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "ligero",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_paleta_crema",
+  "name": "Paleta de crema",
+  "aliases": [
+   "paleta de crema",
+   "paleta de leche",
+   "paleta de leche condensada"
+  ],
+  "portion": {
+   "name": "paleta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_condensada",
+    "g": 30
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 20
+   },
+   {
+    "food": "leche_entera",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_banana_split",
+  "name": "Banana split",
+  "aliases": [
+   "banana split",
+   "banana split clásico",
+   "banana split de helado"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 120
+   },
+   {
+    "food": "platano",
+    "g": 118
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 15
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 30
+   },
+   {
+    "food": "fresa",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_raspado_limon_chamoy",
+  "name": "Raspado de limón con chamoy",
+  "aliases": [
+   "raspado de limón con chamoy",
+   "raspado de limon",
+   "raspado con chamoy"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nieve_limon",
+    "g": 100
+   },
+   {
+    "food": "salsa_chamoy",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "picante",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_raspado_coco",
+  "name": "Raspado de coco",
+  "aliases": [
+   "raspado de coco",
+   "raspado con coco",
+   "raspado de coco con leche"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_simple",
+    "g": 80
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "coco_rallado",
+    "g": 10
+   },
+   {
+    "food": "leche_condensada",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_nieve_fresa",
+  "name": "Nieve de fresa",
+  "aliases": [
+   "nieve de fresa",
+   "nieve de fresas",
+   "nieve de fresa casera"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fresa",
+    "g": 80
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "leche_entera",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_paleta_yogur",
+  "name": "Paleta de yogur",
+  "aliases": [
+   "paleta de yogur",
+   "paleta de yogurt",
+   "paleta de yogur con fresa"
+  ],
+  "portion": {
+   "name": "paleta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_natural",
+    "g": 60
+   },
+   {
+    "food": "fresa",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "dulce",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "ppan_tiramisu",
+  "name": "Tiramisú",
+  "aliases": [
+   "tiramisú",
+   "tiramisu",
+   "tiramisú italiano"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_mascarpone",
+    "g": 50
+   },
+   {
+    "food": "galletas_maria",
+    "g": 30
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "cafe_espresso",
+    "g": 30
+   },
+   {
+    "food": "cacao_polvo",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en grasa",
+   "alto en azúcar",
+   "con cafeína"
+  ]
+ },
+ {
+  "id": "ppan_panna_cotta",
+  "name": "Panna cotta",
+  "aliases": [
+   "panna cotta",
+   "panacota",
+   "pana cotta"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "crema_cocinar",
+    "g": 100
+   },
+   {
+    "food": "leche_entera",
+    "g": 50
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   },
+   {
+    "food": "grenetina",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en grasa",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_cannoli",
+  "name": "Cannoli",
+  "aliases": [
+   "cannoli",
+   "cannolis",
+   "cannoli siciliano"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 20
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 40
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "chocolate_oscuro",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "italiana",
+   "frito",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_creme_brulee",
+  "name": "Crème brûlée",
+  "aliases": [
+   "creme brulee",
+   "crema brulée",
+   "crème brulée"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "crema_cocinar",
+    "g": 90
+   },
+   {
+    "food": "yema_huevo",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en grasa",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_creme_caramel",
+  "name": "Crème caramel",
+  "aliases": [
+   "creme caramel",
+   "flan francés",
+   "crème caramel"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_entera",
+    "g": 120
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "azucar",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_brownie",
+  "name": "Brownie de chocolate",
+  "aliases": [
+   "brownie",
+   "brownie de chocolate",
+   "brownies"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "brownie_chocolate",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_galleta_chispas",
+  "name": "Galleta grande de chispas",
+  "aliases": [
+   "galleta de chispas",
+   "cookie de chocolate",
+   "galleta gigante de chispas"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galleta_chispas_chocolate",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_cupcake",
+  "name": "Cupcake",
+  "aliases": [
+   "cupcake",
+   "cupcakes",
+   "ponqué cupcake"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 60
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_muffin_mora",
+  "name": "Muffin de mora",
+  "aliases": [
+   "muffin de mora",
+   "muffin de zarzamora",
+   "muffin de moras"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "panque_vainilla",
+    "g": 80
+   },
+   {
+    "food": "zarzamora",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_macarrones_franceses",
+  "name": "Macarrones franceses",
+  "aliases": [
+   "macarrones franceses",
+   "macarons",
+   "macarons franceses"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "almendra",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   },
+   {
+    "food": "clara_huevo",
+    "g": 15
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_crepa_cajeta",
+  "name": "Crepa de cajeta",
+  "aliases": [
+   "crepa de cajeta",
+   "crepas de cajeta",
+   "crepa dulce de cajeta"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "leche_entera",
+    "g": 80
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   },
+   {
+    "food": "cajeta",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_crepa_avellana",
+  "name": "Crepa de crema de avellana",
+  "aliases": [
+   "crepa de nutella",
+   "crepa de avellana",
+   "crepa de chocolate con avellana"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "leche_entera",
+    "g": 80
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   },
+   {
+    "food": "crema_avellana_cacao",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_waffle_helado",
+  "name": "Waffle con helado",
+  "aliases": [
+   "waffle con helado",
+   "waffle de helado",
+   "waffle con nieve"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "leche_entera",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "helado_vainilla",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_mochi",
+  "name": "Mochi",
+  "aliases": [
+   "mochi",
+   "mochi de arroz",
+   "mochi relleno"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 50
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   },
+   {
+    "food": "maicena",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "ppan_baklava",
+  "name": "Baklava",
+  "aliases": [
+   "baklava",
+   "baklava de nuez",
+   "baklava griega"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 25
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 30
+   },
+   {
+    "food": "miel",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_strudel_manzana",
+  "name": "Strudel de manzana",
+  "aliases": [
+   "strudel de manzana",
+   "strudel",
+   "apfelstrudel"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "manzana",
+    "g": 80
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "pasas",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_profiteroles",
+  "name": "Profiteroles",
+  "aliases": [
+   "profiteroles",
+   "profiteroles de crema",
+   "profiteroles con chocolate"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 30
+   },
+   {
+    "food": "chocolate_oscuro",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_tarta_manzana",
+  "name": "Tarta de manzana",
+  "aliases": [
+   "tarta de manzana",
+   "tarta de manzana francesa",
+   "tarte tatin"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "manzana",
+    "g": 100
+   },
+   {
+    "food": "huevo_entero",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_gelato_pistache",
+  "name": "Gelato de pistache",
+  "aliases": [
+   "gelato de pistache",
+   "helado de pistache",
+   "gelato de pistacho"
+  ],
+  "portion": {
+   "name": "bola",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 60
+   },
+   {
+    "food": "pistache",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "ppan_eclair_chocolate",
+  "name": "Éclair de chocolate",
+  "aliases": [
+   "éclair de chocolate",
+   "eclair de chocolate",
+   "eclair"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 30
+   },
+   {
+    "food": "chocolate_oscuro",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "horneado",
+   "dulce",
+   "alto en azúcar",
+   "alto en grasa",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "ppan_mousse_chocolate",
+  "name": "Mousse de chocolate",
+  "aliases": [
+   "mousse de chocolate",
+   "mousse de chocolate casera",
+   "mousse"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "crema_cocinar",
+    "g": 60
+   },
+   {
+    "food": "chocolate_oscuro",
+    "g": 30
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en grasa",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "ppan_cheesecake_fresa",
+  "name": "Cheesecake de fresa",
+  "aliases": [
+   "cheesecake de fresa",
+   "cheesecake de fresas",
+   "pastel de queso con fresa"
+  ],
+  "portion": {
+   "name": "rebanada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_crema",
+    "g": 60
+   },
+   {
+    "food": "galletas_maria",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 20
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 20
+   },
+   {
+    "food": "fresa",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "dulce",
+   "lácteos",
+   "alto en azúcar",
+   "alto en grasa"
+  ]
+ }
+]

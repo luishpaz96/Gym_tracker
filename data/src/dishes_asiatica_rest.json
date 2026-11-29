@@ -1,0 +1,4224 @@
+[
+ {
+  "id": "asr_rollo_california",
+  "name": "Rollo California",
+  "aliases": [
+   "california roll",
+   "rollo de cangrejo y aguacate",
+   "rollo de surimi con aguacate"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "surimi",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 35
+   },
+   {
+    "food": "pepino",
+    "g": 15
+   },
+   {
+    "food": "ajonjoli",
+    "g": 2
+   },
+   {
+    "food": "alga_nori",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_rollo_philadelphia",
+  "name": "Rollo Philadelphia",
+  "aliases": [
+   "philadelphia roll",
+   "rollo de salmón con queso crema",
+   "rollo philly de salmón"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 50
+   },
+   {
+    "food": "queso_crema",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 10
+   },
+   {
+    "food": "alga_nori",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "asr_rollo_empanizado",
+  "name": "Rollo empanizado",
+  "aliases": [
+   "tempura roll",
+   "rollo tempura",
+   "rollo empanizado de salmón"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 40
+   },
+   {
+    "food": "tempura_empanizado",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_rollo_spicy_tuna",
+  "name": "Rollo spicy tuna",
+  "aliases": [
+   "spicy tuna roll",
+   "rollo de atún picante",
+   "rollo de atún spicy"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "atun_fresco",
+    "g": 50
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 8
+   },
+   {
+    "food": "pepino",
+    "g": 10
+   },
+   {
+    "food": "alga_nori",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "picante"
+  ]
+ },
+ {
+  "id": "asr_rollo_dragon",
+  "name": "Rollo dragón",
+  "aliases": [
+   "dragon roll",
+   "rollo dragón con camarón",
+   "rollo de aguacate y camarón frito"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "camaron_empanizado",
+    "g": 50
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "surimi",
+    "g": 30
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_rollo_arcoiris",
+  "name": "Rollo arcoíris",
+  "aliases": [
+   "rainbow roll",
+   "rollo arcoiris de sashimi",
+   "rollo de pescado variado"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "surimi",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 25
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 25
+   },
+   {
+    "food": "atun_fresco",
+    "g": 25
+   },
+   {
+    "food": "pepino",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_rollo_mar_y_tierra",
+  "name": "Rollo mar y tierra",
+  "aliases": [
+   "surf and turf roll",
+   "rollo de res y camarón",
+   "rollo mar y tierra de res"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "camaron_empanizado",
+    "g": 40
+   },
+   {
+    "food": "arrachera_asada",
+    "g": 40
+   },
+   {
+    "food": "queso_crema",
+    "g": 20
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "mariscos",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "asr_rollo_queso_crema_aguacate",
+  "name": "Rollo de queso crema y aguacate",
+  "aliases": [
+   "cream cheese roll",
+   "rollo de queso crema",
+   "rollo de aguacate y queso"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "queso_crema",
+    "g": 30
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "pepino",
+    "g": 15
+   },
+   {
+    "food": "alga_nori",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "asr_rollo_pollo_teriyaki",
+  "name": "Rollo de pollo teriyaki",
+  "aliases": [
+   "chicken teriyaki roll",
+   "sushi de pollo teriyaki",
+   "rollo teriyaki de pollo"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 15
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 15
+   },
+   {
+    "food": "ajonjoli",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_rollo_camaron",
+  "name": "Rollo de camarón cocido",
+  "aliases": [
+   "ebi roll",
+   "rollo de camarón",
+   "sushi de camarón"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_rollo_kanikama",
+  "name": "Rollo kanikama",
+  "aliases": [
+   "kani roll",
+   "rollo de kani",
+   "rollo de surimi con pepino"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "surimi",
+    "g": 60
+   },
+   {
+    "food": "pepino",
+    "g": 20
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "aguacate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_nigiri_salmon",
+  "name": "Nigiri de salmón",
+  "aliases": [
+   "salmon nigiri",
+   "nigiri salmón",
+   "sushi nigiri de salmón"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 40
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "asr_nigiri_atun",
+  "name": "Nigiri de atún",
+  "aliases": [
+   "tuna nigiri",
+   "nigiri de atún rojo",
+   "maguro nigiri"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 40
+   },
+   {
+    "food": "atun_fresco",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "asr_nigiri_camaron",
+  "name": "Nigiri de camarón",
+  "aliases": [
+   "ebi nigiri",
+   "nigiri ebi",
+   "nigiri de camarón cocido"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 40
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "asr_sashimi_salmon",
+  "name": "Sashimi de salmón",
+  "aliases": [
+   "salmon sashimi",
+   "sashimi salmón",
+   "sashimi de salmón fresco"
+  ],
+  "portion": {
+   "name": "porción de 100 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salmon_fresco",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "ligero",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_sashimi_atun",
+  "name": "Sashimi de atún",
+  "aliases": [
+   "tuna sashimi",
+   "sashimi atún",
+   "sashimi de atún rojo"
+  ],
+  "portion": {
+   "name": "porción de 100 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atun_fresco",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "ligero",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_temaki_salmon",
+  "name": "Temaki de salmón",
+  "aliases": [
+   "temaki salmón",
+   "cono de sushi de salmón",
+   "temaki de salmón fresco"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 100
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 5
+   },
+   {
+    "food": "alga_nori",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_temaki_spicy_atun",
+  "name": "Temaki spicy de atún",
+  "aliases": [
+   "temaki de atún picante",
+   "temaki spicy tuna",
+   "cono de atún picante"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 100
+   },
+   {
+    "food": "atun_fresco",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 5
+   },
+   {
+    "food": "pepino",
+    "g": 10
+   },
+   {
+    "food": "alga_nori",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "picante"
+  ]
+ },
+ {
+  "id": "asr_onigiri_atun",
+  "name": "Onigiri de atún",
+  "aliases": [
+   "onigiri atún",
+   "bola de arroz con atún",
+   "onigiri de atún con mayonesa"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 110
+   },
+   {
+    "food": "atun_agua",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 5
+   },
+   {
+    "food": "alga_nori",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_onigiri_pollo",
+  "name": "Onigiri de pollo teriyaki",
+  "aliases": [
+   "onigiri teriyaki",
+   "bola de arroz de pollo",
+   "onigiri de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 110
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 50
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 10
+   },
+   {
+    "food": "alga_nori",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_ramen_tonkotsu",
+  "name": "Ramen tonkotsu",
+  "aliases": [
+   "tonkotsu ramen",
+   "ramen de cerdo",
+   "sopa tonkotsu"
+  ],
+  "portion": {
+   "name": "tazón de 650 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 450
+   },
+   {
+    "food": "fideos_ramen_cocidos",
+    "g": 150
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 20
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "asr_ramen_shoyu",
+  "name": "Ramen shoyu",
+  "aliases": [
+   "shoyu ramen",
+   "ramen de pollo con soya",
+   "ramen de salsa de soya"
+  ],
+  "portion": {
+   "name": "tazón de 650 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 450
+   },
+   {
+    "food": "fideos_ramen_cocidos",
+    "g": 150
+   },
+   {
+    "food": "muslo_pollo",
+    "g": 60
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   },
+   {
+    "food": "alga_nori",
+    "g": 2
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_ramen_miso",
+  "name": "Ramen miso",
+  "aliases": [
+   "miso ramen",
+   "ramen de miso con cerdo",
+   "ramen con mantequilla de miso"
+  ],
+  "portion": {
+   "name": "tazón de 650 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 450
+   },
+   {
+    "food": "pasta_miso",
+    "g": 20
+   },
+   {
+    "food": "fideos_ramen_cocidos",
+    "g": 150
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "asr_ramen_picante",
+  "name": "Ramen picante",
+  "aliases": [
+   "tantanmen",
+   "tan tan men",
+   "ramen spicy"
+  ],
+  "portion": {
+   "name": "tazón de 650 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 450
+   },
+   {
+    "food": "fideos_ramen_cocidos",
+    "g": 150
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 10
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "picante",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "asr_udon_pollo",
+  "name": "Udon de pollo",
+  "aliases": [
+   "sopa de udon",
+   "udon en caldo",
+   "udon con pollo"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "caldo_ramen",
+    "g": 300
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_yaki_udon_res",
+  "name": "Yaki udon de res",
+  "aliases": [
+   "udon salteado de res",
+   "yakiudon de res",
+   "udon frito con bistec"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 200
+   },
+   {
+    "food": "res_bistec",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_yakisoba_pollo",
+  "name": "Yakisoba de pollo",
+  "aliases": [
+   "yakisoba con pollo",
+   "fideos yakisoba de pollo",
+   "yakisoba pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 80
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_yakisoba_res",
+  "name": "Yakisoba de res",
+  "aliases": [
+   "yakisoba con bistec",
+   "yakisoba de res con verduras",
+   "fideos yakisoba de res"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 250
+   },
+   {
+    "food": "res_bistec",
+    "g": 80
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_yakisoba_camaron",
+  "name": "Yakisoba de camarón",
+  "aliases": [
+   "yakisoba con camarón",
+   "yakisoba con gambas",
+   "fideos yakisoba de camarón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 250
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_yakisoba_cerdo",
+  "name": "Yakisoba de cerdo",
+  "aliases": [
+   "yakisoba con cerdo",
+   "fideos yakisoba de cerdo",
+   "yakisoba de puerco"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 250
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 100
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "asr_yakimeshi_pollo",
+  "name": "Yakimeshi de pollo",
+  "aliases": [
+   "yakimeshi con pollo",
+   "arroz frito japonés de pollo",
+   "arroz frito japonés con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_frito",
+    "g": 300
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_yakimeshi_camaron",
+  "name": "Yakimeshi de camarón",
+  "aliases": [
+   "yakimeshi con camarón",
+   "arroz frito japonés de camarón",
+   "arroz frito con gambas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_frito",
+    "g": 300
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_teppan_res",
+  "name": "Teppanyaki de res",
+  "aliases": [
+   "bistec teppanyaki",
+   "teppan de res",
+   "teppanyaki de bistec"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 180
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "brocoli",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "asr_teppan_pollo",
+  "name": "Teppanyaki de pollo",
+  "aliases": [
+   "teppan de pollo",
+   "pollo teppanyaki",
+   "pollo a la plancha estilo japonés"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 160
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "brocoli",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_teppan_camaron",
+  "name": "Teppanyaki de camarón",
+  "aliases": [
+   "teppan de camarón",
+   "camarones teppanyaki",
+   "teppanyaki de gambas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "brocoli",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "a la plancha",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_teppan_mixto",
+  "name": "Teppanyaki mixto",
+  "aliases": [
+   "teppan mixto",
+   "teppanyaki de tres proteínas",
+   "teppanyaki combinado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 80
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "a la plancha",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_pollo_teriyaki_arroz",
+  "name": "Pollo teriyaki con arroz",
+  "aliases": [
+   "pollo teriyaki",
+   "teriyaki de pollo con arroz",
+   "chicken teriyaki"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 180
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 30
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "brocoli",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_tonkatsu",
+  "name": "Tonkatsu",
+  "aliases": [
+   "tonkatsu de cerdo",
+   "katsu de cerdo",
+   "cerdo empanizado japonés"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chuleta_cerdo",
+    "g": 150
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "huevo_entero",
+    "g": 30
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "salsa_inglesa",
+    "g": 10
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_chicken_katsu",
+  "name": "Chicken katsu",
+  "aliases": [
+   "katsu de pollo",
+   "pollo katsu",
+   "pollo empanizado japonés"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 160
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   },
+   {
+    "food": "salsa_inglesa",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_katsu_curry",
+  "name": "Katsu curry",
+  "aliases": [
+   "curry katsu",
+   "katsu kare",
+   "katsu con salsa de curry japonés"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "chile_polvo",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "asr_gyudon",
+  "name": "Gyudon",
+  "aliases": [
+   "gyudon de res",
+   "arroz con res japonés",
+   "tazón de res japonés"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 120
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 60
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_oyakodon",
+  "name": "Oyakodon",
+  "aliases": [
+   "oyakodon de pollo",
+   "arroz con pollo y huevo japonés",
+   "tazón de pollo y huevo"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 100
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_gyozas_cerdo",
+  "name": "Gyozas fritas de cerdo",
+  "aliases": [
+   "gyozas de cerdo",
+   "potstickers de cerdo",
+   "gyoza frita"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastor_cerdo",
+    "g": 90
+   },
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_gyozas_camaron_vapor",
+  "name": "Gyozas al vapor de camarón",
+  "aliases": [
+   "gyozas de camarón al vapor",
+   "gyoza al vapor",
+   "dumplings japoneses de camarón"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "al vapor"
+  ]
+ },
+ {
+  "id": "asr_edamame",
+  "name": "Edamame con sal",
+  "aliases": [
+   "edamames",
+   "soya verde con sal",
+   "edamame salado"
+  ],
+  "portion": {
+   "name": "orden de 150 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "edamame",
+    "g": 150
+   },
+   {
+    "food": "sal",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "ligero",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_tempura_camaron",
+  "name": "Tempura de camarón",
+  "aliases": [
+   "ebi tempura",
+   "tempura de camarones",
+   "camarones tempura"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 120
+   },
+   {
+    "food": "tempura_empanizado",
+    "g": 100
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_tempura_verduras",
+  "name": "Tempura de verduras",
+  "aliases": [
+   "verduras tempura",
+   "vegetales tempura",
+   "tempura vegetariana"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calabacita",
+    "g": 80
+   },
+   {
+    "food": "camote_cocido",
+    "g": 60
+   },
+   {
+    "food": "champinon",
+    "g": 40
+   },
+   {
+    "food": "tempura_empanizado",
+    "g": 100
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_pollo_naranja",
+  "name": "Pollo a la naranja",
+  "aliases": [
+   "pollo naranja",
+   "orange chicken",
+   "pollo a la naranja chino"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 150
+   },
+   {
+    "food": "salsa_agridulce",
+    "g": 60
+   },
+   {
+    "food": "jugo_naranja",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "dulce"
+  ]
+ },
+ {
+  "id": "asr_pollo_agridulce",
+  "name": "Pollo agridulce",
+  "aliases": [
+   "sweet and sour chicken",
+   "pollo estilo agridulce",
+   "pollo agridulce chino"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 150
+   },
+   {
+    "food": "salsa_agridulce",
+    "g": 80
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   },
+   {
+    "food": "pina",
+    "g": 40
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "dulce"
+  ]
+ },
+ {
+  "id": "asr_pollo_kung_pao",
+  "name": "Pollo kung pao",
+  "aliases": [
+   "kung pao de pollo",
+   "gong bao de pollo",
+   "pollo kung pao con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "cacahuate",
+    "g": 30
+   },
+   {
+    "food": "chile_arbol",
+    "g": 2
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "picante"
+  ]
+ },
+ {
+  "id": "asr_pollo_mandarin",
+  "name": "Pollo mandarín",
+  "aliases": [
+   "pollo al estilo mandarín",
+   "mandarin chicken",
+   "pollo a la salsa hoisin"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "salsa_hoisin",
+    "g": 30
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_res_brocoli",
+  "name": "Res con brócoli",
+  "aliases": [
+   "beef and broccoli",
+   "carne con brócoli",
+   "res con brócoli chino"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 120
+   },
+   {
+    "food": "brocoli",
+    "g": 120
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "maicena",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_chow_mein_pollo",
+  "name": "Chow mein de pollo",
+  "aliases": [
+   "chow mein",
+   "fideos chow mein",
+   "chow mein con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 80
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_lo_mein_res",
+  "name": "Lo mein de res",
+  "aliases": [
+   "lo mein",
+   "fideos lo mein de res",
+   "lo mein con bistec"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "res_bistec",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_arroz_frito_chino_cerdo",
+  "name": "Arroz frito chino con cerdo",
+  "aliases": [
+   "arroz frito chino",
+   "arroz frito cantonés",
+   "arroz chino con jamón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_frito",
+    "g": 300
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "asr_chop_suey_cerdo",
+  "name": "Chop suey de cerdo",
+  "aliases": [
+   "chop suey",
+   "chop suey con cerdo",
+   "chop suey chino"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastor_cerdo",
+    "g": 100
+   },
+   {
+    "food": "col",
+    "g": 80
+   },
+   {
+    "food": "brocoli",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "champinon",
+    "g": 50
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "maicena",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "asr_rollo_primavera",
+  "name": "Rollo primavera frito",
+  "aliases": [
+   "rollitos primavera",
+   "spring rolls chinos",
+   "rollo primavera chino"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "vegano"
+  ]
+ },
+ {
+  "id": "asr_wantan_frito",
+  "name": "Wantanes fritos",
+  "aliases": [
+   "wantán frito",
+   "won ton frito",
+   "wontones fritos"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 25
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_agridulce",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_sopa_wantan",
+  "name": "Sopa wantán",
+  "aliases": [
+   "sopa de wantán",
+   "wonton soup",
+   "sopa de won ton"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 350
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "harina_trigo",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "salsa_soya",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "asr_costillas_agridulces",
+  "name": "Costillas agridulces",
+  "aliases": [
+   "costillas de cerdo agridulces",
+   "costillitas agridulces",
+   "costillas chinas agridulces"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chuleta_cerdo",
+    "g": 220
+   },
+   {
+    "food": "salsa_agridulce",
+    "g": 60
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "dulce"
+  ]
+ },
+ {
+  "id": "asr_pollo_ajonjoli",
+  "name": "Pollo al ajonjolí",
+  "aliases": [
+   "sesame chicken",
+   "pollo sésamo",
+   "pollo con ajonjolí"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 150
+   },
+   {
+    "food": "salsa_agridulce",
+    "g": 50
+   },
+   {
+    "food": "ajonjoli",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_pollo_almendras",
+  "name": "Pollo con almendras",
+  "aliases": [
+   "almond chicken",
+   "pollo chino con almendras",
+   "pollo almendrado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "almendra",
+    "g": 20
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_lo_mein_camaron",
+  "name": "Lo mein de camarón",
+  "aliases": [
+   "lo mein de gambas",
+   "fideos lo mein de camarón",
+   "camarón lo mein"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 100
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "salsa_ostion",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_res_mongoliana",
+  "name": "Res mongoliana",
+  "aliases": [
+   "carne mongoliana",
+   "mongolian beef",
+   "res estilo mongol"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 60
+   },
+   {
+    "food": "salsa_soya",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "dulce"
+  ]
+ },
+ {
+  "id": "asr_pad_thai_pollo",
+  "name": "Pad thai de pollo",
+  "aliases": [
+   "pad thai",
+   "phad thai de pollo",
+   "fideos pad thai"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 80
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "salsa_pescado",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "cacahuate",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_pad_thai_camaron",
+  "name": "Pad thai de camarón",
+  "aliases": [
+   "pad thai con camarón",
+   "phad thai de camarón",
+   "pad thai de gambas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "salsa_pescado",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "cacahuate",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_curry_verde",
+  "name": "Curry verde tailandés",
+  "aliases": [
+   "gaeng keow wan",
+   "curry verde thai",
+   "pollo al curry verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "leche_coco",
+    "g": 120
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "chile_serrano",
+    "g": 10
+   },
+   {
+    "food": "albahaca",
+    "g": 5
+   },
+   {
+    "food": "jengibre",
+    "g": 5
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "calabacita",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "picante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "asr_curry_rojo",
+  "name": "Curry rojo tailandés de res",
+  "aliases": [
+   "gaeng daeng",
+   "curry rojo thai",
+   "res al curry rojo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "leche_coco",
+    "g": 90
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 3
+   },
+   {
+    "food": "jengibre",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "calabacita",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "picante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "asr_massaman",
+  "name": "Massaman de res",
+  "aliases": [
+   "massaman curry",
+   "curry massaman",
+   "massaman de carne"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "leche_coco",
+    "g": 90
+   },
+   {
+    "food": "papa_cocida",
+    "g": 80
+   },
+   {
+    "food": "cacahuate",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "asr_arroz_frito_tailandes",
+  "name": "Arroz frito tailandés con camarón",
+  "aliases": [
+   "khao pad",
+   "khao pad goong",
+   "arroz frito thai"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_frito",
+    "g": 300
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "salsa_pescado",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_tom_yum",
+  "name": "Tom yum de camarón",
+  "aliases": [
+   "tom yum goong",
+   "sopa tom yum",
+   "sopa tailandesa de camarón"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 350
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 100
+   },
+   {
+    "food": "champinon",
+    "g": 60
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "salsa_pescado",
+    "g": 10
+   },
+   {
+    "food": "chile_serrano",
+    "g": 10
+   },
+   {
+    "food": "jengibre",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "picante"
+  ]
+ },
+ {
+  "id": "asr_satay_pollo",
+  "name": "Satay de pollo",
+  "aliases": [
+   "brochetas satay",
+   "pollo satay",
+   "satay con salsa de cacahuate"
+  ],
+  "portion": {
+   "name": "orden de 4 brochetas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "crema_cacahuate",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_pho_res",
+  "name": "Pho de res",
+  "aliases": [
+   "phở de res",
+   "pho",
+   "sopa pho de res"
+  ],
+  "portion": {
+   "name": "tazón grande",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 500
+   },
+   {
+    "food": "fideos_ramen_cocidos",
+    "g": 150
+   },
+   {
+    "food": "res_bistec",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "albahaca",
+    "g": 5
+   },
+   {
+    "food": "jengibre",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_pho_pollo",
+  "name": "Pho de pollo",
+  "aliases": [
+   "phở de pollo",
+   "sopa pho de pollo",
+   "pho de pollo vietnamita"
+  ],
+  "portion": {
+   "name": "tazón grande",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 500
+   },
+   {
+    "food": "fideos_ramen_cocidos",
+    "g": 150
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "albahaca",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_banh_mi_cerdo",
+  "name": "Banh mi de cerdo",
+  "aliases": [
+   "bánh mì de cerdo",
+   "banh mi asado",
+   "bocadillo vietnamita de cerdo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 100
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 100
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "asr_banh_mi_pollo",
+  "name": "Banh mi de pollo",
+  "aliases": [
+   "bánh mì de pollo",
+   "banh mi de pollo asado",
+   "bocadillo vietnamita de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 100
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_rollos_frescos_camaron",
+  "name": "Rollos frescos de camarón",
+  "aliases": [
+   "goi cuon",
+   "rollitos vietnamitas de camarón",
+   "rollos vietnamitas frescos"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina",
+    "g": 40
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "fideos_ramen_cocidos",
+    "g": 50
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 20
+   },
+   {
+    "food": "pepino",
+    "g": 20
+   },
+   {
+    "food": "zanahoria",
+    "g": 20
+   },
+   {
+    "food": "salsa_hoisin",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "asr_bibimbap_res",
+  "name": "Bibimbap de res",
+  "aliases": [
+   "bibimbap",
+   "bibimbap coreano de res",
+   "arroz mixto coreano de res"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "res_bistec",
+    "g": 100
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "calabacita",
+    "g": 30
+   },
+   {
+    "food": "huevo_frito",
+    "g": 50
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 15
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_bibimbap_pollo",
+  "name": "Bibimbap de pollo",
+  "aliases": [
+   "bibimbap con pollo",
+   "arroz mixto coreano de pollo",
+   "bibimbap de pollo coreano"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "calabacita",
+    "g": 30
+   },
+   {
+    "food": "huevo_frito",
+    "g": 50
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 15
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_bulgogi",
+  "name": "Bulgogi de res con arroz",
+  "aliases": [
+   "bulgogi",
+   "bulgogi coreano",
+   "res bulgogi con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 180
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 60
+   },
+   {
+    "food": "salsa_soya",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "ajonjoli",
+    "g": 3
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "dulce"
+  ]
+ },
+ {
+  "id": "asr_pollo_frito_coreano",
+  "name": "Pollo frito coreano",
+  "aliases": [
+   "korean fried chicken",
+   "pollo frito estilo coreano",
+   "pollo coreano frito"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 250
+   },
+   {
+    "food": "salsa_agridulce",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "dulce"
+  ]
+ },
+ {
+  "id": "asr_kimbap",
+  "name": "Kimbap",
+  "aliases": [
+   "gimbap",
+   "kimbap de res",
+   "rollo coreano de arroz"
+  ],
+  "portion": {
+   "name": "rollo",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 150
+   },
+   {
+    "food": "alga_nori",
+    "g": 3
+   },
+   {
+    "food": "res_bistec",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 20
+   },
+   {
+    "food": "espinaca",
+    "g": 20
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 40
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_japchae",
+  "name": "Japchae",
+  "aliases": [
+   "japchae de res",
+   "fideos coreanos salteados",
+   "chapchae"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 200
+   },
+   {
+    "food": "res_bistec",
+    "g": 80
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 8
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante"
+  ]
+ },
+ {
+  "id": "asr_tteokbokki",
+  "name": "Tteokbokki picante",
+  "aliases": [
+   "tteokbokki",
+   "tteok bokki",
+   "pastelitos de arroz picantes"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gnocchi_papa_cocido",
+    "g": 200
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 30
+   },
+   {
+    "food": "azucar",
+    "g": 15
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "picante"
+  ]
+ },
+ {
+  "id": "asr_poke_salmon",
+  "name": "Poke de salmón",
+  "aliases": [
+   "salmon poke",
+   "poke de salmón con arroz",
+   "tazón de poke de salmón"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 200
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "edamame",
+    "g": 40
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 5
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_poke_atun",
+  "name": "Poke de atún",
+  "aliases": [
+   "tuna poke",
+   "poke de atún con arroz",
+   "tazón de poke de atún"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 200
+   },
+   {
+    "food": "atun_fresco",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 5
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "asr_poke_pollo",
+  "name": "Poke de pollo",
+  "aliases": [
+   "chicken poke",
+   "poke de pollo teriyaki",
+   "poke de pollo con mango"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 200
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "mango",
+    "g": 40
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 20
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_poke_camaron",
+  "name": "Poke de camarón",
+  "aliases": [
+   "shrimp poke",
+   "poke de camarón con arroz",
+   "poke de gambas"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 200
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "edamame",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_pato_pekin",
+  "name": "Pato pekín",
+  "aliases": [
+   "pato a la pekinesa",
+   "peking duck",
+   "pato laqueado"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pato_rostizado",
+    "g": 100
+   },
+   {
+    "food": "tortilla_harina",
+    "g": 90
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "salsa_hoisin",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "asr_pad_krapow",
+  "name": "Pollo tailandés al albahaca",
+  "aliases": [
+   "pad krapow",
+   "pollo al albahaca tailandés",
+   "pad kra pao"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "albahaca",
+    "g": 5
+   },
+   {
+    "food": "chile_serrano",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_pescado",
+    "g": 10
+   },
+   {
+    "food": "salsa_soya",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "huevo_frito",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "picante"
+  ]
+ },
+ {
+  "id": "asr_har_gow",
+  "name": "Har gow",
+  "aliases": [
+   "camarones har gow",
+   "dumplings de camarón cantoneses",
+   "har gau"
+  ],
+  "portion": {
+   "name": "orden de 4 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 70
+   },
+   {
+    "food": "maicena",
+    "g": 10
+   },
+   {
+    "food": "harina_trigo",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "al vapor"
+  ]
+ },
+ {
+  "id": "asr_siu_mai",
+  "name": "Siu mai",
+  "aliases": [
+   "siu mai de cerdo",
+   "shumai",
+   "siomai"
+  ],
+  "portion": {
+   "name": "orden de 4 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastor_cerdo",
+    "g": 60
+   },
+   {
+    "food": "camaron_crudo",
+    "g": 20
+   },
+   {
+    "food": "harina_trigo",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "mariscos",
+   "al vapor"
+  ]
+ },
+ {
+  "id": "asr_bao_cerdo",
+  "name": "Bao de cerdo",
+  "aliases": [
+   "char siu bao",
+   "bao buns de cerdo",
+   "bao de cerdo chino"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 60
+   },
+   {
+    "food": "levadura",
+    "g": 1
+   },
+   {
+    "food": "pastor_cerdo",
+    "g": 40
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "al vapor"
+  ]
+ },
+ {
+  "id": "asr_bao_pollo_frito",
+  "name": "Bao de pollo frito",
+  "aliases": [
+   "bao de pollo empanizado",
+   "bao buns de pollo frito",
+   "bao frito de pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 60
+   },
+   {
+    "food": "levadura",
+    "g": 1
+   },
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 60
+   },
+   {
+    "food": "salsa_hoisin",
+    "g": 10
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "asr_sopa_miso",
+  "name": "Sopa de miso con tofu",
+  "aliases": [
+   "sopa de miso",
+   "miso soup",
+   "sopa miso japonesa"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "caldo_ramen",
+    "g": 300
+   },
+   {
+    "food": "pasta_miso",
+    "g": 20
+   },
+   {
+    "food": "tofu_firme",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "alga_nori",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "ligero"
+  ]
+ },
+ {
+  "id": "asr_cerdo_agridulce",
+  "name": "Cerdo agridulce",
+  "aliases": [
+   "cerdo estilo agridulce",
+   "sweet and sour pork",
+   "cerdo agridulce chino"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chuleta_cerdo",
+    "g": 150
+   },
+   {
+    "food": "salsa_agridulce",
+    "g": 60
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   },
+   {
+    "food": "pina",
+    "g": 40
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "dulce"
+  ]
+ },
+ {
+  "id": "asr_chirashi_salmon",
+  "name": "Chirashi de salmón",
+  "aliases": [
+   "chirashi",
+   "chirashi sushi",
+   "arroz sushi con salmón"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 180
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 120
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "alga_nori",
+    "g": 2
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "asr_salmon_teriyaki",
+  "name": "Salmón teriyaki con arroz",
+  "aliases": [
+   "salmon teriyaki",
+   "teriyaki de salmón",
+   "filete de salmón teriyaki"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salmon_fresco",
+    "g": 150
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 30
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_res_teriyaki",
+  "name": "Res teriyaki con arroz",
+  "aliases": [
+   "teriyaki de res",
+   "beef teriyaki",
+   "bistec teriyaki con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 30
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "asr_rollo_flameado_salmon",
+  "name": "Rollo de salmón flameado",
+  "aliases": [
+   "rollo flameado",
+   "flamed salmon roll",
+   "salmon flameado sushi"
+  ],
+  "portion": {
+   "name": "rollo de 8 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_sushi",
+    "g": 130
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 10
+   },
+   {
+    "food": "queso_crema",
+    "g": 15
+   },
+   {
+    "food": "alga_nori",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos"
+  ]
+ }
+]

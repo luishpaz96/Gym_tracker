@@ -1,0 +1,3822 @@
+[
+ {
+  "id": "dfon_chilaquiles_rojos",
+  "name": "Chilaquiles rojos",
+  "aliases": [
+   "chilaquiles en salsa roja",
+   "chilaquiles colorados",
+   "chilaquiles rojos de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 110
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_verdes",
+  "name": "Chilaquiles verdes",
+  "aliases": [
+   "chilaquiles en salsa verde",
+   "chilaquiles verdes de fonda",
+   "chilaquiles con tomate verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 110
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_divorciados",
+  "name": "Chilaquiles divorciados",
+  "aliases": [
+   "chilaquiles medio rojos y medio verdes",
+   "chilaquiles divorciados de fonda",
+   "chilaquiles bicolor"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 60
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_mole",
+  "name": "Chilaquiles de mole",
+  "aliases": [
+   "chilaquiles en mole",
+   "chilaquiles con mole poblano",
+   "chilaquiles de mole con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "mole_poblano_preparado",
+    "g": 80
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_pollo",
+  "name": "Chilaquiles con pollo",
+  "aliases": [
+   "chilaquiles de pollo",
+   "chilaquiles rojos con pollo",
+   "chilaquiles con pollo deshebrado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 110
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 80
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_huevo_estrellado",
+  "name": "Chilaquiles con huevo estrellado",
+  "aliases": [
+   "chilaquiles con huevo frito",
+   "chilaquiles con huevo de ojo",
+   "chilaquiles con huevo a la plancha"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 110
+   },
+   {
+    "food": "huevo_frito",
+    "g": 100
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_arrachera",
+  "name": "Chilaquiles con arrachera",
+  "aliases": [
+   "chilaquiles con arrachera asada",
+   "chilaquiles de arrachera",
+   "chilaquiles con carne arrachera"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 110
+   },
+   {
+    "food": "arrachera_asada",
+    "g": 80
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_chicharron",
+  "name": "Chilaquiles con chicharrón",
+  "aliases": [
+   "chilaquiles con chicharron",
+   "chilaquiles de chicharron",
+   "chilaquiles con chicharron en salsa"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 110
+   },
+   {
+    "food": "chicharron",
+    "g": 40
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_bistec",
+  "name": "Chilaquiles con bistec",
+  "aliases": [
+   "chilaquiles con bistec de res",
+   "chilaquiles con filete de res",
+   "chilaquiles de bistec"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 110
+   },
+   {
+    "food": "res_bistec",
+    "g": 100
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "queso_fresco",
+    "g": 25
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_rancheros",
+  "name": "Huevos rancheros",
+  "aliases": [
+   "huevos al estilo ranchero",
+   "huevos rancheros con tortilla",
+   "huevos a la ranchera"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 80
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_divorciados",
+  "name": "Huevos divorciados",
+  "aliases": [
+   "huevos divorciados rojo y verde",
+   "huevos divorciados de fonda",
+   "huevos medio rojos medio verdes"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 50
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 50
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_mexicanos",
+  "name": "Huevos a la mexicana",
+  "aliases": [
+   "huevos mexicanos",
+   "huevos con jitomate y cebolla",
+   "huevos con jitomate"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "chile_serrano",
+    "g": 10
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "picante",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_chorizo",
+  "name": "Huevos con chorizo",
+  "aliases": [
+   "huevo con chorizo",
+   "huevos revueltos con chorizo",
+   "huevos con chorizo de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 45
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_jamon",
+  "name": "Huevos con jamón",
+  "aliases": [
+   "huevo con jamón",
+   "huevos revueltos con jamón",
+   "huevos con jamón de cerdo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_salchicha",
+  "name": "Huevos con salchicha",
+  "aliases": [
+   "huevo con salchicha",
+   "huevos con salchichas",
+   "huevos revueltos con salchicha"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 100
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_revueltos_frijoles",
+  "name": "Huevos revueltos con frijoles",
+  "aliases": [
+   "huevos revueltos con frijol",
+   "huevo revuelto con frijoles refritos",
+   "huevos con frijoles revueltos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 80
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_estrellados",
+  "name": "Huevos estrellados",
+  "aliases": [
+   "huevos de ojo",
+   "huevos fritos con tortillas",
+   "huevos estrellados con frijoles"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_frito",
+    "g": 100
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 50
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "frito",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_motulenos",
+  "name": "Huevos motuleños",
+  "aliases": [
+   "huevos motuleno",
+   "motuleños de desayuno",
+   "huevos a la motuleña"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "huevo_frito",
+    "g": 100
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 30
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 40
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 20
+   },
+   {
+    "food": "platano",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_ahogados",
+  "name": "Huevos ahogados",
+  "aliases": [
+   "huevos ahogados en salsa",
+   "huevos escalfados en salsa roja",
+   "huevos ahogados de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 120
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "picante",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_salsa_verde",
+  "name": "Huevos en salsa verde",
+  "aliases": [
+   "huevos en salsa verde de fonda",
+   "huevos verdes con tortilla",
+   "huevos con tomate verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 120
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_tirados",
+  "name": "Huevos tirados",
+  "aliases": [
+   "huevos tirados con tortilla",
+   "huevos tirados con totopos",
+   "huevos con tortilla frita y salsa"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "totopos",
+    "g": 40
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_omelette_jamon_queso",
+  "name": "Omelette de jamón y queso",
+  "aliases": [
+   "omelette de jamón con queso",
+   "omelet de jamón y queso",
+   "omelette de jamón"
+  ],
+  "portion": {
+   "name": "omelette de 3 huevos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_omelette_champinones",
+  "name": "Omelette de champiñones",
+  "aliases": [
+   "omelette de hongos",
+   "omelet de champiñones",
+   "omelette de champiñón y queso"
+  ],
+  "portion": {
+   "name": "omelette de 3 huevos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "champinon",
+    "g": 80
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "restaurante",
+   "lácteos",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_omelette_espinaca",
+  "name": "Omelette de espinaca",
+  "aliases": [
+   "omelette de espinacas",
+   "omelet de espinaca y queso",
+   "omelette verde de espinaca"
+  ],
+  "portion": {
+   "name": "omelette de 3 huevos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "espinaca",
+    "g": 60
+   },
+   {
+    "food": "queso_panela",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "restaurante",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_omelette_mexicano",
+  "name": "Omelette mexicano",
+  "aliases": [
+   "omelette a la mexicana",
+   "omelet mexicano",
+   "omelette de jitomate y cebolla"
+  ],
+  "portion": {
+   "name": "omelette de 3 huevos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_serrano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "desayuno",
+   "restaurante",
+   "picante",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_omelette_claras",
+  "name": "Omelette de claras",
+  "aliases": [
+   "omelette de claras de huevo",
+   "omelet de claras",
+   "omelette light de claras"
+  ],
+  "portion": {
+   "name": "omelette de 6 claras",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "clara_huevo",
+    "g": 200
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "restaurante",
+   "ligero",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_omelette_queso",
+  "name": "Omelette de queso",
+  "aliases": [
+   "omelette con queso",
+   "omelet de queso",
+   "omelette de queso chihuahua"
+  ],
+  "portion": {
+   "name": "omelette de 3 huevos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "restaurante",
+   "lácteos",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_machaca_huevo",
+  "name": "Machaca con huevo",
+  "aliases": [
+   "machaca con huevos",
+   "huevos con machaca",
+   "machaca con huevo revuelto"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "machaca_res_guisada",
+    "g": 100
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_migas",
+  "name": "Migas",
+  "aliases": [
+   "migas de tortilla",
+   "migas con huevo y chorizo",
+   "migas mexicanas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 80
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 30
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_enfrijoladas",
+  "name": "Enfrijoladas",
+  "aliases": [
+   "enfrijoladas con queso",
+   "enfrijoladas de fonda",
+   "tortillas enfrijoladas"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 100
+   },
+   {
+    "food": "queso_fresco",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_entomatadas",
+  "name": "Entomatadas",
+  "aliases": [
+   "entomatadas con queso",
+   "tortillas entomatadas",
+   "entomatadas de fonda"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 120
+   },
+   {
+    "food": "queso_fresco",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_mollete_sencillo",
+  "name": "Mollete sencillo",
+  "aliases": [
+   "mollete de frijol con queso",
+   "mollete de frijoles",
+   "mollete con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_mollete_chorizo",
+  "name": "Mollete con chorizo",
+  "aliases": [
+   "mollete de chorizo",
+   "mollete de chorizo con queso",
+   "mollete con chorizo y queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "dfon_mollete_jamon",
+  "name": "Mollete con jamón",
+  "aliases": [
+   "mollete de jamón y queso",
+   "mollete con jamón y frijol",
+   "mollete con jamón"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "dfon_mollete_pico_gallo",
+  "name": "Mollete con pico de gallo",
+  "aliases": [
+   "mollete de pico de gallo",
+   "mollete con pico de gallo y queso",
+   "mollete con pico"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 60
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "pico_gallo",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_sincronizada",
+  "name": "Sincronizada",
+  "aliases": [
+   "sincronizadas de jamón",
+   "sincronizada de jamón y queso",
+   "sincro de jamón"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina",
+    "g": 90
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "dfon_burrito_huevo_chorizo",
+  "name": "Burrito de huevo con chorizo",
+  "aliases": [
+   "burrito de chorizo con huevo",
+   "burrito de desayuno con chorizo",
+   "burrito de huevo y chorizo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "desayuno",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_burrito_huevo_papa",
+  "name": "Burrito de huevo con papa",
+  "aliases": [
+   "burrito de papa con huevo",
+   "burrito de papas y huevo",
+   "burrito de desayuno con papa"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "papa_cruda",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "desayuno",
+   "frito",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_burrito_huevo_machaca",
+  "name": "Burrito de huevo con machaca",
+  "aliases": [
+   "burrito de machaca con huevo",
+   "burrito de machaca de desayuno",
+   "burrito de machaca y huevo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "machaca_res_guisada",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "callejera",
+   "desayuno",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_burrito_huevo_tocino",
+  "name": "Burrito de huevo con tocino",
+  "aliases": [
+   "burrito de tocino con huevo",
+   "burrito de tocino y huevo",
+   "burrito de desayuno con tocino"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "tocino",
+    "g": 24
+   }
+  ],
+  "tags": [
+   "callejera",
+   "desayuno",
+   "cerdo",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_hotcakes_mantequilla_miel",
+  "name": "Hot cakes con mantequilla y miel",
+  "aliases": [
+   "hotcakes con mantequilla y miel",
+   "panqueques con miel",
+   "pancakes con mantequilla y miel"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hotcake",
+    "g": 180
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "miel",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "dulce",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_hotcakes_tocino",
+  "name": "Hot cakes con tocino",
+  "aliases": [
+   "hotcakes con tocino",
+   "panqueques con tocino",
+   "pancakes con tocino"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hotcake",
+    "g": 180
+   },
+   {
+    "food": "tocino",
+    "g": 24
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "miel",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "dulce",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_hotcakes_platano",
+  "name": "Hot cakes con plátano",
+  "aliases": [
+   "hotcakes con platano",
+   "panqueques con plátano",
+   "pancakes de plátano"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hotcake",
+    "g": 180
+   },
+   {
+    "food": "platano",
+    "g": 118
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "miel",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "dulce",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_hotcakes_fresas_crema",
+  "name": "Hot cakes con fresas y crema",
+  "aliases": [
+   "hotcakes con fresas",
+   "panqueques con fresa y crema",
+   "pancakes con fresas"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hotcake",
+    "g": 180
+   },
+   {
+    "food": "fresa",
+    "g": 100
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "dulce",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_hotcakes_nuez_miel",
+  "name": "Hot cakes con nuez y miel",
+  "aliases": [
+   "hotcakes con nuez",
+   "panqueques con nuez y miel",
+   "pancakes con nuez"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hotcake",
+    "g": 180
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 14
+   },
+   {
+    "food": "miel",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "dulce",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_waffles_miel",
+  "name": "Waffles con miel",
+  "aliases": [
+   "waffles con miel de abeja",
+   "waffles belgas con miel",
+   "waffles con mantequilla y miel"
+  ],
+  "portion": {
+   "name": "waffle grande",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hotcake",
+    "g": 150
+   },
+   {
+    "food": "miel",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "dulce",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_pan_frances",
+  "name": "Pan francés",
+  "aliases": [
+   "pan frances de fonda",
+   "pan francés con leche y huevo",
+   "french toast"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "leche_entera",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_pan_frances_platano",
+  "name": "Pan francés con plátano",
+  "aliases": [
+   "pan francés con plátano frito",
+   "french toast con plátano",
+   "pan francés de plátano"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "leche_entera",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   },
+   {
+    "food": "platano",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "dulce",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_avena_leche",
+  "name": "Avena caliente con leche",
+  "aliases": [
+   "avena con leche",
+   "avena de fonda con leche",
+   "avena cocida con leche"
+  ],
+  "portion": {
+   "name": "taza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avena_cocida",
+    "g": 200
+   },
+   {
+    "food": "leche_entera",
+    "g": 120
+   },
+   {
+    "food": "azucar",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "casera",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_avena_agua",
+  "name": "Avena caliente con agua",
+  "aliases": [
+   "avena con agua",
+   "avena de fonda con agua",
+   "avena cocida con agua"
+  ],
+  "portion": {
+   "name": "taza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avena_cocida",
+    "g": 240
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "casera",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_avena_platano_canela",
+  "name": "Avena con plátano y canela",
+  "aliases": [
+   "avena con platano",
+   "avena de plátano",
+   "avena con plátano caliente"
+  ],
+  "portion": {
+   "name": "taza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avena_cocida",
+    "g": 240
+   },
+   {
+    "food": "platano",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "casera",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_avena_fruta",
+  "name": "Avena con fruta",
+  "aliases": [
+   "avena con fresa y arándano",
+   "avena con frutas",
+   "avena con fruta picada"
+  ],
+  "portion": {
+   "name": "taza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avena_cocida",
+    "g": 240
+   },
+   {
+    "food": "fresa",
+    "g": 60
+   },
+   {
+    "food": "arandano",
+    "g": 30
+   },
+   {
+    "food": "miel",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "desayuno",
+   "casera",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_fruta_yogur_granola",
+  "name": "Fruta picada con yogur y granola",
+  "aliases": [
+   "fruta con yogur y granola",
+   "fruta picada con yogurt",
+   "yogurt con fruta y granola"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papaya",
+    "g": 80
+   },
+   {
+    "food": "melon",
+    "g": 80
+   },
+   {
+    "food": "fresa",
+    "g": 60
+   },
+   {
+    "food": "yogur_natural",
+    "g": 150
+   },
+   {
+    "food": "granola",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_yogur_granola_miel",
+  "name": "Yogur natural con granola y miel",
+  "aliases": [
+   "yogur con granola y miel",
+   "yogurt con granola y miel",
+   "yogur natural granola miel"
+  ],
+  "portion": {
+   "name": "vaso de 250 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_natural",
+    "g": 200
+   },
+   {
+    "food": "granola",
+    "g": 30
+   },
+   {
+    "food": "miel",
+    "g": 21
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "dulce"
+  ]
+ },
+ {
+  "id": "dfon_yogur_fresas",
+  "name": "Yogur natural con fresas",
+  "aliases": [
+   "yogurt con fresas",
+   "yogur con fresa",
+   "yogur natural con fresa"
+  ],
+  "portion": {
+   "name": "vaso de 250 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_natural",
+    "g": 200
+   },
+   {
+    "food": "fresa",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_yogur_platano",
+  "name": "Yogur natural con plátano",
+  "aliases": [
+   "yogurt con platano",
+   "yogur con plátano",
+   "yogur natural con banana"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_natural",
+    "g": 200
+   },
+   {
+    "food": "platano",
+    "g": 118
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_yogur_miel",
+  "name": "Yogur natural con miel",
+  "aliases": [
+   "yogurt con miel",
+   "yogur con miel de abeja",
+   "yogur natural y miel"
+  ],
+  "portion": {
+   "name": "vaso de 250 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_natural",
+    "g": 200
+   },
+   {
+    "food": "miel",
+    "g": 21
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "dulce"
+  ]
+ },
+ {
+  "id": "dfon_melon_yogur",
+  "name": "Melón con yogur natural",
+  "aliases": [
+   "melon con yogurt",
+   "melón con yogurt natural",
+   "melon con yogur"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "melon",
+    "g": 160
+   },
+   {
+    "food": "yogur_natural",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_coctel_frutas",
+  "name": "Coctel de frutas",
+  "aliases": [
+   "cóctel de frutas",
+   "coctel de fruta picada",
+   "ensalada de frutas de fonda"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papaya",
+    "g": 80
+   },
+   {
+    "food": "melon",
+    "g": 60
+   },
+   {
+    "food": "pina",
+    "g": 60
+   },
+   {
+    "food": "manzana",
+    "g": 60
+   },
+   {
+    "food": "uva",
+    "g": 40
+   },
+   {
+    "food": "fresa",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_fruta_tropical",
+  "name": "Plato de fruta tropical",
+  "aliases": [
+   "fruta tropical picada",
+   "plato de papaya y mango",
+   "fruta tropical con limón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papaya",
+    "g": 100
+   },
+   {
+    "food": "mango",
+    "g": 100
+   },
+   {
+    "food": "pina",
+    "g": 100
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_pan_tostado_mermelada",
+  "name": "Pan tostado con mantequilla y mermelada",
+  "aliases": [
+   "pan tostado con mermelada",
+   "pan de caja tostado con mermelada",
+   "tostada con mermelada"
+  ],
+  "portion": {
+   "name": "orden de 2 rebanadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "fresa",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "dulce",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_bagel_queso_crema",
+  "name": "Bagel con queso crema",
+  "aliases": [
+   "bagel con queso untable",
+   "bagel con philadelphia",
+   "bagel untado con queso crema"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bagel",
+    "g": 100
+   },
+   {
+    "food": "queso_crema",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_bagel_salmon",
+  "name": "Bagel con salmón ahumado",
+  "aliases": [
+   "bagel de salmón",
+   "bagel con salmon y queso crema",
+   "bagel lox"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bagel",
+    "g": 100
+   },
+   {
+    "food": "salmon_ahumado",
+    "g": 60
+   },
+   {
+    "food": "queso_crema",
+    "g": 25
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "mariscos",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "dfon_bagel_tostado_mantequilla",
+  "name": "Bagel tostado con mantequilla",
+  "aliases": [
+   "bagel con mantequilla",
+   "bagel de mantequilla",
+   "bagel tostado"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bagel",
+    "g": 100
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_pan_integral_tostado_mantequilla",
+  "name": "Pan integral tostado con mantequilla",
+  "aliases": [
+   "pan integral con mantequilla",
+   "pan integral tostado",
+   "tostada integral con mantequilla"
+  ],
+  "portion": {
+   "name": "orden de 2 rebanadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_pan_blanco_aguacate",
+  "name": "Pan blanco tostado con aguacate",
+  "aliases": [
+   "pan tostado con aguacate",
+   "tostada de aguacate",
+   "pan con aguacate"
+  ],
+  "portion": {
+   "name": "orden de 2 rebanadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "aguacate",
+    "g": 75
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "vegano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_pan_integral_aguacate_huevo",
+  "name": "Pan integral con aguacate y huevo",
+  "aliases": [
+   "pan integral con aguacate y huevo frito",
+   "pan de aguacate con huevo",
+   "pan integral aguacate huevo"
+  ],
+  "portion": {
+   "name": "orden de 2 rebanadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "aguacate",
+    "g": 75
+   },
+   {
+    "food": "huevo_frito",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_desayuno_americano",
+  "name": "Desayuno americano completo",
+  "aliases": [
+   "desayuno americano",
+   "desayuno americano con huevo y tocino",
+   "desayuno estadounidense completo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_frito",
+    "g": 100
+   },
+   {
+    "food": "tocino",
+    "g": 24
+   },
+   {
+    "food": "papa_cruda",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "cerdo",
+   "lácteos",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_tocino_porcion",
+  "name": "Tocino frito (porción)",
+  "aliases": [
+   "tiras de tocino",
+   "tocino frito de desayuno",
+   "tocino de cerdo frito"
+  ],
+  "portion": {
+   "name": "porción de 3 rebanadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tocino",
+    "g": 24
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "frito",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_salchichas_desayuno",
+  "name": "Salchichas de desayuno",
+  "aliases": [
+   "salchichas de cerdo fritas",
+   "salchichas fritas de desayuno",
+   "salchichas estilo desayuno"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salchicha_viena",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "cerdo",
+   "frito",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_papas_hash_brown",
+  "name": "Papas hash brown de fonda",
+  "aliases": [
+   "hash browns",
+   "papas hash brown",
+   "papitas hash brown"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papa_cruda",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "frito",
+   "vegano"
+  ]
+ },
+ {
+  "id": "dfon_hash_brown_huevo",
+  "name": "Papas hash brown con huevo estrellado",
+  "aliases": [
+   "hash browns con huevo",
+   "hash brown con huevo frito",
+   "papas hash brown con huevo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papa_cruda",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "huevo_frito",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "frito",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_benedictinos",
+  "name": "Huevos benedictinos",
+  "aliases": [
+   "huevos benedictinos con jamón",
+   "huevos benedict",
+   "eggs benedict"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "mantequilla",
+    "g": 30
+   },
+   {
+    "food": "yema_huevo",
+    "g": 17
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_cereal_leche",
+  "name": "Cereal con leche",
+  "aliases": [
+   "cereal de maíz con leche",
+   "hojuelas con leche",
+   "corn flakes con leche"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cereal_maiz",
+    "g": 40
+   },
+   {
+    "food": "leche_entera",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "empacado",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_cereal_azucarado_leche",
+  "name": "Cereal azucarado con leche",
+  "aliases": [
+   "hojuelas azucaradas con leche",
+   "cereal endulzado con leche",
+   "cereal de azúcar con leche"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cereal_azucarado",
+    "g": 40
+   },
+   {
+    "food": "leche_entera",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "empacado",
+   "desayuno",
+   "dulce",
+   "alto en azúcar",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "dfon_granola_leche",
+  "name": "Granola con leche",
+  "aliases": [
+   "granola con leche entera",
+   "granola con leche fría",
+   "tazón de granola con leche"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "granola",
+    "g": 60
+   },
+   {
+    "food": "leche_entera",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_desayuno_mexicano_completo",
+  "name": "Desayuno mexicano completo",
+  "aliases": [
+   "desayuno mexicano",
+   "desayuno típico mexicano",
+   "desayuno de fonda completo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 40
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_desayuno_continental",
+  "name": "Desayuno continental",
+  "aliases": [
+   "desayuno continental de pan",
+   "desayuno europeo",
+   "desayuno continental con pan"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "fresa",
+    "g": 20
+   },
+   {
+    "food": "azucar",
+    "g": 8
+   },
+   {
+    "food": "yogur_natural",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "dfon_croissant_jamon_queso",
+  "name": "Croissant de jamón y queso",
+  "aliases": [
+   "croissant con jamón y queso",
+   "croissant jamón queso",
+   "croissant relleno de jamón"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "croissant",
+    "g": 60
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 40
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 28
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_pan_bolillo_mantequilla",
+  "name": "Pan bolillo con mantequilla",
+  "aliases": [
+   "bolillo con mantequilla",
+   "bolillo untado con mantequilla",
+   "bolillo tostado con mantequilla"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_tocino",
+  "name": "Huevos con tocino",
+  "aliases": [
+   "huevo con tocino",
+   "huevos revueltos con tocino",
+   "huevos con tocino y pan"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "tocino",
+    "g": 24
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "cerdo",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_papas",
+  "name": "Huevos con papas",
+  "aliases": [
+   "huevo con papas",
+   "huevos con papas fritas",
+   "huevos revueltos con papa"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "papa_cruda",
+    "g": 120
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "frito",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_rajas",
+  "name": "Huevos con rajas",
+  "aliases": [
+   "huevo con rajas",
+   "huevos con rajas de poblano",
+   "huevos revueltos con rajas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "chile_poblano",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_florentinos",
+  "name": "Huevos florentinos",
+  "aliases": [
+   "huevos florentinos con espinaca",
+   "huevos a la florentina",
+   "eggs florentine"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "yema_huevo",
+    "g": 17
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_cocidos_pan",
+  "name": "Huevos cocidos con pan tostado",
+  "aliases": [
+   "huevos duros con pan",
+   "huevo cocido con pan tostado",
+   "huevos cocidos con pan"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_cocido",
+    "g": 100
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "casera",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_revueltos_queso",
+  "name": "Huevos revueltos con queso",
+  "aliases": [
+   "huevos revueltos con queso oaxaca",
+   "huevo revuelto con queso",
+   "huevos con queso derretido"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 30
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_bistec_caballo",
+  "name": "Bistec a caballo",
+  "aliases": [
+   "bistec con huevo",
+   "bistec a caballo con arroz",
+   "bistec con huevo estrellado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 120
+   },
+   {
+    "food": "huevo_frito",
+    "g": 100
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_papas_chorizo",
+  "name": "Papas con chorizo",
+  "aliases": [
+   "papas con chorizo de desayuno",
+   "papas a la mexicana con chorizo",
+   "papitas con chorizo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papa_cruda",
+    "g": 150
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "dfon_frijoles_queso",
+  "name": "Frijoles refritos con queso",
+  "aliases": [
+   "frijoles con queso",
+   "frijol refrito con queso",
+   "frijoles refritos gratinados"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 150
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_frijoles_olla_huevo",
+  "name": "Frijoles de la olla con huevo",
+  "aliases": [
+   "frijoles de olla con huevo",
+   "frijoles caldosos con huevo",
+   "frijoles de la olla y huevo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijoles_olla",
+    "g": 200
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_queso",
+  "name": "Chilaquiles con queso",
+  "aliases": [
+   "chilaquiles con queso oaxaca",
+   "chilaquiles con queso fundido",
+   "chilaquiles de queso"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 110
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 50
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_machaca_papas",
+  "name": "Machaca con papas",
+  "aliases": [
+   "machaca con papa",
+   "machaca con papas fritas",
+   "machaca de desayuno con papas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "machaca_res_guisada",
+    "g": 100
+   },
+   {
+    "food": "papa_cruda",
+    "g": 120
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "alto en proteína",
+   "frito"
+  ]
+ },
+ {
+  "id": "dfon_cecina_huevo",
+  "name": "Cecina con huevo",
+  "aliases": [
+   "cecina con huevos",
+   "cecina de res con huevo",
+   "huevos con cecina"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cecina_res",
+    "g": 80
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 50
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_longaniza_huevo",
+  "name": "Longaniza con huevo",
+  "aliases": [
+   "longaniza con huevos",
+   "huevos con longaniza",
+   "longaniza de cerdo con huevo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "longaniza_cerdo",
+    "g": 60
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_mortadela",
+  "name": "Huevos con mortadela",
+  "aliases": [
+   "huevo con mortadela",
+   "mortadela con huevo",
+   "huevos revueltos con mortadela"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mortadela",
+    "g": 60
+   },
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "fonda",
+   "desayuno",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_papas_francesa_huevo",
+  "name": "Papas a la francesa con huevo",
+  "aliases": [
+   "papas fritas con huevo",
+   "papas francesas con huevo",
+   "papas con huevo estrellado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 120
+   },
+   {
+    "food": "huevo_frito",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "desayuno",
+   "frito",
+   "vegetariano",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "dfon_tostadas_frijol_queso",
+  "name": "Tostadas de frijol con queso",
+  "aliases": [
+   "tostadas de frijoles con queso",
+   "tostadas de frijol refrito",
+   "tostadas con frijol y queso"
+  ],
+  "portion": {
+   "name": "orden de 2 tostadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_frita",
+    "g": 26
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 80
+   },
+   {
+    "food": "queso_fresco",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_huevos_nopales",
+  "name": "Huevos con nopales",
+  "aliases": [
+   "huevos revueltos con nopales",
+   "nopales con huevo",
+   "huevo con nopal"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 6
+   },
+   {
+    "food": "nopal",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "dfon_huevos_ejotes",
+  "name": "Huevos con ejotes",
+  "aliases": [
+   "huevos revueltos con ejotes",
+   "ejotes con huevo",
+   "huevo con ejotes"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 6
+   },
+   {
+    "food": "ejote",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "dfon_chilaquiles_suizos",
+  "name": "Chilaquiles suizos gratinados",
+  "aliases": [
+   "chilaquiles suizos",
+   "chilaquiles verdes gratinados",
+   "chilaquiles gratinados"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 90
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 110
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 40
+   },
+   {
+    "food": "queso_manchego",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "desayuno",
+   "lácteos",
+   "vegetariano",
+   "alto en grasa"
+  ]
+ }
+]

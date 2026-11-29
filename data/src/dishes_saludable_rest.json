@@ -1,0 +1,4336 @@
+[
+ {
+  "id": "srest_bowl_pollo_quinoa",
+  "name": "Bowl de pollo con quinoa y verduras",
+  "aliases": [
+   "bowl de pollo y quinoa",
+   "bowl de pollo con quinoa",
+   "chicken quinoa bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "quinoa_cocida",
+    "g": 150
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "espinaca",
+    "g": 20
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "ligero",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_bowl_salmon_arroz_integral",
+  "name": "Bowl de salmón con arroz integral",
+  "aliases": [
+   "bowl de salmón y arroz integral",
+   "bowl de salmón al horno",
+   "salmon rice bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salmon_fresco",
+    "g": 150
+   },
+   {
+    "food": "arroz_integral_cocido",
+    "g": 150
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_bowl_res_camote",
+  "name": "Bowl de res con camote",
+  "aliases": [
+   "bowl de res y camote",
+   "bowl de bistec con camote",
+   "beef and sweet potato bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 120
+   },
+   {
+    "food": "camote_cocido",
+    "g": 150
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_buddha_bowl",
+  "name": "Buddha bowl",
+  "aliases": [
+   "bowl buda",
+   "buddha bowl vegano",
+   "budha bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "quinoa_cocida",
+    "g": 100
+   },
+   {
+    "food": "garbanzo_cocido",
+    "g": 80
+   },
+   {
+    "food": "camote_cocido",
+    "g": 80
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "tahini",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_bowl_vegano_garbanzo",
+  "name": "Bowl vegano de garbanzo",
+  "aliases": [
+   "bowl de garbanzo vegano",
+   "bowl de garbanzo",
+   "chickpea bowl vegano"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "garbanzo_cocido",
+    "g": 180
+   },
+   {
+    "food": "arroz_integral_cocido",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "hummus",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "srest_bowl_pavo",
+  "name": "Bowl de pavo",
+  "aliases": [
+   "bowl de pavo con arroz",
+   "bowl de pechuga de pavo",
+   "turkey bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pavo_pechuga",
+    "g": 120
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 50
+   },
+   {
+    "food": "aderezo_ranch",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_bowl_mediterraneo",
+  "name": "Bowl mediterráneo",
+  "aliases": [
+   "bowl mediterraneo con pollo",
+   "bowl griego",
+   "mediterranean bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "garbanzo_cocido",
+    "g": 100
+   },
+   {
+    "food": "queso_feta",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "aceitunas",
+    "g": 30
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "quinoa_cocida",
+    "g": 100
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "tzatziki",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_bowl_camaron_quinoa",
+  "name": "Bowl de camarón con quinoa y verduras",
+  "aliases": [
+   "bowl de camarón y quinoa",
+   "bowl de camarones con quinoa",
+   "shrimp quinoa bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 120
+   },
+   {
+    "food": "quinoa_cocida",
+    "g": 150
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 6
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_bowl_tofu_edamame",
+  "name": "Bowl de tofu con arroz integral y edamame",
+  "aliases": [
+   "bowl de tofu y edamame",
+   "bowl de tofu con arroz",
+   "tofu edamame bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tofu_firme",
+    "g": 150
+   },
+   {
+    "food": "arroz_integral_cocido",
+    "g": 150
+   },
+   {
+    "food": "edamame",
+    "g": 80
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_bowl_pollo_teriyaki",
+  "name": "Bowl de pollo teriyaki con arroz integral",
+  "aliases": [
+   "bowl de pollo teriyaki",
+   "teriyaki chicken bowl",
+   "bowl teriyaki de pollo"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 130
+   },
+   {
+    "food": "arroz_integral_cocido",
+    "g": 150
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 20
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "ajonjoli",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "dulce"
+  ]
+ },
+ {
+  "id": "srest_bowl_lentejas_camote",
+  "name": "Bowl de lentejas con espinaca y camote",
+  "aliases": [
+   "bowl de lentejas y camote",
+   "bowl de lenteja con camote",
+   "lentil sweet potato bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lentejas_cocidas",
+    "g": 150
+   },
+   {
+    "food": "camote_cocido",
+    "g": 120
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 6
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_bowl_quinoa_garbanzo_aguacate",
+  "name": "Bowl de quinoa con garbanzo y aguacate",
+  "aliases": [
+   "bowl de quinoa, garbanzo y aguacate",
+   "bowl de quinoa con aguacate",
+   "quinoa avocado bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "quinoa_cocida",
+    "g": 140
+   },
+   {
+    "food": "garbanzo_cocido",
+    "g": 100
+   },
+   {
+    "food": "aguacate",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "srest_bowl_salmon_quinoa",
+  "name": "Bowl de salmón con quinoa",
+  "aliases": [
+   "bowl de salmón y quinoa",
+   "salmon quinoa bowl",
+   "bowl de salmón con quinoa"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salmon_fresco",
+    "g": 130
+   },
+   {
+    "food": "quinoa_cocida",
+    "g": 150
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "srest_bowl_pavo_camote",
+  "name": "Bowl de pavo con camote y calabacita",
+  "aliases": [
+   "bowl de pavo y camote",
+   "bowl de pavo con camote",
+   "turkey sweet potato bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pavo_pechuga",
+    "g": 120
+   },
+   {
+    "food": "camote_cocido",
+    "g": 150
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_bowl_camaron_arroz",
+  "name": "Bowl de camarón a la plancha con arroz integral",
+  "aliases": [
+   "bowl de camarón con arroz integral",
+   "bowl de camarones a la plancha",
+   "shrimp brown rice bowl"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 130
+   },
+   {
+    "food": "arroz_integral_cocido",
+    "g": 150
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 6
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_cesar_pollo",
+  "name": "Ensalada César con pollo",
+  "aliases": [
+   "ensalada césar de pollo",
+   "césar con pollo",
+   "chicken caesar salad"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 150
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "aderezo_cesar",
+    "g": 45
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_cesar_sencilla",
+  "name": "Ensalada César sencilla",
+  "aliases": [
+   "ensalada césar sencilla",
+   "césar sencilla",
+   "caesar salad"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 150
+   },
+   {
+    "food": "aderezo_cesar",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_ensalada_cobb",
+  "name": "Ensalada Cobb",
+  "aliases": [
+   "cobb salad",
+   "ensalada cobb con pollo",
+   "ensalada cobb de pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 120
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "tocino",
+    "g": 15
+   },
+   {
+    "food": "queso_feta",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "aderezo_ranch",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "alto en grasa",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_ensalada_griega",
+  "name": "Ensalada griega",
+  "aliases": [
+   "ensalada griega con feta",
+   "greek salad",
+   "griega con feta"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pepino",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 100
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "aceitunas",
+    "g": 30
+   },
+   {
+    "food": "queso_feta",
+    "g": 50
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 10
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_espinaca_fresa_nuez",
+  "name": "Ensalada de espinaca con fresa y nuez",
+  "aliases": [
+   "espinaca con fresa y nuez",
+   "ensalada de espinaca y fresa",
+   "spinach strawberry salad"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "espinaca",
+    "g": 150
+   },
+   {
+    "food": "fresa",
+    "g": 100
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 20
+   },
+   {
+    "food": "queso_feta",
+    "g": 25
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "vinagre_manzana",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "dulce"
+  ]
+ },
+ {
+  "id": "srest_ensalada_quinoa",
+  "name": "Ensalada de quinoa",
+  "aliases": [
+   "quinoa salad",
+   "ensalada de quinua",
+   "ensalada de quinoa con feta"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "quinoa_cocida",
+    "g": 150
+   },
+   {
+    "food": "pepino",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   },
+   {
+    "food": "queso_feta",
+    "g": 20
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_pollo_parrilla",
+  "name": "Ensalada de pollo a la parrilla",
+  "aliases": [
+   "ensalada de pollo a la parrilla",
+   "pollo a la parrilla con ensalada",
+   "grilled chicken salad"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 150
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "pepino",
+    "g": 50
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "aderezo_ranch",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "a la plancha",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_ensalada_atun",
+  "name": "Ensalada de atún",
+  "aliases": [
+   "ensalada de atún con mayonesa",
+   "tuna salad",
+   "ensalada de atun"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_iceberg",
+    "g": 120
+   },
+   {
+    "food": "atun_agua",
+    "g": 100
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "pepino",
+    "g": 50
+   },
+   {
+    "food": "aderezo_mil_islas",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_ensalada_salmon",
+  "name": "Ensalada de salmón",
+  "aliases": [
+   "ensalada de salmón a la plancha",
+   "salmon salad",
+   "ensalada de salmon"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salmon_fresco",
+    "g": 120
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "vinagre_manzana",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_ensalada_casa",
+  "name": "Ensalada de la casa",
+  "aliases": [
+   "ensalada de la casa con ranch",
+   "house salad",
+   "ensalada house"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 120
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 20
+   },
+   {
+    "food": "aderezo_ranch",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_waldorf",
+  "name": "Ensalada Waldorf",
+  "aliases": [
+   "ensalada waldorf con nuez",
+   "waldorf salad",
+   "ensalada de manzana y nuez"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 100
+   },
+   {
+    "food": "manzana",
+    "g": 100
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 20
+   },
+   {
+    "food": "uva",
+    "g": 50
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_ensalada_chef",
+  "name": "Ensalada chef",
+  "aliases": [
+   "ensalada chef con pollo",
+   "chef salad",
+   "ensalada chef con jamón de pavo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 100
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "jamon_pavo",
+    "g": 40
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 30
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "aderezo_ranch",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_kale_pollo",
+  "name": "Ensalada de kale con pollo",
+  "aliases": [
+   "kale con pollo",
+   "kale salad con pollo",
+   "ensalada de col rizada con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "kale",
+    "g": 100
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "almendra",
+    "g": 15
+   },
+   {
+    "food": "pasas",
+    "g": 10
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_ensalada_lentejas",
+  "name": "Ensalada de lentejas",
+  "aliases": [
+   "lentil salad",
+   "ensalada de lenteja",
+   "ensalada tibia de lentejas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lentejas_cocidas",
+    "g": 180
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "perejil",
+    "g": 5
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "vinagre_manzana",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_ensalada_garbanzos",
+  "name": "Ensalada de garbanzos",
+  "aliases": [
+   "ensalada de garbanzo",
+   "chickpea salad",
+   "ensalada de garbanzos con lechuga"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "garbanzo_cocido",
+    "g": 180
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 100
+   },
+   {
+    "food": "pepino",
+    "g": 50
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "vinagre_manzana",
+    "g": 5
+   },
+   {
+    "food": "queso_feta",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_ensalada_tipo_sweetgreen",
+  "name": "Ensalada tipo Sweetgreen",
+  "aliases": [
+   "ensalada tipo sweetgreen con pollo",
+   "bowl tipo sweetgreen",
+   "ensalada estilo sweetgreen"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "quinoa_cocida",
+    "g": 100
+   },
+   {
+    "food": "kale",
+    "g": 40
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "camote_cocido",
+    "g": 60
+   },
+   {
+    "food": "pepita",
+    "g": 15
+   },
+   {
+    "food": "queso_feta",
+    "g": 20
+   },
+   {
+    "food": "aderezo_ranch",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_ensalada_asiatica_pollo",
+  "name": "Ensalada asiática de pollo",
+  "aliases": [
+   "ensalada asiatica de pollo",
+   "asian chicken salad",
+   "ensalada de pollo estilo asiático"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 120
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "almendra",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   },
+   {
+    "food": "aceite_ajonjoli",
+    "g": 8
+   },
+   {
+    "food": "vinagre_arroz",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_ensalada_camaron",
+  "name": "Ensalada de camarón a la plancha",
+  "aliases": [
+   "ensalada de camarón",
+   "shrimp salad",
+   "ensalada de camarones a la plancha"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 150
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_ensalada_betabel_feta",
+  "name": "Ensalada de betabel con feta",
+  "aliases": [
+   "ensalada de betabel",
+   "ensalada de remolacha con feta",
+   "beet salad con feta"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "betabel",
+    "g": 150
+   },
+   {
+    "food": "espinaca",
+    "g": 60
+   },
+   {
+    "food": "queso_feta",
+    "g": 30
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 6
+   },
+   {
+    "food": "vinagre_manzana",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_ensalada_pollo_aguacate",
+  "name": "Ensalada de pollo con aguacate",
+  "aliases": [
+   "ensalada de pollo y aguacate",
+   "chicken avocado salad",
+   "ensalada de pollo con aguacate"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "aguacate",
+    "g": 80
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 120
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_ensalada_garbanzo_pepino",
+  "name": "Ensalada de garbanzo con pepino",
+  "aliases": [
+   "garbanzo con pepino",
+   "ensalada de garbanzo y pepino",
+   "chickpea cucumber salad"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "garbanzo_cocido",
+    "g": 120
+   },
+   {
+    "food": "pepino",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "perejil",
+    "g": 5
+   },
+   {
+    "food": "queso_feta",
+    "g": 25
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_ensalada_tofu",
+  "name": "Ensalada de tofu a la plancha",
+  "aliases": [
+   "ensalada de tofu",
+   "tofu salad",
+   "ensalada de tofu con verduras"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tofu_firme",
+    "g": 150
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 120
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "pepino",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 6
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   },
+   {
+    "food": "ajonjoli",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "alto en proteína",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_cesar_camaron",
+  "name": "Ensalada César de camarón",
+  "aliases": [
+   "césar de camarón",
+   "ensalada césar con camarón",
+   "shrimp caesar salad"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 150
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 120
+   },
+   {
+    "food": "aderezo_cesar",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_ensalada_jicama_naranja",
+  "name": "Ensalada de jícama con naranja",
+  "aliases": [
+   "jícama con naranja",
+   "ensalada de jícama y naranja",
+   "jicama orange salad"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jicama",
+    "g": 150
+   },
+   {
+    "food": "naranja",
+    "g": 150
+   },
+   {
+    "food": "pepino",
+    "g": 60
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   },
+   {
+    "food": "cacahuate",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero",
+   "picante"
+  ]
+ },
+ {
+  "id": "srest_wrap_pollo",
+  "name": "Wrap de pollo",
+  "aliases": [
+   "wrap de pollo con aderezo",
+   "burrito de pollo light"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 15
+   },
+   {
+    "food": "aderezo_ranch",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_wrap_pavo",
+  "name": "Wrap de pavo",
+  "aliases": [
+   "wrap de pavo con aguacate",
+   "wrap de pechuga de pavo",
+   "turkey wrap"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "pavo_pechuga",
+    "g": 80
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_wrap_atun",
+  "name": "Wrap de atún",
+  "aliases": [
+   "wrap de atun",
+   "wrap de atún con mayonesa",
+   "tuna wrap"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "atun_agua",
+    "g": 100
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 40
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "srest_wrap_vegetariano",
+  "name": "Wrap vegetariano",
+  "aliases": [
+   "wrap vegetariano de hummus",
+   "wrap de hummus y verduras",
+   "vegetarian wrap"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "hummus",
+    "g": 40
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "champinon",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "vegano"
+  ]
+ },
+ {
+  "id": "srest_wrap_lechuga",
+  "name": "Wrap de lechuga",
+  "aliases": [
+   "wrap de lechuga con pollo",
+   "burrito de lechuga",
+   "lettuce wrap"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lechuga_romana",
+    "g": 120
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "ligero",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_wrap_camaron",
+  "name": "Wrap de camarón",
+  "aliases": [
+   "wrap de camarones",
+   "wrap de camarón con aguacate",
+   "shrimp wrap"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 110
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "salsa_sriracha",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "srest_wrap_pollo_aguacate",
+  "name": "Wrap de pollo con aguacate",
+  "aliases": [
+   "wrap de pollo y aguacate",
+   "chicken avocado wrap",
+   "burrito de pollo con aguacate"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "aguacate",
+    "g": 60
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_wrap_tofu",
+  "name": "Wrap de tofu",
+  "aliases": [
+   "wrap de tofu con verduras",
+   "tofu wrap",
+   "wrap vegano de tofu"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_integral",
+    "g": 65
+   },
+   {
+    "food": "tofu_firme",
+    "g": 120
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 15
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_sandwich_pavo",
+  "name": "Sándwich integral de pavo",
+  "aliases": [
+   "sándwich de pavo integral",
+   "sándwich de pavo en pan integral",
+   "turkey sandwich integral"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "pavo_pechuga",
+    "g": 60
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_sandwich_pollo",
+  "name": "Sándwich integral de pollo",
+  "aliases": [
+   "sándwich de pollo integral",
+   "sándwich de pollo en pan integral",
+   "chicken sandwich integral"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_sandwich_atun",
+  "name": "Sándwich integral de atún",
+  "aliases": [
+   "sándwich de atún integral",
+   "sándwich de atún en pan integral",
+   "tuna sandwich integral"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "atun_agua",
+    "g": 100
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "srest_sandwich_pollo_bolillo",
+  "name": "Sándwich de pollo en bolillo integral",
+  "aliases": [
+   "pollo en bolillo integral",
+   "sandwich de pollo en bolillo",
+   "bolillo de pollo integral"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo_integral",
+    "g": 70
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_sandwich_pavo_aguacate",
+  "name": "Sándwich de pavo con aguacate",
+  "aliases": [
+   "sándwich de pavo y aguacate",
+   "pavo con aguacate en pan integral",
+   "turkey avocado sandwich"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "pavo_pechuga",
+    "g": 80
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_sandwich_salmon_ahumado",
+  "name": "Sándwich de salmón ahumado en pan de centeno",
+  "aliases": [
+   "sándwich de salmón ahumado",
+   "salmón ahumado en pan de centeno",
+   "smoked salmon sandwich"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_centeno",
+    "g": 64
+   },
+   {
+    "food": "salmon_ahumado",
+    "g": 60
+   },
+   {
+    "food": "queso_crema",
+    "g": 20
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_tostada_pollo",
+  "name": "Tostada horneada de pollo",
+  "aliases": [
+   "tostadas horneadas de pollo",
+   "tostada de pollo horneada",
+   "plato de tostadas de pollo"
+  ],
+  "portion": {
+   "name": "plato de 2 tostadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_horneada",
+    "g": 26
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "frijol_refrito",
+    "g": 30
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mexicana",
+   "horneado",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "srest_tostada_atun",
+  "name": "Tostada horneada de atún",
+  "aliases": [
+   "tostadas horneadas de atún",
+   "tostada de atún horneada",
+   "plato de tostadas de atún"
+  ],
+  "portion": {
+   "name": "plato de 2 tostadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_horneada",
+    "g": 26
+   },
+   {
+    "food": "atun_agua",
+    "g": 80
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mexicana",
+   "horneado",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "srest_tostada_camaron",
+  "name": "Tostada horneada de camarón",
+  "aliases": [
+   "tostadas horneadas de camarón",
+   "tostada de camarón horneada",
+   "plato de tostadas de camarón"
+  ],
+  "portion": {
+   "name": "plato de 2 tostadas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tostada_horneada",
+    "g": 26
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 100
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "pico_gallo",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mexicana",
+   "horneado",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "srest_pechuga_plancha_vapor",
+  "name": "Pechuga a la plancha con verduras al vapor",
+  "aliases": [
+   "pechuga a la plancha con verduras",
+   "pollo a la plancha con verduras",
+   "pechuga con verduras al vapor"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "brocoli",
+    "g": 100
+   },
+   {
+    "food": "calabacita",
+    "g": 100
+   },
+   {
+    "food": "zanahoria",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "a la plancha",
+   "al vapor",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_pechuga_arroz_brocoli",
+  "name": "Pechuga con arroz y brócoli",
+  "aliases": [
+   "pollo con arroz y brócoli",
+   "meal prep de pollo con arroz",
+   "pechuga de pollo con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "brocoli",
+    "g": 100
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "casera"
+  ]
+ },
+ {
+  "id": "srest_salmon_esparragos",
+  "name": "Salmón a la plancha con espárragos",
+  "aliases": [
+   "salmón con espárragos",
+   "salmon con esparragos",
+   "salmón a la plancha y espárragos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salmon_fresco",
+    "g": 150
+   },
+   {
+    "food": "esparrago",
+    "g": 120
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 8
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_pescado_vapor_verduras",
+  "name": "Filete de pescado al vapor con verduras",
+  "aliases": [
+   "pescado al vapor con verduras",
+   "filete de pescado al vapor",
+   "steamed fish with vegetables"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tilapia",
+    "g": 150
+   },
+   {
+    "food": "zanahoria",
+    "g": 60
+   },
+   {
+    "food": "calabacita",
+    "g": 80
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "al vapor",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_carne_magra_camote",
+  "name": "Carne magra con camote",
+  "aliases": [
+   "bistec magro con camote",
+   "res magra con camote",
+   "carne magra con camote al horno"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "camote_cocido",
+    "g": 200
+   },
+   {
+    "food": "ejote",
+    "g": 80
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_tacos_lechuga",
+  "name": "Tacos de lechuga",
+  "aliases": [
+   "tacos de lechuga con carne asada",
+   "tacos en lechuga",
+   "lettuce tacos"
+  ],
+  "portion": {
+   "name": "plato de 3 tacos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_asada_res",
+    "g": 120
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 90
+   },
+   {
+    "food": "pico_gallo",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mexicana",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_arroz_coliflor_pollo",
+  "name": "Arroz de coliflor con pollo",
+  "aliases": [
+   "arroz de coliflor y pollo",
+   "pollo con arroz de coliflor",
+   "cauliflower rice con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "coliflor",
+    "g": 200
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 130
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_zoodles_pesto",
+  "name": "Zoodles con pesto",
+  "aliases": [
+   "zoodles al pesto",
+   "fideos de calabacita con pesto",
+   "zucchini noodles con pesto"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calabacita",
+    "g": 250
+   },
+   {
+    "food": "pesto_albahaca",
+    "g": 35
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "pepita",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_hamburguesa_lechuga",
+  "name": "Hamburguesa en lechuga",
+  "aliases": [
+   "hamburguesa envuelta en lechuga",
+   "burger en lechuga",
+   "lettuce wrap burger"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 100
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 20
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "srest_pechuga_quinoa_espinaca",
+  "name": "Pechuga con quinoa y espinaca",
+  "aliases": [
+   "pollo con quinoa y espinaca",
+   "pechuga de pollo con quinoa",
+   "chicken quinoa spinach plate"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "quinoa_cocida",
+    "g": 150
+   },
+   {
+    "food": "espinaca",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_pechuga_camote",
+  "name": "Pechuga con camote al horno",
+  "aliases": [
+   "pollo con camote al horno",
+   "pechuga de pollo con camote",
+   "pollo al horno con camote"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "camote_cocido",
+    "g": 200
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "horneado"
+  ]
+ },
+ {
+  "id": "srest_pollo_quinoa_ejotes",
+  "name": "Pollo a la plancha con quinoa y ejotes",
+  "aliases": [
+   "pollo con quinoa y ejotes",
+   "pechuga a la plancha con quinoa",
+   "pollo plancha con ejotes"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "quinoa_cocida",
+    "g": 120
+   },
+   {
+    "food": "ejote",
+    "g": 100
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 4
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_pescado_arroz_brocoli",
+  "name": "Pescado a la plancha con arroz integral y brócoli",
+  "aliases": [
+   "pescado con arroz integral y brócoli",
+   "pescado a la plancha con brócoli",
+   "tilapia con arroz integral"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tilapia",
+    "g": 150
+   },
+   {
+    "food": "arroz_integral_cocido",
+    "g": 150
+   },
+   {
+    "food": "brocoli",
+    "g": 80
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 4
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "srest_camarones_vapor",
+  "name": "Camarones al vapor con verduras",
+  "aliases": [
+   "camarones al vapor",
+   "camarón al vapor con verduras",
+   "steamed shrimp with vegetables"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 150
+   },
+   {
+    "food": "brocoli",
+    "g": 100
+   },
+   {
+    "food": "zanahoria",
+    "g": 60
+   },
+   {
+    "food": "calabacita",
+    "g": 80
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "salsa_soya",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "mariscos",
+   "al vapor",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_pavo_vapor_calabacita",
+  "name": "Pavo al vapor con calabacita",
+  "aliases": [
+   "pechuga de pavo al vapor",
+   "pavo con calabacita",
+   "pavo al vapor con verduras"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pavo_pechuga",
+    "g": 150
+   },
+   {
+    "food": "calabacita",
+    "g": 150
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "al vapor",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_res_plancha_ensalada",
+  "name": "Res a la plancha con ensalada de jitomate",
+  "aliases": [
+   "res a la plancha con ensalada",
+   "carne asada con ensalada",
+   "bistec a la plancha con ensalada"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_asada_res",
+    "g": 150
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "pepino",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "a la plancha",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_zoodles_pollo",
+  "name": "Zoodles con pollo y jitomate",
+  "aliases": [
+   "zoodles de pollo",
+   "fideos de calabacita con pollo",
+   "zucchini noodles con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calabacita",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "jitomate",
+    "g": 100
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_zoodles_marinara",
+  "name": "Zoodles marinara",
+  "aliases": [
+   "zoodles en salsa marinara",
+   "zoodles con salsa de tomate",
+   "zucchini noodles marinara"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calabacita",
+    "g": 250
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 150
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_hamburguesa_pollo_lechuga",
+  "name": "Hamburguesa de pollo en lechuga",
+  "aliases": [
+   "burger de pollo en lechuga",
+   "hamburguesa de pollo sin pan",
+   "chicken burger en lechuga"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_acai_bowl",
+  "name": "Açaí bowl",
+  "aliases": [
+   "acai bowl",
+   "bowl de açaí",
+   "bowl de acai"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "platano",
+    "g": 120
+   },
+   {
+    "food": "frambuesa",
+    "g": 60
+   },
+   {
+    "food": "granola",
+    "g": 30
+   },
+   {
+    "food": "miel",
+    "g": 10
+   },
+   {
+    "food": "coco_rallado",
+    "g": 5
+   },
+   {
+    "food": "fresa",
+    "g": 40
+   },
+   {
+    "food": "almendra",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "dulce",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "srest_smoothie_bowl",
+  "name": "Smoothie bowl",
+  "aliases": [
+   "smoothie bowl de frutas",
+   "bowl de smoothie",
+   "smoothie bowl de fresa"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "platano",
+    "g": 120
+   },
+   {
+    "food": "fresa",
+    "g": 60
+   },
+   {
+    "food": "yogur_griego",
+    "g": 60
+   },
+   {
+    "food": "granola",
+    "g": 25
+   },
+   {
+    "food": "chia",
+    "g": 5
+   },
+   {
+    "food": "kiwi",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "dulce",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "srest_avena_trasnochada",
+  "name": "Avena trasnochada",
+  "aliases": [
+   "overnight oats",
+   "avena de la noche",
+   "avena reposada"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avena_hojuelas",
+    "g": 60
+   },
+   {
+    "food": "leche_entera",
+    "g": 150
+   },
+   {
+    "food": "chia",
+    "g": 10
+   },
+   {
+    "food": "miel",
+    "g": 10
+   },
+   {
+    "food": "fresa",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "desayuno",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_parfait_yogur_frutos_rojos",
+  "name": "Parfait de yogur griego con frutos rojos",
+  "aliases": [
+   "parfait de yogur con frutos rojos",
+   "yogur griego con frutos rojos",
+   "greek yogurt parfait"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_griego",
+    "g": 150
+   },
+   {
+    "food": "frambuesa",
+    "g": 60
+   },
+   {
+    "food": "arandano",
+    "g": 40
+   },
+   {
+    "food": "granola",
+    "g": 40
+   },
+   {
+    "food": "miel",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "srest_pan_aguacate_huevo",
+  "name": "Pan tostado con aguacate y huevo",
+  "aliases": [
+   "pan con aguacate y huevo",
+   "tostada de aguacate con huevo",
+   "avocado toast con huevo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "aguacate",
+    "g": 60
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 50
+   },
+   {
+    "food": "limon",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "srest_pan_aguacate_salmon",
+  "name": "Pan tostado con aguacate y salmón",
+  "aliases": [
+   "pan con aguacate y salmón",
+   "tostada de aguacate con salmón",
+   "avocado toast con salmón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "aguacate",
+    "g": 60
+   },
+   {
+    "food": "salmon_ahumado",
+    "g": 50
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "desayuno",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_hummus_verduras",
+  "name": "Hummus con verduras",
+  "aliases": [
+   "hummus con vegetales",
+   "hummus con zanahoria y pepino",
+   "plato de hummus con verduras"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hummus",
+    "g": 120
+   },
+   {
+    "food": "zanahoria",
+    "g": 100
+   },
+   {
+    "food": "pepino",
+    "g": 100
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_sopa_verduras",
+  "name": "Sopa de verduras",
+  "aliases": [
+   "sopa de verduras natural",
+   "caldo de verduras",
+   "sopa de vegetales"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_simple",
+    "g": 250
+   },
+   {
+    "food": "consome_pollo",
+    "g": 4
+   },
+   {
+    "food": "zanahoria",
+    "g": 60
+   },
+   {
+    "food": "calabacita",
+    "g": 80
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "papa_cocida",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "ligero",
+   "casera"
+  ]
+ },
+ {
+  "id": "srest_crema_brocoli",
+  "name": "Crema de brócoli",
+  "aliases": [
+   "crema de brocoli",
+   "sopa de brócoli",
+   "broccoli cream soup"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "brocoli",
+    "g": 250
+   },
+   {
+    "food": "leche_entera",
+    "g": 100
+   },
+   {
+    "food": "papa_cocida",
+    "g": 80
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "casera"
+  ]
+ },
+ {
+  "id": "srest_sopa_pollo_ligera",
+  "name": "Sopa de pollo con verduras ligera",
+  "aliases": [
+   "sopa de pollo con verduras",
+   "sopa de pollo light",
+   "chicken vegetable soup"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "agua_simple",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "zanahoria",
+    "g": 50
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "consome_pollo",
+    "g": 4
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "ligero",
+   "alto en proteína",
+   "casera"
+  ]
+ },
+ {
+  "id": "srest_vaso_pepino_jicama_mango",
+  "name": "Vaso de pepino, jícama y mango con chile y limón",
+  "aliases": [
+   "pepino jícama y mango",
+   "vaso de jícama con mango",
+   "fruta con chile y limón"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pepino",
+    "g": 120
+   },
+   {
+    "food": "jicama",
+    "g": 100
+   },
+   {
+    "food": "mango",
+    "g": 100
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "callejera",
+   "mexicana",
+   "picante",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "srest_vaso_fruta_mixta",
+  "name": "Vaso de fruta mixta",
+  "aliases": [
+   "fruta mixta en vaso",
+   "vaso de fruta picada",
+   "fruta picada en vaso"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "sandia",
+    "g": 80
+   },
+   {
+    "food": "melon",
+    "g": 60
+   },
+   {
+    "food": "pina",
+    "g": 60
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "callejera",
+   "ligero",
+   "vegano",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "srest_plato_fruta",
+  "name": "Plato de fruta",
+  "aliases": [
+   "plato de fruta picada",
+   "fruta picada en plato",
+   "plato de fruta fresca"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papaya",
+    "g": 100
+   },
+   {
+    "food": "pina",
+    "g": 80
+   },
+   {
+    "food": "sandia",
+    "g": 80
+   },
+   {
+    "food": "kiwi",
+    "g": 50
+   },
+   {
+    "food": "fresa",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_ensalada_frutas",
+  "name": "Ensalada de frutas",
+  "aliases": [
+   "ensalada de fruta",
+   "fruit salad",
+   "ensalada de frutas frescas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "manzana",
+    "g": 100
+   },
+   {
+    "food": "naranja",
+    "g": 100
+   },
+   {
+    "food": "uva",
+    "g": 80
+   },
+   {
+    "food": "platano",
+    "g": 60
+   },
+   {
+    "food": "kiwi",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_yogur_griego_miel_nueces",
+  "name": "Yogur griego con miel y nueces",
+  "aliases": [
+   "yogur griego con nuez",
+   "yogurt griego con miel",
+   "yogur con miel y nuez"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "yogur_griego",
+    "g": 200
+   },
+   {
+    "food": "miel",
+    "g": 15
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "desayuno",
+   "dulce"
+  ]
+ },
+ {
+  "id": "srest_avena_fruta_nuez",
+  "name": "Avena cocida con fruta y nuez",
+  "aliases": [
+   "avena con plátano y nuez",
+   "avena con nuez"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "avena_cocida",
+    "g": 234
+   },
+   {
+    "food": "platano",
+    "g": 60
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 15
+   },
+   {
+    "food": "canela",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "srest_pan_integral_cacahuate",
+  "name": "Pan integral con crema de cacahuate",
+  "aliases": [
+   "pan integral con cacahuate",
+   "pan integral con peanut butter",
+   "toast de crema de cacahuate"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_integral",
+    "g": 60
+   },
+   {
+    "food": "crema_cacahuate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "desayuno"
+  ]
+ },
+ {
+  "id": "srest_sopa_lentejas",
+  "name": "Sopa ligera de lentejas con espinaca",
+  "aliases": [
+   "sopa de lentejas con espinaca",
+   "potaje de lentejas"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lentejas_cocidas",
+    "g": 150
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "agua_simple",
+    "g": 200
+   },
+   {
+    "food": "consome_pollo",
+    "g": 4
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "ligero",
+   "alto en proteína",
+   "casera"
+  ]
+ },
+ {
+  "id": "srest_crema_calabacita",
+  "name": "Crema de calabacita",
+  "aliases": [
+   "crema de calabacín",
+   "crema de calabacita con leche",
+   "sopa crema de calabacita"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calabacita",
+    "g": 250
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "leche_entera",
+    "g": 100
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "casera",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "srest_sopa_garbanzo",
+  "name": "Sopa de garbanzo",
+  "aliases": [
+   "sopa de garbanzos",
+   "sopa de garbanzo casera",
+   "garbanzo soup"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "garbanzo_cocido",
+    "g": 150
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "agua_simple",
+    "g": 200
+   },
+   {
+    "food": "sal",
+    "g": 1
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "srest_crema_espinaca",
+  "name": "Crema de espinaca",
+  "aliases": [
+   "crema de espinacas",
+   "sopa crema de espinaca",
+   "spinach cream soup"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "espinaca",
+    "g": 150
+   },
+   {
+    "food": "papa_cocida",
+    "g": 100
+   },
+   {
+    "food": "leche_descremada",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "casera",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "srest_manzana_cacahuate",
+  "name": "Manzana con crema de cacahuate",
+  "aliases": [
+   "manzana con cacahuate",
+   "manzana con mantequilla de cacahuate",
+   "apple with peanut butter"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "manzana",
+    "g": 182
+   },
+   {
+    "food": "crema_cacahuate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "srest_vaso_papaya_limon",
+  "name": "Vaso de papaya con limón",
+  "aliases": [
+   "papaya con limón",
+   "papaya con chile y limón",
+   "vaso de papaya picada"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papaya",
+    "g": 200
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "chile_polvo",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "callejera",
+   "mexicana",
+   "picante",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "srest_vaso_pina_chile",
+  "name": "Vaso de piña con chile y limón",
+  "aliases": [
+   "piña con chile y limón",
+   "piña con chile",
+   "vaso de piña con limón"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pina",
+    "g": 200
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "chile_polvo",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "callejera",
+   "mexicana",
+   "picante",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "srest_plato_frutas_nueces",
+  "name": "Plato de frutas con nueces",
+  "aliases": [
+   "fruta con nueces",
+   "plato de fresa mango y nuez",
+   "plato de frutas y nuez"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fresa",
+    "g": 100
+   },
+   {
+    "food": "mango",
+    "g": 80
+   },
+   {
+    "food": "kiwi",
+    "g": 60
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ }
+]

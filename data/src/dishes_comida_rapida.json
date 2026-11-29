@@ -1,0 +1,3434 @@
+[
+ {
+  "id": "rap_hamburguesa_sencilla",
+  "name": "Hamburguesa sencilla",
+  "aliases": [
+   "hamburguesa simple",
+   "burger sencilla",
+   "hamburguesa de res sola"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 70
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 5
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_con_queso",
+  "name": "Hamburguesa con queso",
+  "aliases": [
+   "cheeseburger",
+   "burger con queso",
+   "hamburguesa de queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 70
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 5
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_doble_queso",
+  "name": "Hamburguesa doble con queso",
+  "aliases": [
+   "doble con queso",
+   "double cheeseburger",
+   "hamburguesa doble"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 140
+   },
+   {
+    "food": "queso_americano",
+    "g": 42
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 10
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_tipo_big_mac",
+  "name": "Hamburguesa tipo Big Mac",
+  "aliases": [
+   "big mac",
+   "hamburguesa big mac",
+   "big mac de cadena"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 80
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 80
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "aderezo_mil_islas",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_cuarto_libra_queso",
+  "name": "Hamburguesa cuarto de libra con queso",
+  "aliases": [
+   "quarter pounder",
+   "quarter pounder con queso",
+   "cuarto de libra con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 90
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 10
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   },
+   {
+    "food": "mayonesa",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_tipo_whopper",
+  "name": "Hamburguesa tipo Whopper",
+  "aliases": [
+   "whopper",
+   "hamburguesa whopper",
+   "whopper de cadena"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 90
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 100
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "jitomate",
+    "g": 25
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_tocino",
+  "name": "Hamburguesa con tocino",
+  "aliases": [
+   "bacon burger",
+   "hamburguesa de tocino",
+   "burger con tocino"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 85
+   },
+   {
+    "food": "tocino",
+    "g": 15
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_bbq",
+  "name": "Hamburguesa BBQ",
+  "aliases": [
+   "bbq burger",
+   "hamburguesa barbacoa",
+   "burger bbq"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 85
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 21
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 20
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_pollo_crujiente",
+  "name": "Hamburguesa de pollo crujiente",
+  "aliases": [
+   "crispy chicken burger",
+   "hamburguesa de pollo empanizado",
+   "hamburguesa pollo frito"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 80
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_pollo_parrilla",
+  "name": "Hamburguesa de pollo a la parrilla",
+  "aliases": [
+   "grilled chicken burger",
+   "hamburguesa pollo asado",
+   "hamburguesa de pollo asada"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "mayonesa",
+    "g": 5
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_pescado",
+  "name": "Hamburguesa de pescado tipo Filet-O-Fish",
+  "aliases": [
+   "filet o fish",
+   "filet-o-fish",
+   "hamburguesa de pescado"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 80
+   },
+   {
+    "food": "salsa_tartara",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "rap_whopper_jr",
+  "name": "Hamburguesa tipo Whopper Jr",
+  "aliases": [
+   "whopper jr",
+   "whopper junior",
+   "whopper jr de cadena"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 60
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_pollo_queso",
+  "name": "Hamburguesa de pollo crujiente con queso",
+  "aliases": [
+   "hamburguesa pollo con queso",
+   "crispy chicken con queso",
+   "hamburguesa de pollo queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 80
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_vegetal",
+  "name": "Hamburguesa vegetal de cadena",
+  "aliases": [
+   "veggie burger",
+   "hamburguesa vegetariana",
+   "hamburguesa de frijol"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "hamburguesa_vegetal",
+    "g": 90
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_cebolla_caramelizada",
+  "name": "Hamburguesa con cebolla caramelizada",
+  "aliases": [
+   "hamburguesa de cebolla caramelizada",
+   "caramelized onion burger",
+   "burger cebolla caramelizada"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 85
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 21
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 10
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_aguacate",
+  "name": "Hamburguesa de res con aguacate",
+  "aliases": [
+   "avocado burger",
+   "hamburguesa de aguacate",
+   "burger con aguacate"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 65
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 85
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "jitomate",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_mini_hamburguesas",
+  "name": "Mini hamburguesas (orden de 3)",
+  "aliases": [
+   "sliders",
+   "mini hamburguesas",
+   "minihamburguesas"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 60
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 60
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_nuggets_4",
+  "name": "Nuggets de pollo, 4 piezas",
+  "aliases": [
+   "nuggets 4 piezas",
+   "4 nuggets",
+   "chicken nuggets 4"
+  ],
+  "portion": {
+   "name": "orden de 4 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nuggets_pollo",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_nuggets_6",
+  "name": "Nuggets de pollo, 6 piezas",
+  "aliases": [
+   "nuggets 6 piezas",
+   "6 nuggets",
+   "chicken nuggets 6"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nuggets_pollo",
+    "g": 90
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_nuggets_10",
+  "name": "Nuggets de pollo, 10 piezas",
+  "aliases": [
+   "nuggets 10 piezas",
+   "10 nuggets",
+   "chicken nuggets 10"
+  ],
+  "portion": {
+   "name": "orden de 10 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nuggets_pollo",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_tiras_pollo",
+  "name": "Tiras de pollo empanizado",
+  "aliases": [
+   "tiras de pollo",
+   "chicken tenders",
+   "tenders de pollo"
+  ],
+  "portion": {
+   "name": "orden de 3 tiras",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 90
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_kfc_pechuga",
+  "name": "Pechuga de pollo frita estilo KFC",
+  "aliases": [
+   "pechuga kfc",
+   "kfc breast",
+   "pechuga frita kfc"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 140
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_kfc_pierna",
+  "name": "Pierna de pollo frita estilo KFC",
+  "aliases": [
+   "pierna kfc",
+   "kfc drumstick",
+   "pierna frita kfc"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_kfc_muslo",
+  "name": "Muslo de pollo frito estilo KFC",
+  "aliases": [
+   "muslo kfc",
+   "kfc thigh",
+   "muslo frito kfc"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 90
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_kfc_ala",
+  "name": "Ala de pollo frita estilo KFC",
+  "aliases": [
+   "ala kfc",
+   "kfc wing",
+   "ala frita kfc"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_popcorn_chicken",
+  "name": "Popcorn chicken",
+  "aliases": [
+   "popcorn chicken",
+   "bocaditos de pollo",
+   "bites de pollo"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_alitas_bbq_6",
+  "name": "Alitas BBQ, 6 piezas",
+  "aliases": [
+   "alitas bbq 6",
+   "6 alitas bbq",
+   "alitas barbacoa 6 piezas"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "alitas_pollo_frita",
+    "g": 175
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_alitas_bbq_10",
+  "name": "Alitas BBQ, 10 piezas",
+  "aliases": [
+   "alitas bbq 10",
+   "10 alitas bbq",
+   "alitas barbacoa 10 piezas"
+  ],
+  "portion": {
+   "name": "orden de 10 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "alitas_pollo_frita",
+    "g": 290
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 45
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_alitas_bufalo_6",
+  "name": "Alitas búfalo, 6 piezas",
+  "aliases": [
+   "alitas buffalo 6",
+   "6 alitas buffalo",
+   "alitas picantes 6 piezas"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "alitas_pollo_frita",
+    "g": 175
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "salsa_picante",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "picante"
+  ]
+ },
+ {
+  "id": "rap_alitas_bufalo_10",
+  "name": "Alitas búfalo, 10 piezas",
+  "aliases": [
+   "alitas buffalo 10",
+   "10 alitas buffalo",
+   "alitas picantes 10 piezas"
+  ],
+  "portion": {
+   "name": "orden de 10 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "alitas_pollo_frita",
+    "g": 290
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "salsa_picante",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_boneless",
+  "name": "Boneless de pollo (orden)",
+  "aliases": [
+   "boneless de pollo",
+   "boneless",
+   "orden de boneless"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 150
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_cuarto_pollo_rostizado",
+  "name": "Cuarto de pollo rostizado",
+  "aliases": [
+   "pollo rostizado",
+   "cuarto de pollo asado",
+   "1/4 de pollo rostizado"
+  ],
+  "portion": {
+   "name": "cuarto de pollo",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_rostizado",
+    "g": 170
+   }
+  ],
+  "tags": [
+   "cadena",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_sandwich_pollo_crujiente",
+  "name": "Sándwich de pollo crujiente",
+  "aliases": [
+   "sandwich de pollo crujiente",
+   "chicken sandwich",
+   "sándwich de pollo empanizado"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 90
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_sandwich_pollo_parrilla",
+  "name": "Sándwich de pollo a la parrilla",
+  "aliases": [
+   "sandwich de pollo a la parrilla",
+   "grilled chicken sandwich",
+   "sándwich de pollo asado"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "mayonesa",
+    "g": 5
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_papas_chicas",
+  "name": "Papas a la francesa chicas",
+  "aliases": [
+   "papas chicas",
+   "papas a la francesa chicas",
+   "french fries chicas"
+  ],
+  "portion": {
+   "name": "orden chica",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 75
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_papas_medianas",
+  "name": "Papas a la francesa medianas",
+  "aliases": [
+   "papas medianas",
+   "papas a la francesa medianas",
+   "french fries medianas"
+  ],
+  "portion": {
+   "name": "orden mediana",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 110
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_papas_grandes",
+  "name": "Papas a la francesa grandes",
+  "aliases": [
+   "papas grandes",
+   "papas a la francesa grandes",
+   "french fries grandes"
+  ],
+  "portion": {
+   "name": "orden grande",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 165
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_papas_gajo",
+  "name": "Papas gajo",
+  "aliases": [
+   "papas gajo",
+   "papas en gajo",
+   "potato wedges"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_papas_queso_tocino",
+  "name": "Papas con queso y tocino",
+  "aliases": [
+   "loaded fries tocino",
+   "papas con queso y tocino",
+   "papas cheddar tocino"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 130
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 30
+   },
+   {
+    "food": "tocino",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_papas_chili_queso",
+  "name": "Papas con chili y queso",
+  "aliases": [
+   "papas con chili",
+   "chili cheese fries",
+   "papas con chile y queso"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 120
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 25
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_papas_espiral",
+  "name": "Papas en espiral",
+  "aliases": [
+   "papas en espiral",
+   "spiral fries",
+   "papitas en espiral"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_papas_salsa_cheddar",
+  "name": "Papas con salsa de queso cheddar",
+  "aliases": [
+   "papas con cheddar",
+   "cheese fries",
+   "papas con queso cheddar"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 110
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_aros_cebolla",
+  "name": "Aros de cebolla",
+  "aliases": [
+   "aros de cebolla",
+   "onion rings",
+   "aritos de cebolla"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "aros_cebolla",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_pure_gravy",
+  "name": "Puré de papa con gravy",
+  "aliases": [
+   "puré de papa con gravy",
+   "puré con salsa",
+   "mashed potatoes con gravy"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pure_papa",
+    "g": 150
+   },
+   {
+    "food": "caldo_ramen",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   },
+   {
+    "food": "harina_trigo",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "casera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_coleslaw",
+  "name": "Ensalada de col tipo coleslaw",
+  "aliases": [
+   "coleslaw",
+   "ensalada coleslaw",
+   "ensalada de repollo cremosa"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "col",
+    "g": 100
+   },
+   {
+    "food": "mayonesa",
+    "g": 25
+   },
+   {
+    "food": "azucar",
+    "g": 5
+   },
+   {
+    "food": "vinagre_blanco",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena"
+  ]
+ },
+ {
+  "id": "rap_hash_brown",
+  "name": "Hash brown",
+  "aliases": [
+   "hash brown",
+   "hashbrown"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito"
+  ]
+ },
+ {
+  "id": "rap_costillas_bbq",
+  "name": "Costillas BBQ de cadena",
+  "aliases": [
+   "costillas bbq",
+   "costillas barbacoa"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 180
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "rap_tiras_pescado",
+  "name": "Tiras de pescado empanizado",
+  "aliases": [
+   "tiras de pescado",
+   "fish tenders",
+   "dedos de pescado"
+  ],
+  "portion": {
+   "name": "orden de 3 tiras",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 120
+   },
+   {
+    "food": "salsa_tartara",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "rap_hot_dog_sencillo",
+  "name": "Hot dog sencillo",
+  "aliases": [
+   "hot dog simple",
+   "perro caliente",
+   "hot dog de salchicha"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hot_dog",
+    "g": 50
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 50
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "rap_jocho",
+  "name": "Hot dog con tocino (jocho)",
+  "aliases": [
+   "jocho",
+   "hot dog con tocino",
+   "jocho con tocino"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hot_dog",
+    "g": 50
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 50
+   },
+   {
+    "food": "tocino",
+    "g": 15
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "callejera",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "rap_dogo_sonorense",
+  "name": "Dogo sonorense",
+  "aliases": [
+   "dogo sonorense",
+   "sonoran dog",
+   "dogo con tocino"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 80
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 60
+   },
+   {
+    "food": "tocino",
+    "g": 20
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "callejera",
+   "mexicana",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "rap_corn_dog",
+  "name": "Corn dog",
+  "aliases": [
+   "corn dog",
+   "corndog",
+   "hot dog empanizado"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salchicha_viena",
+    "g": 50
+   },
+   {
+    "food": "tempura_empanizado",
+    "g": 60
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "rap_hot_dog_chili_queso",
+  "name": "Hot dog con chili y queso",
+  "aliases": [
+   "hot dog con chili",
+   "chili dog",
+   "hot dog con chile y queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hot_dog",
+    "g": 50
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 50
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 40
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 20
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hot_dog_queso",
+  "name": "Hot dog con queso",
+  "aliases": [
+   "hot dog con queso",
+   "cheese dog",
+   "hot dog queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hot_dog",
+    "g": 50
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 50
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "callejera",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hot_dog_cine",
+  "name": "Hot dog de cine",
+  "aliases": [
+   "hot dog de cine",
+   "hot dog del cine",
+   "hot dog tipo cine"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salchicha_viena",
+    "g": 80
+   },
+   {
+    "food": "pan_hot_dog",
+    "g": 60
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "cadena",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_mini_hot_dogs",
+  "name": "Mini hot dogs (orden de 6)",
+  "aliases": [
+   "mini hot dogs",
+   "mini hot dog",
+   "minis hot dog"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salchicha_viena",
+    "g": 60
+   },
+   {
+    "food": "pan_hot_dog",
+    "g": 40
+   },
+   {
+    "food": "mostaza",
+    "g": 5
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "rap_sandwich_cerdo_bbq",
+  "name": "Sándwich de cerdo BBQ",
+  "aliases": [
+   "sándwich de cerdo bbq",
+   "sándwich de carnitas bbq"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 80
+   },
+   {
+    "food": "carnitas",
+    "g": 120
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 30
+   },
+   {
+    "food": "col",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_pizza_queso",
+  "name": "Rebanada de pizza de queso",
+  "aliases": [
+   "pizza de queso",
+   "cheese pizza slice",
+   "rebanada de queso"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 35
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_pepperoni",
+  "name": "Rebanada de pizza de pepperoni",
+  "aliases": [
+   "pizza de pepperoni",
+   "pepperoni pizza",
+   "rebanada de pepperoni"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   },
+   {
+    "food": "pepperoni",
+    "g": 18
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_hawaiana",
+  "name": "Rebanada de pizza hawaiana",
+  "aliases": [
+   "pizza hawaiana",
+   "hawaiian pizza",
+   "pizza con piña"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 30
+   },
+   {
+    "food": "pina",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_mexicana",
+  "name": "Rebanada de pizza mexicana",
+  "aliases": [
+   "pizza mexicana",
+   "pizza con chorizo y chile",
+   "mexican pizza slice"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 20
+   },
+   {
+    "food": "chile_jalapeno",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "picante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_carnes_frias",
+  "name": "Rebanada de pizza de carnes frías",
+  "aliases": [
+   "pizza de carnes frías",
+   "pizza de jamón y salami",
+   "cold cuts pizza"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 20
+   },
+   {
+    "food": "salami",
+    "g": 10
+   },
+   {
+    "food": "mortadela",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_suprema",
+  "name": "Rebanada de pizza suprema",
+  "aliases": [
+   "pizza suprema",
+   "supreme pizza",
+   "pizza de todo"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   },
+   {
+    "food": "pepperoni",
+    "g": 10
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 15
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 15
+   },
+   {
+    "food": "champinon",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_vegetariana",
+  "name": "Rebanada de pizza vegetariana",
+  "aliases": [
+   "pizza vegetariana",
+   "veggie pizza",
+   "pizza de verduras"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 15
+   },
+   {
+    "food": "champinon",
+    "g": 20
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "aceitunas",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_bbq_pollo",
+  "name": "Rebanada de pizza BBQ de pollo",
+  "aliases": [
+   "pizza bbq de pollo",
+   "pizza de pollo bbq",
+   "bbq chicken pizza"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 35
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 20
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_pizza_orilla_rellena",
+  "name": "Rebanada de pizza de orilla rellena",
+  "aliases": [
+   "pizza de orilla rellena",
+   "stuffed crust pizza",
+   "pizza con orilla de queso"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 50
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "rap_pizza_margarita",
+  "name": "Rebanada de pizza margarita",
+  "aliases": [
+   "pizza margarita",
+   "margherita pizza",
+   "pizza margherita"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 35
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 25
+   },
+   {
+    "food": "albahaca",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_cuatro_quesos",
+  "name": "Rebanada de pizza de cuatro quesos",
+  "aliases": [
+   "pizza de cuatro quesos",
+   "four cheese pizza",
+   "pizza 4 quesos"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 20
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 15
+   },
+   {
+    "food": "queso_asadero",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "rap_pizza_pollo_champinones",
+  "name": "Rebanada de pizza de pollo con champiñones",
+  "aliases": [
+   "pizza de pollo con champiñones",
+   "chicken mushroom pizza",
+   "pizza pollo champiñón"
+  ],
+  "portion": {
+   "name": "rebanada de 35 cm (1/8)",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 45
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 20
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 30
+   },
+   {
+    "food": "champinon",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_pizza_personal_queso",
+  "name": "Pizza personal entera de queso",
+  "aliases": [
+   "pizza personal de queso",
+   "pizza personal",
+   "personal cheese pizza"
+  ],
+  "portion": {
+   "name": "pizza personal de 20 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 120
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 80
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pizza_personal_pepperoni",
+  "name": "Pizza personal entera de pepperoni",
+  "aliases": [
+   "pizza personal de pepperoni",
+   "personal pepperoni pizza",
+   "pizza individual pepperoni"
+  ],
+  "portion": {
+   "name": "pizza personal de 20 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 110
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 70
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 40
+   },
+   {
+    "food": "pepperoni",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_palitos_pan_queso",
+  "name": "Palitos de pan con queso",
+  "aliases": [
+   "palitos de pan con queso",
+   "breadsticks con queso",
+   "palitos de queso y pan"
+  ],
+  "portion": {
+   "name": "orden de 6 palitos",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pan_ajo_pizza",
+  "name": "Pan de ajo de pizzería",
+  "aliases": [
+   "pan de ajo",
+   "garlic bread",
+   "pan de ajo con mantequilla"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "ajo_polvo",
+    "g": 1
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_sub_pavo",
+  "name": "Sub de pavo 15 cm",
+  "aliases": [
+   "sub de pavo",
+   "turkey sub",
+   "sándwich de pavo 15 cm"
+  ],
+  "portion": {
+   "name": "sub de 15 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 80
+   },
+   {
+    "food": "jamon_pavo",
+    "g": 60
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 10
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "ligero"
+  ]
+ },
+ {
+  "id": "rap_sub_jamon",
+  "name": "Sub de jamón 15 cm",
+  "aliases": [
+   "sub de jamón",
+   "ham sub",
+   "sándwich de jamón 15 cm"
+  ],
+  "portion": {
+   "name": "sub de 15 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 80
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 60
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 10
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "rap_sub_atun",
+  "name": "Sub de atún 15 cm",
+  "aliases": [
+   "sub de atún",
+   "tuna sub",
+   "sándwich de atún"
+  ],
+  "portion": {
+   "name": "sub de 15 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 80
+   },
+   {
+    "food": "atun_agua",
+    "g": 60
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "rap_sub_pollo_teriyaki",
+  "name": "Sub de pollo teriyaki 15 cm",
+  "aliases": [
+   "sub teriyaki",
+   "sub de pollo teriyaki",
+   "teriyaki chicken sub"
+  ],
+  "portion": {
+   "name": "sub de 15 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 80
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 80
+   },
+   {
+    "food": "salsa_teriyaki",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "zanahoria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_sub_italiano_bmt",
+  "name": "Sub italiano BMT 15 cm",
+  "aliases": [
+   "sub italiano bmt",
+   "bmt sub",
+   "italian bmt"
+  ],
+  "portion": {
+   "name": "sub de 15 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 80
+   },
+   {
+    "food": "salami",
+    "g": 25
+   },
+   {
+    "food": "mortadela",
+    "g": 20
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_sub_albondigas",
+  "name": "Sub de albóndigas 15 cm",
+  "aliases": [
+   "sub de albóndigas",
+   "meatball sub",
+   "sándwich de albóndigas"
+  ],
+  "portion": {
+   "name": "sub de 15 cm",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 80
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 80
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 40
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_wrap_pollo",
+  "name": "Wrap de pollo de cadena",
+  "aliases": [
+   "wrap de pollo de cadena",
+   "chicken wrap",
+   "wrap de pollo a la parrilla"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 65
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 90
+   },
+   {
+    "food": "aderezo_cesar",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "cadena",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_mcmuffin_huevo_salchicha",
+  "name": "McMuffin de huevo y salchicha",
+  "aliases": [
+   "mcmuffin de huevo y salchicha",
+   "sausage egg mcmuffin",
+   "muffin de salchicha y huevo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 60
+   },
+   {
+    "food": "huevo_frito",
+    "g": 50
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 40
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   }
+  ],
+  "tags": [
+   "cadena",
+   "desayuno",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_mcmuffin_huevo_jamon",
+  "name": "McMuffin de huevo y jamón",
+  "aliases": [
+   "mcmuffin de huevo y jamón",
+   "egg and ham muffin",
+   "muffin de jamón y huevo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 60
+   },
+   {
+    "food": "huevo_frito",
+    "g": 50
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 25
+   },
+   {
+    "food": "queso_americano",
+    "g": 21
+   }
+  ],
+  "tags": [
+   "cadena",
+   "desayuno",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pay_manzana_frito",
+  "name": "Pay de manzana frito",
+  "aliases": [
+   "pay de manzana frito",
+   "apple pie frito",
+   "pay de manzana de cadena"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 20
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   },
+   {
+    "food": "manzana",
+    "g": 80
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_sundae",
+  "name": "Sundae de vainilla con chocolate",
+  "aliases": [
+   "sundae",
+   "sundae de vainilla",
+   "helado sundae con chocolate"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 100
+   },
+   {
+    "food": "crema_avellana_cacao",
+    "g": 15
+   },
+   {
+    "food": "crema_chantilly",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "cadena",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "rap_cono_helado_suave",
+  "name": "Cono de helado suave",
+  "aliases": [
+   "cono de helado suave",
+   "soft serve cone",
+   "cono de vainilla"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 90
+   },
+   {
+    "food": "galletas_maria",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "cadena",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_cono_chocolate",
+  "name": "Cono de helado con cubierta de chocolate",
+  "aliases": [
+   "cono de chocolate cubierto",
+   "dipped cone",
+   "cono bañado en chocolate"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 80
+   },
+   {
+    "food": "chocolate_leche",
+    "g": 15
+   },
+   {
+    "food": "galletas_maria",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "cadena",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "rap_mcflurry",
+  "name": "McFlurry",
+  "aliases": [
+   "mcflurry",
+   "mc flurry oreo",
+   "helado con galleta"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "helado_vainilla",
+    "g": 140
+   },
+   {
+    "food": "galletas_crema",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "cadena",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "rap_pay_cajeta_frito",
+  "name": "Pay de cajeta frito",
+  "aliases": [
+   "pay de cajeta frito",
+   "pay de cajeta",
+   "fried caramel pie"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 20
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   },
+   {
+    "food": "cajeta",
+    "g": 15
+   },
+   {
+    "food": "azucar",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "dulce",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_galleta_cadena",
+  "name": "Galleta de chispas de cadena",
+  "aliases": [
+   "galleta de chispas de cadena",
+   "chocolate chip cookie",
+   "galleta con chispas"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "galleta_chispas_chocolate",
+    "g": 70
+   }
+  ],
+  "tags": [
+   "cadena",
+   "dulce"
+  ]
+ },
+ {
+  "id": "rap_pretzel_centro_comercial",
+  "name": "Pretzel de centro comercial",
+  "aliases": [
+   "pretzel de centro comercial",
+   "pretzel de mall",
+   "pretzel de sal"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 80
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "callejera",
+   "horneado",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_pretzel_queso",
+  "name": "Pretzel con queso",
+  "aliases": [
+   "pretzel con queso",
+   "cheese pretzel",
+   "pretzel de queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 80
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "callejera",
+   "horneado",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_palomitas_cine_chicas",
+  "name": "Palomitas de cine chicas con mantequilla",
+  "aliases": [
+   "palomitas de cine chicas",
+   "palomitas chicas con mantequilla",
+   "popcorn chico de cine"
+  ],
+  "portion": {
+   "name": "bolsa chica",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "palomitas_microondas",
+    "g": 70
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_palomitas_cine_grandes",
+  "name": "Palomitas de cine grandes con mantequilla",
+  "aliases": [
+   "palomitas de cine grandes",
+   "palomitas grandes con mantequilla",
+   "popcorn grande de cine"
+  ],
+  "portion": {
+   "name": "bolsa grande",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "palomitas_microondas",
+    "g": 170
+   }
+  ],
+  "tags": [
+   "cadena",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_palomitas_acarameladas",
+  "name": "Palomitas acarameladas",
+  "aliases": [
+   "palomitas acarameladas",
+   "palomitas caramelo",
+   "caramel popcorn"
+  ],
+  "portion": {
+   "name": "bolsa",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "palomitas",
+    "g": 60
+   },
+   {
+    "food": "azucar",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "dulce",
+   "lácteos",
+   "alto en azúcar"
+  ]
+ },
+ {
+  "id": "rap_nachos_queso_cine",
+  "name": "Nachos con queso de cine",
+  "aliases": [
+   "nachos con queso de cine",
+   "nachos de cine con queso",
+   "nachos con queso"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 80
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_nachos_carne_cine",
+  "name": "Nachos con carne de cine",
+  "aliases": [
+   "nachos con carne de cine",
+   "nachos de cine con carne"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 80
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 60
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_dedos_queso",
+  "name": "Dedos de queso",
+  "aliases": [
+   "dedos de queso",
+   "palitos de queso",
+   "mozzarella sticks"
+  ],
+  "portion": {
+   "name": "orden de 5 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   },
+   {
+    "food": "tempura_empanizado",
+    "g": 50
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_doble_pollo",
+  "name": "Hamburguesa doble de pollo crujiente",
+  "aliases": [
+   "hamburguesa doble de pollo",
+   "doble de pollo crujiente",
+   "double crispy chicken"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 80
+   },
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 140
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "cadena",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_sandwich_pollo_bbq",
+  "name": "Sándwich de pollo BBQ",
+  "aliases": [
+   "sándwich de pollo bbq",
+   "bbq chicken sandwich",
+   "sándwich de pollo barbacoa"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 25
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "rap_hamburguesa_doble_tocino_baconator",
+  "name": "Hamburguesa doble con tocino y queso (tipo Baconator)",
+  "aliases": [
+   "baconator",
+   "doble con tocino y queso",
+   "hamburguesa doble con tocino"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_hamburguesa",
+    "g": 70
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 160
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "queso_americano",
+    "g": 42
+   },
+   {
+    "food": "mayonesa",
+    "g": 12
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "cadena",
+   "cerdo",
+   "lácteos",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ }
+]

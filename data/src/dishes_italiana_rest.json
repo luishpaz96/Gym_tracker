@@ -1,0 +1,4112 @@
+[
+ {
+  "id": "itr_spaghetti_bolonesa",
+  "name": "Spaghetti a la boloñesa",
+  "aliases": [
+   "espagueti a la boloñesa",
+   "spaghetti bolognesa",
+   "espagueti boloñesa",
+   "spaghetti con carne"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "res_molida_80",
+    "g": 80
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_spaghetti_albondigas",
+  "name": "Spaghetti con albóndigas",
+  "aliases": [
+   "espagueti con albóndigas",
+   "albóndigas con espagueti",
+   "spaghetti con albondigas",
+   "espagueti con albondigas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "res_molida_80",
+    "g": 90
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_carbonara",
+  "name": "Spaghetti carbonara",
+  "aliases": [
+   "espagueti carbonara",
+   "carbonara de tocino",
+   "pasta carbonara",
+   "carbonara italiana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_spaghetti_pomodoro",
+  "name": "Spaghetti pomodoro",
+  "aliases": [
+   "espagueti pomodoro",
+   "pasta pomodoro",
+   "spaghetti al pomodoro",
+   "espagueti al jitomate"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 120
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_spaghetti_arrabbiata",
+  "name": "Spaghetti arrabbiata",
+  "aliases": [
+   "espagueti arrabbiata",
+   "pasta arrabbiata",
+   "arrabiata",
+   "spaghetti picante italiano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 120
+   },
+   {
+    "food": "chile_arbol",
+    "g": 2
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "picante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_aglio_e_olio",
+  "name": "Spaghetti aglio e olio",
+  "aliases": [
+   "espagueti aglio e olio",
+   "pasta aglio e olio",
+   "espagueti al ajo y aceite",
+   "aglio olio"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 20
+   },
+   {
+    "food": "ajo",
+    "g": 8
+   },
+   {
+    "food": "chile_arbol",
+    "g": 1
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_puttanesca",
+  "name": "Spaghetti puttanesca",
+  "aliases": [
+   "espagueti puttanesca",
+   "pasta puttanesca",
+   "spaghetti a la puttanesca",
+   "puttanesca"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "aceitunas",
+    "g": 25
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_amatriciana",
+  "name": "Spaghetti amatriciana",
+  "aliases": [
+   "espagueti amatriciana",
+   "pasta amatriciana",
+   "amatriciana de tocino",
+   "spaghetti all'amatriciana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "tocino",
+    "g": 40
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_cacio_e_pepe",
+  "name": "Cacio e pepe",
+  "aliases": [
+   "espagueti cacio e pepe",
+   "pasta cacio e pepe",
+   "cacio y pepe",
+   "spaghetti cacio e pepe"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "pimienta_negra",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_frutti_di_mare",
+  "name": "Spaghetti frutti di mare",
+  "aliases": [
+   "espagueti frutti di mare",
+   "pasta frutti di mare",
+   "frutti di mare en salsa roja",
+   "espagueti de mariscos italiano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "camaron_crudo",
+    "g": 60
+   },
+   {
+    "food": "almeja",
+    "g": 60
+   },
+   {
+    "food": "calamar",
+    "g": 60
+   },
+   {
+    "food": "mejillon",
+    "g": 40
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_pesto",
+  "name": "Spaghetti al pesto",
+  "aliases": [
+   "espagueti al pesto",
+   "pasta al pesto",
+   "pesto de albahaca con pasta",
+   "spaghetti pesto genovese"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "pesto_albahaca",
+    "g": 30
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_penne_vodka",
+  "name": "Penne a la vodka",
+  "aliases": [
+   "penne vodka",
+   "pasta a la vodka",
+   "penne con salsa rosa",
+   "penne alla vodka"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_fettuccine_alfredo",
+  "name": "Fettuccine Alfredo",
+  "aliases": [
+   "fettuccine alfredo",
+   "fetuchini alfredo",
+   "pasta alfredo",
+   "fettuccini alfredo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 60
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 25
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_alfredo_pollo",
+  "name": "Fettuccine Alfredo con pollo",
+  "aliases": [
+   "fettuccine alfredo con pollo",
+   "alfredo de pollo",
+   "pasta alfredo con pollo",
+   "fetuchini alfredo pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 60
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 25
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_alfredo_camarones",
+  "name": "Fettuccine Alfredo con camarones",
+  "aliases": [
+   "fettuccine alfredo con camarones",
+   "alfredo de camarón",
+   "pasta alfredo con camarón",
+   "fetuchini alfredo camarón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 60
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 25
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "mariscos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_pasta_primavera",
+  "name": "Pasta primavera",
+  "aliases": [
+   "pasta primavera con verduras",
+   "espagueti primavera",
+   "primavera de verduras",
+   "penne primavera"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "brocoli",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "itr_ravioles_ricotta_espinaca",
+  "name": "Ravioles de ricotta y espinaca",
+  "aliases": [
+   "ravioles de espinaca",
+   "ravioli ricotta espinaca",
+   "ravioles de ricota y espinaca",
+   "raviolis de espinaca"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 60
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_ravioles_carne",
+  "name": "Ravioles de carne",
+  "aliases": [
+   "ravioles rellenos de carne",
+   "ravioli de carne",
+   "raviolis de res",
+   "ravioles de res en salsa"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 220
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 60
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_tortellini_crema",
+  "name": "Tortellini a la crema",
+  "aliases": [
+   "tortellini en crema",
+   "tortellini alfredo",
+   "tortelinis a la crema",
+   "tortellini con crema"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 200
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 40
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 60
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_noquis_pomodoro",
+  "name": "Ñoquis pomodoro",
+  "aliases": [
+   "ñoquis de papa con tomate",
+   "gnocchi pomodoro",
+   "noquis pomodoro",
+   "ñoquis en salsa de jitomate"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gnocchi_papa_cocido",
+    "g": 300
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_noquis_cuatro_quesos",
+  "name": "Ñoquis cuatro quesos",
+  "aliases": [
+   "ñoquis 4 quesos",
+   "gnocchi cuatro quesos",
+   "noquis cuatro quesos",
+   "ñoquis a los cuatro quesos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gnocchi_papa_cocido",
+    "g": 300
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_noquis_pesto",
+  "name": "Ñoquis al pesto",
+  "aliases": [
+   "ñoquis con pesto",
+   "gnocchi al pesto",
+   "noquis pesto",
+   "ñoquis de papa con pesto"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gnocchi_papa_cocido",
+    "g": 300
+   },
+   {
+    "food": "pesto_albahaca",
+    "g": 30
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_linguine_almejas",
+  "name": "Linguine con almejas",
+  "aliases": [
+   "linguini con almejas",
+   "linguine alle vongole",
+   "linguine a la marinera",
+   "pasta con almejas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "almeja",
+    "g": 150
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "vino_blanco",
+    "g": 30
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "itr_pappardelle_ragu",
+  "name": "Pappardelle al ragú",
+  "aliases": [
+   "pappardelle con ragú",
+   "pappardelle de carne",
+   "pappardelle boloñesa",
+   "papardelle al ragú"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "res_molida_80",
+    "g": 80
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "zanahoria",
+    "g": 20
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_rigatoni_salchicha",
+  "name": "Rigatoni con salchicha",
+  "aliases": [
+   "rigatoni de salchicha",
+   "rigatoni salchicha y tomate",
+   "rigatonis con salchicha",
+   "rigatoni con salchicha italiana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 80
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_orecchiette_brocoli",
+  "name": "Orecchiette con brócoli",
+  "aliases": [
+   "orecchiette de brócoli",
+   "orecchiette al ajo con brócoli",
+   "pasta con brócoli",
+   "orecchiette brócoli"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "brocoli",
+    "g": 120
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_tagliatelle_hongos",
+  "name": "Tagliatelle con hongos",
+  "aliases": [
+   "tagliatelle de champiñones",
+   "tagliatelle con champiñones",
+   "tallarines con hongos",
+   "tagliatelle a los hongos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "champinon",
+    "g": 120
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_lasana_bolonesa",
+  "name": "Lasaña boloñesa",
+  "aliases": [
+   "lasagna boloñesa",
+   "lasaña a la boloñesa",
+   "lasaña de carne",
+   "lasagna bolognesa"
+  ],
+  "portion": {
+   "name": "porción de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 120
+   },
+   {
+    "food": "res_molida_80",
+    "g": 60
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 50
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "horneado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_lasana_verduras",
+  "name": "Lasaña de verduras",
+  "aliases": [
+   "lasagna de verduras",
+   "lasaña vegetariana",
+   "lasagna vegetariana",
+   "lasaña de calabacita y espinaca"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 120
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   },
+   {
+    "food": "espinaca",
+    "g": 40
+   },
+   {
+    "food": "champinon",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 50
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_lasana_pollo",
+  "name": "Lasaña de pollo",
+  "aliases": [
+   "lasagna de pollo",
+   "lasaña de pollo con espinaca",
+   "lasaña de pollo gratinada",
+   "lasagna de pollo al horno"
+  ],
+  "portion": {
+   "name": "porción de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 120
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 80
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 50
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "horneado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_canelones_carne",
+  "name": "Canelones de carne",
+  "aliases": [
+   "canelones rellenos de carne",
+   "canelones de res",
+   "cannelloni de carne",
+   "canelones gratinados"
+  ],
+  "portion": {
+   "name": "orden de 3 canelones",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 150
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 80
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "horneado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_pasta_horno_queso",
+  "name": "Pasta al horno con queso",
+  "aliases": [
+   "pasta gratinada al horno",
+   "pasta horneada con queso",
+   "pasta al horno gratinada",
+   "espagueti al horno con queso"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 260
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 80
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_berenjena_parmesana",
+  "name": "Berenjena a la parmesana",
+  "aliases": [
+   "berenjena parmesana",
+   "parmigiana de berenjena",
+   "berenjena gratinada",
+   "berenjenas a la parmigiana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "berenjena",
+    "g": 250
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "frito",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_manicotti_ricotta",
+  "name": "Manicotti de ricotta",
+  "aliases": [
+   "manicotti rellenos de ricotta",
+   "manicotti de queso",
+   "manicotis de ricota",
+   "manicotti gratinados"
+  ],
+  "portion": {
+   "name": "orden de 2 manicotti",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 200
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 120
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_risotto_hongos",
+  "name": "Risotto de hongos",
+  "aliases": [
+   "risotto de champiñones",
+   "risoto de hongos",
+   "risotto ai funghi",
+   "arroz risotto con hongos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_arborio_cocido",
+    "g": 250
+   },
+   {
+    "food": "champinon",
+    "g": 80
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_risotto_parmesano",
+  "name": "Risotto parmesano",
+  "aliases": [
+   "risotto al parmesano",
+   "risoto parmesano",
+   "risotto cacio",
+   "arroz risotto al parmesano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_arborio_cocido",
+    "g": 250
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_risotto_mariscos",
+  "name": "Risotto de mariscos",
+  "aliases": [
+   "risotto ai frutti di mare",
+   "risoto de mariscos",
+   "risotto con camarones y mejillones",
+   "arroz risotto de mariscos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_arborio_cocido",
+    "g": 250
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "mejillon",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_risotto_esparragos",
+  "name": "Risotto de espárragos",
+  "aliases": [
+   "risotto con espárragos",
+   "risoto de espárragos",
+   "risotto de esparragos",
+   "arroz risotto con espárragos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_arborio_cocido",
+    "g": 250
+   },
+   {
+    "food": "esparrago",
+    "g": 90
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_risotto_pollo",
+  "name": "Risotto de pollo",
+  "aliases": [
+   "risotto con pollo",
+   "risoto de pollo",
+   "risotto al pollo y parmesano",
+   "arroz risotto con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_arborio_cocido",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_bruschetta_jitomate",
+  "name": "Bruschetta de jitomate",
+  "aliases": [
+   "bruschetta de tomate",
+   "bruschetta con tomate",
+   "bruschettas de jitomate",
+   "bruschetta italiana"
+  ],
+  "portion": {
+   "name": "orden de 4 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 120
+   },
+   {
+    "food": "jitomate",
+    "g": 100
+   },
+   {
+    "food": "albahaca",
+    "g": 4
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "ajo",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "itr_carpaccio_res",
+  "name": "Carpaccio de res",
+  "aliases": [
+   "carpaccio de carne",
+   "carpaccio de res con parmesano",
+   "carpacho de res",
+   "carpaccio italiano"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_arrachera",
+    "g": 150
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "crudo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_ensalada_caprese",
+  "name": "Ensalada caprese",
+  "aliases": [
+   "insalata caprese",
+   "caprese de jitomate",
+   "ensalada de tomate y mozzarella",
+   "caprese con albahaca"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_mozzarella",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 150
+   },
+   {
+    "food": "albahaca",
+    "g": 5
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_tabla_carnes_quesos",
+  "name": "Tabla de carnes frías y quesos",
+  "aliases": [
+   "tabla de embutidos italianos",
+   "charcutería italiana",
+   "tagliere italiano",
+   "tabla italiana de quesos y embutidos"
+  ],
+  "portion": {
+   "name": "tabla individual",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salami",
+    "g": 40
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 40
+   },
+   {
+    "food": "mortadela",
+    "g": 30
+   },
+   {
+    "food": "queso_manchego",
+    "g": 40
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "baguette",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_arancini",
+  "name": "Arancini",
+  "aliases": [
+   "arancini de arroz",
+   "arancini de carne",
+   "arancini sicilianos",
+   "bolitas de risotto frito"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_arborio_cocido",
+    "g": 180
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 40
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_burrata_jitomate",
+  "name": "Burrata con jitomate",
+  "aliases": [
+   "burrata con tomate",
+   "burrata y jitomate",
+   "burrata con albahaca",
+   "burrata italiana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_mozzarella",
+    "g": 100
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 25
+   },
+   {
+    "food": "jitomate",
+    "g": 150
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "albahaca",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_provolone_horno",
+  "name": "Provolone al horno",
+  "aliases": [
+   "provolone gratinado",
+   "queso provolone al horno",
+   "provolone horneado",
+   "provolone con aceite de oliva"
+  ],
+  "portion": {
+   "name": "orden de 150 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_mozzarella",
+    "g": 150
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "albahaca",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_calamares_fritos",
+  "name": "Calamari fritti con salsa marinara",
+  "aliases": [
+   "calamari fritti",
+   "calamares a la romana",
+   "calamares fritos con marinara"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calamar_frito",
+    "g": 200
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 60
+   },
+   {
+    "food": "limon",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "itr_pollo_parmesana",
+  "name": "Pollo a la parmesana",
+  "aliases": [
+   "pollo parmesano",
+   "chicken parmesana",
+   "pollo parmigiana",
+   "pollo empanizado gratinado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 180
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   },
+   {
+    "food": "pasta_cocida",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_milanesa_parmesana",
+  "name": "Milanesa a la parmesana",
+  "aliases": [
+   "milanesa parmesana",
+   "milanesa parmigiana",
+   "milanesa gratinada con queso",
+   "milanesa de res a la parmesana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_milanesa",
+    "g": 180
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   },
+   {
+    "food": "pasta_cocida",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_ossobuco",
+  "name": "Ossobuco",
+  "aliases": [
+   "osso buco",
+   "ossobuco de res",
+   "ossobuco con risotto",
+   "ossobuco a la milanesa"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 200
+   },
+   {
+    "food": "pure_tomate",
+    "g": 20
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "arroz_arborio_cocido",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_saltimbocca_pollo",
+  "name": "Saltimbocca de pollo",
+  "aliases": [
+   "saltimbocca",
+   "saltimbocca de pollo con jamón",
+   "scaloppine saltimbocca",
+   "pollo saltimbocca"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "albahaca",
+    "g": 3
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_scaloppine_limon",
+  "name": "Scaloppine de pollo al limón",
+  "aliases": [
+   "scaloppine al limón",
+   "scallopini al limón",
+   "escalopas de pollo al limón",
+   "pollo al limón italiano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "limon",
+    "g": 30
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_pollo_piccata",
+  "name": "Pollo piccata",
+  "aliases": [
+   "chicken piccata",
+   "piccata de pollo",
+   "pollo a la piccata",
+   "pollo piccata con alcaparras"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "limon",
+    "g": 30
+   },
+   {
+    "food": "vino_blanco",
+    "g": 30
+   },
+   {
+    "food": "aceitunas",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_pollo_marsala",
+  "name": "Pollo marsala",
+  "aliases": [
+   "chicken marsala",
+   "pollo al marsala",
+   "pollo con vino marsala",
+   "pollo marsala con champiñones"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "champinon",
+    "g": 120
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "vino_tinto",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_pollo_toscana",
+  "name": "Pollo a la toscana",
+  "aliases": [
+   "pollo toscano",
+   "pollo a la toscana con espinaca",
+   "pollo en salsa toscana",
+   "pollo tuscany"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "espinaca",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_calzone_jamon",
+  "name": "Calzone de jamón y queso",
+  "aliases": [
+   "calzone de jamón",
+   "calzone de queso y jamón",
+   "calzone relleno de jamón",
+   "calzone italiano de jamón"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 180
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 70
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_stromboli",
+  "name": "Stromboli",
+  "aliases": [
+   "stromboli de salami",
+   "estrombolí",
+   "stromboli relleno de jamón",
+   "stromboli de salami y jamón"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 180
+   },
+   {
+    "food": "salami",
+    "g": 40
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 40
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 70
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_focaccia",
+  "name": "Focaccia",
+  "aliases": [
+   "focaccia de aceite de oliva",
+   "focaccia con romero",
+   "pan focaccia",
+   "focaccia italiana"
+  ],
+  "portion": {
+   "name": "rebanada de 120 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 120
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "itr_panini_caprese",
+  "name": "Panini caprese",
+  "aliases": [
+   "panino caprese",
+   "panini de jitomate y mozzarella",
+   "panini de tomate y mozzarella",
+   "panini italiano caprese"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 120
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "albahaca",
+    "g": 3
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_panini_prosciutto",
+  "name": "Panini de prosciutto y mozzarella",
+  "aliases": [
+   "panino de prosciutto",
+   "panini de jamón y mozzarella",
+   "panini prosciutto mozzarella",
+   "panini de prosciutto con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 120
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 60
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_panini_pollo_pesto",
+  "name": "Panini de pollo pesto",
+  "aliases": [
+   "panini de pollo al pesto",
+   "panini pollo y pesto",
+   "panino de pollo pesto",
+   "panini pesto con pollo"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 120
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "pesto_albahaca",
+    "g": 15
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "horneado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_piadina_jamon",
+  "name": "Piadina de jamón y queso",
+  "aliases": [
+   "piadina con jamón",
+   "piadina de jamón",
+   "piadina italiana de jamón y queso",
+   "piadina rellena de jamón"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 100
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_minestrone",
+  "name": "Minestrone",
+  "aliases": [
+   "sopa minestrone",
+   "minestrone italiano",
+   "sopa de verduras italiana",
+   "minestrone de verduras"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "alubias_cocidas",
+    "g": 80
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "calabacita",
+    "g": 80
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   },
+   {
+    "food": "fideo_sopa",
+    "g": 20
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "consome_pollo",
+    "g": 6
+   },
+   {
+    "food": "agua_simple",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "itr_sopa_toscana",
+  "name": "Sopa toscana",
+  "aliases": [
+   "sopa toscana con salchicha",
+   "sopa italiana de papa y chorizo",
+   "zuppa toscana",
+   "sopa toscana de chorizo"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chorizo_cerdo",
+    "g": 50
+   },
+   {
+    "food": "papa_cocida",
+    "g": 150
+   },
+   {
+    "food": "kale",
+    "g": 40
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 60
+   },
+   {
+    "food": "consome_pollo",
+    "g": 6
+   },
+   {
+    "food": "agua_simple",
+    "g": 250
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_polenta_parmesano",
+  "name": "Polenta con parmesano",
+  "aliases": [
+   "polenta cremosa",
+   "polenta al parmesano",
+   "polenta de maíz italiana",
+   "polenta gratinada con queso"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "polenta_cocida",
+    "g": 200
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "casera"
+  ]
+ },
+ {
+  "id": "itr_espagueti_ajo_camarones",
+  "name": "Spaghetti al ajo con camarones",
+  "aliases": [
+   "espagueti al ajo con camarones",
+   "aglio e olio con camarones",
+   "espagueti con camarones al ajo",
+   "pasta al ajo con camarón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "camaron_crudo",
+    "g": 100
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "ajo",
+    "g": 6
+   },
+   {
+    "food": "chile_arbol",
+    "g": 1
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_fettuccine_salmon",
+  "name": "Fettuccine con salmón a la crema",
+  "aliases": [
+   "fettuccine con salmón",
+   "pasta con salmón a la crema",
+   "fetuchini de salmón",
+   "fettuccine al salmón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "salmon_fresco",
+    "g": 120
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 50
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_penne_pomodoro_pollo",
+  "name": "Penne pomodoro con pollo",
+  "aliases": [
+   "penne con pollo y tomate",
+   "pasta pomodoro con pollo",
+   "penne al pomodoro con pollo",
+   "penne de pollo en salsa roja"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_penne_pesto_pollo",
+  "name": "Penne al pesto con pollo",
+  "aliases": [
+   "penne pesto con pollo",
+   "pasta al pesto con pollo",
+   "penne pesto pollo",
+   "penne con pollo al pesto"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "pesto_albahaca",
+    "g": 30
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_fettuccine_limon_pollo",
+  "name": "Fettuccine al limón con pollo",
+  "aliases": [
+   "fettuccine con pollo al limón",
+   "pasta al limón con pollo",
+   "fetuchini limón pollo",
+   "fettuccine limón y pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_noquis_crema",
+  "name": "Ñoquis a la crema",
+  "aliases": [
+   "ñoquis en crema",
+   "gnocchi a la crema",
+   "noquis a la crema",
+   "ñoquis con crema y parmesano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "gnocchi_papa_cocido",
+    "g": 300
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_pastina_caldo",
+  "name": "Pastina en caldo de pollo",
+  "aliases": [
+   "pastina con pollo",
+   "sopa de pastina",
+   "pastina italiana",
+   "pastina en caldo"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fideo_sopa",
+    "g": 30
+   },
+   {
+    "food": "consome_pollo",
+    "g": 6
+   },
+   {
+    "food": "agua_simple",
+    "g": 300
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "itr_pollo_cacciatora",
+  "name": "Pollo a la cacciatora",
+  "aliases": [
+   "pollo cacciatora",
+   "pollo alla cacciatora",
+   "pollo a la cazadora",
+   "pollo cazador italiano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "champinon",
+    "g": 80
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_robalo_horno_limon",
+  "name": "Robalo al horno con limón",
+  "aliases": [
+   "branzino al horno",
+   "robalo al limón",
+   "robalo al horno",
+   "robalo al horno con aceite de oliva"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "robalo_crudo",
+    "g": 200
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "limon",
+    "g": 30
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "albahaca",
+    "g": 3
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "horneado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_camarones_scampi",
+  "name": "Camarones scampi con pan",
+  "aliases": [
+   "scampi de camarón",
+   "gambas al ajo italianas",
+   "scampi de camarones",
+   "camarones al limón y ajo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 180
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "baguette",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_mejillones_vino_blanco",
+  "name": "Mejillones al vino blanco",
+  "aliases": [
+   "mejillones marinara",
+   "cozze al vino blanco",
+   "mejillones a la italiana",
+   "mejillones en vino blanco"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mejillon",
+    "g": 200
+   },
+   {
+    "food": "vino_blanco",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos"
+  ]
+ },
+ {
+  "id": "itr_ensalada_espinaca_parmesano",
+  "name": "Ensalada de espinaca y parmesano",
+  "aliases": [
+   "ensalada de espinacas con parmesano",
+   "ensalada espinaca parmesano",
+   "spinach salad con parmesano",
+   "ensalada italiana de espinaca"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "espinaca",
+    "g": 120
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "limon",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "itr_bruschetta_champinones",
+  "name": "Bruschetta de champiñones",
+  "aliases": [
+   "bruschetta de hongos",
+   "bruschetta con champiñones",
+   "bruschettas de hongos",
+   "bruschetta de setas"
+  ],
+  "portion": {
+   "name": "orden de 4 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 120
+   },
+   {
+    "food": "champinon",
+    "g": 80
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   },
+   {
+    "food": "ajo",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_pasta_fagioli",
+  "name": "Pasta e fagioli",
+  "aliases": [
+   "pasta fagioli",
+   "sopa de pasta e fagioli",
+   "pasta y frijoles italiana",
+   "pasta fazool"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "alubias_cocidas",
+    "g": 120
+   },
+   {
+    "food": "pasta_cocida",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "consome_pollo",
+    "g": 6
+   },
+   {
+    "food": "agua_simple",
+    "g": 250
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "ligero"
+  ]
+ },
+ {
+  "id": "itr_albondigas_italianas",
+  "name": "Albóndigas a la italiana",
+  "aliases": [
+   "albóndigas en salsa de tomate",
+   "albondigas italianas",
+   "polpette a la italiana",
+   "albóndigas en salsa pomodoro"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_molida_80",
+    "g": 120
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 120
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_penne_norma",
+  "name": "Penne a la norma",
+  "aliases": [
+   "penne alla norma",
+   "pasta a la norma",
+   "penne con berenjena",
+   "pasta norma con berenjena"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "berenjena",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 100
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "frito"
+  ]
+ },
+ {
+  "id": "itr_fusilli_pesto_camarones",
+  "name": "Fusilli al pesto con camarones",
+  "aliases": [
+   "fusilli pesto con camarón",
+   "fusilli con camarones al pesto",
+   "espirales al pesto con camarón",
+   "pasta pesto con camarones"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 100
+   },
+   {
+    "food": "pesto_albahaca",
+    "g": 30
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_panzanella",
+  "name": "Panzanella",
+  "aliases": [
+   "ensalada panzanella",
+   "panzanella toscana",
+   "pan con jitomate y cebolla",
+   "panzanella italiana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 120
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "albahaca",
+    "g": 3
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "vinagre_blanco",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "itr_calzone_espinaca",
+  "name": "Calzone de espinaca y ricotta",
+  "aliases": [
+   "calzone de espinacas",
+   "calzone de ricota y espinaca",
+   "calzone vegetariano",
+   "calzone relleno de espinaca"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_pizza_horneada",
+    "g": 180
+   },
+   {
+    "food": "espinaca",
+    "g": 50
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 70
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_carbonara_pollo",
+  "name": "Carbonara con pollo",
+  "aliases": [
+   "espagueti carbonara con pollo",
+   "pasta carbonara de pollo",
+   "carbonara de pollo",
+   "spaghetti carbonara con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_pasta_horno_pollo",
+  "name": "Pasta al horno con pollo",
+  "aliases": [
+   "pasta gratinada con pollo",
+   "pasta horneada con pollo",
+   "espagueti al horno con pollo",
+   "pasta al horno de pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 260
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "horneado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_panini_berenjena",
+  "name": "Panini de berenjena",
+  "aliases": [
+   "panino de berenjena",
+   "panini berenjena a la parmesana",
+   "panini de berenjena gratinada",
+   "panini vegetariano de berenjena"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 120
+   },
+   {
+    "food": "berenjena",
+    "g": 80
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 30
+   },
+   {
+    "food": "albahaca",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "frito"
+  ]
+ },
+ {
+  "id": "itr_piadina_pollo_espinaca",
+  "name": "Piadina de pollo y espinaca",
+  "aliases": [
+   "piadina con pollo y espinaca",
+   "piadina de pollo",
+   "piadina rellena de pollo",
+   "piadina de pollo con queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 100
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   },
+   {
+    "food": "espinaca",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_lomo_cerdo_toscana",
+  "name": "Lomo de cerdo a la toscana",
+  "aliases": [
+   "cerdo a la toscana",
+   "lomo de cerdo toscano",
+   "chuleta de cerdo a la toscana",
+   "lomo de cerdo en crema toscana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerdo_lomo",
+    "g": 150
+   },
+   {
+    "food": "espinaca",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_bistec_florentino",
+  "name": "Bistec a la florentina",
+  "aliases": [
+   "bistec florentino",
+   "bistecca alla fiorentina",
+   "T-bone a la florentina",
+   "bistec italiano a la parrilla"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 300
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 13.5
+   },
+   {
+    "food": "limon",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_crema_hongos",
+  "name": "Crema de hongos",
+  "aliases": [
+   "crema de champiñones",
+   "sopa crema de champiñones",
+   "crema italiana de hongos",
+   "sopa de hongos a la crema"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "champinon",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 14
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 60
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "agua_simple",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_melon_prosciutto",
+  "name": "Melón con prosciutto",
+  "aliases": [
+   "melón con jamón serrano",
+   "prosciutto con melón",
+   "melon con prosciutto",
+   "melón y jamón italiano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "melon",
+    "g": 200
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "ligero",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_pasta_pollo_brocoli",
+  "name": "Pasta con pollo y brócoli",
+  "aliases": [
+   "espagueti con pollo y brócoli",
+   "penne con pollo y brócoli",
+   "pasta de pollo con brócoli"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "brocoli",
+    "g": 100
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_mozzarella_empanizada",
+  "name": "Mozzarella empanizada",
+  "aliases": [
+   "mozzarella frita",
+   "mozzarella en carroza",
+   "palitos de mozzarella",
+   "queso mozzarella empanizado"
+  ],
+  "portion": {
+   "name": "orden de 4 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_mozzarella",
+    "g": 120
+   },
+   {
+    "food": "harina_trigo",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 25
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "itr_panini_pollo_parmesano",
+  "name": "Panini de pollo parmesano",
+  "aliases": [
+   "panini de pollo a la parmesana",
+   "panino de pollo parmesano",
+   "panini de pollo empanizado",
+   "panini pollo parmigiana"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "baguette",
+    "g": 120
+   },
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 100
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 40
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "itr_salmon_pesto",
+  "name": "Salmón al pesto",
+  "aliases": [
+   "salmón con pesto",
+   "salmón al pesto de albahaca",
+   "filete de salmón al pesto",
+   "salmon al pesto"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salmon_fresco",
+    "g": 180
+   },
+   {
+    "food": "pesto_albahaca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_pasta_ricotta_limon",
+  "name": "Pasta con ricotta y limón",
+  "aliases": [
+   "espagueti con ricotta y limón",
+   "pasta al limón con ricotta",
+   "penne con ricotta y limón",
+   "pasta cremosa de limón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 80
+   },
+   {
+    "food": "limon",
+    "g": 20
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "itr_canelones_espinaca",
+  "name": "Canelones de espinaca y ricotta",
+  "aliases": [
+   "canelones de espinaca",
+   "canelones de ricota y espinaca",
+   "cannelloni de espinaca",
+   "canelones vegetarianos"
+  ],
+  "portion": {
+   "name": "orden de 3 canelones",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 150
+   },
+   {
+    "food": "espinaca",
+    "g": 60
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 100
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "itr_fettuccine_cuatro_quesos",
+  "name": "Fettuccine cuatro quesos",
+  "aliases": [
+   "fettuccine 4 quesos",
+   "pasta cuatro quesos",
+   "fetuchini cuatro quesos",
+   "fettuccine a los cuatro quesos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 280
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 30
+   },
+   {
+    "food": "queso_ricotta",
+    "g": 30
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   },
+   {
+    "food": "queso_manchego",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "itr_polenta_champinones",
+  "name": "Polenta con champiñones",
+  "aliases": [
+   "polenta con hongos",
+   "polenta cremosa con champiñones",
+   "polenta de hongos",
+   "polenta ai funghi"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "polenta_cocida",
+    "g": 200
+   },
+   {
+    "food": "champinon",
+    "g": 80
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 7
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegetariano",
+   "lácteos"
+  ]
+ }
+]

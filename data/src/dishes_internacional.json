@@ -1,0 +1,4148 @@
+[
+ {
+  "id": "int_rib_eye_guarnicion",
+  "name": "Rib eye con guarnición",
+  "aliases": [
+   "rib eye con papas",
+   "ribeye a la parrilla",
+   "rib eye de restaurante"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 250
+   },
+   {
+    "food": "papa_cocida",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "ejote",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_new_york_guarnicion",
+  "name": "New York con guarnición",
+  "aliases": [
+   "steak new york",
+   "bistec new york",
+   "new york con puré"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 250
+   },
+   {
+    "food": "pure_papa",
+    "g": 120
+   },
+   {
+    "food": "brocoli",
+    "g": 100
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_t_bone_guarnicion",
+  "name": "T-bone con papas y verduras",
+  "aliases": [
+   "t-bone steak",
+   "steak t-bone",
+   "t-bone a la parrilla"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 260
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   },
+   {
+    "food": "ejote",
+    "g": 80
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_filete_mignon_pure",
+  "name": "Filete mignon con puré de papa",
+  "aliases": [
+   "filet mignon",
+   "filete mignon",
+   "tenderloin steak"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 200
+   },
+   {
+    "food": "pure_papa",
+    "g": 150
+   },
+   {
+    "food": "espinaca",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_picana_guarnicion",
+  "name": "Picaña con papas y verduras",
+  "aliases": [
+   "picanha",
+   "picaña a la parrilla",
+   "picanha brasileña"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 240
+   },
+   {
+    "food": "papa_cocida",
+    "g": 150
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_sirloin_guarnicion",
+  "name": "Sirloin con papas al horno",
+  "aliases": [
+   "top sirloin",
+   "sirloin steak",
+   "lomo bajo de res"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 240
+   },
+   {
+    "food": "papa_cocida",
+    "g": 180
+   },
+   {
+    "food": "crema_acida",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_cowboy_steak",
+  "name": "Cowboy steak con guarnición",
+  "aliases": [
+   "steak cowboy",
+   "cowboy ribeye",
+   "cowboy steak con papas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 280
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_costillas_cerdo_media",
+  "name": "Costillas de cerdo BBQ media orden",
+  "aliases": [
+   "costillas bbq media orden",
+   "media orden de costillas",
+   "media orden costillas BBQ"
+  ],
+  "portion": {
+   "name": "media orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chuleta_cerdo",
+    "g": 250
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_costillas_cerdo_completa",
+  "name": "Costillas de cerdo BBQ orden completa",
+  "aliases": [
+   "costillas bbq completas",
+   "full rack de costillas",
+   "orden completa de costillas"
+  ],
+  "portion": {
+   "name": "orden completa",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chuleta_cerdo",
+    "g": 450
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 100
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   },
+   {
+    "food": "col",
+    "g": 80
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_brisket_res_bbq",
+  "name": "Brisket de res BBQ con frijoles",
+  "aliases": [
+   "brisket de res",
+   "brisket bbq",
+   "pecho de res ahumado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 200
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 120
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_pulled_pork_sandwich",
+  "name": "Sándwich de pulled pork",
+  "aliases": [
+   "pulled pork sandwich",
+   "sándwich de cerdo deshebrado",
+   "pulled pork de restaurante"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carnitas",
+    "g": 150
+   },
+   {
+    "food": "pan_hamburguesa",
+    "g": 90
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 40
+   },
+   {
+    "food": "col",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_pollo_bbq_medio",
+  "name": "Medio pollo BBQ",
+  "aliases": [
+   "pollo bbq medio",
+   "pollo BBQ a la parrilla",
+   "half chicken bbq"
+  ],
+  "portion": {
+   "name": "medio pollo",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_rostizado",
+    "g": 260
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 50
+   },
+   {
+    "food": "papa_cocida",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_costillas_res_bbq",
+  "name": "Costillas de res BBQ",
+  "aliases": [
+   "beef ribs",
+   "costillas de res a la parrilla",
+   "short ribs bbq"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 300
+   },
+   {
+    "food": "salsa_bbq",
+    "g": 60
+   },
+   {
+    "food": "papas_francesa",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_mac_and_cheese",
+  "name": "Mac and cheese",
+  "aliases": [
+   "macarrones con queso",
+   "mac & cheese",
+   "macaroni and cheese"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_cocida",
+    "g": 250
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 60
+   },
+   {
+    "food": "leche_entera",
+    "g": 80
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_club_sandwich",
+  "name": "Club sándwich",
+  "aliases": [
+   "club sandwich",
+   "club de pavo",
+   "sándwich club triple"
+  ],
+  "portion": {
+   "name": "sándwich triple",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 90
+   },
+   {
+    "food": "jamon_pavo",
+    "g": 60
+   },
+   {
+    "food": "pavo_pechuga",
+    "g": 60
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "queso_americano",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_blt",
+  "name": "BLT",
+  "aliases": [
+   "sándwich BLT",
+   "bacon lettuce tomato",
+   "blt de tocino"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "tocino",
+    "g": 40
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "int_reuben",
+  "name": "Reuben",
+  "aliases": [
+   "sándwich Reuben",
+   "reuben de corned beef",
+   "reuben sandwich"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_centeno",
+    "g": 100
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 100
+   },
+   {
+    "food": "col",
+    "g": 50
+   },
+   {
+    "food": "vinagre_blanco",
+    "g": 5
+   },
+   {
+    "food": "queso_americano",
+    "g": 30
+   },
+   {
+    "food": "aderezo_mil_islas",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_philly_cheesesteak",
+  "name": "Philly cheesesteak",
+  "aliases": [
+   "cheesesteak",
+   "philly cheese steak",
+   "sándwich de cheesesteak"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "telera",
+    "g": 120
+   },
+   {
+    "food": "queso_americano",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_grilled_cheese",
+  "name": "Grilled cheese",
+  "aliases": [
+   "grilled cheese sandwich",
+   "sándwich de queso gratinado",
+   "queso a la parrilla americano"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 60
+   },
+   {
+    "food": "queso_americano",
+    "g": 40
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_papa_al_horno_todo",
+  "name": "Papa al horno con todo",
+  "aliases": [
+   "baked potato loaded",
+   "papa horneada con todo",
+   "papa rellena americana"
+  ],
+  "portion": {
+   "name": "papa horneada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papa_cocida",
+    "g": 250
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 40
+   },
+   {
+    "food": "crema_acida",
+    "g": 50
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_chili_con_carne",
+  "name": "Chili con carne",
+  "aliases": [
+   "chile con carne texano",
+   "chili con carne tex-mex",
+   "chilli con carne"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 90
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 120
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "pure_tomate",
+    "g": 20
+   },
+   {
+    "food": "chile_polvo",
+    "g": 4
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "queso_cheddar",
+    "g": 20
+   },
+   {
+    "food": "crema_acida",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "picante"
+  ]
+ },
+ {
+  "id": "int_meatloaf",
+  "name": "Meatloaf",
+  "aliases": [
+   "pastel de carne americano",
+   "meatloaf con salsa de tomate",
+   "pastel de carne estilo americano"
+  ],
+  "portion": {
+   "name": "plato con guarnición",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_molida_80",
+    "g": 200
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 30
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 40
+   },
+   {
+    "food": "pure_papa",
+    "g": 120
+   },
+   {
+    "food": "ejote",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_pollo_waffles",
+  "name": "Pollo con waffles",
+  "aliases": [
+   "chicken and waffles",
+   "pollo frito con waffles",
+   "waffles con pollo frito"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_frito_empanizado",
+    "g": 150
+   },
+   {
+    "food": "hotcake",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "miel",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_pot_roast",
+  "name": "Pot roast con papas y zanahoria",
+  "aliases": [
+   "pot roast",
+   "pot roast de res",
+   "carne de olla americana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 180
+   },
+   {
+    "food": "papa_cocida",
+    "g": 150
+   },
+   {
+    "food": "zanahoria",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "casera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_chicken_fried_steak",
+  "name": "Chicken fried steak",
+  "aliases": [
+   "chicken fried steak con gravy",
+   "bistec empanizado con gravy",
+   "milanesa de res con gravy"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_milanesa",
+    "g": 220
+   },
+   {
+    "food": "pure_papa",
+    "g": 150
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "leche_entera",
+    "g": 50
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_burrito_pollo_chipotle",
+  "name": "Burrito de pollo tipo Chipotle",
+  "aliases": [
+   "burrito de pollo estilo Chipotle",
+   "chipotle burrito de pollo",
+   "burrito de pollo de cadena"
+  ],
+  "portion": {
+   "name": "burrito",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 90
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 100
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 25
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 30
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 50
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "cadena",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_burrito_res_chipotle",
+  "name": "Burrito de res tipo Chipotle",
+  "aliases": [
+   "burrito de res estilo Chipotle",
+   "chipotle burrito de res",
+   "burrito de res de cadena"
+  ],
+  "portion": {
+   "name": "burrito",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 90
+   },
+   {
+    "food": "res_bistec",
+    "g": 120
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 100
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 25
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 30
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 50
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "cadena",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_burrito_barbacoa_chipotle",
+  "name": "Burrito de barbacoa tipo Chipotle",
+  "aliases": [
+   "burrito de barbacoa estilo cadena",
+   "chipotle burrito de barbacoa",
+   "burrito barbacoa de cadena"
+  ],
+  "portion": {
+   "name": "burrito",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 90
+   },
+   {
+    "food": "barbacoa_res",
+    "g": 120
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 100
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 25
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 30
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 50
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "cadena",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_burrito_bowl_pollo",
+  "name": "Burrito bowl de pollo",
+  "aliases": [
+   "burrito bowl",
+   "burrito bowl de cadena",
+   "bowl de burrito con pollo"
+  ],
+  "portion": {
+   "name": "bowl",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 100
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 20
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 50
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 25
+   },
+   {
+    "food": "elote_cocido",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "cadena",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_nachos_supremos",
+  "name": "Nachos supremos",
+  "aliases": [
+   "nachos con todo",
+   "nachos de restaurante",
+   "nachos supreme"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 200
+   },
+   {
+    "food": "salsa_queso_nachos",
+    "g": 100
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 80
+   },
+   {
+    "food": "frijol_refrito",
+    "g": 60
+   },
+   {
+    "food": "jalapeno_escabeche",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 50
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 60
+   },
+   {
+    "food": "pico_gallo",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en grasa",
+   "picante"
+  ]
+ },
+ {
+  "id": "int_chimichanga_pollo",
+  "name": "Chimichanga de pollo",
+  "aliases": [
+   "chimichanga",
+   "chimichanga frita",
+   "chimichanga de cadena"
+  ],
+  "portion": {
+   "name": "chimichanga",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina_grande",
+    "g": 90
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "queso_chihuahua",
+    "g": 30
+   },
+   {
+    "food": "frijol_refrito",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 40
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_shawarma_pollo_pita",
+  "name": "Shawarma de pollo en pita",
+  "aliases": [
+   "shawarma en pita",
+   "shawarma pollo pita",
+   "pita de shawarma"
+  ],
+  "portion": {
+   "name": "pita",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_pita",
+    "g": 70
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "tzatziki",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_shawarma_pollo_plato",
+  "name": "Shawarma de pollo en plato",
+  "aliases": [
+   "plato de shawarma",
+   "shawarma con arroz",
+   "plato de shawarma de pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "pan_pita",
+    "g": 50
+   },
+   {
+    "food": "tzatziki",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_falafel_pita",
+  "name": "Falafel en pita",
+  "aliases": [
+   "pita de falafel",
+   "falafel con pan pita",
+   "falafel de pita"
+  ],
+  "portion": {
+   "name": "pita",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "falafel_frito",
+    "g": 80
+   },
+   {
+    "food": "pan_pita",
+    "g": 70
+   },
+   {
+    "food": "tahini",
+    "g": 20
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_falafel_plato",
+  "name": "Falafel en plato",
+  "aliases": [
+   "plato de falafel",
+   "falafel con arroz",
+   "plato de falafel con hummus"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "falafel_frito",
+    "g": 120
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "hummus",
+    "g": 60
+   },
+   {
+    "food": "tahini",
+    "g": 15
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_kebab_pollo_plato",
+  "name": "Kebab de pollo en plato",
+  "aliases": [
+   "kebab de pollo",
+   "shish kebab de pollo",
+   "plato de kebab"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 180
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "tzatziki",
+    "g": 40
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_gyro_pita",
+  "name": "Gyro en pita",
+  "aliases": [
+   "gyro de cerdo",
+   "gyro griego en pita",
+   "gyro de pita"
+  ],
+  "portion": {
+   "name": "pita",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerdo_lomo",
+    "g": 120
+   },
+   {
+    "food": "pan_pita",
+    "g": 80
+   },
+   {
+    "food": "tzatziki",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_hummus_pita",
+  "name": "Hummus con pan pita",
+  "aliases": [
+   "hummus con pita",
+   "hummus y pita",
+   "hummus con pan árabe"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "hummus",
+    "g": 150
+   },
+   {
+    "food": "pan_pita",
+    "g": 120
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "vegano"
+  ]
+ },
+ {
+  "id": "int_kibbeh",
+  "name": "Kibbeh",
+  "aliases": [
+   "kibbe",
+   "kibbeh frito",
+   "kibbeh árabe"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 100
+   },
+   {
+    "food": "cuscus_cocido",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_plato_mixto_arabe",
+  "name": "Plato mixto árabe",
+  "aliases": [
+   "mixto árabe",
+   "plato árabe mixto",
+   "plato mediterráneo árabe"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "falafel_frito",
+    "g": 80
+   },
+   {
+    "food": "hummus",
+    "g": 60
+   },
+   {
+    "food": "tzatziki",
+    "g": 40
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "pan_pita",
+    "g": 60
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_shish_taouk",
+  "name": "Shish taouk",
+  "aliases": [
+   "pollo shish taouk",
+   "shish tawook",
+   "brochetas de pollo árabes"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 200
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "tzatziki",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_paella_valenciana",
+  "name": "Paella valenciana",
+  "aliases": [
+   "paella de pollo",
+   "arroz valenciano",
+   "paella a la valenciana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "ejote",
+    "g": 80
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_paella_mixta",
+  "name": "Paella mixta",
+  "aliases": [
+   "paella mixta de pollo y mariscos",
+   "paella mixta de carne y mariscos",
+   "paella de carne y mariscos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 40
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "ejote",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "mariscos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_paella_mariscos",
+  "name": "Paella de mariscos",
+  "aliases": [
+   "paella marinera",
+   "paella con mariscos",
+   "arroz con mariscos español"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "mejillon",
+    "g": 60
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "calamar",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "mariscos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_tortilla_espanola",
+  "name": "Tortilla española",
+  "aliases": [
+   "tortilla de papa española",
+   "tortilla de patata",
+   "tortilla de papas"
+  ],
+  "portion": {
+   "name": "porción de 150 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huevo_entero",
+    "g": 55
+   },
+   {
+    "food": "papa_cocida",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "casera",
+   "frito",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "int_croquetas_jamon",
+  "name": "Croquetas de jamón",
+  "aliases": [
+   "croquetas españolas",
+   "croquetas de jamón ibérico",
+   "croquetas de jamón"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 15
+   },
+   {
+    "food": "leche_entera",
+    "g": 80
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_patatas_bravas",
+  "name": "Patatas bravas",
+  "aliases": [
+   "papas bravas",
+   "patatas bravas con salsa brava",
+   "papas bravas españolas"
+  ],
+  "portion": {
+   "name": "ración",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 220
+   },
+   {
+    "food": "salsa_picante",
+    "g": 15
+   },
+   {
+    "food": "mayonesa",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "picante"
+  ]
+ },
+ {
+  "id": "int_cocido_madrileno",
+  "name": "Cocido madrileño",
+  "aliases": [
+   "cocido español",
+   "cocido de garbanzos",
+   "puchero madrileño"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "garbanzo_cocido",
+    "g": 120
+   },
+   {
+    "food": "res_bistec",
+    "g": 80
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 50
+   },
+   {
+    "food": "tocino",
+    "g": 20
+   },
+   {
+    "food": "papa_cocida",
+    "g": 120
+   },
+   {
+    "food": "col",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "casera",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_empanada_carne",
+  "name": "Empanada argentina de carne",
+  "aliases": [
+   "empanada de carne",
+   "empanada de carne al horno",
+   "empanada de carne argentina"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 20
+   },
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_empanada_pollo",
+  "name": "Empanada argentina de pollo",
+  "aliases": [
+   "empanada de pollo",
+   "empanada de pollo al horno",
+   "empanada de pollo argentina"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "huevo_cocido",
+    "g": 20
+   },
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_empanada_jamon_queso",
+  "name": "Empanada de jamón y queso",
+  "aliases": [
+   "empanada jamón y queso",
+   "empanada de jamón y queso argentina",
+   "empanada de jamón queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jamon_cerdo",
+    "g": 40
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   },
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_empanada_humita",
+  "name": "Empanada de humita",
+  "aliases": [
+   "empanada de choclo",
+   "empanada de humita argentina",
+   "empanada de elote y queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "elote_cocido",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   },
+   {
+    "food": "harina_trigo",
+    "g": 30
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "restaurante",
+   "lácteos",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "int_choripan",
+  "name": "Choripán",
+  "aliases": [
+   "choripan",
+   "choripán argentino",
+   "chori pan con chimichurri"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chorizo_cerdo",
+    "g": 80
+   },
+   {
+    "food": "bolillo",
+    "g": 90
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 30
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "callejera",
+   "cerdo",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_milanesa_napolitana",
+  "name": "Milanesa napolitana",
+  "aliases": [
+   "milanesa a la napolitana",
+   "napolitana de res",
+   "milanesa napolitana con puré"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_milanesa",
+    "g": 200
+   },
+   {
+    "food": "salsa_pomodoro",
+    "g": 80
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 30
+   },
+   {
+    "food": "pure_papa",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_provoleta",
+  "name": "Provoleta",
+  "aliases": [
+   "provolone a la plancha",
+   "queso provoleta asado",
+   "provoleta argentina"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_mozzarella",
+    "g": 120
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "oregano",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "lácteos",
+   "a la plancha",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "int_bife_chorizo_fritas",
+  "name": "Bife de chorizo con papas fritas",
+  "aliases": [
+   "bife de chorizo",
+   "bife argentino",
+   "bife de chorizo argentino"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 250
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_lomo_saltado",
+  "name": "Lomo saltado",
+  "aliases": [
+   "lomo saltado peruano",
+   "lomo saltado con arroz",
+   "lomo saltado con papas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 60
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "vinagre_blanco",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_aji_de_gallina",
+  "name": "Ají de gallina",
+  "aliases": [
+   "aji de gallina",
+   "ají de gallina peruano",
+   "ají de pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 130
+   },
+   {
+    "food": "pan_blanco_caja",
+    "g": 25
+   },
+   {
+    "food": "leche_evaporada",
+    "g": 60
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 15
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   },
+   {
+    "food": "papa_cocida",
+    "g": 120
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "chile_polvo",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_pollo_a_la_brasa",
+  "name": "Pollo a la brasa",
+  "aliases": [
+   "pollo a la brasa peruano",
+   "cuarto de pollo a la brasa",
+   "pollo brasa con papas"
+  ],
+  "portion": {
+   "name": "cuarto de pollo con papas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_rostizado",
+    "g": 250
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   },
+   {
+    "food": "mayonesa",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_anticuchos_res",
+  "name": "Anticuchos de res",
+  "aliases": [
+   "anticuchos",
+   "anticucho de corazón",
+   "anticuchos con papa"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "papa_cocida",
+    "g": 120
+   },
+   {
+    "food": "elote_cocido",
+    "g": 80
+   },
+   {
+    "food": "salsa_picante",
+    "g": 10
+   },
+   {
+    "food": "comino",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_arepa_reina_pepiada",
+  "name": "Arepa reina pepiada",
+  "aliases": [
+   "reina pepiada",
+   "arepa pepiada",
+   "arepa de pollo con aguacate"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_maiz",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_arepa_pabellon",
+  "name": "Arepa de pabellón",
+  "aliases": [
+   "arepa pabellón",
+   "arepa de carne mechada",
+   "arepa de pabellón venezolana"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_maiz",
+    "g": 60
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 80
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 40
+   },
+   {
+    "food": "queso_fresco",
+    "g": 30
+   },
+   {
+    "food": "platano",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_arepa_queso",
+  "name": "Arepa de queso",
+  "aliases": [
+   "arepa con queso",
+   "arepa rellena de queso",
+   "arepa de queso de mano"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "masa_maiz",
+    "g": 60
+   },
+   {
+    "food": "queso_fresco",
+    "g": 50
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "lácteos",
+   "vegetariano",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_bandeja_paisa",
+  "name": "Bandeja paisa",
+  "aliases": [
+   "bandeja paisa colombiana",
+   "bandeja paisa completa",
+   "bandeja montañera"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 100
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 100
+   },
+   {
+    "food": "chicharron",
+    "g": 40
+   },
+   {
+    "food": "huevo_frito",
+    "g": 50
+   },
+   {
+    "food": "masa_maiz",
+    "g": 40
+   },
+   {
+    "food": "platano",
+    "g": 80
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_pabellon_criollo",
+  "name": "Pabellón criollo",
+  "aliases": [
+   "pabellón venezolano",
+   "pabellón con caraotas",
+   "pabellón criollo venezolano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 150
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 120
+   },
+   {
+    "food": "platano",
+    "g": 80
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_sandwich_cubano",
+  "name": "Sándwich cubano",
+  "aliases": [
+   "cubano de cerdo",
+   "sándwich de cerdo cubano",
+   "cuban sandwich"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 150
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 60
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_americano",
+    "g": 30
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 20
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_ropa_vieja",
+  "name": "Ropa vieja",
+  "aliases": [
+   "ropa vieja cubana",
+   "ropa vieja con arroz",
+   "carne deshebrada a la cubana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_deshebrada_res",
+    "g": 200
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_moros_y_cristianos",
+  "name": "Moros y cristianos",
+  "aliases": [
+   "moros y cristianos cubanos",
+   "arroz con frijoles negros",
+   "moros con frijol negro"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 120
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "vegano",
+   "casera",
+   "ligero"
+  ]
+ },
+ {
+  "id": "int_pollo_tikka_masala",
+  "name": "Pollo tikka masala",
+  "aliases": [
+   "chicken tikka masala",
+   "tikka masala de pollo",
+   "pollo tikka con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "pure_tomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "yogur_natural",
+    "g": 30
+   },
+   {
+    "food": "jengibre",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_butter_chicken",
+  "name": "Butter chicken",
+  "aliases": [
+   "pollo de mantequilla",
+   "pollo mantequilla india",
+   "murgh makhani"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 20
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 50
+   },
+   {
+    "food": "pure_tomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_biryani_pollo",
+  "name": "Biryani de pollo",
+  "aliases": [
+   "biriani de pollo",
+   "chicken biryani",
+   "arroz biryani con pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 40
+   },
+   {
+    "food": "yogur_natural",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_chana_masala",
+  "name": "Chana masala",
+  "aliases": [
+   "garbanzos masala",
+   "chana masala con arroz",
+   "garbanzos al curry indio"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "garbanzo_cocido",
+    "g": 200
+   },
+   {
+    "food": "pure_tomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "jengibre",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "vegano",
+   "restaurante",
+   "ligero"
+  ]
+ },
+ {
+  "id": "int_samosas",
+  "name": "Samosas",
+  "aliases": [
+   "samosa",
+   "samosas de papa",
+   "samosas indias"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 60
+   },
+   {
+    "food": "papa_cocida",
+    "g": 100
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 30
+   },
+   {
+    "food": "ejote",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "frito",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "int_dal_lentejas",
+  "name": "Dal de lentejas",
+  "aliases": [
+   "dal",
+   "lentil dal",
+   "dal tarka"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lentejas_cocidas",
+    "g": 200
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "pure_tomate",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "jengibre",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "restaurante",
+   "ligero",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_naan_mantequilla",
+  "name": "Naan con mantequilla",
+  "aliases": [
+   "naan de mantequilla",
+   "pan naan con mantequilla",
+   "butter naan"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_naan",
+    "g": 120
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "lácteos",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "int_croque_monsieur",
+  "name": "Croque monsieur",
+  "aliases": [
+   "croque monsieur gratinado",
+   "sándwich croque monsieur",
+   "croque de jamón y queso"
+  ],
+  "portion": {
+   "name": "sándwich",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pan_blanco_caja",
+    "g": 90
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_manchego",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "leche_entera",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "int_quiche_lorraine",
+  "name": "Quiche lorraine",
+  "aliases": [
+   "quiche de tocino",
+   "quiche lorena",
+   "quiche lorraine con tocino"
+  ],
+  "portion": {
+   "name": "rebanada de 150 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 12
+   },
+   {
+    "food": "huevo_entero",
+    "g": 45
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 35
+   },
+   {
+    "food": "tocino",
+    "g": 18
+   },
+   {
+    "food": "queso_manchego",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "horneado"
+  ]
+ },
+ {
+  "id": "int_crepa_jamon_queso",
+  "name": "Crepa salada de jamón y queso",
+  "aliases": [
+   "crepa de jamón y queso",
+   "crepa salada",
+   "galette de jamón y queso"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 50
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "leche_entera",
+    "g": 100
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   },
+   {
+    "food": "jamon_cerdo",
+    "g": 50
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_sopa_cebolla_gratinada",
+  "name": "Sopa de cebolla gratinada",
+  "aliases": [
+   "sopa de cebolla francesa",
+   "soupe à l'oignon",
+   "sopa de cebolla con queso"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cebolla_blanca",
+    "g": 250
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 10
+   },
+   {
+    "food": "consome_pollo",
+    "g": 8
+   },
+   {
+    "food": "baguette",
+    "g": 50
+   },
+   {
+    "food": "queso_manchego",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "int_ratatouille",
+  "name": "Ratatouille",
+  "aliases": [
+   "ratatouille provenzal",
+   "ratatouille francesa",
+   "verduras al horno provenzales"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "berenjena",
+    "g": 120
+   },
+   {
+    "food": "calabacita",
+    "g": 120
+   },
+   {
+    "food": "jitomate",
+    "g": 120
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 20
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "vegano",
+   "vegetariano",
+   "ligero"
+  ]
+ },
+ {
+  "id": "int_boeuf_bourguignon",
+  "name": "Boeuf bourguignon",
+  "aliases": [
+   "res al vino tinto",
+   "estofado de res francés",
+   "beef bourguignon"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 200
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "champinon",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "zanahoria",
+    "g": 50
+   },
+   {
+    "food": "vino_tinto",
+    "g": 40
+   },
+   {
+    "food": "pure_papa",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_moussaka",
+  "name": "Moussaka",
+  "aliases": [
+   "musaka griega",
+   "moussaka de berenjena",
+   "musaka"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "berenjena",
+    "g": 200
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 120
+   },
+   {
+    "food": "pure_tomate",
+    "g": 30
+   },
+   {
+    "food": "leche_entera",
+    "g": 80
+   },
+   {
+    "food": "harina_trigo",
+    "g": 15
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_souvlaki_pollo",
+  "name": "Souvlaki de pollo en pita",
+  "aliases": [
+   "souvlaki",
+   "souvlaki griego",
+   "pincho griego de pollo"
+  ],
+  "portion": {
+   "name": "pita",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "pan_pita",
+    "g": 60
+   },
+   {
+    "food": "tzatziki",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_spanakopita",
+  "name": "Spanakopita",
+  "aliases": [
+   "espanakopita",
+   "pay de espinaca griego",
+   "pastel de espinaca y feta"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "espinaca",
+    "g": 60
+   },
+   {
+    "food": "queso_feta",
+    "g": 25
+   },
+   {
+    "food": "harina_trigo",
+    "g": 15
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "huevo_entero",
+    "g": 12
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "horneado",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_bratwurst_chucrut",
+  "name": "Bratwurst con chucrut",
+  "aliases": [
+   "bratwurst con sauerkraut",
+   "salchicha alemana con chucrut",
+   "bratwurst alemana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "longaniza_cerdo",
+    "g": 120
+   },
+   {
+    "food": "col",
+    "g": 150
+   },
+   {
+    "food": "vinagre_blanco",
+    "g": 10
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   },
+   {
+    "food": "pure_papa",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_schnitzel",
+  "name": "Schnitzel empanizado con papas",
+  "aliases": [
+   "schnitzel",
+   "wiener schnitzel",
+   "schnitzel de cerdo con papas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 200
+   },
+   {
+    "food": "papa_cocida",
+    "g": 150
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_rouladen",
+  "name": "Rouladen",
+  "aliases": [
+   "rouladen de res",
+   "rollitos de res alemanes",
+   "rollo de res con pepinillo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 180
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "pepinillo_encurtido",
+    "g": 30
+   },
+   {
+    "food": "mostaza",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "pure_papa",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_currywurst",
+  "name": "Currywurst con papas",
+  "aliases": [
+   "currywurst",
+   "salchicha con curry y papas",
+   "currywurst alemana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "longaniza_cerdo",
+    "g": 120
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 40
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "int_loco_moco",
+  "name": "Loco moco",
+  "aliases": [
+   "loco moco hawaiano",
+   "loco moco de res",
+   "arroz con carne y huevo frito"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 150
+   },
+   {
+    "food": "huevo_frito",
+    "g": 100
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "consome_pollo",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_cerdo_kalua",
+  "name": "Cerdo kalua con arroz",
+  "aliases": [
+   "kalua pork",
+   "cerdo kalua hawaiano",
+   "cerdo kalua"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerdo_lomo",
+    "g": 180
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 200
+   },
+   {
+    "food": "sal",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_feijoada",
+  "name": "Feijoada",
+  "aliases": [
+   "feijoada brasileña",
+   "feijoada completa",
+   "frijoles negros con carne brasileños"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijol_negro_cocido",
+    "g": 200
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 60
+   },
+   {
+    "food": "tocino",
+    "g": 40
+   },
+   {
+    "food": "carne_seca_res",
+    "g": 40
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "naranja",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en grasa",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_pao_de_queijo",
+  "name": "Pão de queijo",
+  "aliases": [
+   "pan de queso brasileño",
+   "pan de queso",
+   "pan de queso de tapioca"
+  ],
+  "portion": {
+   "name": "orden de 4 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "maicena",
+    "g": 40
+   },
+   {
+    "food": "queso_parmesano",
+    "g": 20
+   },
+   {
+    "food": "huevo_entero",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "leche_entera",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "vegetariano",
+   "lácteos",
+   "horneado",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "int_coxinha_pollo",
+  "name": "Coxinha de pollo",
+  "aliases": [
+   "coxinha",
+   "croqueta brasileña de pollo",
+   "coxinha brasileña"
+  ],
+  "portion": {
+   "name": "pieza",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 60
+   },
+   {
+    "food": "papa_cocida",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_jerk_chicken",
+  "name": "Jerk chicken",
+  "aliases": [
+   "pollo jerk",
+   "pollo jerk con arroz",
+   "jerk chicken jamaiquino"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_rostizado",
+    "g": 250
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "frijol_negro_cocido",
+    "g": 60
+   },
+   {
+    "food": "coco_rallado",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína",
+   "picante"
+  ]
+ },
+ {
+  "id": "int_jerk_pork",
+  "name": "Jerk pork",
+  "aliases": [
+   "cerdo jerk",
+   "cerdo jerk jamaiquino",
+   "jerk de cerdo con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerdo_lomo",
+    "g": 200
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   },
+   {
+    "food": "platano",
+    "g": 80
+   },
+   {
+    "food": "chile_habanero",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_poutine",
+  "name": "Poutine",
+  "aliases": [
+   "poutine de Quebec",
+   "papas con queso y gravy",
+   "papas poutine"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "papas_francesa",
+    "g": 250
+   },
+   {
+    "food": "queso_mozzarella",
+    "g": 60
+   },
+   {
+    "food": "consome_pollo",
+    "g": 5
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "int_tourtiere",
+  "name": "Tourtière",
+  "aliases": [
+   "tourtiere",
+   "pay de carne quebequense",
+   "pastel de carne canadiense"
+  ],
+  "portion": {
+   "name": "porción",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 120
+   },
+   {
+    "food": "papa_cocida",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "harina_trigo",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 20
+   },
+   {
+    "food": "manteca_cerdo",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "horneado",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "int_shepherds_pie",
+  "name": "Shepherd's pie",
+  "aliases": [
+   "pay de pastor inglés",
+   "pay de pastor",
+   "shepherd pie"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_hamburguesa_cocida",
+    "g": 150
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "zanahoria",
+    "g": 50
+   },
+   {
+    "food": "pure_papa",
+    "g": 200
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "leche_entera",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "horneado",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_bangers_and_mash",
+  "name": "Bangers and mash",
+  "aliases": [
+   "salchichas con puré inglés",
+   "bangers con puré",
+   "bangers and mash inglés"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "salchicha_viena",
+    "g": 150
+   },
+   {
+    "food": "pure_papa",
+    "g": 200
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "consome_pollo",
+    "g": 5
+   },
+   {
+    "food": "harina_trigo",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "cerdo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "int_sunday_roast",
+  "name": "Sunday roast de res",
+  "aliases": [
+   "roast beef inglés",
+   "rosbif con papas",
+   "sunday roast"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 200
+   },
+   {
+    "food": "pure_papa",
+    "g": 150
+   },
+   {
+    "food": "zanahoria",
+    "g": 60
+   },
+   {
+    "food": "ejote",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "restaurante",
+   "alto en proteína"
+  ]
+ }
+]

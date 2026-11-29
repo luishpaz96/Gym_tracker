@@ -1,0 +1,4895 @@
+[
+ {
+  "id": "mar_coctel_camaron_chico",
+  "name": "Coctel de camarón chico",
+  "aliases": [
+   "coctel chico de camarones",
+   "shrimp cocktail chico",
+   "vaso de coctel de camarón chico"
+  ],
+  "portion": {
+   "name": "copa chica de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 150
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 60
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "galletas_saladas",
+    "g": 15
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_coctel_camaron_grande",
+  "name": "Coctel de camarón grande",
+  "aliases": [
+   "coctel grande de camarones",
+   "coctel jumbo de camarón",
+   "copa grande de coctel de camarón"
+  ],
+  "portion": {
+   "name": "copa grande de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 190
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 80
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 50
+   },
+   {
+    "food": "aguacate",
+    "g": 75
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "galletas_saladas",
+    "g": 20
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_campechana",
+  "name": "Campechana",
+  "aliases": [
+   "campechana de mariscos",
+   "coctel campechana",
+   "campechana de camarón y pulpo"
+  ],
+  "portion": {
+   "name": "copa grande de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 120
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 100
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 80
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "galletas_saladas",
+    "g": 15
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_vuelve_a_la_vida",
+  "name": "Vuelve a la vida",
+  "aliases": [
+   "vuelve a la vida de mariscos",
+   "coctel vuelve a la vida",
+   "vuelve a la vida de camarón y pulpo"
+  ],
+  "portion": {
+   "name": "copa grande de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 80
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "mejillon",
+    "g": 60
+   },
+   {
+    "food": "calamar",
+    "g": 50
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 80
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "galletas_saladas",
+    "g": 15
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_coctel_pulpo",
+  "name": "Coctel de pulpo",
+  "aliases": [
+   "pulpo en coctel",
+   "coctel de pulpo chico",
+   "vaso de coctel de pulpo"
+  ],
+  "portion": {
+   "name": "copa de 400 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 180
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 70
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "galletas_saladas",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_ceviche_pescado",
+  "name": "Tostada de ceviche de pescado",
+  "aliases": [
+   "tostada de ceviche",
+   "ceviche en tostada",
+   "tostada de pescado con limón"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ceviche_pescado_base",
+    "g": 70
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "aguacate",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 10
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo"
+  ]
+ },
+ {
+  "id": "mar_ceviche_pescado_vaso",
+  "name": "Ceviche de pescado en vaso",
+  "aliases": [
+   "ceviche en vaso",
+   "vaso de ceviche de pescado",
+   "ceviche de pescado clásico"
+  ],
+  "portion": {
+   "name": "vaso de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ceviche_pescado_base",
+    "g": 200
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "chile_serrano",
+    "g": 3
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_ceviche_camaron",
+  "name": "Ceviche de camarón",
+  "aliases": [
+   "ceviche de camarones",
+   "vaso de ceviche de camarón",
+   "camarones en ceviche"
+  ],
+  "portion": {
+   "name": "vaso de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 150
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "chile_serrano",
+    "g": 3
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_aguachile_verde",
+  "name": "Aguachile verde",
+  "aliases": [
+   "aguachile verde de camarón",
+   "aguachile de camarón verde",
+   "aguachile verde mexicano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 180
+   },
+   {
+    "food": "tomate_verde",
+    "g": 60
+   },
+   {
+    "food": "chile_serrano",
+    "g": 10
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 20
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "crudo",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_aguachile_rojo",
+  "name": "Aguachile rojo",
+  "aliases": [
+   "aguachile rojo de camarón",
+   "aguachile de camarón rojo",
+   "aguachile colorado"
+  ],
+  "portion": {
+   "name": "plato de 300 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 180
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 40
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "limon",
+    "g": 20
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "salsa_picante",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "crudo",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_aguachile_negro",
+  "name": "Aguachile negro",
+  "aliases": [
+   "aguachile negro de camarón",
+   "aguachile de camarón negro",
+   "aguachile con salsa negra"
+  ],
+  "portion": {
+   "name": "plato de 300 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 180
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "salsa_inglesa",
+    "g": 10
+   },
+   {
+    "food": "salsa_picante",
+    "g": 10
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "limon",
+    "g": 20
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "crudo",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_atun",
+  "name": "Tostada de atún fresco",
+  "aliases": [
+   "tostada de atún",
+   "tostada de atún crudo",
+   "tostada de atun con aguacate"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atun_fresco",
+    "g": 60
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "aguacate",
+    "g": 25
+   },
+   {
+    "food": "mayonesa",
+    "g": 8
+   },
+   {
+    "food": "salsa_soya",
+    "g": 5
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "ajonjoli",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_pulpo",
+  "name": "Tostada de pulpo",
+  "aliases": [
+   "tostada de pulpo con aguacate",
+   "tostada de pulpo picante",
+   "tostada de pulpo al mojo"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 60
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "aguacate",
+    "g": 25
+   },
+   {
+    "food": "mayonesa",
+    "g": 8
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   },
+   {
+    "food": "salsa_picante",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_camaron",
+  "name": "Tostada de camarón",
+  "aliases": [
+   "tostada de camarones",
+   "tostada de camarón con aguacate",
+   "tostada de camarón de coctel"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "aguacate",
+    "g": 25
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 10
+   },
+   {
+    "food": "pepino",
+    "g": 10
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 3
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_marlin",
+  "name": "Tostada de marlín",
+  "aliases": [
+   "tostada de marlín con aguacate",
+   "tostada de marlín con mayonesa"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atun_fresco",
+    "g": 60
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "aguacate",
+    "g": 25
+   },
+   {
+    "food": "mayonesa",
+    "g": 8
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "chile_serrano",
+    "g": 2
+   },
+   {
+    "food": "limon",
+    "g": 3
+   },
+   {
+    "food": "salsa_picante",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_salpicon_jaiba",
+  "name": "Tostada de salpicón de jaiba",
+  "aliases": [
+   "tostada de jaiba",
+   "tostada de jaiba con aguacate",
+   "salpicón de jaiba en tostada"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jaiba_cocida",
+    "g": 70
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "aguacate",
+    "g": 25
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "jitomate",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_pescado_capeado",
+  "name": "Taco de pescado capeado estilo Baja",
+  "aliases": [
+   "tacos de pescado capeado",
+   "taco baja de pescado",
+   "tacos baja de pescado"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "col",
+    "g": 30
+   },
+   {
+    "food": "crema_chipotle",
+    "g": 15
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "mar_taco_camaron_capeado",
+  "name": "Taco de camarón capeado",
+  "aliases": [
+   "tacos de camarón capeado",
+   "taco de camarones empanizados",
+   "tacos de camarones capeados"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_empanizado",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "col",
+    "g": 30
+   },
+   {
+    "food": "crema_chipotle",
+    "g": 15
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "mar_taco_gobernador",
+  "name": "Taco gobernador",
+  "aliases": [
+   "tacos gobernador",
+   "taco gobernador de camarón",
+   "gobernador de camarón"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 30
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 30
+   },
+   {
+    "food": "chile_poblano",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_taco_marlin",
+  "name": "Taco de marlín",
+  "aliases": [
+   "tacos de marlín",
+   "taco de marlín a la plancha",
+   "tacos de marlín asado"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atun_fresco",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "aguacate",
+    "g": 20
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_pescado_plancha",
+  "name": "Taco de pescado a la plancha",
+  "aliases": [
+   "tacos de pescado a la plancha",
+   "taco de pescado asado",
+   "tacos de pescado asado"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "filete_pescado_plancha",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "col",
+    "g": 30
+   },
+   {
+    "food": "crema_chipotle",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_quesadilla_camaron",
+  "name": "Quesadilla de camarón",
+  "aliases": [
+   "quesadillas de camarón",
+   "quesadilla de camarones",
+   "quesadilla de camarón con queso"
+  ],
+  "portion": {
+   "name": "quesadilla",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "chile_poblano",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_camarones_diabla",
+  "name": "Camarones a la diabla",
+  "aliases": [
+   "camarones enchilados a la diabla",
+   "camarones diabla",
+   "camarones picantes"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "salsa_picante",
+    "g": 30
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "picante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_camarones_mojo_ajo",
+  "name": "Camarones al mojo de ajo",
+  "aliases": [
+   "camarones al ajo",
+   "camarones mojo de ajo",
+   "gambas al mojo de ajo"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 15
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_camarones_empanizados",
+  "name": "Camarones empanizados",
+  "aliases": [
+   "camarones capeados",
+   "camarones empanizados fritos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_empanizado",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 30
+   },
+   {
+    "food": "salsa_tartara",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "frito",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "mar_camarones_coco",
+  "name": "Camarones al coco",
+  "aliases": [
+   "camarones con coco",
+   "camarones empanizados con coco",
+   "coconut shrimp"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 150
+   },
+   {
+    "food": "coco_rallado",
+    "g": 20
+   },
+   {
+    "food": "harina_trigo",
+    "g": 20
+   },
+   {
+    "food": "huevo_entero",
+    "g": 25
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 40
+   },
+   {
+    "food": "mango",
+    "g": 40
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "frito",
+   "restaurante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "mar_camarones_pelar",
+  "name": "Camarones para pelar",
+  "aliases": [
+   "camarones a pelar",
+   "camarones cocidos para pelar",
+   "camarones al vapor para pelar"
+  ],
+  "portion": {
+   "name": "orden de 250 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 250
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "salsa_picante",
+    "g": 10
+   },
+   {
+    "food": "sal",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_camarones_plancha",
+  "name": "Camarones a la plancha",
+  "aliases": [
+   "camarones asados",
+   "camarones a la parrilla",
+   "camarones a la plancha con mantequilla"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "a la plancha",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_camarones_ajillo",
+  "name": "Camarones al ajillo",
+  "aliases": [
+   "camarones al ajillo con chile",
+   "gambas al ajillo",
+   "camarones ajillo"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 25
+   },
+   {
+    "food": "ajo",
+    "g": 25
+   },
+   {
+    "food": "chile_arbol",
+    "g": 3
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "picante"
+  ]
+ },
+ {
+  "id": "mar_filete_pescado_plancha",
+  "name": "Filete de pescado a la plancha",
+  "aliases": [
+   "filete de pescado asado",
+   "filete de pescado a la parrilla",
+   "filete asado de pescado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "filete_pescado_plancha",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "mantequilla",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "a la plancha",
+   "alto en proteína",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_filete_pescado_empanizado",
+  "name": "Filete de pescado empanizado",
+  "aliases": [
+   "filete empanizado de pescado",
+   "pescado empanizado con arroz",
+   "filete de pescado capeado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 180
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "salsa_tartara",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "mar_filete_pescado_mojo_ajo",
+  "name": "Filete de pescado al mojo de ajo",
+  "aliases": [
+   "filete al mojo de ajo",
+   "pescado al mojo de ajo",
+   "filete de pescado al ajo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huachinango",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 15
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_filete_pescado_veracruzana",
+  "name": "Filete de pescado a la veracruzana",
+  "aliases": [
+   "filete veracruzano",
+   "filete a la veracruzana de pescado",
+   "filete de pescado veracruzano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "filete_pescado_plancha",
+    "g": 130
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceitunas",
+    "g": 20
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "mar_pescado_zarandeado",
+  "name": "Pescado zarandeado",
+  "aliases": [
+   "pescado zarandeado a la plancha",
+   "zarandeado de pescado",
+   "pescado al carbón zarandeado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huachinango",
+    "g": 300
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "salsa_inglesa",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_mojarra_frita",
+  "name": "Mojarra frita",
+  "aliases": [
+   "mojarra frita entera",
+   "mojarra frita con arroz",
+   "mojarra empanizada"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mojarra",
+    "g": 250
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 40
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_huachinango_veracruzana",
+  "name": "Huachinango a la veracruzana",
+  "aliases": [
+   "pargo a la veracruzana",
+   "huachinango veracruzano",
+   "huachinango al estilo veracruzano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huachinango",
+    "g": 200
+   },
+   {
+    "food": "jitomate",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceitunas",
+    "g": 20
+   },
+   {
+    "food": "chile_guero",
+    "g": 15
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 15
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_caldo_camaron",
+  "name": "Caldo de camarón",
+  "aliases": [
+   "caldo de camarones",
+   "caldo de camarón con verduras",
+   "caldo de camarón con papa"
+  ],
+  "portion": {
+   "name": "tazón de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 80
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "papa_cocida",
+    "g": 80
+   },
+   {
+    "food": "calabacita",
+    "g": 40
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "consome_pollo",
+    "g": 4
+   },
+   {
+    "food": "agua_simple",
+    "g": 200
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "mar_sopa_mariscos",
+  "name": "Sopa de mariscos",
+  "aliases": [
+   "sopa marinera",
+   "sopa de mariscos con verduras"
+  ],
+  "portion": {
+   "name": "tazón de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 50
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 40
+   },
+   {
+    "food": "almeja",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "papa_cocida",
+    "g": 50
+   },
+   {
+    "food": "fideo_sopa",
+    "g": 15
+   },
+   {
+    "food": "chile_guero",
+    "g": 5
+   },
+   {
+    "food": "agua_simple",
+    "g": 190
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "casera"
+  ]
+ },
+ {
+  "id": "mar_caldo_siete_mares",
+  "name": "Caldo siete mares",
+  "aliases": [
+   "caldo de siete mares",
+   "siete mares",
+   "caldo de mariscos siete mares"
+  ],
+  "portion": {
+   "name": "tazón de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 60
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 40
+   },
+   {
+    "food": "almeja",
+    "g": 40
+   },
+   {
+    "food": "huachinango",
+    "g": 50
+   },
+   {
+    "food": "mejillon",
+    "g": 40
+   },
+   {
+    "food": "calamar",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "papa_cocida",
+    "g": 40
+   },
+   {
+    "food": "chile_guero",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "agua_simple",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "casera"
+  ]
+ },
+ {
+  "id": "mar_chilpachole_jaiba",
+  "name": "Chilpachole de jaiba",
+  "aliases": [
+   "chilpachole",
+   "chilpachole de cangrejo",
+   "chilpachole veracruzano"
+  ],
+  "portion": {
+   "name": "tazón de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jaiba_cocida",
+    "g": 120
+   },
+   {
+    "food": "masa_maiz",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 6
+   },
+   {
+    "food": "epazote",
+    "g": 3
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "agua_simple",
+    "g": 260
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "fonda",
+   "picante"
+  ]
+ },
+ {
+  "id": "mar_pulpo_gallega",
+  "name": "Pulpo a la gallega",
+  "aliases": [
+   "pulpo gallega",
+   "pulpo gallego",
+   "pulpo a la gallega con papa"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 180
+   },
+   {
+    "food": "papa_cocida",
+    "g": 150
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 20
+   },
+   {
+    "food": "paprika",
+    "g": 2
+   },
+   {
+    "food": "sal",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "restaurante",
+   "alto en proteína",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "mar_pulpo_enamorado",
+  "name": "Pulpo enamorado",
+  "aliases": [
+   "pulpo enamorado con camarón",
+   "pulpo con camarón enamorado",
+   "pulpo con camarones en crema"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 150
+   },
+   {
+    "food": "camaron_crudo",
+    "g": 100
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 30
+   },
+   {
+    "food": "queso_manchego",
+    "g": 20
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_pulpo_zarandeado",
+  "name": "Pulpo zarandeado",
+  "aliases": [
+   "pulpo a la parrilla zarandeado",
+   "pulpo al carbón",
+   "pulpo asado zarandeado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 200
+   },
+   {
+    "food": "salsa_soya",
+    "g": 15
+   },
+   {
+    "food": "salsa_inglesa",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_ostiones_media_docena",
+  "name": "Media docena de ostiones",
+  "aliases": [
+   "ostiones crudos",
+   "media docena de ostiones crudos",
+   "ostiones en su concha"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ostion_crudo",
+    "g": 90
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "crudo",
+   "ligero",
+   "callejera"
+  ]
+ },
+ {
+  "id": "mar_ostiones_preparados",
+  "name": "Ostiones preparados",
+  "aliases": [
+   "ostiones gratinados",
+   "ostiones al queso",
+   "ostiones preparados con queso"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ostion_crudo",
+    "g": 90
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 30
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "lácteos",
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_callo_hacha",
+  "name": "Callo de hacha al mojo de ajo",
+  "aliases": [
+   "callo de hacha",
+   "callos de hacha",
+   "callo de hacha a la plancha"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "almeja",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "ajo",
+    "g": 10
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_almejas_chocolatas",
+  "name": "Almejas al mojo de ajo",
+  "aliases": [
+   "almejas al ajo",
+   "almejas chocolatas",
+   "almejas a la plancha"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "almeja",
+    "g": 200
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 10
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_langosta_puerto_nuevo",
+  "name": "Langosta estilo Puerto Nuevo",
+  "aliases": [
+   "langosta puerto nuevo",
+   "langosta a la mantequilla",
+   "langosta al estilo Puerto Nuevo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "langosta_cocida",
+    "g": 250
+   },
+   {
+    "food": "mantequilla",
+    "g": 30
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 100
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_arroz_tumbada",
+  "name": "Arroz a la tumbada",
+  "aliases": [
+   "arroz tumbada",
+   "arroz a la tumbada de mariscos",
+   "arroz tumbado con mariscos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 250
+   },
+   {
+    "food": "camaron_crudo",
+    "g": 100
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 60
+   },
+   {
+    "food": "mejillon",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_arroz_mariscos",
+  "name": "Arroz con mariscos",
+  "aliases": [
+   "arroz de mariscos",
+   "arroz con camarones y pulpo",
+   "arroz mixto de mariscos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_rojo",
+    "g": 250
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 60
+   },
+   {
+    "food": "mejillon",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_fish_chips",
+  "name": "Fish and chips",
+  "aliases": [
+   "fish & chips",
+   "pescado con papas fritas",
+   "fish and chips de pescado"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 180
+   },
+   {
+    "food": "papas_francesa",
+    "g": 150
+   },
+   {
+    "food": "salsa_tartara",
+    "g": 20
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "frito",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "mar_pescadillas",
+  "name": "Pescadillas",
+  "aliases": [
+   "pescadilla",
+   "pescadillas fritas",
+   "pescadillas de pescado"
+  ],
+  "portion": {
+   "name": "orden de 3 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 120
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 45
+   },
+   {
+    "food": "col",
+    "g": 30
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "callejera",
+   "frito",
+   "mexicana"
+  ]
+ },
+ {
+  "id": "mar_empanadas_camaron",
+  "name": "Empanadas de camarón",
+  "aliases": [
+   "empanada de camarón",
+   "empanadas de camarones",
+   "empanadas de camarón con queso"
+  ],
+  "portion": {
+   "name": "orden de 2 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "harina_trigo",
+    "g": 60
+   },
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_chicharron_pescado",
+  "name": "Chicharrón de pescado",
+  "aliases": [
+   "chicharrón de pescado frito",
+   "chicharrones de pescado",
+   "chicharrón de pescado con salsa"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 180
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 30
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "mar_machaca_camaron",
+  "name": "Machaca de camarón",
+  "aliases": [
+   "machaca de camarones",
+   "camarones machacados",
+   "machaca de camarón con huevo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 120
+   },
+   {
+    "food": "huevo_entero",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_guero",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "fonda",
+   "frito",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_molcajete_mariscos",
+  "name": "Molcajete de mariscos",
+  "aliases": [
+   "molcajete marino",
+   "molcajete de camarón y pulpo",
+   "molcajete mixto de mariscos"
+  ],
+  "portion": {
+   "name": "molcajete",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 120
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 120
+   },
+   {
+    "food": "huachinango",
+    "g": 120
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 50
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   },
+   {
+    "food": "nopal",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_cazuela_mariscos",
+  "name": "Cazuela de mariscos",
+  "aliases": [
+   "cazuela marina",
+   "cazuela de mariscos mixta",
+   "cazuela marinera"
+  ],
+  "portion": {
+   "name": "cazuela de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 80
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 60
+   },
+   {
+    "food": "almeja",
+    "g": 60
+   },
+   {
+    "food": "mejillon",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 6
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "agua_simple",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_torta_camaron",
+  "name": "Torta de camarón",
+  "aliases": [
+   "torta de camarones",
+   "torta de camarón empanizado",
+   "torta de camarones empanizados"
+  ],
+  "portion": {
+   "name": "torta",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "bolillo",
+    "g": 80
+   },
+   {
+    "food": "camaron_empanizado",
+    "g": 100
+   },
+   {
+    "food": "mayonesa",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "mar_salpicon_jaiba",
+  "name": "Salpicón de jaiba",
+  "aliases": [
+   "salpicón de cangrejo",
+   "salpicón de jaiba con aguacate",
+   "salpicón de jaiba con mayonesa"
+  ],
+  "portion": {
+   "name": "copa de 300 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jaiba_cocida",
+    "g": 120
+   },
+   {
+    "food": "mayonesa",
+    "g": 20
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "pepino",
+    "g": 40
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_pulpo",
+  "name": "Taco de pulpo",
+  "aliases": [
+   "tacos de pulpo",
+   "taco de pulpo al mojo",
+   "tacos de pulpo a la plancha"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "aguacate",
+    "g": 15
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_camaron_plancha",
+  "name": "Taco de camarón a la plancha",
+  "aliases": [
+   "tacos de camarón a la plancha",
+   "taco de camarones asados",
+   "tacos de camarón al mojo"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   },
+   {
+    "food": "ajo",
+    "g": 2
+   },
+   {
+    "food": "col",
+    "g": 30
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "a la plancha",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_jaiba",
+  "name": "Taco de jaiba",
+  "aliases": [
+   "tacos de jaiba",
+   "tacos de cangrejo",
+   "taco de jaiba con aguacate"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jaiba_cocida",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "mayonesa",
+    "g": 10
+   },
+   {
+    "food": "aguacate",
+    "g": 15
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "jitomate",
+    "g": 15
+   },
+   {
+    "food": "chile_serrano",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_calamar",
+  "name": "Taco de calamar empanizado",
+  "aliases": [
+   "tacos de calamar",
+   "tacos de calamar frito",
+   "taco de calamar frito"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calamar_frito",
+    "g": 80
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "col",
+    "g": 20
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "mar_ceviche_atun",
+  "name": "Ceviche de atún",
+  "aliases": [
+   "ceviche de atun fresco",
+   "vaso de ceviche de atún",
+   "atún en ceviche"
+  ],
+  "portion": {
+   "name": "vaso de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atun_fresco",
+    "g": 150
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "limon",
+    "g": 15
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_ceviche_mixto",
+  "name": "Ceviche mixto",
+  "aliases": [
+   "ceviche mixto de mariscos",
+   "ceviche de mariscos",
+   "vaso de ceviche mixto"
+  ],
+  "portion": {
+   "name": "vaso de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 80
+   },
+   {
+    "food": "ceviche_pescado_base",
+    "g": 60
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 60
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_ceviche_pulpo",
+  "name": "Ceviche de pulpo",
+  "aliases": [
+   "ceviche de pulpo en vaso",
+   "vaso de ceviche de pulpo",
+   "pulpo en ceviche"
+  ],
+  "portion": {
+   "name": "vaso de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 150
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_aguachile",
+  "name": "Tostada de aguachile",
+  "aliases": [
+   "tostada de aguachile verde",
+   "tostada de aguachile de camarón",
+   "tostada de aguachile con aguacate"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 60
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "tomate_verde",
+    "g": 15
+   },
+   {
+    "food": "pepino",
+    "g": 15
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "aguacate",
+    "g": 20
+   },
+   {
+    "food": "chile_serrano",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_coctel_jaiba",
+  "name": "Coctel de jaiba",
+  "aliases": [
+   "coctel de cangrejo",
+   "vaso de coctel de jaiba",
+   "jaiba en coctel"
+  ],
+  "portion": {
+   "name": "copa de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jaiba_cocida",
+    "g": 120
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 60
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 50
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "galletas_saladas",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_coctel_ostion",
+  "name": "Coctel de ostión",
+  "aliases": [
+   "cóctel de ostiones",
+   "ostiones en coctel",
+   "vaso de coctel de ostión"
+  ],
+  "portion": {
+   "name": "copa de 350 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ostion_crudo",
+    "g": 100
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 60
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "galletas_saladas",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo"
+  ]
+ },
+ {
+  "id": "mar_pulpo_mojo_ajo",
+  "name": "Pulpo al mojo de ajo",
+  "aliases": [
+   "pulpo al ajo",
+   "pulpo mojo de ajo",
+   "pulpo al ajillo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 200
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "ajo",
+    "g": 10
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_pulpo_plancha",
+  "name": "Pulpo a la plancha",
+  "aliases": [
+   "pulpo asado",
+   "pulpo a la parrilla",
+   "pulpo asado con ensalada"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pulpo_cocido",
+    "g": 200
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 30
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   },
+   {
+    "food": "papa_cocida",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "restaurante",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_camarones_enchilados",
+  "name": "Camarones enchilados",
+  "aliases": [
+   "camarones en salsa roja",
+   "camarones enchilados con arroz",
+   "camarones rojos"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "picante"
+  ]
+ },
+ {
+  "id": "mar_camarones_mexicana",
+  "name": "Camarones a la mexicana",
+  "aliases": [
+   "camarones con jitomate",
+   "camarones mexicana",
+   "camarones en salsa mexicana"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "chile_serrano",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "mar_camarones_chipotle",
+  "name": "Camarones al chipotle",
+  "aliases": [
+   "camarones en chipotle",
+   "camarones chipotle",
+   "camarones con crema chipotle"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "crema_chipotle",
+    "g": 40
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "picante"
+  ]
+ },
+ {
+  "id": "mar_pescado_empapelado",
+  "name": "Pescado empapelado",
+  "aliases": [
+   "pescado al papel",
+   "pescado en papel aluminio",
+   "huachinango empapelado"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huachinango",
+    "g": 200
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_guero",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_pescado_talla",
+  "name": "Pescado a la talla",
+  "aliases": [
+   "pescado talla",
+   "pescado a la talla estilo Sinaloa",
+   "huachinango a la talla"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huachinango",
+    "g": 250
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 20
+   },
+   {
+    "food": "ajo",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "picante"
+  ]
+ },
+ {
+  "id": "mar_mojarra_ajo",
+  "name": "Mojarra al mojo de ajo",
+  "aliases": [
+   "mojarra al ajo",
+   "mojarra mojo de ajo",
+   "mojarra a la plancha"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mojarra",
+    "g": 250
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_robalo_plancha",
+  "name": "Robalo a la plancha",
+  "aliases": [
+   "robalo asado",
+   "robalo al mojo de ajo",
+   "robalo a la parrilla"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "robalo_crudo",
+    "g": 150
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "restaurante",
+   "a la plancha",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_caldo_pescado",
+  "name": "Caldo de pescado",
+  "aliases": [
+   "caldo de huachinango",
+   "caldo de pescado con verduras",
+   "caldo de mojarra"
+  ],
+  "portion": {
+   "name": "tazón de 500 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "huachinango",
+    "g": 150
+   },
+   {
+    "food": "jitomate",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "zanahoria",
+    "g": 30
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "chile_guero",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "agua_simple",
+    "g": 170
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "fonda",
+   "casera",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_mariscada",
+  "name": "Mariscada",
+  "aliases": [
+   "mariscada mixta",
+   "mariscada de la casa",
+   "mariscada completa"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 120
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 100
+   },
+   {
+    "food": "langosta_cocida",
+    "g": 80
+   },
+   {
+    "food": "almeja",
+    "g": 80
+   },
+   {
+    "food": "mejillon",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_camarones_rancheros",
+  "name": "Camarones rancheros",
+  "aliases": [
+   "camarones a la ranchera",
+   "camarones con salsa ranchera",
+   "camarones rancheros con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 180
+   },
+   {
+    "food": "jitomate",
+    "g": 100
+   },
+   {
+    "food": "chile_poblano",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "mar_taco_atun",
+  "name": "Taco de atún fresco",
+  "aliases": [
+   "tacos de atún fresco",
+   "taco de atún",
+   "tacos de atun"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "atun_fresco",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "aguacate",
+    "g": 20
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 10
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_langosta",
+  "name": "Taco de langosta",
+  "aliases": [
+   "tacos de langosta",
+   "tacos de langosta a la mantequilla",
+   "taco de langosta puerto nuevo"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "langosta_cocida",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "aguacate",
+    "g": 15
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_ceviche_camaron",
+  "name": "Tostada de ceviche de camarón",
+  "aliases": [
+   "tostada de camarón al ceviche",
+   "tostada ceviche de camarón",
+   "tostada de ceviche de camarones"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_cocido",
+    "g": 60
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "jitomate",
+    "g": 15
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 5
+   },
+   {
+    "food": "aguacate",
+    "g": 20
+   },
+   {
+    "food": "cilantro",
+    "g": 2
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo"
+  ]
+ },
+ {
+  "id": "mar_quesadilla_pulpo",
+  "name": "Quesadilla de pulpo",
+  "aliases": [
+   "quesadillas de pulpo",
+   "quesadilla de pulpo con queso"
+  ],
+  "portion": {
+   "name": "quesadilla",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_harina",
+    "g": 45
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "pulpo_cocido",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_mariscos_fritos",
+  "name": "Mariscos fritos",
+  "aliases": [
+   "mixto frito de mariscos",
+   "frito mixto de mariscos",
+   "mixto frito"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_empanizado",
+    "g": 100
+   },
+   {
+    "food": "calamar_frito",
+    "g": 100
+   },
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 80
+   },
+   {
+    "food": "papas_francesa",
+    "g": 80
+   },
+   {
+    "food": "salsa_tartara",
+    "g": 20
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "frito",
+   "restaurante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "mar_calamares_fritos",
+  "name": "Calamares fritos",
+  "aliases": [
+   "anillos de calamar",
+   "calamar empanizado",
+   "anillos de calamar fritos"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calamar_frito",
+    "g": 150
+   },
+   {
+    "food": "salsa_tartara",
+    "g": 25
+   },
+   {
+    "food": "limon",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "frito",
+   "restaurante",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "mar_calamar_plancha",
+  "name": "Calamar a la plancha",
+  "aliases": [
+   "calamares a la plancha",
+   "calamar asado",
+   "calamares asados"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calamar",
+    "g": 150
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "perejil",
+    "g": 3
+   },
+   {
+    "food": "limon",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "restaurante",
+   "a la plancha",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_almejas_verde",
+  "name": "Almejas en salsa verde",
+  "aliases": [
+   "almejas verdes",
+   "almejas con salsa verde",
+   "almejas al mojo verde"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "almeja",
+    "g": 200
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_ostiones_empanizados",
+  "name": "Ostiones empanizados",
+  "aliases": [
+   "ostiones capeados",
+   "ostiones fritos",
+   "ostiones empanizados fritos"
+  ],
+  "portion": {
+   "name": "orden de 6 piezas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ostion_crudo",
+    "g": 100
+   },
+   {
+    "food": "harina_trigo",
+    "g": 20
+   },
+   {
+    "food": "huevo_entero",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "frito",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "mar_camarones_cerveza",
+  "name": "Camarones a la cerveza",
+  "aliases": [
+   "camarones en cerveza",
+   "camarones con cerveza y limón"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "cerveza_clara",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_camarones_crema",
+  "name": "Camarones en crema",
+  "aliases": [
+   "camarones con crema",
+   "camarones a la crema",
+   "camarones en crema con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_camarones_mango",
+  "name": "Camarones al mango",
+  "aliases": [
+   "camarones con mango",
+   "camarones en salsa de mango",
+   "camarones mango"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 200
+   },
+   {
+    "food": "mango",
+    "g": 60
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_tostada_pescado_frito",
+  "name": "Tostada de pescado empanizado",
+  "aliases": [
+   "tostada de pescado frito",
+   "tostada de pescado capeado",
+   "tostada de pescado con col"
+  ],
+  "portion": {
+   "name": "tostada",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pescado_frito_empanizado",
+    "g": 80
+   },
+   {
+    "food": "tostada_frita",
+    "g": 13
+   },
+   {
+    "food": "col",
+    "g": 30
+   },
+   {
+    "food": "crema_chipotle",
+    "g": 10
+   },
+   {
+    "food": "salsa_valentina",
+    "g": 5
+   },
+   {
+    "food": "aguacate",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "frito"
+  ]
+ },
+ {
+  "id": "mar_filete_chipotle",
+  "name": "Filete de pescado en chipotle",
+  "aliases": [
+   "filete de pescado al chipotle",
+   "pescado en chipotle",
+   "filete de pescado con crema chipotle"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "filete_pescado_plancha",
+    "g": 150
+   },
+   {
+    "food": "crema_chipotle",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "mar_mojarra_verde",
+  "name": "Mojarra en salsa verde",
+  "aliases": [
+   "mojarra verde",
+   "mojarra a la verde",
+   "mojarra con salsa verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "mojarra",
+    "g": 250
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 80
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_taco_camaron_ajillo",
+  "name": "Taco de camarón al ajillo",
+  "aliases": [
+   "tacos de camarón al ajillo",
+   "taco de camarones al ajillo"
+  ],
+  "portion": {
+   "name": "taco",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "camaron_crudo",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 25
+   },
+   {
+    "food": "aceite_oliva",
+    "g": 5
+   },
+   {
+    "food": "ajo",
+    "g": 3
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 5
+   },
+   {
+    "food": "chile_serrano",
+    "g": 2
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "picante",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_jaiba_rellena",
+  "name": "Jaiba rellena",
+  "aliases": [
+   "cangrejo relleno",
+   "jaiba rellena de queso",
+   "jaiba rellena gratinada"
+  ],
+  "portion": {
+   "name": "jaiba",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "jaiba_cocida",
+    "g": 150
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "mantequilla",
+    "g": 15
+   },
+   {
+    "food": "queso_manchego",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_almejas_vapor",
+  "name": "Almejas al vapor",
+  "aliases": [
+   "almejas con limón",
+   "almejas al vapor con limón",
+   "almejas al limón"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "almeja",
+    "g": 200
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "mantequilla",
+    "g": 10
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "al vapor",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "mar_ceviche_ostion",
+  "name": "Ceviche de ostión",
+  "aliases": [
+   "ceviche de ostiones",
+   "vaso de ceviche de ostión",
+   "ostiones en ceviche"
+  ],
+  "portion": {
+   "name": "vaso",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ostion_crudo",
+    "g": 100
+   },
+   {
+    "food": "pepino",
+    "g": 30
+   },
+   {
+    "food": "jitomate",
+    "g": 30
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 15
+   },
+   {
+    "food": "salsa_tomate",
+    "g": 15
+   },
+   {
+    "food": "jugo_tomate",
+    "g": 40
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mariscos",
+   "mexicana",
+   "callejera",
+   "crudo"
+  ]
+ }
+]

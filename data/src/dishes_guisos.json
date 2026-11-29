@@ -1,0 +1,4063 @@
+[
+ {
+  "id": "guis_mole_poblano_pollo",
+  "name": "Mole poblano con pollo y arroz",
+  "aliases": [
+   "mole poblano con pollo",
+   "plato de mole poblano",
+   "mole poblano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "mole_poblano_preparado",
+    "g": 120
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_mole_verde_pollo",
+  "name": "Mole verde con pollo y arroz",
+  "aliases": [
+   "mole verde de pollo",
+   "plato de mole verde",
+   "mole verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "tomate_verde",
+    "g": 80
+   },
+   {
+    "food": "pepita",
+    "g": 15
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_pipian_rojo_pollo",
+  "name": "Pipián rojo con pollo",
+  "aliases": [
+   "pipián rojo",
+   "pipian de pollo",
+   "plato de pipián rojo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "pepita",
+    "g": 25
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 6
+   },
+   {
+    "food": "chile_ancho",
+    "g": 4
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_enmoladas_pollo",
+  "name": "Enmoladas de pollo",
+  "aliases": [
+   "enmoladas con mole",
+   "enmoladas de mole poblano",
+   "orden de enmoladas"
+  ],
+  "portion": {
+   "name": "orden de 3 enmoladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 100
+   },
+   {
+    "food": "mole_poblano_preparado",
+    "g": 150
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_verdes_pollo",
+  "name": "Enchiladas verdes de pollo",
+  "aliases": [
+   "enchiladas verdes de pollo",
+   "orden de enchiladas verdes",
+   "enchiladas verdes"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 100
+   },
+   {
+    "food": "queso_panela",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_rojas_pollo",
+  "name": "Enchiladas rojas de pollo",
+  "aliases": [
+   "enchiladas rojas",
+   "orden de enchiladas rojas",
+   "enchiladas de pollo en salsa roja"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "queso_fresco",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_suizas",
+  "name": "Enchiladas suizas",
+  "aliases": [
+   "enchiladas suizas de pollo",
+   "orden de enchiladas suizas",
+   "enchiladas suizas"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 60
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 60
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_mole",
+  "name": "Enchiladas de mole",
+  "aliases": [
+   "enchiladas de mole poblano",
+   "orden de enchiladas de mole",
+   "enchiladas de mole"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "muslo_pollo",
+    "g": 120
+   },
+   {
+    "food": "mole_poblano_preparado",
+    "g": 120
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_potosinas",
+  "name": "Enchiladas potosinas",
+  "aliases": [
+   "enchiladas potosinas de queso",
+   "orden de enchiladas potosinas",
+   "potosinas"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "queso_panela",
+    "g": 40
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_placeras",
+  "name": "Enchiladas placeras",
+  "aliases": [
+   "enchiladas placeras de fonda",
+   "orden de enchiladas placeras",
+   "placeras"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "queso_fresco",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_mineras",
+  "name": "Enchiladas mineras",
+  "aliases": [
+   "enchiladas mineras de papa",
+   "enchiladas mineras de res",
+   "orden de enchiladas mineras"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 60
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "queso_fresco",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_chile_relleno_queso",
+  "name": "Chile relleno de queso",
+  "aliases": [
+   "chiles rellenos de queso",
+   "chile relleno de queso",
+   "chile relleno"
+  ],
+  "portion": {
+   "name": "plato de 1 chile",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chile_poblano",
+    "g": 120
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 60
+   },
+   {
+    "food": "clara_huevo",
+    "g": 60
+   },
+   {
+    "food": "yema_huevo",
+    "g": 17
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "frito",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "guis_chile_relleno_picadillo",
+  "name": "Chile relleno de picadillo",
+  "aliases": [
+   "chiles rellenos de picadillo",
+   "chile relleno con picadillo",
+   "relleno de picadillo"
+  ],
+  "portion": {
+   "name": "plato de 1 chile",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chile_poblano",
+    "g": 120
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 70
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "clara_huevo",
+    "g": 60
+   },
+   {
+    "food": "harina_trigo",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 15
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 50
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "frito"
+  ]
+ },
+ {
+  "id": "guis_chiles_nogada",
+  "name": "Chiles en nogada",
+  "aliases": [
+   "chile en nogada",
+   "chiles en nogada de fonda",
+   "chile poblano en nogada"
+  ],
+  "portion": {
+   "name": "plato de 1 chile",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chile_poblano",
+    "g": 130
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 60
+   },
+   {
+    "food": "manzana",
+    "g": 30
+   },
+   {
+    "food": "durazno",
+    "g": 30
+   },
+   {
+    "food": "pasas",
+    "g": 8
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "nuez_castilla",
+    "g": 15
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 40
+   },
+   {
+    "food": "queso_crema",
+    "g": 15
+   },
+   {
+    "food": "granada",
+    "g": 8
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_pozole_rojo",
+  "name": "Pozole rojo",
+  "aliases": [
+   "pozole rojo de cerdo",
+   "tazón de pozole rojo",
+   "pozole rojo tradicional"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "maiz_pozolero_cocido",
+    "g": 170
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 120
+   },
+   {
+    "food": "caldo_casero",
+    "g": 300
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 6
+   },
+   {
+    "food": "chile_ancho",
+    "g": 3
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "rabano",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "oregano",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_pozole_blanco",
+  "name": "Pozole blanco",
+  "aliases": [
+   "pozole blanco de cerdo",
+   "tazón de pozole blanco",
+   "pozole blanco de fonda"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "maiz_pozolero_cocido",
+    "g": 170
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 120
+   },
+   {
+    "food": "caldo_casero",
+    "g": 300
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "rabano",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "oregano",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_pozole_verde",
+  "name": "Pozole verde",
+  "aliases": [
+   "pozole verde de cerdo",
+   "tazón de pozole verde",
+   "pozole verde de fonda"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "maiz_pozolero_cocido",
+    "g": 170
+   },
+   {
+    "food": "cerdo_lomo",
+    "g": 120
+   },
+   {
+    "food": "caldo_casero",
+    "g": 300
+   },
+   {
+    "food": "tomate_verde",
+    "g": 60
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "rabano",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_menudo_rojo",
+  "name": "Menudo rojo",
+  "aliases": [
+   "menudo",
+   "tazón de menudo",
+   "menudo de res"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pancita_res_cocida",
+    "g": 130
+   },
+   {
+    "food": "maiz_pozolero_cocido",
+    "g": 150
+   },
+   {
+    "food": "caldo_ramen",
+    "g": 300
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 6
+   },
+   {
+    "food": "chile_ancho",
+    "g": 3
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "oregano",
+    "g": 1
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_pancita_res",
+  "name": "Pancita de res",
+  "aliases": [
+   "pancita",
+   "tazón de pancita",
+   "pancita con maíz"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pancita_res_cocida",
+    "g": 120
+   },
+   {
+    "food": "maiz_pozolero_cocido",
+    "g": 150
+   },
+   {
+    "food": "caldo_ramen",
+    "g": 300
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 5
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_birria_consome",
+  "name": "Birria de res en plato con consomé",
+  "aliases": [
+   "plato de birria",
+   "birria en consomé",
+   "birria de res con consomé"
+  ],
+  "portion": {
+   "name": "plato con consomé",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "birria_res",
+    "g": 150
+   },
+   {
+    "food": "caldo_ramen",
+    "g": 250
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "guis_barbacoa_consome",
+  "name": "Barbacoa de res en plato con consomé",
+  "aliases": [
+   "plato de barbacoa",
+   "barbacoa con consomé",
+   "barbacoa de res en consomé"
+  ],
+  "portion": {
+   "name": "plato con consomé",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "barbacoa_res",
+    "g": 180
+   },
+   {
+    "food": "caldo_ramen",
+    "g": 250
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "cilantro",
+    "g": 5
+   },
+   {
+    "food": "limon",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "guis_carne_en_su_jugo",
+  "name": "Carne en su jugo",
+  "aliases": [
+   "carne en su jugo de fonda",
+   "plato de carne en su jugo",
+   "carne en jugo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_asada_res",
+    "g": 120
+   },
+   {
+    "food": "caldo_ramen",
+    "g": 300
+   },
+   {
+    "food": "frijoles_olla",
+    "g": 80
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_carne_asada_guarnicion",
+  "name": "Carne asada con guarnición",
+  "aliases": [
+   "plato de carne asada",
+   "carne asada con arroz y frijoles",
+   "carne asada de plato"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_asada_res",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "nopal",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "restaurante",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "guis_arrachera_guarnicion",
+  "name": "Arrachera con guarnición",
+  "aliases": [
+   "plato de arrachera",
+   "arrachera con arroz y frijoles",
+   "arrachera a la plancha"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arrachera_asada",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "alto en proteína",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "guis_tampiquena",
+  "name": "Tampiqueña",
+  "aliases": [
+   "tampiqueña de arrachera",
+   "tampiqueña de res",
+   "plato tampiqueño"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arrachera_asada",
+    "g": 130
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 40
+   },
+   {
+    "food": "queso_panela",
+    "g": 25
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 40
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_bistec_mexicana",
+  "name": "Bistec a la mexicana",
+  "aliases": [
+   "bistec mexicano",
+   "plato de bistec a la mexicana",
+   "bistec de res a la mexicana"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "chile_serrano",
+    "g": 8
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_bistec_salsa_verde",
+  "name": "Bistec en salsa verde",
+  "aliases": [
+   "bistec de res en salsa verde",
+   "plato de bistec en salsa verde",
+   "bistec verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_bistec_salsa_roja",
+  "name": "Bistec en salsa roja",
+  "aliases": [
+   "bistec de res en salsa roja",
+   "plato de bistec en salsa roja",
+   "bistec rojo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_milanesa_res",
+  "name": "Milanesa de res con arroz y ensalada",
+  "aliases": [
+   "milanesa de res",
+   "plato de milanesa de res",
+   "milanesa de res con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_milanesa",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "frito"
+  ]
+ },
+ {
+  "id": "guis_milanesa_pollo",
+  "name": "Milanesa de pollo con arroz y ensalada",
+  "aliases": [
+   "milanesa de pollo",
+   "plato de milanesa de pollo",
+   "milanesa de pollo con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_empanizada_frita",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "frito"
+  ]
+ },
+ {
+  "id": "guis_pollo_sinaloa_cuarto",
+  "name": "Pollo asado estilo Sinaloa 1/4 con tortillas",
+  "aliases": [
+   "1/4 de pollo asado con tortillas",
+   "cuarto de pollo asado con tortillas",
+   "pollo asado de Sinaloa 1/4"
+  ],
+  "portion": {
+   "name": "1/4 de pollo con tortillas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_rostizado",
+    "g": 150
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "guis_pollo_sinaloa_medio",
+  "name": "Pollo asado estilo Sinaloa 1/2 con tortillas",
+  "aliases": [
+   "1/2 de pollo asado con tortillas",
+   "medio pollo asado con tortillas",
+   "medio pollo asado de Sinaloa"
+  ],
+  "portion": {
+   "name": "1/2 de pollo con tortillas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_rostizado",
+    "g": 300
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 25
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante"
+  ]
+ },
+ {
+  "id": "guis_pollo_rostizado_guarnicion",
+  "name": "1/4 de pollo rostizado con guarnición",
+  "aliases": [
+   "pollo rostizado con arroz y ensalada",
+   "plato de pollo rostizado"
+  ],
+  "portion": {
+   "name": "1/4 de pollo con guarnición",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pollo_rostizado",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "lechuga_romana",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_cochinita_plato",
+  "name": "Cochinita pibil en plato",
+  "aliases": [
+   "plato de cochinita pibil",
+   "cochinita en plato",
+   "cochinita con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cochinita_pibil",
+    "g": 150
+   },
+   {
+    "food": "cebolla_encurtida",
+    "g": 30
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "chile_habanero",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_carnitas_plato",
+  "name": "Carnitas en plato",
+  "aliases": [
+   "plato de carnitas",
+   "carnitas con frijoles y guacamole",
+   "carnitas de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carnitas",
+    "g": 150
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 50
+   },
+   {
+    "food": "guacamole_taqueria",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo",
+   "frito"
+  ]
+ },
+ {
+  "id": "guis_tinga_plato",
+  "name": "Tinga de pollo en plato",
+  "aliases": [
+   "plato de tinga de pollo",
+   "tinga de pollo con arroz",
+   "tinga de pollo en plato"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tinga_pollo_preparada",
+    "g": 180
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_picadillo",
+  "name": "Picadillo con arroz y frijoles",
+  "aliases": [
+   "picadillo",
+   "plato de picadillo",
+   "picadillo de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_molida_80",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "papa_cocida",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   },
+   {
+    "food": "frijoles_olla",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_albondigas_chipotle",
+  "name": "Albóndigas en chipotle",
+  "aliases": [
+   "albóndigas en salsa de chipotle",
+   "albondigas en chipotle",
+   "plato de albóndigas en chipotle"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_molida_80",
+    "g": 120
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "chipotle_adobo",
+    "g": 10
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_chicharron_verde",
+  "name": "Chicharrón en salsa verde",
+  "aliases": [
+   "plato de chicharrón en salsa verde",
+   "chicharrón en salsa verde de fonda",
+   "chicharrón prensado en salsa verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chicharron_prensado",
+    "g": 150
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_chicharron_roja",
+  "name": "Chicharrón en salsa roja",
+  "aliases": [
+   "plato de chicharrón en salsa roja",
+   "chicharrón rojo",
+   "chicharrón prensado en salsa roja"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chicharron_prensado",
+    "g": 150
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_puerco_verde",
+  "name": "Puerco en salsa verde",
+  "aliases": [
+   "cerdo en salsa verde",
+   "plato de puerco en salsa verde",
+   "puerco verde de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerdo_lomo",
+    "g": 150
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 100
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_costillas_roja",
+  "name": "Costillas de res en salsa roja",
+  "aliases": [
+   "costillas en salsa roja",
+   "plato de costillas en salsa roja",
+   "costillas rojas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 200
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_asado_boda",
+  "name": "Asado de boda",
+  "aliases": [
+   "plato de asado de boda",
+   "asado de boda de cerdo",
+   "asado de boda con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerdo_lomo",
+    "g": 150
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 8
+   },
+   {
+    "food": "chile_ancho",
+    "g": 4
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   },
+   {
+    "food": "arroz_rojo",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_discada",
+  "name": "Discada norteña",
+  "aliases": [
+   "discada",
+   "plato de discada",
+   "discada de res y chorizo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 120
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 40
+   },
+   {
+    "food": "salchicha_viena",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "chile_jalapeno",
+    "g": 10
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_cortadillo",
+  "name": "Cortadillo de res",
+  "aliases": [
+   "cortadillo",
+   "plato de cortadillo",
+   "cortadillo con chile poblano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 130
+   },
+   {
+    "food": "chile_poblano",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_carne_con_chile",
+  "name": "Carne con chile",
+  "aliases": [
+   "carne con chile colorado",
+   "carne con chile de fonda",
+   "plato de carne con chile"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 140
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 8
+   },
+   {
+    "food": "chile_ancho",
+    "g": 4
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "ajo",
+    "g": 4
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_entomatado_pollo",
+  "name": "Entomatado de pollo",
+  "aliases": [
+   "pollo entomatado",
+   "plato de entomatado",
+   "entomatado de pollo"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "jitomate",
+    "g": 150
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 40
+   },
+   {
+    "food": "ajo",
+    "g": 5
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_pechuga_champinones",
+  "name": "Pechuga en salsa de champiñones con arroz",
+  "aliases": [
+   "pechuga en salsa de champiñón",
+   "pollo en salsa de champiñones con arroz",
+   "pechuga a la crema de champiñones"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "champinon",
+    "g": 80
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_fajitas_res",
+  "name": "Fajitas de res con tortillas",
+  "aliases": [
+   "fajitas de res",
+   "orden de fajitas de res",
+   "fajitas de carne de res"
+  ],
+  "portion": {
+   "name": "orden con 2 tortillas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 130
+   },
+   {
+    "food": "tortilla_harina",
+    "g": 90
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "guis_fajitas_pollo",
+  "name": "Fajitas de pollo con tortillas",
+  "aliases": [
+   "fajitas de pollo",
+   "orden de fajitas de pollo",
+   "fajitas de pechuga"
+  ],
+  "portion": {
+   "name": "orden con 2 tortillas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "tortilla_harina",
+    "g": 90
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "guis_fajitas_mixtas",
+  "name": "Fajitas mixtas con tortillas",
+  "aliases": [
+   "fajitas mixtas",
+   "fajitas de res y pollo",
+   "orden de fajitas mixtas"
+  ],
+  "portion": {
+   "name": "orden con 2 tortillas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 80
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 80
+   },
+   {
+    "food": "tortilla_harina",
+    "g": 90
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "guis_alambre_res",
+  "name": "Alambre de res con queso",
+  "aliases": [
+   "alambre de res",
+   "orden de alambre de res",
+   "alambre de carne asada con queso"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_asada_res",
+    "g": 150
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_alambre_pollo",
+  "name": "Alambre de pollo con queso",
+  "aliases": [
+   "alambre de pollo",
+   "orden de alambre de pollo",
+   "alambre de pechuga con queso"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_alambre_pastor",
+  "name": "Alambre de pastor con queso",
+  "aliases": [
+   "alambre al pastor",
+   "orden de alambre de pastor",
+   "alambre de cerdo al pastor"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pastor_cerdo",
+    "g": 150
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "cerdo",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_molcajete_carnes",
+  "name": "Molcajete de carnes",
+  "aliases": [
+   "molcajete",
+   "molcajete mixto",
+   "molcajete de carne asada"
+  ],
+  "portion": {
+   "name": "molcajete",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "carne_asada_res",
+    "g": 120
+   },
+   {
+    "food": "arrachera_asada",
+    "g": 100
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_serrano",
+    "g": 8
+   },
+   {
+    "food": "nopal",
+    "g": 60
+   },
+   {
+    "food": "queso_panela",
+    "g": 40
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "guis_queso_fundido",
+  "name": "Queso fundido",
+  "aliases": [
+   "queso fundido solo",
+   "queso fundido con tortillas",
+   "fundido de queso"
+  ],
+  "portion": {
+   "name": "orden de 180 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_chihuahua",
+    "g": 180
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "guis_queso_fundido_chorizo",
+  "name": "Queso fundido con chorizo",
+  "aliases": [
+   "queso fundido con chorizo de cerdo",
+   "fundido con chorizo",
+   "orden de queso fundido con chorizo"
+  ],
+  "portion": {
+   "name": "orden",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "queso_chihuahua",
+    "g": 160
+   },
+   {
+    "food": "chorizo_frito",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "cerdo",
+   "lácteos",
+   "alto en grasa"
+  ]
+ },
+ {
+  "id": "guis_sopa_fideo",
+  "name": "Sopa de fideo de fonda",
+  "aliases": [
+   "sopa de fideo",
+   "sopa de fideos",
+   "sopa de fideo con jitomate"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fideo_sopa",
+    "g": 40
+   },
+   {
+    "food": "caldo_casero",
+    "g": 350
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_caldo_pollo",
+  "name": "Caldo de pollo",
+  "aliases": [
+   "caldo de pollo con verduras",
+   "caldo de pollo casero",
+   "tazón de caldo de pollo"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "caldo_casero",
+    "g": 350
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "calabacita",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "chayote",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_caldo_res",
+  "name": "Caldo de res",
+  "aliases": [
+   "caldo de res con verduras",
+   "caldo de res de fonda",
+   "tazón de caldo de res"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 150
+   },
+   {
+    "food": "caldo_casero",
+    "g": 350
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "calabacita",
+    "g": 50
+   },
+   {
+    "food": "col",
+    "g": 40
+   },
+   {
+    "food": "elote_hervido",
+    "g": 50
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_caldo_tlalpeno",
+  "name": "Caldo tlalpeño",
+  "aliases": [
+   "caldo tlalpeño de pollo",
+   "tlalpeño",
+   "tazón de caldo tlalpeño"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "caldo_casero",
+    "g": 350
+   },
+   {
+    "food": "garbanzo_cocido",
+    "g": 40
+   },
+   {
+    "food": "chipotle_adobo",
+    "g": 5
+   },
+   {
+    "food": "aguacate",
+    "g": 40
+   },
+   {
+    "food": "epazote",
+    "g": 2
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "alto en proteína"
+  ]
+ },
+ {
+  "id": "guis_sopa_tortilla",
+  "name": "Sopa de tortilla",
+  "aliases": [
+   "sopa azteca",
+   "sopa de tortilla de fonda",
+   "tazón de sopa de tortilla"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "totopos",
+    "g": 25
+   },
+   {
+    "food": "caldo_casero",
+    "g": 350
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 4
+   },
+   {
+    "food": "aguacate",
+    "g": 30
+   },
+   {
+    "food": "queso_fresco",
+    "g": 30
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_crema_elote",
+  "name": "Crema de elote",
+  "aliases": [
+   "crema de elote de fonda",
+   "sopa de crema de elote",
+   "crema de maíz"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "elote_cocido",
+    "g": 150
+   },
+   {
+    "food": "leche_entera",
+    "g": 120
+   },
+   {
+    "food": "crema_cocinar",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "mantequilla",
+    "g": 5
+   },
+   {
+    "food": "queso_fresco",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "guis_sopa_lentejas",
+  "name": "Sopa de lentejas",
+  "aliases": [
+   "sopa de lenteja",
+   "lentejas en caldo",
+   "sopa de lentejas casera"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lentejas_cocidas",
+    "g": 250
+   },
+   {
+    "food": "agua_simple",
+    "g": 200
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "zanahoria",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera",
+   "ligero",
+   "vegano"
+  ]
+ },
+ {
+  "id": "guis_sopa_habas",
+  "name": "Sopa de habas",
+  "aliases": [
+   "sopa de haba",
+   "habas en caldo",
+   "sopa de habas con epazote"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "alubias_cocidas",
+    "g": 150
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "epazote",
+    "g": 2
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "caldo_casero",
+    "g": 250
+   },
+   {
+    "food": "chile_serrano",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_frijoles_charros",
+  "name": "Frijoles charros",
+  "aliases": [
+   "frijoles a la charra",
+   "frijoles charros de fonda",
+   "plato de frijoles charros"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijoles_olla",
+    "g": 200
+   },
+   {
+    "food": "tocino",
+    "g": 30
+   },
+   {
+    "food": "chorizo_cerdo",
+    "g": 40
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "chile_serrano",
+    "g": 8
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_frijoles_borrachos",
+  "name": "Frijoles borrachos",
+  "aliases": [
+   "frijoles de la olla con cerveza",
+   "frijoles a la borracha",
+   "frijoles borrachos con chile de árbol"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijoles_olla",
+    "g": 200
+   },
+   {
+    "food": "cerveza_clara",
+    "g": 60
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 4
+   },
+   {
+    "food": "chile_arbol",
+    "g": 2
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "cilantro",
+    "g": 3
+   },
+   {
+    "food": "queso_cotija",
+    "g": 10
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "bebida alcohólica",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_arroz_rojo",
+  "name": "Arroz rojo",
+  "aliases": [
+   "arroz a la mexicana",
+   "arroz rojo de fonda",
+   "porción de arroz rojo"
+  ],
+  "portion": {
+   "name": "porción de 150 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_rojo",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_arroz_blanco",
+  "name": "Arroz blanco",
+  "aliases": [
+   "arroz blanco de fonda",
+   "arroz cocido",
+   "porción de arroz blanco"
+  ],
+  "portion": {
+   "name": "porción de 150 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_frijoles_olla",
+  "name": "Frijoles de la olla",
+  "aliases": [
+   "frijoles de olla",
+   "frijoles caldosos",
+   "porción de frijoles de la olla"
+  ],
+  "portion": {
+   "name": "porción de 150 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijoles_olla",
+    "g": 150
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera",
+   "vegano"
+  ]
+ },
+ {
+  "id": "guis_frijoles_refritos",
+  "name": "Frijoles refritos",
+  "aliases": [
+   "frijoles refritos caseros",
+   "porción de frijoles refritos",
+   "refritos de fonda"
+  ],
+  "portion": {
+   "name": "porción de 120 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "guis_guacamole_restaurante",
+  "name": "Guacamole de restaurante",
+  "aliases": [
+   "guacamole",
+   "guacamole de taquería",
+   "porción de guacamole"
+  ],
+  "portion": {
+   "name": "porción de 120 g",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "guacamole_taqueria",
+    "g": 120
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "vegano"
+  ]
+ },
+ {
+  "id": "guis_comida_corrida",
+  "name": "Comida corrida completa",
+  "aliases": [
+   "comida corrida",
+   "corrida completa",
+   "menú de comida corrida"
+  ],
+  "portion": {
+   "name": "plato completo",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "fideo_sopa",
+    "g": 25
+   },
+   {
+    "food": "caldo_casero",
+    "g": 250
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 120
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 60
+   },
+   {
+    "food": "tortilla_maiz",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_mole_olla",
+  "name": "Mole de olla",
+  "aliases": [
+   "mole de olla de res",
+   "mole de olla con caldo",
+   "plato de mole de olla"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 150
+   },
+   {
+    "food": "caldo_casero",
+    "g": 250
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 8
+   },
+   {
+    "food": "chile_ancho",
+    "g": 4
+   },
+   {
+    "food": "elote_hervido",
+    "g": 50
+   },
+   {
+    "food": "calabacita",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_pollo_salsa_verde",
+  "name": "Pollo en salsa verde",
+  "aliases": [
+   "pollo verde",
+   "plato de pollo en salsa verde",
+   "pollo en salsa verde de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 100
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_pipian_verde_pollo",
+  "name": "Pipián verde con pollo",
+  "aliases": [
+   "pipián verde",
+   "pipian verde de pollo",
+   "plato de pipián verde"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "pepita",
+    "g": 25
+   },
+   {
+    "food": "tomate_verde",
+    "g": 60
+   },
+   {
+    "food": "epazote",
+    "g": 2
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_queso",
+  "name": "Enchiladas de queso",
+  "aliases": [
+   "enchiladas de queso con salsa roja",
+   "orden de enchiladas de queso",
+   "enchiladas de queso fresco"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 60
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "guis_enchiladas_verdes_res",
+  "name": "Enchiladas verdes de res",
+  "aliases": [
+   "enchiladas verdes de carne",
+   "enchiladas de res en salsa verde",
+   "orden de enchiladas verdes de res"
+  ],
+  "portion": {
+   "name": "orden de 3 enchiladas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "tortilla_maiz",
+    "g": 90
+   },
+   {
+    "food": "carne_deshebrada_res",
+    "g": 100
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 100
+   },
+   {
+    "food": "queso_panela",
+    "g": 30
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 15
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos"
+  ]
+ },
+ {
+  "id": "guis_pollo_salsa_roja",
+  "name": "Pollo en salsa roja",
+  "aliases": [
+   "pollo rojo",
+   "plato de pollo en salsa roja",
+   "pollo en salsa roja de fonda"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_chuleta_cerdo_guarnicion",
+  "name": "Chuleta de cerdo con arroz y ensalada",
+  "aliases": [
+   "chuleta de cerdo",
+   "plato de chuleta de cerdo",
+   "chuleta de cerdo con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chuleta_cerdo",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_lengua_salsa_roja",
+  "name": "Lengua de res en salsa roja",
+  "aliases": [
+   "lengua en salsa roja",
+   "plato de lengua en salsa roja",
+   "lengua de res roja"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "lengua_res_cocida",
+    "g": 150
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 100
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_higado_encebollado",
+  "name": "Hígado de res encebollado",
+  "aliases": [
+   "hígado encebollado",
+   "plato de hígado encebollado",
+   "hígado de res con cebolla"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_higado",
+    "g": 150
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_cecina_enchilada",
+  "name": "Cecina enchilada con frijoles",
+  "aliases": [
+   "cecina enchilada",
+   "plato de cecina enchilada",
+   "cecina con frijoles"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cecina_res",
+    "g": 150
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 40
+   },
+   {
+    "food": "cebolla_morada",
+    "g": 20
+   },
+   {
+    "food": "frijoles_refritos_caseros",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_chorizo_papas",
+  "name": "Chorizo con papas",
+  "aliases": [
+   "chorizo con papas fritas",
+   "plato de chorizo con papas",
+   "chorizo de cerdo con papas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chorizo_frito",
+    "g": 80
+   },
+   {
+    "food": "papa_cocida",
+    "g": 120
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_machaca_arroz",
+  "name": "Machaca de res con arroz",
+  "aliases": [
+   "machaca de res guisada",
+   "plato de machaca con arroz",
+   "machaca con arroz y frijoles"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "machaca_res_guisada",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "frijoles_olla",
+    "g": 60
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_sopa_codito",
+  "name": "Sopa de codito",
+  "aliases": [
+   "sopa de codito con jitomate",
+   "sopa de pasta de fonda",
+   "tazón de sopa de codito"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pasta_seca",
+    "g": 40
+   },
+   {
+    "food": "caldo_casero",
+    "g": 300
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_pozole_pollo",
+  "name": "Pozole de pollo",
+  "aliases": [
+   "pozole de pollo verde",
+   "tazón de pozole de pollo",
+   "pozole blanco de pollo"
+  ],
+  "portion": {
+   "name": "tazón",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "maiz_pozolero_cocido",
+    "g": 170
+   },
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 130
+   },
+   {
+    "food": "caldo_casero",
+    "g": 250
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 4
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 20
+   },
+   {
+    "food": "rabano",
+    "g": 10
+   },
+   {
+    "food": "limon",
+    "g": 10
+   },
+   {
+    "food": "oregano",
+    "g": 1
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_bistec_encebollado",
+  "name": "Bistec encebollado",
+  "aliases": [
+   "bistec de res encebollado",
+   "plato de bistec encebollado",
+   "bistec con cebolla"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 80
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_pechuga_plancha",
+  "name": "Pechuga a la plancha con arroz",
+  "aliases": [
+   "pechuga a la plancha",
+   "plato de pechuga a la plancha",
+   "pollo a la plancha con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "pechuga_pollo_cocida",
+    "g": 150
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 100
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 50
+   },
+   {
+    "food": "jitomate",
+    "g": 40
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "a la plancha",
+   "alto en proteína",
+   "ligero"
+  ]
+ },
+ {
+  "id": "guis_fajitas_arrachera",
+  "name": "Fajitas de arrachera con tortillas",
+  "aliases": [
+   "fajitas de arrachera",
+   "orden de fajitas de arrachera",
+   "fajitas de carne arrachera"
+  ],
+  "portion": {
+   "name": "orden con 2 tortillas",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "arrachera_asada",
+    "g": 130
+   },
+   {
+    "food": "tortilla_harina",
+    "g": 90
+   },
+   {
+    "food": "pimiento_morron",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 50
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 8
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "a la plancha"
+  ]
+ },
+ {
+  "id": "guis_nopales_carne",
+  "name": "Nopales con carne de res",
+  "aliases": [
+   "nopales con carne",
+   "nopales guisados con carne",
+   "plato de nopales con carne"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "nopal",
+    "g": 150
+   },
+   {
+    "food": "res_bistec",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_calabacitas_carne",
+  "name": "Calabacitas con carne de res",
+  "aliases": [
+   "calabacitas con carne",
+   "calabacitas guisadas con carne",
+   "plato de calabacitas con carne"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "calabacita",
+    "g": 150
+   },
+   {
+    "food": "res_bistec",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_rajas_crema",
+  "name": "Rajas con crema",
+  "aliases": [
+   "rajas con crema y queso",
+   "rajas de chile poblano",
+   "plato de rajas con crema"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chile_poblano",
+    "g": 150
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 40
+   },
+   {
+    "food": "queso_oaxaca",
+    "g": 40
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos",
+   "vegetariano"
+  ]
+ },
+ {
+  "id": "guis_ejotes_carne",
+  "name": "Ejotes con carne de res",
+  "aliases": [
+   "ejotes guisados con carne",
+   "ejotes con carne",
+   "plato de ejotes con carne"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "ejote",
+    "g": 150
+   },
+   {
+    "food": "res_bistec",
+    "g": 100
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_bistec_papas",
+  "name": "Bistec con papas fritas",
+  "aliases": [
+   "bistec con papas a la francesa",
+   "bistec de res con papas",
+   "plato de bistec con papas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_bistec",
+    "g": 150
+   },
+   {
+    "food": "papas_francesa",
+    "g": 120
+   },
+   {
+    "food": "lechuga_iceberg",
+    "g": 30
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "restaurante",
+   "frito"
+  ]
+ },
+ {
+  "id": "guis_costillas_verde",
+  "name": "Costillas de res en salsa verde",
+  "aliases": [
+   "costillas en salsa verde",
+   "plato de costillas en salsa verde",
+   "costillas verdes"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "res_costilla",
+    "g": 200
+   },
+   {
+    "food": "salsa_verde_taqueria",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda"
+  ]
+ },
+ {
+  "id": "guis_pollo_chipotle",
+  "name": "Pollo en chipotle",
+  "aliases": [
+   "pollo en salsa de chipotle",
+   "plato de pollo en chipotle",
+   "pollo chipotle con arroz"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "chipotle_adobo",
+    "g": 15
+   },
+   {
+    "food": "jitomate",
+    "g": 60
+   },
+   {
+    "food": "crema_mexicana",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "lácteos",
+   "picante"
+  ]
+ },
+ {
+  "id": "guis_pollo_mexicana",
+  "name": "Pollo a la mexicana",
+  "aliases": [
+   "pollo a la mexicana con arroz",
+   "plato de pollo a la mexicana",
+   "pollo estilo mexicano"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "muslo_pollo",
+    "g": 150
+   },
+   {
+    "food": "jitomate",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "chile_serrano",
+    "g": 8
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "casera"
+  ]
+ },
+ {
+  "id": "guis_cerdo_chile_colorado",
+  "name": "Cerdo en chile colorado",
+  "aliases": [
+   "cerdo en chile rojo",
+   "plato de cerdo en chile colorado",
+   "puerco en chile colorado"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "cerdo_lomo",
+    "g": 150
+   },
+   {
+    "food": "chile_guajillo",
+    "g": 8
+   },
+   {
+    "food": "chile_ancho",
+    "g": 4
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 30
+   },
+   {
+    "food": "papa_cocida",
+    "g": 60
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ },
+ {
+  "id": "guis_costillas_cerdo_roja",
+  "name": "Costillas de cerdo en salsa roja",
+  "aliases": [
+   "costillas de puerco en salsa roja",
+   "plato de costillas de cerdo",
+   "costillas de cerdo rojas"
+  ],
+  "portion": {
+   "name": "plato",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "food": "chuleta_cerdo",
+    "g": 200
+   },
+   {
+    "food": "salsa_roja_taqueria",
+    "g": 80
+   },
+   {
+    "food": "cebolla_blanca",
+    "g": 20
+   },
+   {
+    "food": "arroz_blanco_cocido",
+    "g": 80
+   }
+  ],
+  "tags": [
+   "mexicana",
+   "fonda",
+   "cerdo"
+  ]
+ }
+]
