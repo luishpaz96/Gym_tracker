@@ -5350,5 +5350,3366 @@
   ],
   "complement": true,
   "complement_order": 33
+ },
+ {
+  "id": "pastor_cerdo",
+  "name": "Carne al pastor (cerdo adobado, cocido)",
+  "cat": "Proteína animal",
+  "kcal": 250,
+  "p": 23,
+  "c": 3,
+  "f": 16,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 45
+  },
+  "protein_pick": false,
+  "keywords": [
+   "al pastor",
+   "carne al pastor",
+   "pastor",
+   "pork al pastor"
+  ]
+ },
+ {
+  "id": "suadero_res",
+  "name": "Suadero de res (cocido)",
+  "cat": "Proteína animal",
+  "kcal": 285,
+  "p": 21,
+  "c": 0,
+  "f": 22,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "suadero",
+   "beef suadero",
+   "taco de suadero"
+  ]
+ },
+ {
+  "id": "barbacoa_res",
+  "name": "Barbacoa de res (cocida, de cachete)",
+  "cat": "Proteína animal",
+  "kcal": 230,
+  "p": 25,
+  "c": 1,
+  "f": 14,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "barbacoa",
+   "barbacoa de res",
+   "beef barbacoa"
+  ]
+ },
+ {
+  "id": "birria_res",
+  "name": "Birria de res (carne cocida en adobo)",
+  "cat": "Proteína animal",
+  "kcal": 240,
+  "p": 25,
+  "c": 2,
+  "f": 14.5,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "birria",
+   "birria de res",
+   "beef birria"
+  ]
+ },
+ {
+  "id": "cochinita_pibil",
+  "name": "Cochinita pibil (cerdo con achiote, cocido)",
+  "cat": "Proteína animal",
+  "kcal": 230,
+  "p": 22,
+  "c": 1.5,
+  "f": 15,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cochinita pibil",
+   "cochinita",
+   "achiote pork"
+  ]
+ },
+ {
+  "id": "arrachera_asada",
+  "name": "Arrachera asada (cocida)",
+  "cat": "Proteína animal",
+  "kcal": 260,
+  "p": 27,
+  "c": 0,
+  "f": 16.5,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "arrachera asada",
+   "grilled skirt steak",
+   "fajitas asadas"
+  ]
+ },
+ {
+  "id": "longaniza_cerdo",
+  "name": "Longaniza de cerdo (cocida)",
+  "cat": "Proteína animal",
+  "kcal": 330,
+  "p": 19,
+  "c": 2,
+  "f": 28,
+  "fiber": 0,
+  "unit": {
+   "name": "pieza",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "longaniza",
+   "pork sausage",
+   "longaniza de cerdo"
+  ]
+ },
+ {
+  "id": "tripa_res_frita",
+  "name": "Tripa de res (frita, de taquería)",
+  "cat": "Proteína animal",
+  "kcal": 260,
+  "p": 15,
+  "c": 0,
+  "f": 22,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tripa",
+   "tripitas",
+   "tacos de tripa",
+   "beef tripe"
+  ]
+ },
+ {
+  "id": "lengua_res_cocida",
+  "name": "Lengua de res (cocida)",
+  "cat": "Proteína animal",
+  "kcal": 250,
+  "p": 22,
+  "c": 0,
+  "f": 17.5,
+  "fiber": 0,
+  "unit": {
+   "name": "rebanada",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "lengua",
+   "beef tongue",
+   "lengua de res"
+  ]
+ },
+ {
+  "id": "cabeza_res_cocida",
+  "name": "Cabeza de res (cocida)",
+  "cat": "Proteína animal",
+  "kcal": 220,
+  "p": 24,
+  "c": 0,
+  "f": 13.5,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cabeza de res",
+   "cabeza",
+   "beef head meat",
+   "tacos de cabeza"
+  ]
+ },
+ {
+  "id": "chicharron_prensado",
+  "name": "Chicharrón prensado (cerdo, cocido)",
+  "cat": "Proteína animal",
+  "kcal": 395,
+  "p": 40,
+  "c": 0,
+  "f": 26,
+  "fiber": 0,
+  "unit": {
+   "name": "porción de taco",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chicharrón prensado",
+   "pressed pork rinds",
+   "gordita de chicharrón prensado"
+  ]
+ },
+ {
+  "id": "tinga_pollo_preparada",
+  "name": "Tinga de pollo preparada (guisada con chipotle)",
+  "cat": "Proteína animal",
+  "kcal": 155,
+  "p": 15,
+  "c": 4,
+  "f": 8.5,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tinga",
+   "tinga de pollo",
+   "chipotle chicken"
+  ]
+ },
+ {
+  "id": "cecina_res",
+  "name": "Cecina de res (adobada, cocida)",
+  "cat": "Proteína animal",
+  "kcal": 230,
+  "p": 28,
+  "c": 1,
+  "f": 12.5,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 80
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cecina",
+   "cecina de res",
+   "cecina enchilada",
+   "thin beef"
+  ]
+ },
+ {
+  "id": "carne_deshebrada_res",
+  "name": "Carne de res deshebrada (cocida)",
+  "cat": "Proteína animal",
+  "kcal": 205,
+  "p": 27,
+  "c": 1,
+  "f": 10,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 130
+  },
+  "protein_pick": false,
+  "keywords": [
+   "carne deshebrada",
+   "res deshebrada",
+   "shredded beef"
+  ]
+ },
+ {
+  "id": "chuleta_cerdo",
+  "name": "Chuleta de cerdo (cocida)",
+  "cat": "Proteína animal",
+  "kcal": 230,
+  "p": 26,
+  "c": 0,
+  "f": 14,
+  "fiber": 0,
+  "unit": {
+   "name": "pieza",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chuleta de cerdo",
+   "pork chop",
+   "chuleta"
+  ]
+ },
+ {
+  "id": "moronga",
+  "name": "Moronga (morcilla de sangre, cocida)",
+  "cat": "Proteína animal",
+  "kcal": 310,
+  "p": 14,
+  "c": 4,
+  "f": 27,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "moronga",
+   "morcilla",
+   "blood sausage"
+  ]
+ },
+ {
+  "id": "carne_hamburguesa_cocida",
+  "name": "Carne de hamburguesa cocida (res 80/20)",
+  "cat": "Proteína animal",
+  "kcal": 250,
+  "p": 26,
+  "c": 0,
+  "f": 16,
+  "fiber": 0,
+  "unit": {
+   "name": "carne de hamburguesa",
+   "g": 85
+  },
+  "protein_pick": false,
+  "keywords": [
+   "carne de hamburguesa",
+   "hamburger patty",
+   "beef patty"
+  ]
+ },
+ {
+  "id": "pollo_frito_empanizado",
+  "name": "Pollo frito empanizado (pieza con piel)",
+  "cat": "Proteína animal",
+  "kcal": 280,
+  "p": 20,
+  "c": 10,
+  "f": 17.5,
+  "fiber": 0,
+  "unit": {
+   "name": "pieza",
+   "g": 110
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pollo frito",
+   "pollo empanizado",
+   "fried chicken"
+  ]
+ },
+ {
+  "id": "pechuga_empanizada_frita",
+  "name": "Pechuga de pollo empanizada frita",
+  "cat": "Proteína animal",
+  "kcal": 265,
+  "p": 21,
+  "c": 15,
+  "f": 13.5,
+  "fiber": 0,
+  "unit": {
+   "name": "filete",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pechuga empanizada",
+   "breaded chicken breast",
+   "milanesa de pollo frita"
+  ]
+ },
+ {
+  "id": "alitas_pollo_frita",
+  "name": "Alitas de pollo fritas (con piel)",
+  "cat": "Proteína animal",
+  "kcal": 280,
+  "p": 22,
+  "c": 5,
+  "f": 19,
+  "fiber": 0,
+  "unit": {
+   "name": "alita",
+   "g": 35
+  },
+  "protein_pick": false,
+  "keywords": [
+   "alitas",
+   "alitas de pollo",
+   "chicken wings",
+   "buffalo wings"
+  ]
+ },
+ {
+  "id": "nuggets_pollo",
+  "name": "Nuggets de pollo (fritos)",
+  "cat": "Proteína animal",
+  "kcal": 285,
+  "p": 15,
+  "c": 18,
+  "f": 17,
+  "fiber": 0,
+  "unit": {
+   "name": "pieza",
+   "g": 18
+  },
+  "protein_pick": false,
+  "keywords": [
+   "nuggets",
+   "nuggets de pollo",
+   "chicken nuggets"
+  ]
+ },
+ {
+  "id": "salchicha_viena",
+  "name": "Salchicha tipo viena (cocida)",
+  "cat": "Proteína animal",
+  "kcal": 270,
+  "p": 11,
+  "c": 2,
+  "f": 24,
+  "fiber": 0,
+  "unit": {
+   "name": "pieza",
+   "g": 50
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salchicha",
+   "salchicha viena",
+   "hot dog",
+   "frankfurter",
+   "wiener"
+  ]
+ },
+ {
+  "id": "pepperoni",
+  "name": "Pepperoni (rebanada)",
+  "cat": "Proteína animal",
+  "kcal": 495,
+  "p": 22.5,
+  "c": 2.5,
+  "f": 44,
+  "fiber": 0,
+  "unit": {
+   "name": "rebanada",
+   "g": 3
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pepperoni",
+   "salami pepperoni"
+  ]
+ },
+ {
+  "id": "carne_asada_res",
+  "name": "Carne asada de res (cocida, diezmillo)",
+  "cat": "Proteína animal",
+  "kcal": 220,
+  "p": 27,
+  "c": 0,
+  "f": 12,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "carne asada",
+   "diezmillo",
+   "carne asada de res",
+   "grilled beef"
+  ]
+ },
+ {
+  "id": "chorizo_frito",
+  "name": "Chorizo de cerdo frito (suelto)",
+  "cat": "Proteína animal",
+  "kcal": 415,
+  "p": 22,
+  "c": 3,
+  "f": 35,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chorizo frito",
+   "chorizo",
+   "fried chorizo"
+  ]
+ },
+ {
+  "id": "carne_seca_res",
+  "name": "Carne seca de res (machaca, seca)",
+  "cat": "Proteína animal",
+  "kcal": 275,
+  "p": 55,
+  "c": 0,
+  "f": 6,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "carne seca",
+   "machaca",
+   "dried beef"
+  ]
+ },
+ {
+  "id": "machaca_res_guisada",
+  "name": "Machaca de res guisada",
+  "cat": "Proteína animal",
+  "kcal": 230,
+  "p": 25,
+  "c": 3,
+  "f": 13,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "machaca",
+   "machaca de res",
+   "beef machaca"
+  ]
+ },
+ {
+  "id": "salami",
+  "name": "Salami (embutido curado)",
+  "cat": "Proteína animal",
+  "kcal": 430,
+  "p": 22,
+  "c": 2,
+  "f": 37,
+  "fiber": 0,
+  "unit": {
+   "name": "rebanada",
+   "g": 10
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salami",
+   "salami italiano",
+   "cured sausage"
+  ]
+ },
+ {
+  "id": "mortadela",
+  "name": "Mortadela",
+  "cat": "Proteína animal",
+  "kcal": 305,
+  "p": 12,
+  "c": 3,
+  "f": 27,
+  "fiber": 0,
+  "unit": {
+   "name": "rebanada",
+   "g": 20
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mortadela",
+   "bologna",
+   "mortadella"
+  ]
+ },
+ {
+  "id": "queso_manchego",
+  "name": "Queso manchego",
+  "cat": "Lácteos y huevo",
+  "kcal": 390,
+  "p": 25,
+  "c": 0.5,
+  "f": 32,
+  "fiber": 0,
+  "unit": {
+   "name": "rebanada",
+   "g": 28
+  },
+  "protein_pick": false,
+  "keywords": [
+   "manchego",
+   "queso manchego",
+   "manchego cheese"
+  ]
+ },
+ {
+  "id": "queso_cotija",
+  "name": "Queso cotija (desmoronado)",
+  "cat": "Lácteos y huevo",
+  "kcal": 350,
+  "p": 23,
+  "c": 2,
+  "f": 28,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada desmoronada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cotija",
+   "queso cotija",
+   "cotija cheese"
+  ]
+ },
+ {
+  "id": "queso_asadero",
+  "name": "Queso asadero",
+  "cat": "Lácteos y huevo",
+  "kcal": 340,
+  "p": 22,
+  "c": 2,
+  "f": 27,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "asadero",
+   "queso asadero",
+   "melting cheese"
+  ]
+ },
+ {
+  "id": "queso_americano",
+  "name": "Queso americano (rebanada procesada)",
+  "cat": "Lácteos y huevo",
+  "kcal": 320,
+  "p": 17,
+  "c": 5,
+  "f": 26,
+  "fiber": 0,
+  "unit": {
+   "name": "rebanada",
+   "g": 21
+  },
+  "protein_pick": false,
+  "keywords": [
+   "queso americano",
+   "american cheese",
+   "cheese slice"
+  ]
+ },
+ {
+  "id": "crema_acida",
+  "name": "Crema ácida (tipo sour cream)",
+  "cat": "Lácteos y huevo",
+  "kcal": 200,
+  "p": 2.1,
+  "c": 4.6,
+  "f": 19.4,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "crema ácida",
+   "sour cream"
+  ]
+ },
+ {
+  "id": "huevo_frito",
+  "name": "Huevo frito (en aceite)",
+  "cat": "Lácteos y huevo",
+  "kcal": 200,
+  "p": 13,
+  "c": 1,
+  "f": 16,
+  "fiber": 0,
+  "unit": {
+   "name": "pieza",
+   "g": 50
+  },
+  "protein_pick": false,
+  "keywords": [
+   "huevo frito",
+   "fried egg",
+   "huevo estrellado"
+  ]
+ },
+ {
+  "id": "leche_evaporada",
+  "name": "Leche evaporada",
+  "cat": "Lácteos y huevo",
+  "kcal": 134,
+  "p": 6.8,
+  "c": 10,
+  "f": 7.6,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "leche evaporada",
+   "evaporated milk",
+   "evaporada"
+  ]
+ },
+ {
+  "id": "yogur_fresa",
+  "name": "Yogur batido con fresa (azucarado)",
+  "cat": "Lácteos y huevo",
+  "kcal": 110,
+  "p": 3.5,
+  "c": 18,
+  "f": 2.5,
+  "fiber": 0,
+  "unit": {
+   "name": "envase",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "yogur de fresa",
+   "yogur con fruta",
+   "fruit yogurt"
+  ]
+ },
+ {
+  "id": "crema_chantilly",
+  "name": "Crema chantilly (batida con azúcar)",
+  "cat": "Lácteos y huevo",
+  "kcal": 245,
+  "p": 2,
+  "c": 10,
+  "f": 22,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chantilly",
+   "crema batida",
+   "whipped cream"
+  ]
+ },
+ {
+  "id": "queso_mascarpone",
+  "name": "Queso mascarpone",
+  "cat": "Lácteos y huevo",
+  "kcal": 430,
+  "p": 4.8,
+  "c": 3.7,
+  "f": 44,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mascarpone",
+   "queso mascarpone",
+   "mascarpone cheese"
+  ]
+ },
+ {
+  "id": "helado_chocolate",
+  "name": "Helado de chocolate",
+  "cat": "Lácteos y huevo",
+  "kcal": 210,
+  "p": 3.8,
+  "c": 25,
+  "f": 10.5,
+  "fiber": 0.5,
+  "unit": {
+   "name": "bola",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "helado de chocolate",
+   "chocolate ice cream",
+   "nieve de chocolate"
+  ]
+ },
+ {
+  "id": "nieve_limon",
+  "name": "Nieve de limón (sorbete)",
+  "cat": "Lácteos y huevo",
+  "kcal": 125,
+  "p": 0.3,
+  "c": 31,
+  "f": 0.1,
+  "fiber": 0.2,
+  "unit": {
+   "name": "bola",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "nieve de limón",
+   "sorbete de limón",
+   "lemon sorbet"
+  ]
+ },
+ {
+  "id": "salsa_roja_taqueria",
+  "name": "Salsa roja de taquería (jitomate y chile de árbol)",
+  "cat": "Condimentos y salsas",
+  "kcal": 32,
+  "p": 1,
+  "c": 5,
+  "f": 0.5,
+  "fiber": 1.5,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salsa roja",
+   "salsa roja de taquería",
+   "salsa de chile de árbol"
+  ]
+ },
+ {
+  "id": "salsa_verde_taqueria",
+  "name": "Salsa verde de taquería (tomate verde y chile)",
+  "cat": "Condimentos y salsas",
+  "kcal": 36,
+  "p": 1,
+  "c": 5.8,
+  "f": 0.8,
+  "fiber": 1.6,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salsa verde",
+   "salsa verde de taquería",
+   "salsa de tomate verde"
+  ]
+ },
+ {
+  "id": "pico_gallo",
+  "name": "Pico de gallo (jitomate, cebolla, chile, cilantro, limón)",
+  "cat": "Condimentos y salsas",
+  "kcal": 27,
+  "p": 0.9,
+  "c": 4.8,
+  "f": 0.2,
+  "fiber": 1.5,
+  "unit": {
+   "name": "cucharada",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pico de gallo",
+   "salsa fresca",
+   "pico",
+   "fresh salsa"
+  ]
+ },
+ {
+  "id": "guacamole_taqueria",
+  "name": "Guacamole de taquería (aguacate, jitomate, cebolla)",
+  "cat": "Condimentos y salsas",
+  "kcal": 145,
+  "p": 1.8,
+  "c": 6.5,
+  "f": 12.5,
+  "fiber": 4.5,
+  "unit": {
+   "name": "porción",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "guacamole",
+   "guac",
+   "guacamole de taquería"
+  ]
+ },
+ {
+  "id": "aderezo_ranch",
+  "name": "Aderezo ranch",
+  "cat": "Condimentos y salsas",
+  "kcal": 420,
+  "p": 1.3,
+  "c": 4.7,
+  "f": 44,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "ranch",
+   "aderezo ranch",
+   "ranch dressing"
+  ]
+ },
+ {
+  "id": "aderezo_cesar",
+  "name": "Aderezo césar",
+  "cat": "Condimentos y salsas",
+  "kcal": 470,
+  "p": 1.5,
+  "c": 3,
+  "f": 50,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "césar",
+   "aderezo césar",
+   "caesar dressing"
+  ]
+ },
+ {
+  "id": "aderezo_mil_islas",
+  "name": "Aderezo mil islas",
+  "cat": "Condimentos y salsas",
+  "kcal": 380,
+  "p": 1,
+  "c": 12,
+  "f": 36,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mil islas",
+   "aderezo mil islas",
+   "thousand island dressing"
+  ]
+ },
+ {
+  "id": "salsa_bbq",
+  "name": "Salsa BBQ (tipo barbacoa)",
+  "cat": "Condimentos y salsas",
+  "kcal": 170,
+  "p": 0.9,
+  "c": 39,
+  "f": 0.6,
+  "fiber": 0.4,
+  "unit": {
+   "name": "cucharada",
+   "g": 17
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salsa bbq",
+   "salsa barbacoa",
+   "barbecue sauce"
+  ]
+ },
+ {
+  "id": "salsa_teriyaki",
+  "name": "Salsa teriyaki",
+  "cat": "Condimentos y salsas",
+  "kcal": 90,
+  "p": 6,
+  "c": 17,
+  "f": 0.1,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 16
+  },
+  "protein_pick": false,
+  "keywords": [
+   "teriyaki",
+   "salsa teriyaki",
+   "teriyaki sauce"
+  ]
+ },
+ {
+  "id": "salsa_agridulce",
+  "name": "Salsa agridulce",
+  "cat": "Condimentos y salsas",
+  "kcal": 120,
+  "p": 0.2,
+  "c": 29,
+  "f": 0.1,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 17
+  },
+  "protein_pick": false,
+  "keywords": [
+   "agridulce",
+   "salsa agridulce",
+   "sweet and sour sauce"
+  ]
+ },
+ {
+  "id": "salsa_inglesa",
+  "name": "Salsa inglesa (Worcestershire)",
+  "cat": "Condimentos y salsas",
+  "kcal": 78,
+  "p": 0.2,
+  "c": 19,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharadita",
+   "g": 5
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salsa inglesa",
+   "worcestershire sauce"
+  ]
+ },
+ {
+  "id": "salsa_chamoy",
+  "name": "Salsa chamoy",
+  "cat": "Condimentos y salsas",
+  "kcal": 130,
+  "p": 0.5,
+  "c": 33,
+  "f": 0.2,
+  "fiber": 0.5,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chamoy",
+   "salsa chamoy",
+   "chamoy sauce"
+  ]
+ },
+ {
+  "id": "salsa_valentina",
+  "name": "Salsa picante tipo Valentina",
+  "cat": "Condimentos y salsas",
+  "kcal": 12,
+  "p": 0.4,
+  "c": 2.5,
+  "f": 0.1,
+  "fiber": 0.3,
+  "unit": {
+   "name": "cucharadita",
+   "g": 5
+  },
+  "protein_pick": false,
+  "keywords": [
+   "valentina",
+   "salsa valentina",
+   "salsa picante",
+   "hot sauce"
+  ]
+ },
+ {
+  "id": "mole_poblano_preparado",
+  "name": "Mole poblano preparado (listo para calentar)",
+  "cat": "Condimentos y salsas",
+  "kcal": 155,
+  "p": 4,
+  "c": 14,
+  "f": 9,
+  "fiber": 3,
+  "unit": {
+   "name": "porción",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mole poblano",
+   "mole",
+   "mole preparado"
+  ]
+ },
+ {
+  "id": "salsa_queso_nachos",
+  "name": "Salsa de queso para nachos (tipo cheddar)",
+  "cat": "Condimentos y salsas",
+  "kcal": 275,
+  "p": 6,
+  "c": 9,
+  "f": 24,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salsa de queso",
+   "queso para nachos",
+   "nacho cheese",
+   "cheese sauce"
+  ]
+ },
+ {
+  "id": "salsa_alfredo",
+  "name": "Salsa alfredo",
+  "cat": "Condimentos y salsas",
+  "kcal": 155,
+  "p": 3,
+  "c": 4,
+  "f": 14,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "alfredo",
+   "salsa alfredo",
+   "alfredo sauce"
+  ]
+ },
+ {
+  "id": "salsa_pomodoro",
+  "name": "Salsa pomodoro (tomate estilo italiano)",
+  "cat": "Condimentos y salsas",
+  "kcal": 55,
+  "p": 1.5,
+  "c": 8,
+  "f": 2,
+  "fiber": 1.5,
+  "unit": {
+   "name": "porción",
+   "g": 125
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pomodoro",
+   "salsa pomodoro",
+   "marinara",
+   "salsa marinara"
+  ]
+ },
+ {
+  "id": "pesto_albahaca",
+  "name": "Pesto de albahaca (comercial)",
+  "cat": "Condimentos y salsas",
+  "kcal": 470,
+  "p": 5.4,
+  "c": 6,
+  "f": 47,
+  "fiber": 1,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pesto",
+   "pesto genovés",
+   "basil pesto"
+  ]
+ },
+ {
+  "id": "jalapeno_escabeche",
+  "name": "Chiles jalapeños en escabeche",
+  "cat": "Condimentos y salsas",
+  "kcal": 20,
+  "p": 0.6,
+  "c": 3,
+  "f": 0.3,
+  "fiber": 1.5,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "jalapeños en escabeche",
+   "escabeche",
+   "pickled jalapeño"
+  ]
+ },
+ {
+  "id": "cebolla_encurtida",
+  "name": "Cebolla encurtida (en vinagre)",
+  "cat": "Condimentos y salsas",
+  "kcal": 25,
+  "p": 0.6,
+  "c": 5,
+  "f": 0.1,
+  "fiber": 1,
+  "unit": {
+   "name": "porción",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cebolla encurtida",
+   "cebolla en vinagre",
+   "pickled onion"
+  ]
+ },
+ {
+  "id": "salsa_tartara",
+  "name": "Salsa tártara",
+  "cat": "Condimentos y salsas",
+  "kcal": 330,
+  "p": 1.5,
+  "c": 7,
+  "f": 33,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tártara",
+   "salsa tártara",
+   "tartar sauce"
+  ]
+ },
+ {
+  "id": "crema_chipotle",
+  "name": "Crema de chipotle",
+  "cat": "Condimentos y salsas",
+  "kcal": 275,
+  "p": 1.5,
+  "c": 4,
+  "f": 28,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "crema de chipotle",
+   "chipotle sauce"
+  ]
+ },
+ {
+  "id": "pepinillo_encurtido",
+  "name": "Pepinillo encurtido (tipo pickle)",
+  "cat": "Condimentos y salsas",
+  "kcal": 11,
+  "p": 0.3,
+  "c": 1.1,
+  "f": 0.2,
+  "fiber": 1.3,
+  "unit": {
+   "name": "pieza",
+   "g": 10
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pepinillo",
+   "pepinillos",
+   "pickles",
+   "dill pickle"
+  ]
+ },
+ {
+  "id": "salsa_sriracha",
+  "name": "Salsa sriracha (picante de chile)",
+  "cat": "Condimentos y salsas",
+  "kcal": 92,
+  "p": 2,
+  "c": 20,
+  "f": 0.5,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharadita",
+   "g": 5
+  },
+  "protein_pick": false,
+  "keywords": [
+   "sriracha",
+   "salsa sriracha",
+   "chili sauce"
+  ]
+ },
+ {
+  "id": "salsa_hoisin",
+  "name": "Salsa hoisin",
+  "cat": "Condimentos y salsas",
+  "kcal": 220,
+  "p": 3.3,
+  "c": 43,
+  "f": 3.3,
+  "fiber": 1.5,
+  "unit": {
+   "name": "cucharada",
+   "g": 16
+  },
+  "protein_pick": false,
+  "keywords": [
+   "hoisin",
+   "salsa hoisin",
+   "hoisin sauce"
+  ]
+ },
+ {
+  "id": "salsa_ostion",
+  "name": "Salsa de ostión (oyster sauce)",
+  "cat": "Condimentos y salsas",
+  "kcal": 50,
+  "p": 1.5,
+  "c": 11,
+  "f": 0.2,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharadita",
+   "g": 6
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salsa de ostión",
+   "oyster sauce"
+  ]
+ },
+ {
+  "id": "vinagre_arroz",
+  "name": "Vinagre de arroz",
+  "cat": "Condimentos y salsas",
+  "kcal": 2,
+  "p": 0,
+  "c": 0.5,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "vinagre de arroz",
+   "rice vinegar"
+  ]
+ },
+ {
+  "id": "salsa_habanero",
+  "name": "Salsa de habanero (picante)",
+  "cat": "Condimentos y salsas",
+  "kcal": 36,
+  "p": 1.5,
+  "c": 6,
+  "f": 0.5,
+  "fiber": 1,
+  "unit": {
+   "name": "cucharadita",
+   "g": 5
+  },
+  "protein_pick": false,
+  "keywords": [
+   "salsa de habanero",
+   "habanero sauce"
+  ]
+ },
+ {
+  "id": "tzatziki",
+  "name": "Tzatziki (yogur con pepino y ajo)",
+  "cat": "Condimentos y salsas",
+  "kcal": 65,
+  "p": 3.5,
+  "c": 4,
+  "f": 4,
+  "fiber": 0.3,
+  "unit": {
+   "name": "cucharada",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tzatziki",
+   "salsa tzatziki",
+   "yogurt dip"
+  ]
+ },
+ {
+  "id": "chile_habanero",
+  "name": "Chile habanero crudo",
+  "cat": "Verduras",
+  "kcal": 40,
+  "p": 1.9,
+  "c": 7.3,
+  "f": 0.4,
+  "fiber": 1.5,
+  "unit": {
+   "name": "chile",
+   "g": 10
+  },
+  "protein_pick": false,
+  "keywords": [
+   "habanero",
+   "chile habanero",
+   "habanero pepper"
+  ]
+ },
+ {
+  "id": "lechuga_iceberg",
+  "name": "Lechuga iceberg cruda",
+  "cat": "Verduras",
+  "kcal": 14,
+  "p": 0.9,
+  "c": 1.8,
+  "f": 0.1,
+  "fiber": 1.2,
+  "unit": {
+   "name": "taza picada",
+   "g": 72
+  },
+  "protein_pick": false,
+  "keywords": [
+   "lechuga iceberg",
+   "iceberg lettuce"
+  ]
+ },
+ {
+  "id": "rabano",
+  "name": "Rábano crudo",
+  "cat": "Verduras",
+  "kcal": 15,
+  "p": 0.7,
+  "c": 1.8,
+  "f": 0.1,
+  "fiber": 1.6,
+  "unit": {
+   "name": "5 rábanos",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "rábano",
+   "radish",
+   "rábanos"
+  ]
+ },
+ {
+  "id": "jicama",
+  "name": "Jícama cruda",
+  "cat": "Verduras",
+  "kcal": 38,
+  "p": 0.7,
+  "c": 6.1,
+  "f": 0.1,
+  "fiber": 4.9,
+  "unit": {
+   "name": "taza en cubos",
+   "g": 130
+  },
+  "protein_pick": false,
+  "keywords": [
+   "jícama",
+   "jicama"
+  ]
+ },
+ {
+  "id": "masa_pizza_horneada",
+  "name": "Masa de pizza horneada (base)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 265,
+  "p": 8,
+  "c": 50,
+  "f": 3.5,
+  "fiber": 1.5,
+  "unit": {
+   "name": "base chica (25 cm)",
+   "g": 200
+  },
+  "protein_pick": false,
+  "keywords": [
+   "masa de pizza",
+   "base de pizza",
+   "pizza crust"
+  ]
+ },
+ {
+  "id": "tortilla_harina_grande",
+  "name": "Tortilla de harina grande (burrito o wrap)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 300,
+  "p": 8.3,
+  "c": 48.2,
+  "f": 7.8,
+  "fiber": 2.1,
+  "unit": {
+   "name": "tortilla grande",
+   "g": 65
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tortilla de harina grande",
+   "burrito",
+   "wrap",
+   "flour tortilla large"
+  ]
+ },
+ {
+  "id": "papas_francesa",
+  "name": "Papas a la francesa (fritas, de restaurante)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 312,
+  "p": 3.4,
+  "c": 41,
+  "f": 14.7,
+  "fiber": 3.5,
+  "unit": {
+   "name": "orden mediana",
+   "g": 117
+  },
+  "protein_pick": false,
+  "keywords": [
+   "papas a la francesa",
+   "papas francesas",
+   "french fries",
+   "fries"
+  ]
+ },
+ {
+  "id": "arroz_frito",
+  "name": "Arroz frito (con huevo y aceite)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 180,
+  "p": 4,
+  "c": 25,
+  "f": 7,
+  "fiber": 0.8,
+  "unit": {
+   "name": "taza",
+   "g": 160
+  },
+  "protein_pick": false,
+  "keywords": [
+   "arroz frito",
+   "fried rice",
+   "arroz chino frito"
+  ]
+ },
+ {
+  "id": "arroz_sushi",
+  "name": "Arroz para sushi cocido (con vinagre)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 130,
+  "p": 2.4,
+  "c": 28,
+  "f": 0.4,
+  "fiber": 0.5,
+  "unit": {
+   "name": "taza",
+   "g": 160
+  },
+  "protein_pick": false,
+  "keywords": [
+   "arroz para sushi",
+   "sushi rice",
+   "shari"
+  ]
+ },
+ {
+  "id": "fideos_ramen_cocidos",
+  "name": "Fideos de ramen cocidos",
+  "cat": "Cereales y tubérculos",
+  "kcal": 138,
+  "p": 4.5,
+  "c": 27.5,
+  "f": 0.7,
+  "fiber": 1.2,
+  "unit": {
+   "name": "porción",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "ramen",
+   "fideos ramen",
+   "fideos chinos",
+   "ramen noodles"
+  ]
+ },
+ {
+  "id": "bagel",
+  "name": "Bagel (pan de aro)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 250,
+  "p": 10,
+  "c": 49,
+  "f": 1.5,
+  "fiber": 2.3,
+  "unit": {
+   "name": "pieza",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "bagel",
+   "pan de aro"
+  ]
+ },
+ {
+  "id": "pan_naan",
+  "name": "Pan naan",
+  "cat": "Cereales y tubérculos",
+  "kcal": 290,
+  "p": 9,
+  "c": 49,
+  "f": 6,
+  "fiber": 2,
+  "unit": {
+   "name": "pieza",
+   "g": 90
+  },
+  "protein_pick": false,
+  "keywords": [
+   "naan",
+   "pan naan",
+   "naan bread"
+  ]
+ },
+ {
+  "id": "gnocchi_papa_cocido",
+  "name": "Ñoquis de papa (cocidos)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 150,
+  "p": 3.5,
+  "c": 31,
+  "f": 1,
+  "fiber": 2,
+  "unit": {
+   "name": "porción",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "ñoquis",
+   "gnocchi",
+   "potato gnocchi"
+  ]
+ },
+ {
+  "id": "arroz_arborio_cocido",
+  "name": "Arroz arborio cocido (tipo risotto)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 130,
+  "p": 2.5,
+  "c": 27,
+  "f": 0.4,
+  "fiber": 0.5,
+  "unit": {
+   "name": "taza",
+   "g": 180
+  },
+  "protein_pick": false,
+  "keywords": [
+   "arroz arborio",
+   "risotto",
+   "arborio rice"
+  ]
+ },
+ {
+  "id": "cuscus_cocido",
+  "name": "Cuscús cocido",
+  "cat": "Cereales y tubérculos",
+  "kcal": 112,
+  "p": 3.8,
+  "c": 23.2,
+  "f": 0.2,
+  "fiber": 1.4,
+  "unit": {
+   "name": "taza",
+   "g": 157
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cuscús cocido",
+   "couscous",
+   "cuscus"
+  ]
+ },
+ {
+  "id": "polenta_cocida",
+  "name": "Polenta cocida",
+  "cat": "Cereales y tubérculos",
+  "kcal": 70,
+  "p": 1.5,
+  "c": 15,
+  "f": 0.3,
+  "fiber": 1,
+  "unit": {
+   "name": "porción",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "polenta",
+   "polenta cocida",
+   "cornmeal mush"
+  ]
+ },
+ {
+  "id": "hotcake",
+  "name": "Hotcake (panqueque sin cubierta)",
+  "cat": "Cereales y tubérculos",
+  "kcal": 230,
+  "p": 6,
+  "c": 35,
+  "f": 7.5,
+  "fiber": 1.2,
+  "unit": {
+   "name": "pieza",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "hotcake",
+   "hotcakes",
+   "panqueque",
+   "pancake"
+  ]
+ },
+ {
+  "id": "aros_cebolla",
+  "name": "Aros de cebolla empanizados (fritos)",
+  "cat": "Otros",
+  "kcal": 340,
+  "p": 4.5,
+  "c": 36,
+  "f": 20,
+  "fiber": 2,
+  "unit": {
+   "name": "porción (6 aros)",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "aros de cebolla",
+   "onion rings",
+   "cebolla empanizada"
+  ]
+ },
+ {
+  "id": "tempura_empanizado",
+  "name": "Empanizado tipo tempura (frito)",
+  "cat": "Otros",
+  "kcal": 260,
+  "p": 6,
+  "c": 35,
+  "f": 11,
+  "fiber": 1.5,
+  "unit": {
+   "name": "pieza",
+   "g": 20
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tempura",
+   "empanizado tempura",
+   "rebozado",
+   "batter tempura"
+  ]
+ },
+ {
+  "id": "caldo_ramen",
+  "name": "Caldo de ramen (base de cerdo o pollo)",
+  "cat": "Otros",
+  "kcal": 40,
+  "p": 2.8,
+  "c": 1.5,
+  "f": 2.5,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "caldo ramen",
+   "ramen broth",
+   "tonkotsu"
+  ]
+ },
+ {
+  "id": "alga_nori",
+  "name": "Alga nori seca (hoja)",
+  "cat": "Otros",
+  "kcal": 190,
+  "p": 40,
+  "c": 2,
+  "f": 1.6,
+  "fiber": 5,
+  "unit": {
+   "name": "hoja",
+   "g": 2.5
+  },
+  "protein_pick": false,
+  "keywords": [
+   "nori",
+   "alga nori",
+   "alga para sushi",
+   "seaweed nori"
+  ]
+ },
+ {
+  "id": "croissant",
+  "name": "Croissant de mantequilla",
+  "cat": "Otros",
+  "kcal": 410,
+  "p": 8.2,
+  "c": 45.8,
+  "f": 21,
+  "fiber": 2.6,
+  "unit": {
+   "name": "pieza",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "croissant",
+   "cruasán",
+   "butter croissant"
+  ]
+ },
+ {
+  "id": "mantecada",
+  "name": "Mantecada (pan dulce)",
+  "cat": "Otros",
+  "kcal": 370,
+  "p": 6.5,
+  "c": 52,
+  "f": 15,
+  "fiber": 1,
+  "unit": {
+   "name": "pieza",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mantecada",
+   "pan mantecada"
+  ]
+ },
+ {
+  "id": "pan_muerto",
+  "name": "Pan de muerto",
+  "cat": "Otros",
+  "kcal": 340,
+  "p": 8,
+  "c": 56,
+  "f": 9,
+  "fiber": 1.5,
+  "unit": {
+   "name": "pieza",
+   "g": 70
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pan de muerto",
+   "pan dulce de muerto"
+  ]
+ },
+ {
+  "id": "bunuelo",
+  "name": "Buñuelo (frito con miel o piloncillo)",
+  "cat": "Otros",
+  "kcal": 350,
+  "p": 5,
+  "c": 40,
+  "f": 18,
+  "fiber": 1,
+  "unit": {
+   "name": "pieza",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "buñuelo",
+   "buñuelos",
+   "fried dough"
+  ]
+ },
+ {
+  "id": "paleta_hielo_fruta",
+  "name": "Paleta de hielo (agua con fruta)",
+  "cat": "Otros",
+  "kcal": 80,
+  "p": 0.2,
+  "c": 20,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "paleta",
+   "g": 70
+  },
+  "protein_pick": false,
+  "keywords": [
+   "paleta de hielo",
+   "paleta de agua",
+   "popsicle"
+  ]
+ },
+ {
+  "id": "pastel_tres_leches",
+  "name": "Pastel tres leches",
+  "cat": "Otros",
+  "kcal": 300,
+  "p": 5.5,
+  "c": 42,
+  "f": 12,
+  "fiber": 0.5,
+  "unit": {
+   "name": "rebanada",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tres leches",
+   "pastel tres leches",
+   "tres leches cake"
+  ]
+ },
+ {
+  "id": "botana_maiz_queso",
+  "name": "Botana de maíz inflado sabor queso",
+  "cat": "Otros",
+  "kcal": 535,
+  "p": 6,
+  "c": 52,
+  "f": 33,
+  "fiber": 1,
+  "unit": {
+   "name": "puñado",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "botana de queso",
+   "churritos",
+   "cheese puffs",
+   "palitos de maíz"
+  ]
+ },
+ {
+  "id": "chocolate_blanco",
+  "name": "Chocolate blanco",
+  "cat": "Otros",
+  "kcal": 540,
+  "p": 6,
+  "c": 59,
+  "f": 32,
+  "fiber": 0,
+  "unit": {
+   "name": "cuadro",
+   "g": 10
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chocolate blanco",
+   "white chocolate"
+  ]
+ },
+ {
+  "id": "dona_glaseada",
+  "name": "Dona glaseada",
+  "cat": "Otros",
+  "kcal": 450,
+  "p": 4.6,
+  "c": 51,
+  "f": 25,
+  "fiber": 1.2,
+  "unit": {
+   "name": "pieza",
+   "g": 70
+  },
+  "protein_pick": false,
+  "keywords": [
+   "dona",
+   "donut",
+   "dona glaseada",
+   "glazed donut"
+  ]
+ },
+ {
+  "id": "cuernito",
+  "name": "Cuernito (pan dulce de mantequilla)",
+  "cat": "Otros",
+  "kcal": 380,
+  "p": 8,
+  "c": 48,
+  "f": 17,
+  "fiber": 1.2,
+  "unit": {
+   "name": "pieza",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cuernito",
+   "pan de mantequilla",
+   "butter horn"
+  ]
+ },
+ {
+  "id": "oreja_hojaldra",
+  "name": "Oreja (hojaldra con azúcar)",
+  "cat": "Otros",
+  "kcal": 425,
+  "p": 6,
+  "c": 50,
+  "f": 22,
+  "fiber": 1.5,
+  "unit": {
+   "name": "pieza",
+   "g": 70
+  },
+  "protein_pick": false,
+  "keywords": [
+   "oreja",
+   "hojaldra",
+   "palmera",
+   "palmier"
+  ]
+ },
+ {
+  "id": "polvoron",
+  "name": "Polvorón de manteca",
+  "cat": "Otros",
+  "kcal": 490,
+  "p": 6,
+  "c": 60,
+  "f": 25,
+  "fiber": 0.8,
+  "unit": {
+   "name": "pieza",
+   "g": 25
+  },
+  "protein_pick": false,
+  "keywords": [
+   "polvorón",
+   "polvoron",
+   "galleta de manteca",
+   "mexican shortbread"
+  ]
+ },
+ {
+  "id": "churro",
+  "name": "Churro (frito, con azúcar y canela)",
+  "cat": "Otros",
+  "kcal": 380,
+  "p": 5,
+  "c": 47,
+  "f": 19,
+  "fiber": 1.5,
+  "unit": {
+   "name": "pieza",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "churro",
+   "churros",
+   "fried dough churro"
+  ]
+ },
+ {
+  "id": "pastel_chocolate",
+  "name": "Pastel de chocolate con betún",
+  "cat": "Otros",
+  "kcal": 371,
+  "p": 4.4,
+  "c": 50,
+  "f": 17,
+  "fiber": 1.5,
+  "unit": {
+   "name": "rebanada",
+   "g": 90
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pastel de chocolate",
+   "chocolate cake"
+  ]
+ },
+ {
+  "id": "pay_queso",
+  "name": "Pay de queso (cheesecake)",
+  "cat": "Otros",
+  "kcal": 320,
+  "p": 5.5,
+  "c": 26,
+  "f": 22,
+  "fiber": 0.3,
+  "unit": {
+   "name": "rebanada",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pay de queso",
+   "cheesecake",
+   "tarta de queso"
+  ]
+ },
+ {
+  "id": "flan_napolitano",
+  "name": "Flan napolitano (casero)",
+  "cat": "Otros",
+  "kcal": 130,
+  "p": 3.4,
+  "c": 17.5,
+  "f": 5,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "flan",
+   "flan napolitano",
+   "caramel custard"
+  ]
+ },
+ {
+  "id": "gelatina_sabor",
+  "name": "Gelatina de sabor (preparada con agua)",
+  "cat": "Otros",
+  "kcal": 70,
+  "p": 1.8,
+  "c": 16,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "gelatina",
+   "gelatina de sabor",
+   "gelatin dessert"
+  ]
+ },
+ {
+  "id": "arroz_con_leche",
+  "name": "Arroz con leche (postre)",
+  "cat": "Otros",
+  "kcal": 120,
+  "p": 3.5,
+  "c": 20,
+  "f": 3,
+  "fiber": 0.3,
+  "unit": {
+   "name": "taza",
+   "g": 200
+  },
+  "protein_pick": false,
+  "keywords": [
+   "arroz con leche",
+   "rice pudding"
+  ]
+ },
+ {
+  "id": "brownie_chocolate",
+  "name": "Brownie de chocolate",
+  "cat": "Otros",
+  "kcal": 465,
+  "p": 5.5,
+  "c": 57,
+  "f": 23,
+  "fiber": 2,
+  "unit": {
+   "name": "pieza",
+   "g": 50
+  },
+  "protein_pick": false,
+  "keywords": [
+   "brownie",
+   "brownie de chocolate",
+   "chocolate brownie"
+  ]
+ },
+ {
+  "id": "galleta_chispas_chocolate",
+  "name": "Galleta con chispas de chocolate",
+  "cat": "Otros",
+  "kcal": 480,
+  "p": 5.5,
+  "c": 64,
+  "f": 22,
+  "fiber": 2,
+  "unit": {
+   "name": "galleta",
+   "g": 25
+  },
+  "protein_pick": false,
+  "keywords": [
+   "galleta con chispas",
+   "chocolate chip cookie",
+   "chispas de chocolate"
+  ]
+ },
+ {
+  "id": "crema_avellana_cacao",
+  "name": "Crema de avellana y cacao (tipo Nutella)",
+  "cat": "Otros",
+  "kcal": 540,
+  "p": 6.3,
+  "c": 57.5,
+  "f": 31,
+  "fiber": 3.4,
+  "unit": {
+   "name": "cucharada",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "nutella",
+   "crema de avellana",
+   "hazelnut cocoa spread"
+  ]
+ },
+ {
+  "id": "mazapan",
+  "name": "Mazapán de cacahuate",
+  "cat": "Otros",
+  "kcal": 500,
+  "p": 9,
+  "c": 60,
+  "f": 25,
+  "fiber": 2,
+  "unit": {
+   "name": "pieza",
+   "g": 20
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mazapán",
+   "mazapan",
+   "dulce de cacahuate",
+   "peanut candy"
+  ]
+ },
+ {
+  "id": "rollo_canela",
+  "name": "Rollo de canela (con glaseado)",
+  "cat": "Otros",
+  "kcal": 365,
+  "p": 5,
+  "c": 52,
+  "f": 15,
+  "fiber": 1.2,
+  "unit": {
+   "name": "pieza",
+   "g": 75
+  },
+  "protein_pick": false,
+  "keywords": [
+   "rollo de canela",
+   "cinnamon roll"
+  ]
+ },
+ {
+  "id": "panque_vainilla",
+  "name": "Panqué de vainilla (tipo pound cake)",
+  "cat": "Otros",
+  "kcal": 400,
+  "p": 5.5,
+  "c": 50,
+  "f": 20,
+  "fiber": 0.8,
+  "unit": {
+   "name": "rebanada",
+   "g": 60
+  },
+  "protein_pick": false,
+  "keywords": [
+   "panqué",
+   "panque",
+   "pound cake"
+  ]
+ },
+ {
+  "id": "cacahuate_japones",
+  "name": "Cacahuate japonés (frito con harina)",
+  "cat": "Otros",
+  "kcal": 575,
+  "p": 16,
+  "c": 40,
+  "f": 40,
+  "fiber": 4,
+  "unit": {
+   "name": "puñado",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cacahuate japonés",
+   "japanese peanuts"
+  ]
+ },
+ {
+  "id": "palomitas_microondas",
+  "name": "Palomitas de microondas (con mantequilla)",
+  "cat": "Otros",
+  "kcal": 510,
+  "p": 8.5,
+  "c": 48,
+  "f": 30,
+  "fiber": 8,
+  "unit": {
+   "name": "bolsa chica",
+   "g": 85
+  },
+  "protein_pick": false,
+  "keywords": [
+   "palomitas de microondas",
+   "microwave popcorn"
+  ]
+ },
+ {
+  "id": "barra_granola",
+  "name": "Barra de granola (con miel y cacahuate)",
+  "cat": "Otros",
+  "kcal": 460,
+  "p": 9,
+  "c": 62,
+  "f": 19,
+  "fiber": 3,
+  "unit": {
+   "name": "barra",
+   "g": 25
+  },
+  "protein_pick": false,
+  "keywords": [
+   "barra de granola",
+   "granola bar",
+   "barra de cereal"
+  ]
+ },
+ {
+  "id": "galletas_crema",
+  "name": "Galletas con relleno de crema (tipo sándwich)",
+  "cat": "Otros",
+  "kcal": 480,
+  "p": 4.5,
+  "c": 70,
+  "f": 20,
+  "fiber": 2.5,
+  "unit": {
+   "name": "galleta",
+   "g": 11
+  },
+  "protein_pick": false,
+  "keywords": [
+   "galletas rellenas",
+   "galletas de crema",
+   "sandwich cookies"
+  ]
+ },
+ {
+  "id": "pastelito_chocolate",
+  "name": "Pastelito de chocolate empacado (con crema)",
+  "cat": "Otros",
+  "kcal": 390,
+  "p": 4.3,
+  "c": 55,
+  "f": 17,
+  "fiber": 1,
+  "unit": {
+   "name": "pieza",
+   "g": 40
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pastelito de chocolate",
+   "pastelito empacado",
+   "chocolate snack cake"
+  ]
+ },
+ {
+  "id": "gomitas",
+  "name": "Gomitas (dulces de goma)",
+  "cat": "Otros",
+  "kcal": 340,
+  "p": 6.9,
+  "c": 77,
+  "f": 0.1,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "gomitas",
+   "dulces de goma",
+   "gummy candy",
+   "gummies"
+  ]
+ },
+ {
+  "id": "cereal_azucarado",
+  "name": "Cereal azucarado (hojuelas con azúcar)",
+  "cat": "Otros",
+  "kcal": 375,
+  "p": 3.5,
+  "c": 88,
+  "f": 0.5,
+  "fiber": 1.5,
+  "unit": {
+   "name": "taza",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cereal azucarado",
+   "hojuelas azucaradas",
+   "frosted cereal",
+   "sugar cereal"
+  ]
+ },
+ {
+  "id": "camaron_empanizado",
+  "name": "Camarón empanizado (frito)",
+  "cat": "Pescados y mariscos",
+  "kcal": 245,
+  "p": 15,
+  "c": 17,
+  "f": 13,
+  "fiber": 0.8,
+  "unit": {
+   "name": "pieza",
+   "g": 20
+  },
+  "protein_pick": false,
+  "keywords": [
+   "camarón empanizado",
+   "camarones empanizados",
+   "breaded shrimp"
+  ]
+ },
+ {
+  "id": "ostion_crudo",
+  "name": "Ostión crudo",
+  "cat": "Pescados y mariscos",
+  "kcal": 68,
+  "p": 7,
+  "c": 3.9,
+  "f": 2.5,
+  "fiber": 0,
+  "unit": {
+   "name": "pieza",
+   "g": 15
+  },
+  "protein_pick": false,
+  "keywords": [
+   "ostión",
+   "ostiones",
+   "oyster",
+   "raw oyster"
+  ]
+ },
+ {
+  "id": "ceviche_pescado_base",
+  "name": "Ceviche de pescado (base, curado en limón)",
+  "cat": "Pescados y mariscos",
+  "kcal": 95,
+  "p": 19,
+  "c": 1,
+  "f": 1.5,
+  "fiber": 0,
+  "unit": {
+   "name": "porción",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "ceviche",
+   "ceviche de pescado",
+   "fish ceviche"
+  ]
+ },
+ {
+  "id": "pescado_frito_empanizado",
+  "name": "Pescado frito empanizado",
+  "cat": "Pescados y mariscos",
+  "kcal": 240,
+  "p": 18,
+  "c": 12,
+  "f": 13,
+  "fiber": 0.5,
+  "unit": {
+   "name": "filete",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pescado frito",
+   "pescado empanizado",
+   "fried fish"
+  ]
+ },
+ {
+  "id": "atun_fresco",
+  "name": "Atún fresco (aleta amarilla, crudo)",
+  "cat": "Pescados y mariscos",
+  "kcal": 105,
+  "p": 23.5,
+  "c": 0,
+  "f": 0.9,
+  "fiber": 0,
+  "unit": {
+   "name": "filete",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "atún fresco",
+   "atún crudo",
+   "yellowfin tuna",
+   "tuna steak"
+  ]
+ },
+ {
+  "id": "jaiba_cocida",
+  "name": "Jaiba cocida (carne)",
+  "cat": "Pescados y mariscos",
+  "kcal": 87,
+  "p": 18.3,
+  "c": 0,
+  "f": 1.1,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 135
+  },
+  "protein_pick": false,
+  "keywords": [
+   "jaiba",
+   "carne de jaiba",
+   "blue crab"
+  ]
+ },
+ {
+  "id": "filete_pescado_plancha",
+  "name": "Filete de pescado a la plancha (cocido)",
+  "cat": "Pescados y mariscos",
+  "kcal": 115,
+  "p": 22,
+  "c": 0,
+  "f": 3,
+  "fiber": 0,
+  "unit": {
+   "name": "filete",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "pescado a la plancha",
+   "filete de pescado cocido",
+   "grilled fish"
+  ]
+ },
+ {
+  "id": "calamar_frito",
+  "name": "Calamar empanizado frito (anillos)",
+  "cat": "Pescados y mariscos",
+  "kcal": 230,
+  "p": 13,
+  "c": 15,
+  "f": 13,
+  "fiber": 0.5,
+  "unit": {
+   "name": "porción",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "calamar frito",
+   "anillos de calamar",
+   "fried calamari"
+  ]
+ },
+ {
+  "id": "langosta_cocida",
+  "name": "Langosta cocida",
+  "cat": "Pescados y mariscos",
+  "kcal": 89,
+  "p": 19,
+  "c": 0.5,
+  "f": 0.9,
+  "fiber": 0,
+  "unit": {
+   "name": "cola",
+   "g": 100
+  },
+  "protein_pick": false,
+  "keywords": [
+   "langosta",
+   "langosta cocida",
+   "lobster"
+  ]
+ },
+ {
+  "id": "robalo_crudo",
+  "name": "Robalo crudo",
+  "cat": "Pescados y mariscos",
+  "kcal": 97,
+  "p": 18.4,
+  "c": 0,
+  "f": 2.3,
+  "fiber": 0,
+  "unit": {
+   "name": "filete",
+   "g": 120
+  },
+  "protein_pick": false,
+  "keywords": [
+   "robalo",
+   "róbalo",
+   "sea bass"
+  ]
+ },
+ {
+  "id": "aceite_ajonjoli",
+  "name": "Aceite de ajonjolí (sésamo tostado)",
+  "cat": "Grasas y semillas",
+  "kcal": 900,
+  "p": 0,
+  "c": 0,
+  "f": 100,
+  "fiber": 0,
+  "unit": {
+   "name": "cucharada",
+   "g": 13.6
+  },
+  "protein_pick": false,
+  "keywords": [
+   "aceite de ajonjolí",
+   "aceite de sésamo",
+   "sesame oil"
+  ]
+ },
+ {
+  "id": "falafel_frito",
+  "name": "Falafel frito",
+  "cat": "Leguminosas",
+  "kcal": 330,
+  "p": 13,
+  "c": 31,
+  "f": 17,
+  "fiber": 5,
+  "unit": {
+   "name": "pieza",
+   "g": 17
+  },
+  "protein_pick": false,
+  "keywords": [
+   "falafel",
+   "falafel frito",
+   "fried falafel"
+  ]
+ },
+ {
+  "id": "refresco_cola_sin_azucar",
+  "name": "Refresco de cola sin azúcar",
+  "cat": "Bebidas",
+  "kcal": 0,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "lata",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cola sin azúcar",
+   "refresco light",
+   "diet cola",
+   "zero cola"
+  ]
+ },
+ {
+  "id": "agua_jamaica_azucar",
+  "name": "Agua de jamaica con azúcar",
+  "cat": "Bebidas",
+  "kcal": 20,
+  "p": 0.1,
+  "c": 4.8,
+  "f": 0.1,
+  "fiber": 0.1,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "agua de jamaica",
+   "hibiscus water",
+   "jamaica endulzada"
+  ]
+ },
+ {
+  "id": "agua_limon_azucar",
+  "name": "Agua de limón con azúcar",
+  "cat": "Bebidas",
+  "kcal": 30,
+  "p": 0.2,
+  "c": 7.5,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "agua de limón",
+   "limonada",
+   "limonada natural",
+   "lemonade"
+  ]
+ },
+ {
+  "id": "cafe_con_leche",
+  "name": "Café con leche (1:1, leche entera)",
+  "cat": "Bebidas",
+  "kcal": 32,
+  "p": 1.7,
+  "c": 2.5,
+  "f": 1.7,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "café con leche",
+   "latte",
+   "café latte"
+  ]
+ },
+ {
+  "id": "capuchino",
+  "name": "Capuchino (espresso con leche espumada)",
+  "cat": "Bebidas",
+  "kcal": 37,
+  "p": 2.2,
+  "c": 3,
+  "f": 1.8,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "capuchino",
+   "cappuccino"
+  ]
+ },
+ {
+  "id": "frappe_cafe",
+  "name": "Frappé de café (con leche y azúcar)",
+  "cat": "Bebidas",
+  "kcal": 70,
+  "p": 2,
+  "c": 11,
+  "f": 2,
+  "fiber": 0,
+  "unit": {
+   "name": "vaso",
+   "g": 350
+  },
+  "protein_pick": false,
+  "keywords": [
+   "frappé",
+   "frappé de café",
+   "frappe",
+   "iced blended coffee"
+  ]
+ },
+ {
+  "id": "te_helado_endulzado",
+  "name": "Té helado endulzado (negro)",
+  "cat": "Bebidas",
+  "kcal": 12,
+  "p": 0,
+  "c": 3,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "té helado",
+   "iced tea",
+   "té frío"
+  ]
+ },
+ {
+  "id": "bebida_energetica",
+  "name": "Bebida energética (lata)",
+  "cat": "Bebidas",
+  "kcal": 45,
+  "p": 0,
+  "c": 11,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "lata",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "bebida energética",
+   "energy drink",
+   "energizante"
+  ]
+ },
+ {
+  "id": "bebida_isotonica",
+  "name": "Bebida isotónica",
+  "cat": "Bebidas",
+  "kcal": 23,
+  "p": 0,
+  "c": 5.6,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "botella",
+   "g": 500
+  },
+  "protein_pick": false,
+  "keywords": [
+   "isotónica",
+   "bebida isotónica",
+   "sports drink",
+   "electrolitos"
+  ]
+ },
+ {
+  "id": "cerveza_clara",
+  "name": "Cerveza clara (lager, 4.5 % alc.)",
+  "cat": "Bebidas",
+  "kcal": 42,
+  "p": 0.4,
+  "c": 3.6,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "lata",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cerveza",
+   "cerveza clara",
+   "beer",
+   "lager",
+   "chela"
+  ],
+  "alcohol_g": 3.6
+ },
+ {
+  "id": "cerveza_oscura",
+  "name": "Cerveza oscura (stout o negra)",
+  "cat": "Bebidas",
+  "kcal": 45,
+  "p": 0.5,
+  "c": 4.5,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "lata",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cerveza oscura",
+   "cerveza negra",
+   "dark beer",
+   "stout"
+  ],
+  "alcohol_g": 3.4
+ },
+ {
+  "id": "cerveza_sin_alcohol",
+  "name": "Cerveza sin alcohol",
+  "cat": "Bebidas",
+  "kcal": 17,
+  "p": 0.3,
+  "c": 3.8,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "lata",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "cerveza sin alcohol",
+   "non-alcoholic beer"
+  ]
+ },
+ {
+  "id": "michelada",
+  "name": "Michelada (cerveza con limón y salsa)",
+  "cat": "Bebidas",
+  "kcal": 26,
+  "p": 0.4,
+  "c": 3,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "vaso",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "michelada",
+   "chela preparada",
+   "cerveza preparada"
+  ],
+  "alcohol_g": 1.8
+ },
+ {
+  "id": "tequila",
+  "name": "Tequila (40 % alc., caballito)",
+  "cat": "Bebidas",
+  "kcal": 231,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "caballito",
+   "g": 44
+  },
+  "protein_pick": false,
+  "keywords": [
+   "tequila",
+   "tequila blanco",
+   "tequila reposado"
+  ],
+  "alcohol_g": 33
+ },
+ {
+  "id": "mezcal",
+  "name": "Mezcal (40 % alc., caballito)",
+  "cat": "Bebidas",
+  "kcal": 231,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "caballito",
+   "g": 44
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mezcal",
+   "mezcal joven",
+   "agave spirit"
+  ],
+  "alcohol_g": 33
+ },
+ {
+  "id": "ron_blanco",
+  "name": "Ron blanco (40 % alc., caballito)",
+  "cat": "Bebidas",
+  "kcal": 231,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "caballito",
+   "g": 44
+  },
+  "protein_pick": false,
+  "keywords": [
+   "ron",
+   "ron blanco",
+   "rum"
+  ],
+  "alcohol_g": 33
+ },
+ {
+  "id": "vodka",
+  "name": "Vodka (40 % alc., caballito)",
+  "cat": "Bebidas",
+  "kcal": 231,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "caballito",
+   "g": 44
+  },
+  "protein_pick": false,
+  "keywords": [
+   "vodka",
+   "vodka blanco"
+  ],
+  "alcohol_g": 33
+ },
+ {
+  "id": "whisky",
+  "name": "Whisky (40 % alc., caballito)",
+  "cat": "Bebidas",
+  "kcal": 231,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "caballito",
+   "g": 44
+  },
+  "protein_pick": false,
+  "keywords": [
+   "whisky",
+   "whiskey",
+   "bourbon",
+   "scotch"
+  ],
+  "alcohol_g": 33
+ },
+ {
+  "id": "vino_tinto",
+  "name": "Vino tinto (12.5 % alc.)",
+  "cat": "Bebidas",
+  "kcal": 85,
+  "p": 0.1,
+  "c": 2.6,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "copa",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "vino tinto",
+   "red wine",
+   "vino"
+  ],
+  "alcohol_g": 10.2
+ },
+ {
+  "id": "vino_blanco",
+  "name": "Vino blanco (12 % alc.)",
+  "cat": "Bebidas",
+  "kcal": 80,
+  "p": 0.1,
+  "c": 2.6,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "copa",
+   "g": 150
+  },
+  "protein_pick": false,
+  "keywords": [
+   "vino blanco",
+   "white wine"
+  ],
+  "alcohol_g": 9.5
+ },
+ {
+  "id": "licuado_platano_leche",
+  "name": "Licuado de plátano con leche",
+  "cat": "Bebidas",
+  "kcal": 72,
+  "p": 2.5,
+  "c": 10.7,
+  "f": 2.3,
+  "fiber": 0.9,
+  "unit": {
+   "name": "vaso",
+   "g": 350
+  },
+  "protein_pick": false,
+  "keywords": [
+   "licuado de plátano",
+   "licuado",
+   "batido de plátano",
+   "banana smoothie"
+  ]
+ },
+ {
+  "id": "champurrado",
+  "name": "Champurrado (atole de chocolate con piloncillo)",
+  "cat": "Bebidas",
+  "kcal": 78,
+  "p": 1.5,
+  "c": 15,
+  "f": 1.6,
+  "fiber": 0.8,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "champurrado",
+   "atole de chocolate",
+   "chocolate con atole"
+  ]
+ },
+ {
+  "id": "chocolate_caliente",
+  "name": "Chocolate caliente (preparado con leche)",
+  "cat": "Bebidas",
+  "kcal": 86,
+  "p": 3.3,
+  "c": 11.5,
+  "f": 3,
+  "fiber": 0.6,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chocolate caliente",
+   "hot chocolate",
+   "cocoa"
+  ]
+ },
+ {
+  "id": "agua_mineral",
+  "name": "Agua mineral con gas",
+  "cat": "Bebidas",
+  "kcal": 0,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "agua mineral",
+   "agua con gas",
+   "sparkling water",
+   "soda water"
+  ]
+ },
+ {
+  "id": "agua_coco",
+  "name": "Agua de coco natural",
+  "cat": "Bebidas",
+  "kcal": 19,
+  "p": 0.7,
+  "c": 3.7,
+  "f": 0.2,
+  "fiber": 0,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "agua de coco",
+   "coconut water"
+  ]
+ },
+ {
+  "id": "refresco_naranja",
+  "name": "Refresco de naranja (regular)",
+  "cat": "Bebidas",
+  "kcal": 45,
+  "p": 0,
+  "c": 11.4,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "lata",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "refresco de naranja",
+   "orange soda"
+  ]
+ },
+ {
+  "id": "refresco_lima_limon",
+  "name": "Refresco de lima-limón (regular)",
+  "cat": "Bebidas",
+  "kcal": 40,
+  "p": 0,
+  "c": 10,
+  "f": 0,
+  "fiber": 0,
+  "unit": {
+   "name": "lata",
+   "g": 355
+  },
+  "protein_pick": false,
+  "keywords": [
+   "refresco de limón",
+   "refresco lima limón",
+   "lemon-lime soda"
+  ]
+ },
+ {
+  "id": "jugo_manzana",
+  "name": "Jugo de manzana (envasado)",
+  "cat": "Bebidas",
+  "kcal": 46,
+  "p": 0.1,
+  "c": 11.3,
+  "f": 0.1,
+  "fiber": 0.2,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "jugo de manzana",
+   "apple juice"
+  ]
+ },
+ {
+  "id": "chai_latte",
+  "name": "Chai latte (con leche)",
+  "cat": "Bebidas",
+  "kcal": 60,
+  "p": 2,
+  "c": 10,
+  "f": 1.3,
+  "fiber": 0,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "chai latte",
+   "té chai",
+   "chai"
+  ]
+ },
+ {
+  "id": "cafe_mocha",
+  "name": "Café mocha (con chocolate y leche)",
+  "cat": "Bebidas",
+  "kcal": 68,
+  "p": 2.3,
+  "c": 9,
+  "f": 2.5,
+  "fiber": 0.4,
+  "unit": {
+   "name": "taza",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "mocha",
+   "café mocha",
+   "mochaccino"
+  ]
+ },
+ {
+  "id": "cafe_espresso",
+  "name": "Café espresso (shot)",
+  "cat": "Bebidas",
+  "kcal": 1,
+  "p": 0.1,
+  "c": 0,
+  "f": 0.1,
+  "fiber": 0,
+  "unit": {
+   "name": "shot",
+   "g": 30
+  },
+  "protein_pick": false,
+  "keywords": [
+   "espresso",
+   "café espresso",
+   "shot de café"
+  ]
+ },
+ {
+  "id": "agua_sandia",
+  "name": "Agua de sandía",
+  "cat": "Bebidas",
+  "kcal": 15,
+  "p": 0.4,
+  "c": 3.2,
+  "f": 0.1,
+  "fiber": 0.2,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "agua de sandía",
+   "watermelon water"
+  ]
+ },
+ {
+  "id": "agua_tamarindo",
+  "name": "Agua de tamarindo con azúcar",
+  "cat": "Bebidas",
+  "kcal": 58,
+  "p": 0.4,
+  "c": 14,
+  "f": 0.1,
+  "fiber": 0,
+  "unit": {
+   "name": "vaso",
+   "g": 240
+  },
+  "protein_pick": false,
+  "keywords": [
+   "agua de tamarindo",
+   "tamarind drink"
+  ]
  }
 ]
