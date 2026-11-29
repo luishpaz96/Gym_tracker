@@ -11,7 +11,7 @@ export function weekStatus(ctx) {
 }
 export const doneToday = (ctx) => ctx.workouts.some((w) => w.performed_on === today());
 export function routine(ctx) {
-  return recommend({ plan: ctx.plan, exercises: ctx.data.exercises, status: weekStatus(ctx), today: today(), doneToday: doneToday(ctx) });
+  return recommend({ plan: ctx.plan, exercises: ctx.data.exercises, status: weekStatus(ctx), today: today(), doneToday: doneToday(ctx), workouts: ctx.workouts });
 }
 export const unitLabel = (ctx) => (ctx.profile?.unit === 'lb' ? 'lb' : 'kg');
 export const sessionsByDateAsc = (ws) => [...ws].sort((a, b) => a.performed_on.localeCompare(b.performed_on));

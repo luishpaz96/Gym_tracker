@@ -665,3 +665,53 @@ test('sw.js: la lista de precaché incluye todos los archivos de la app', async 
   assert.deepEqual(missing, [], `Faltan en sw.js (ejecuta: python3 tools/build_sw_manifest.py): ${missing.join(', ')}`);
   assert.match(sw, /const VERSION = 'gt-[0-9a-f]{10}'/);
 });
+
+// ---- Rutina basada en la semana pasada ----
+const HEX = [...EX,
+  { id: 'pressmanc', name: 'Press con mancuernas', group: 'Pecho', primary: ['pecho'], secondary: ['triceps'], equipment: 'Mancuernas', where: ['gym'], keywords: [] },
+  { id: 'lateral', name: 'Elevación lateral', group: 'Hombro', primary: ['hombro_lateral'], secondary: [], equipment: 'Mancuernas', where: ['gym'], keywords: [] },
+  { id: 'remo', name: 'Remo', group: 'Espalda', primary: ['dorsales'], secondary: [], equipment: 'Barra', where: ['gym'], keywords: [] }];
+HEX[0] = { ...HEX[0], alt: 'Press con mancuernas' };
+const HM = [...MUSCLES, { id: 'hombro_lateral', name: 'Hombro lateral', view: 'front', target_sets: 4 }, { id: 'dorsales', name: 'Dorsales', view: 'back', target_sets: 8 }];
+const WK = (date, ex) => ({ id: 'w' + date, performed_on: date, exercises: ex.map(([id, sets]) => ({ exercise_id: id, sets: sets.map(([w, r]) => S(w, r)) })) });
+const flat = [[60, 8], [60, 8], [60, 8]];
+const HIST = [
+  WK('2026-11-02', [['banca', flat], ['curl', [[10, 10], [10, 10]]]]), WK('2026-11-09', [['banca', flat], ['curl', [[10, 11], [10, 11]]]]),
+  WK('2026-11-16', [['banca', flat], ['curl', [[12, 10], [12, 10]]]]), WK('2026-11-23', [['banca', flat], ['curl', [[14, 10], [14, 10]]]]),
+  WK('2026-11-25', [['sentadilla', [[80, 8], [80, 8], [80, 8], [80, 8]]]]),
+];
+const HSTATUS = (over = {}) => rec.muscleStatus(HM, { pecho: { sets: 3, exercises: {} }, hombro_lateral: { sets: 1, exercises: {} }, ...over }, true);
+const callH = (o = {}) => rec.recommend({ plan: PLAN, exercises: HEX, status: HSTATUS(), today: '2026-11-30', workouts: HIST, ...o });
+
+test('rutina: usa la sesión del mismo día de la semana pasada, en orden', () => {
+  const r = callH();
+  assert.equal(r.basis.date, '2026-11-23');
+  assert.match(r.basis.label, /lunes 23 nov/);
+  assert.deepEqual(r.items.filter((i) => i.source !== 'deficit').map((i) => i.source === 'swap' ? i.swapFor.id : i.exercise.id), ['banca', 'curl']);
+});
+test('rutina: conserva lo que progresó y cambia lo estancado', () => {
+  const r = callH();
+  const curl = r.items.find((i) => i.exercise.id === 'curl');
+  assert.equal(curl.source, 'last'); assert.equal(curl.sets, 2); assert.ok(curl.last);
+  const sw = r.items[0];
+  assert.equal(sw.source, 'swap'); assert.equal(sw.exercise.id, 'pressmanc');
+  assert.match(sw.reason, /estancado 3 sesiones/);
+});
+test('rutina: agrega huecos del semáforo sin pasar el máximo', () => {
+  const r = callH({ status: HSTATUS({ dorsales: { sets: 8, exercises: {} }, cuadriceps: { sets: 10, exercises: {} }, biceps: { sets: 6, exercises: {} }, abdomen: { sets: 6, exercises: {} }, gluteo: { sets: 6, exercises: {} } }) });
+  const ex = r.items.filter((i) => i.source === 'deficit');
+  assert.deepEqual(ex.map((i) => i.exercise.id), ['lateral']);
+  assert.ok(callH().items.filter((i) => i.source === 'deficit').length <= 2);
+  assert.match(ex[0].reason, /Falta: hombro lateral 1\/4 series/);
+  const capped = callH({ maxTotal: 2 });
+  assert.equal(capped.items.length, 2);
+  assert.ok(callH({ maxExtras: 0 }).items.every((i) => i.source !== 'deficit'));
+});
+test('rutina: no agrega músculos que otra sesión del plan cubrirá esta semana', () => {
+  const r = callH({ today: '2026-11-23', workouts: HIST.filter((w) => w.performed_on < '2026-11-16'), plan: { ...PLAN, phases: [{ ...PLAN.phases[0], sessions: { ...PLAN.phases[0].sessions, 3: { name: 'X', exercises: [{ id: 'lateral', sets: [3] }] } } }] } });
+  assert.ok(!r.items.some((i) => i.exercise.id === 'lateral' && i.source === 'deficit'));
+});
+test('rutina: sin historial vuelve al plan', () => {
+  const r = callH({ workouts: [] });
+  assert.ok(!r.basis); assert.equal(r.items[0].source, 'plan'); assert.equal(r.items[0].exercise.id, 'banca');
+});

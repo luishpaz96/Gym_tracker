@@ -1,5 +1,7 @@
 // Semáforo muscular y recomendaciones para la siguiente sesión.
 import { addDays, weekdayOf, weekStart, round } from './calc.js';
+import { compareExercise } from './grading.js';
+import { lastTime, overloadSuggestion } from './overload.js';
 
 export const SEMAFORO = { green: 1.0, yellow: 0.5 }; // ratio = series efectivas / target_sets
 export function semaforo(sets, target, hasData = true) {
@@ -49,8 +51,138 @@ export function pickForMuscle(exercises, muscleId, n = 1, used = new Set()) {
     .slice(0, n);
 }
 
-// Rutina recomendada: sesión del plan (hoy, o la siguiente) ajustada con el semáforo de la semana.
-export function recommend({ plan, exercises, status, today, doneToday = false, maxExtras = 4 }) {
+// ---- Rutina basada en el historial (semana pasada) ----
+const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+export const dateLabel = (d) => `${DAYS[weekdayOf(d)]} ${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]}`;
+// Familias de grupos que suelen entrenarse el mismo día (empuje / jalón / pierna).
+const FAMILY = { Pecho: 'push', Hombro: 'push', 'Tríceps': 'push', Espalda: 'pull', 'Bíceps': 'pull', Trapecio: 'pull', Antebrazo: 'pull',
+  'Cuádriceps': 'legs', 'Femoral y glúteo': 'legs', Pantorrilla: 'legs', Abdomen: 'core' };
+const famOf = (g) => FAMILY[g] || g;
+const doneSets = (ex) => (ex?.sets || []).filter((s) => +s.reps > 0);
+const primSet = (w, byId) => new Set((w.exercises || []).flatMap((e) => byId[e.exercise_id]?.primary || []));
+
+// Sesión base: misma fecha de la semana pasada (±1 día); si no hay, la más reciente con foco muscular parecido.
+export function pickBaseSession(workouts, byId, target, planSession) {
+  const ws = (workouts || []).filter((w) => w.performed_on < target && doneSets({ sets: (w.exercises || []).flatMap((e) => e.sets || []) }).length);
+  if (!ws.length) return null;
+  const ws0 = weekStart(addDays(target, -7)), we0 = addDays(ws0, 6);
+  const wd = weekdayOf(target);
+  const inWeek = ws.filter((w) => w.performed_on >= ws0 && w.performed_on <= we0);
+  const dist = (w) => Math.abs((weekdayOf(w.performed_on) + 6) % 7 - (wd + 6) % 7);
+  const near = inWeek.filter((w) => dist(w) <= 1).sort((a, b) => dist(a) - dist(b) || b.performed_on.localeCompare(a.performed_on));
+  if (near.length) return { workout: near[0], how: 'week' };
+  const focus = new Set((planSession?.exercises || []).flatMap((e) => byId[e.id]?.primary || []));
+  const sim = (w) => { const m = primSet(w, byId); const inter = [...m].filter((x) => focus.has(x)).length; const uni = new Set([...m, ...focus]).size; return uni ? inter / uni : 0; };
+  const ranked = [...ws].sort((a, b) => (focus.size ? sim(b) - sim(a) : 0) || b.performed_on.localeCompare(a.performed_on));
+  if (focus.size && sim(ranked[0]) === 0) return { workout: [...ws].sort((a, b) => b.performed_on.localeCompare(a.performed_on))[0], how: 'recent' };
+  return { workout: ranked[0], how: 'similar' };
+}
+
+// Historial del ejercicio hasta una fecha (más reciente primero) con su comparación contra la vez anterior.
+export function exerciseTrend(workouts, id, upTo) {
+  const sess = (workouts || []).filter((w) => w.performed_on <= upTo).sort((a, b) => b.performed_on.localeCompare(a.performed_on))
+    .map((w) => ({ date: w.performed_on, ex: (w.exercises || []).find((e) => e.exercise_id === id && doneSets(e).length) })).filter((x) => x.ex)
+    .map((x) => ({ date: x.date, ex: { ...x.ex, sets: doneSets(x.ex) } }));
+  const cmp = sess.map((x, i) => (sess[i + 1] ? compareExercise(sess[i + 1].ex, x.ex).status : 'new'));
+  const stalled = cmp.length >= 3 && cmp.slice(0, 3).every((c) => c === 'same' || c === 'down');
+  const dropped2 = cmp[0] === 'down' && cmp[1] === 'down';
+  return { sessions: sess.length, last: cmp[0] || 'new', stalled: stalled && !dropped2, dropped2, cmp };
+}
+
+function altFor(ex, exercises, taken, usedEquip) {
+  const same = (c) => c.id !== ex.id && !taken.has(c.id) && (c.primary || []).some((m) => (ex.primary || []).includes(m));
+  const named = ex.alt && exercises.find((c) => c.name.toLowerCase() === ex.alt.toLowerCase() && same(c));
+  if (named) return named;
+  const pool = exercises.filter((c) => same(c) && c.group === ex.group);
+  pool.sort((a, b) => (usedEquip.has(b.equipment) ? 1 : 0) - (usedEquip.has(a.equipment) ? 1 : 0) || (a.primary[0] === ex.primary[0] ? 0 : 1) - (b.primary[0] === ex.primary[0] ? 0 : 1)
+    || (a.primary.length + a.secondary.length) - (b.primary.length + b.secondary.length) || a.id.localeCompare(b.id));
+  return pool[0] || null;
+}
+
+export function recommendFromHistory({ plan, exercises, status, today, doneToday = false, workouts, maxTotal = 8, maxExtras = 2, removed = [] }) {
+  const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
+  const next = nextSession(plan, today, doneToday);
+  const target = next?.date || today;
+  const base = pickBaseSession(workouts, byId, target, next?.session);
+  if (!base) return null;
+  const bw = base.workout, gone = new Set(removed);
+  const planEx = Object.fromEntries((next?.session?.exercises || []).map((e) => [e.id, e]));
+  const usedEquip = new Set((workouts || []).flatMap((w) => (w.exercises || []).map((e) => byId[e.exercise_id]?.equipment)).filter(Boolean));
+  const nameOf = Object.fromEntries(status.map((m) => [m.id, m.name]));
+  const taken = new Set((bw.exercises || []).map((e) => e.exercise_id));
+  const items = [];
+  for (const be of bw.exercises || []) {
+    const ex = byId[be.exercise_id];
+    if (!ex || gone.has(ex.id) || !doneSets(be).length) continue;
+    const tr = exerciseTrend(workouts, ex.id, bw.performed_on);
+    const pe = planEx[ex.id];
+    const planned = pe ? planSets(pe.sets) : 0;
+    const completed = !planned || doneSets(be).length >= planned;
+    const good = (tr.last === 'up' || tr.last === 'same' || tr.last === 'new') && completed;
+    const sets = clamp(doneSets(be).length, 1, 6);
+    const reps = pe?.reps || null;
+    if (tr.stalled || tr.dropped2) {
+      const alt = altFor(ex, exercises, taken, usedEquip);
+      if (alt) {
+        taken.add(alt.id);
+        const why = tr.dropped2 ? 'bajó 2 veces seguidas' : 'estancado 3 sesiones';
+        items.push({ exercise: alt, sets, reps, rest: pe?.rest || null, source: 'swap', reason: `Cambio sugerido: ${why}`, swapFor: ex, muscles: ex.primary || [], good: false });
+        continue;
+      }
+    }
+    const note = tr.last === 'up' ? 'mejoraste' : tr.last === 'down' ? 'bajaste, repite' : !completed ? 'series incompletas' : tr.last === 'same' ? 'igual' : 'primera vez';
+    items.push({ exercise: ex, sets, reps, rest: pe?.rest || null, source: 'last', reason: `Semana pasada · ${note}`, muscles: [], good });
+  }
+  if (!items.length) return null;
+  items.splice(maxTotal);
+  // Semáforo: lo que falta esta semana (y no lo cubre otra sesión del plan más adelante).
+  const needyAll = status.filter((m) => m.status === 'red' || m.status === 'yellow').map((m) => ({ ...m, deficit: round(m.target - m.sets, 1) })).sort((a, b) => b.deficit - a.deficit);
+  const postponed = new Set();
+  if (weekStart(target) === weekStart(today)) {
+    for (let d = addDays(target, 1); d <= addDays(weekStart(today), 6); d = addDays(d, 1)) {
+      for (const pe of sessionFor(plan, d)?.session?.exercises || []) (byId[pe.id]?.primary || []).forEach((m) => postponed.add(m));
+    }
+  }
+  const groups = new Set(items.map((i) => famOf((i.swapFor || i.exercise).group)));
+  const proj = {};
+  for (const i of items) { (i.exercise.primary || []).forEach((m) => { proj[m] = (proj[m] || 0) + i.sets; }); (i.exercise.secondary || []).forEach((m) => { proj[m] = (proj[m] || 0) + i.sets * 0.5; }); }
+  const goodIds = new Set();
+  for (const w of workouts || []) for (const e of w.exercises || []) if (doneSets(e).length && !taken.has(e.exercise_id)) goodIds.add(e.exercise_id);
+  const planIds = new Set(Object.keys(planEx));
+  for (const ph of plan?.phases || []) for (const se of Object.values(ph.sessions || {})) for (const pe of se.exercises || []) planIds.add(pe.id);
+  const rank = (e) => (goodIds.has(e.id) && exerciseTrend(workouts, e.id, today).last !== 'down' ? 0 : planIds.has(e.id) ? 1 : 2);
+  let extras = 0;
+  for (const m of needyAll) {
+    if (extras >= maxExtras || items.length >= maxTotal) break;
+    if (postponed.has(m.id) || (m.sets + (proj[m.id] || 0)) >= m.target) continue;
+    const cands = exercises.filter((e) => !taken.has(e.id) && !gone.has(e.id) && (e.primary || []).includes(m.id) && groups.has(famOf(e.group)))
+      .sort((a, b) => rank(a) - rank(b) || (a.primary.length + a.secondary.length) - (b.primary.length + b.secondary.length) || a.id.localeCompare(b.id));
+    const ex = cands[0];
+    if (!ex) continue;
+    taken.add(ex.id); extras++;
+    items.push({ exercise: ex, sets: clamp(Math.ceil((m.target - m.sets - (proj[m.id] || 0)) || 2), 2, 4), reps: planEx[ex.id]?.reps || null, rest: planEx[ex.id]?.rest || null, source: 'deficit',
+      reason: `Falta: ${nameOf[m.id].toLowerCase()} ${m.sets}/${m.target} series`, muscles: [m.id], good: true });
+    (ex.primary || []).forEach((x) => { proj[x] = (proj[x] || 0) + 2; });
+  }
+  // Objetivos desde la última vez.
+  for (const it of items) {
+    const last = lastTime(workouts, it.exercise.id, addDays(target, -1));
+    it.last = last; it.hint = last ? overloadSuggestion(last.sets, it.reps, 'kg') : null;
+  }
+  const needy = needyAll.filter((m) => !postponed.has(m.id));
+  const needs = needy.map((m) => ({ id: m.id, name: m.name, sets: m.sets, target: m.target, status: m.status, text: `Te falta: ${m.name.toLowerCase()} ${m.sets}/${m.target} series` }));
+  return { next, items, needy, needs, basis: { type: base.how, date: bw.performed_on, label: base.how === 'week' ? `Basada en tu sesión del ${dateLabel(bw.performed_on)}` : `Basada en tu sesión parecida del ${dateLabel(bw.performed_on)}` } };
+}
+
+// Rutina recomendada: primero lo que hiciste (historial); si no hay, la sesión del plan ajustada con el semáforo.
+export function recommend(args) {
+  if (args.workouts?.length) { const r = recommendFromHistory(args); if (r) return r; }
+  return recommendFromPlan(args);
+}
+
+// Sesión del plan (hoy, o la siguiente) ajustada con el semáforo de la semana.
+export function recommendFromPlan({ plan, exercises, status, today, doneToday = false, maxExtras = 4 }) {
   const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
   const next = nextSession(plan, today, doneToday);
   const nameOf = Object.fromEntries(status.map((m) => [m.id, m.name]));

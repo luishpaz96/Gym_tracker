@@ -184,10 +184,18 @@ export async function render(ctx, root) {
       card.append(el('h2', { text: rt.next.session.name }), el('p', { class: 'muted', text: `${isToday ? 'Hoy' : 'Próxima'} · ${fmtDate(rt.next.date)} · ${rt.next.phase.name}` }));
     }
     if (rt.needs.length) card.append(el('div', { class: 'needs' }, rt.needs.slice(0, 4).map((n) => el('span', { class: `badge st-${n.status}`, text: n.text }))));
-    card.append(el('ul', { class: 'list' }, rt.items.map((it) => el('li', { class: 'list-item' }, playButton(it.exercise.id, it.exercise.name), el('div', { class: 'grow' },
-      el('strong', { text: it.exercise.name }),
-      el('div', { class: 'muted small', text: `${it.sets} series${it.reps ? ` · ${it.reps} reps` : ''}${it.rest ? ` · descanso ${it.rest}` : ''}` }),
-      el('div', { class: `chip-src ${it.source}`, text: it.source === 'deficit' ? `Añadido · ${it.reason}` : it.reason }))))));
+    if (rt.basis) card.append(el('p', { class: 'basis small', text: rt.basis.label }));
+    const CHIP = { last: 'Semana pasada', swap: 'Cambio sugerido', deficit: 'Para el semáforo', plan: 'Del plan' };
+    card.append(el('ul', { class: 'list' }, rt.items.map((it) => {
+      const eu = resolveExerciseUnit(ctx.workouts, it.exercise.id, du);
+      const lastTxt = it.last ? `Última vez: ${it.last.sets.map((x) => `${toDisplay(x.weight_kg, eu)}×${x.reps}`).join(', ')}` : '';
+      const why = it.source === 'swap' ? `${it.reason.replace('Cambio sugerido: ', '')} · en lugar de ${it.swapFor.name}` : it.source === 'deficit' ? it.reason : it.source === 'last' ? it.reason.replace('Semana pasada · ', '') : it.reason;
+      return el('li', { class: 'list-item' }, playButton(it.exercise.id, it.exercise.name), el('div', { class: 'grow' },
+        el('strong', { text: it.exercise.name }),
+        el('div', { class: 'muted small', text: `${it.sets} series${it.reps ? ` · ${it.reps} reps` : ''}${it.rest ? ` · descanso ${it.rest}` : ''}` }),
+        lastTxt ? el('div', { class: 'muted small', text: `${lastTxt}${it.hint ? ' · ' + it.hint : ''}` }) : null,
+        el('div', { class: 'row gap wrap' }, el('span', { class: `chip-tag ${it.source}`, text: CHIP[it.source] || 'Del plan' }), el('span', { class: `chip-src ${it.source}`, text: why }))));
+    })));
     return card;
   }
 

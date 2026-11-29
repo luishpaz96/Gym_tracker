@@ -81,6 +81,9 @@ textarea.input { min-height: 64px; resize: vertical; }
 
 .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--surface2); border: 1px solid var(--line); font-size: .8rem; font-weight: 700; white-space: nowrap; }
 .badge.s-up { color: var(--good); border-color: var(--good); } .badge.s-down { color: var(--bad); border-color: var(--bad); } .badge.s-new { color: var(--accent); border-color: var(--accent); }
+.chip-tag { font-size: .7rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); margin-top: 3px; }
+.chip-tag.swap { border-color: var(--warn); color: var(--warn); } .chip-tag.deficit { border-color: var(--warn); color: var(--warn); } .chip-tag.plan { border-color: var(--muted); color: var(--muted); }
+.basis { color: var(--accent); margin: 2px 0 8px; }
 .chip-src { font-size: .78rem; margin-top: 2px; color: var(--accent); } .chip-src.deficit { color: var(--warn); }
 .detail-ex { padding: 8px 0; border-bottom: 1px solid var(--line); }
 
