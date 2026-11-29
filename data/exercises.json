@@ -658,7 +658,10 @@
   "fitwill": "https://fitwill.app/es/exercise/0818/twin-handle-parallel-grip-lat-pulldown/",
   "fedb": "Close-Grip_Front_Lat_Pulldown",
   "keywords": [
-   "close grip front lat pulldown"
+   "close grip front lat pulldown",
+   "agarre neutro",
+   "maneral",
+   "mag"
   ]
  },
  {
@@ -856,7 +859,10 @@
   "keywords": [
    "remo",
    "row",
-   "seated cable rows"
+   "seated cable rows",
+   "agarre neutro",
+   "maneral",
+   "mag"
   ]
  },
  {
@@ -7534,6 +7540,231 @@
    "pull over",
    "pullover barra",
    "barbell pullover"
+  ]
+ },
+ {
+  "id": "jalon_mag_ancho",
+  "name": "Jalón con agarre MAG neutro ancho",
+  "group": "Espalda",
+  "primary": [
+   "dorsales"
+  ],
+  "secondary": [
+   "espalda_media",
+   "biceps",
+   "antebrazo"
+  ],
+  "equipment": "Polea",
+  "where": [
+   "gym"
+  ],
+  "cues": [
+   "Toma la barra MAG ancha por las manijas con las palmas viéndose (agarre neutro).",
+   "Jala hacia la parte alta del pecho llevando los codos hacia abajo y a los costados.",
+   "Sube lento hasta estirar los dorsales sin despegarte del asiento."
+  ],
+  "alt": "Jalón al pecho (agarre abierto)",
+  "fitwill": null,
+  "fedb": "Wide-Grip_Lat_Pulldown",
+  "keywords": [
+   "mag grip",
+   "agarre mag",
+   "agarres mag",
+   "agarre ergonomico",
+   "barra ergonomica",
+   "agarre neutro",
+   "manerales",
+   "maneral",
+   "jalon neutro ancho",
+   "lat pulldown mag",
+   "wide neutral grip pulldown"
+  ]
+ },
+ {
+  "id": "jalon_mag_medio",
+  "name": "Jalón con agarre MAG neutro medio",
+  "group": "Espalda",
+  "primary": [
+   "dorsales"
+  ],
+  "secondary": [
+   "espalda_media",
+   "biceps"
+  ],
+  "equipment": "Polea",
+  "where": [
+   "gym"
+  ],
+  "cues": [
+   "Agarre neutro a la anchura de los hombros con la barra MAG media.",
+   "Jala al pecho con los codos pegados al torso y el pecho alto.",
+   "Regresa lento hasta estirar por completo."
+  ],
+  "alt": "Jalón al pecho agarre neutro",
+  "fitwill": null,
+  "fedb": "Close-Grip_Front_Lat_Pulldown",
+  "keywords": [
+   "mag grip",
+   "agarre mag",
+   "agarres mag",
+   "agarre ergonomico",
+   "barra ergonomica",
+   "agarre neutro",
+   "manerales",
+   "maneral",
+   "jalon neutro medio",
+   "medium neutral grip pulldown"
+  ]
+ },
+ {
+  "id": "jalon_mag_cerrado",
+  "name": "Jalón con agarre MAG neutro cerrado",
+  "group": "Espalda",
+  "primary": [
+   "dorsales"
+  ],
+  "secondary": [
+   "biceps",
+   "espalda_media"
+  ],
+  "equipment": "Polea",
+  "where": [
+   "gym"
+  ],
+  "cues": [
+   "Usa el maneral cerrado (en V o MAG cerrado) con las palmas viéndose.",
+   "Inclínate un poco atrás y jala hasta la parte baja del pecho.",
+   "Sube controlado sin encoger los hombros."
+  ],
+  "alt": "Jalón al pecho agarre neutro",
+  "fitwill": null,
+  "fedb": "V-Bar_Pulldown",
+  "keywords": [
+   "mag grip",
+   "agarre mag",
+   "agarres mag",
+   "agarre ergonomico",
+   "barra ergonomica",
+   "agarre neutro",
+   "manerales",
+   "maneral",
+   "jalon cerrado",
+   "maneral en v",
+   "triangulo",
+   "v bar pulldown",
+   "close grip pulldown"
+  ]
+ },
+ {
+  "id": "remo_mag_ancho",
+  "name": "Remo sentado con agarre MAG neutro ancho",
+  "group": "Espalda",
+  "primary": [
+   "espalda_media"
+  ],
+  "secondary": [
+   "dorsales",
+   "hombro_posterior",
+   "biceps"
+  ],
+  "equipment": "Polea",
+  "where": [
+   "gym"
+  ],
+  "cues": [
+   "Sentado en la polea baja, toma la barra MAG ancha con agarre neutro.",
+   "Jala hacia el abdomen alto abriendo los codos un poco y junta las escápulas.",
+   "Regresa lento estirando los brazos sin redondear la espalda."
+  ],
+  "alt": "Remo sentado en polea",
+  "fitwill": null,
+  "fedb": "Seated_Cable_Rows",
+  "keywords": [
+   "mag grip",
+   "agarre mag",
+   "agarres mag",
+   "agarre ergonomico",
+   "barra ergonomica",
+   "agarre neutro",
+   "manerales",
+   "maneral",
+   "remo neutro ancho",
+   "wide neutral grip row"
+  ]
+ },
+ {
+  "id": "remo_mag_medio",
+  "name": "Remo sentado con agarre MAG neutro medio",
+  "group": "Espalda",
+  "primary": [
+   "espalda_media"
+  ],
+  "secondary": [
+   "dorsales",
+   "biceps"
+  ],
+  "equipment": "Polea",
+  "where": [
+   "gym"
+  ],
+  "cues": [
+   "Agarre neutro a la anchura de los hombros con la barra MAG media.",
+   "Jala al ombligo con los codos cerca del cuerpo y el pecho alto.",
+   "Regresa lento hasta estirar la espalda."
+  ],
+  "alt": "Remo sentado en polea",
+  "fitwill": null,
+  "fedb": "Seated_Cable_Rows",
+  "keywords": [
+   "mag grip",
+   "agarre mag",
+   "agarres mag",
+   "agarre ergonomico",
+   "barra ergonomica",
+   "agarre neutro",
+   "manerales",
+   "maneral",
+   "remo neutro medio",
+   "medium grip row"
+  ]
+ },
+ {
+  "id": "remo_mag_cerrado",
+  "name": "Remo sentado con agarre MAG cerrado (maneral en V)",
+  "group": "Espalda",
+  "primary": [
+   "espalda_media"
+  ],
+  "secondary": [
+   "dorsales",
+   "biceps"
+  ],
+  "equipment": "Polea",
+  "where": [
+   "gym"
+  ],
+  "cues": [
+   "Usa el maneral cerrado (MAG cerrado o triángulo en V).",
+   "Jala al abdomen con los codos pegados y aprieta la espalda 1 segundo.",
+   "Regresa lento sin balancear el torso."
+  ],
+  "alt": "Remo sentado en polea",
+  "fitwill": null,
+  "fedb": "Seated_Cable_Rows",
+  "keywords": [
+   "mag grip",
+   "agarre mag",
+   "agarres mag",
+   "agarre ergonomico",
+   "barra ergonomica",
+   "agarre neutro",
+   "manerales",
+   "maneral",
+   "remo cerrado",
+   "maneral en v",
+   "triangulo",
+   "v grip row",
+   "close grip row"
   ]
  }
 ]
