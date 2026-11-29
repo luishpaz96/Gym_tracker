@@ -243,6 +243,36 @@ create trigger user_plans_touch before update on public.user_plans for each row 
 drop trigger if exists profiles_touch on public.profiles;
 create trigger profiles_touch before update on public.profiles for each row execute function public.touch_updated_at();
 
+-- ============ Sincronización offline-first: updated_at / deleted_at ============
+-- Migración segura (se puede re-ejecutar): el cliente guarda todo en el teléfono y sincroniza
+-- con "updated_at > último cursor"; los borrados son lápidas (deleted_at) para propagarse a otros dispositivos.
+alter table public.workouts    add column if not exists updated_at timestamptz not null default now();
+alter table public.body_weights add column if not exists updated_at timestamptz not null default now();
+alter table public.food_logs   add column if not exists updated_at timestamptz not null default now();
+alter table public.food_logs   add column if not exists deleted_at timestamptz;
+alter table public.workouts    add column if not exists deleted_at timestamptz;
+create or replace function public.touch_updated_at_ins_upd()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists workouts_touch on public.workouts;
+create trigger workouts_touch before insert or update on public.workouts for each row execute function public.touch_updated_at_ins_upd();
+drop trigger if exists body_weights_touch on public.body_weights;
+create trigger body_weights_touch before insert or update on public.body_weights for each row execute function public.touch_updated_at_ins_upd();
+drop trigger if exists food_logs_touch on public.food_logs;
+create trigger food_logs_touch before insert or update on public.food_logs for each row execute function public.touch_updated_at_ins_upd();
+drop trigger if exists user_plans_touch on public.user_plans;
+create trigger user_plans_touch before insert or update on public.user_plans for each row execute function public.touch_updated_at_ins_upd();
+drop trigger if exists profiles_touch on public.profiles;
+create trigger profiles_touch before insert or update on public.profiles for each row execute function public.touch_updated_at_ins_upd();
+create index if not exists workouts_user_upd_idx    on public.workouts (user_id, updated_at);
+create index if not exists body_weights_user_upd_idx on public.body_weights (user_id, updated_at);
+create index if not exists food_logs_user_upd_idx   on public.food_logs (user_id, updated_at);
+create index if not exists user_plans_user_upd_idx  on public.user_plans (user_id, updated_at);
+create index if not exists profiles_user_upd_idx    on public.profiles (user_id, updated_at);
+
 -- ============ Borrar mi cuenta y mis datos ============
 -- SECURITY DEFINER con search_path fijo: solo borra al usuario de la sesión (auth.uid()).
 create or replace function public.delete_my_account()

@@ -4,6 +4,9 @@
 import { getClient } from './supabase.js';
 import { APP_URL } from './config.js';
 import { parseAuthUrl, linkNotice } from './authlink.js';
+import { openDb } from './idb.js';
+import { createSync } from './sync.js';
+import { mergeRows, maxTs } from './syncmerge.js';
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
 export const newId = uuid;
@@ -49,12 +52,14 @@ const isNetworkError = (err) => !navigator.onLine || err instanceof TypeError ||
 export const isSchemaError = (err) => ['42703', '42P01', 'PGRST204', 'PGRST205', 'PGRST200'].includes(err?.code) || /does not exist|schema cache|could not find/i.test(String(err?.message || ''));
 const OPTIONAL_PROFILE_COLS = ['meals_per_day', 'meal_plan', 'favorite_powder', 'custom_powders'];
 
+// ¿Hay una sesión persistida (aunque su token esté vencido)? Evita pedir login por estar sin red.
+async function sessionStored() {
+  try { return Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)) && !navigator.onLine; } catch { return false; }
+}
+
 export function createRemoteApi() {
   const sb = getClient();
   let userId = null;
-  const qKey = () => `gt_queue_${userId}`;
-  const cKey = () => `gt_cache_${userId}`;
-  const fKey = () => `gt_fqueue_${userId}`;
   const api = {
     mode: 'remote', user: null,
     // Procesa explícitamente el retorno de un enlace de correo (?code=, #access_token=, ?error=...).
@@ -74,14 +79,24 @@ export function createRemoteApi() {
         // Limpia el URL (quita parámetros de autenticación; conserva la ruta #/…)
         history.replaceState(null, '', location.pathname + (link.authHash ? '' : location.hash));
       }
-      const { data } = await sb.auth.getSession();
-      api.user = data.session?.user || null; userId = api.user?.id || null;
-      if (api.user) api.linkNotice = null; // si hay sesión, el enlace funcionó
+      let session = null, netFail = false;
+      try { const r = await sb.auth.getSession(); session = r.data.session; } catch { netFail = true; }
+      api.user = session?.user || null; api.offlineUser = false;
+      if (api.user) { api.linkNotice = null; lsSet('gt_lastuser', { id: api.user.id, email: api.user.email }); } // si hay sesión, el enlace funcionó
+      else if (!link.touched) { // sin red (o token vencido sin poder renovar): entra con el último usuario, sin cerrar sesión
+        const last = lsGet('gt_lastuser', null);
+        if (last?.id && (netFail || !navigator.onLine || (await sessionStored()))) { api.user = { id: last.id, email: last.email }; api.offlineUser = true; }
+      }
+      userId = api.user?.id || null;
       return api.user;
     },
     async resendConfirmation(email) { const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: APP_URL } }); if (error) throw error; },
     onAuthChange(cb) {
-      return sb.auth.onAuthStateChange((event, session) => { api.user = session?.user || null; userId = api.user?.id || null; cb(event, api.user); });
+      return sb.auth.onAuthStateChange((event, session) => {
+        if (!session && api.offlineUser && event !== 'SIGNED_OUT') return; // sin red: se conserva el usuario local
+        if (event === 'SIGNED_OUT') api.offlineUser = false;
+        api.user = session?.user || (api.offlineUser ? api.user : null); userId = api.user?.id || null; cb(event, api.user);
+      });
     },
     async signUp(email, password) {
       const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: APP_URL } });
@@ -93,146 +108,121 @@ export function createRemoteApi() {
     async updatePassword(password) { const { error } = await sb.auth.updateUser({ password }); if (error) throw error; },
     async phoneOtp(phone) { const { error } = await sb.auth.signInWithOtp({ phone }); if (error) throw error; },
     async verifyPhone(phone, token) { const { error } = await sb.auth.verifyOtp({ phone, token, type: 'sms' }); if (error) throw error; },
-    async signOut() {
+    async signOut({ force = false, keepData = false } = {}) {
       const uid = userId;
-      try { await sb.auth.signOut(); } finally {
-        if (uid) { for (const k of ['cache', 'profile', 'weights', 'plan', 'food']) lsDel(`gt_${k}_${uid}`); }
-        lsDel('gt_draft'); // la cola pendiente se conserva por si había datos sin subir
+      if (!keepData && !force && outboxCount > 0) { const e = new Error('Hay cambios sin sincronizar'); e.code = 'PENDING'; throw e; }
+      try { await sb.auth.signOut(navigator.onLine ? undefined : { scope: 'local' }); }
+      catch { try { await sb.auth.signOut({ scope: 'local' }); } catch { /* sin sesión */ } }
+      finally {
+        sync?.stop();
+        if (!keepData && uid) await wipeLocal(uid);
+        lsDel('gt_draft'); if (!keepData) lsDel('gt_lastuser');
       }
     },
-    schemaStale: false, // true si falta ejecutar schema.sql (columnas o tablas ausentes)
+
+    // ---------- Datos locales primero: IndexedDB es la fuente de verdad; la red solo sincroniza ----------
+    schemaStale: false, needsLogin: false,
     async getProfile() {
-      let { data, error } = await sb.from('profiles').select(PROFILE_COLS).maybeSingle();
-      if (error && isSchemaError(error)) { api.schemaStale = true; ({ data, error } = await sb.from('profiles').select('*').maybeSingle()); }
-      if (error) return lsGet(`gt_profile_${userId}`, { unit: 'kg' });
-      const p = data || { unit: 'kg' };
-      lsSet(`gt_profile_${userId}`, p); return p;
+      await ensureDb();
+      let p = await db.get('profile', 'me');
+      if (!p && navigator.onLine && !api.offlineUser) { await withTimeout(sync.syncNow(), 8000); p = await db.get('profile', 'me'); } // primera vez en este dispositivo
+      return p ? stripLocal(p) : { unit: 'kg' };
     },
     async saveProfile(p) {
+      await ensureDb();
       const row = { user_id: userId, unit: p.unit === 'lb' ? 'lb' : 'kg', display_name: p.display_name || null, bodyweight: p.bodyweight || null,
         birth_year: p.birth_year ?? null, sex: p.sex ?? null, height_cm: p.height_cm ?? null, goal_weight_kg: p.goal_weight_kg ?? null, days_per_week: p.days_per_week ?? null,
         meals_per_day: p.meals_per_day ?? null, meal_plan: p.meal_plan ?? null, favorite_powder: p.favorite_powder ?? null, custom_powders: p.custom_powders ?? null };
-      lsSet(`gt_profile_${userId}`, row);
-      let { error } = await sb.from('profiles').upsert(row, { onConflict: 'user_id' });
-      if (error && isSchemaError(error)) { // columnas nuevas ausentes: guarda lo básico
-        api.schemaStale = true;
-        const basic = { ...row }; OPTIONAL_PROFILE_COLS.forEach((k) => delete basic[k]);
-        ({ error } = await sb.from('profiles').upsert(basic, { onConflict: 'user_id' }));
-      }
-      if (error) throw error;
+      const { user_id, ...local } = row; void user_id;
+      const old = (await db.get('profile', 'me')) || {};
+      await db.put('profile', { ...local, key: 'me', updated_at: old.updated_at });
+      await enqueue({ table: 'profiles', op: 'upsert', id: userId, data: row });
     },
-    async listBodyWeights() {
-      try {
-        const { data, error } = await sb.from('body_weights').select('measured_on,weight_kg').order('measured_on', { ascending: true }).limit(2000);
-        if (error) throw error;
-        const rows = data.map((r) => ({ measured_on: r.measured_on, weight_kg: Number(r.weight_kg) }));
-        lsSet(`gt_weights_${userId}`, rows); return rows;
-      } catch (err) { if (isSchemaError(err)) { api.schemaStale = true; return []; } if (!isNetworkError(err)) throw err; return lsGet(`gt_weights_${userId}`, []); }
-    },
+    async listBodyWeights() { await ensureDb(); return (await db.getAll('weights')).map(({ measured_on, weight_kg }) => ({ measured_on, weight_kg: Number(weight_kg) })).sort((a, b) => a.measured_on.localeCompare(b.measured_on)); },
     async addBodyWeight(measured_on, weight_kg) {
-      const { error } = await sb.from('body_weights').upsert({ user_id: userId, measured_on, weight_kg }, { onConflict: 'user_id,measured_on' });
-      if (error) throw error;
+      await ensureDb();
+      const old = await db.get('weights', measured_on);
+      await db.put('weights', { measured_on, weight_kg, updated_at: old?.updated_at });
+      await enqueue({ table: 'body_weights', op: 'upsert', id: measured_on, data: { measured_on, weight_kg } });
     },
-    async getPlan() {
-      try {
-        const { data, error } = await sb.from('user_plans').select('plan,source').maybeSingle();
-        if (error) throw error;
-        const r = data ? { plan: data.plan, source: data.source } : null;
-        lsSet(`gt_plan_${userId}`, r); return r;
-      } catch (err) { if (isSchemaError(err)) { api.schemaStale = true; return lsGet(`gt_plan_${userId}`, null); } if (!isNetworkError(err)) throw err; return lsGet(`gt_plan_${userId}`, null); }
-    },
+    async getPlan() { await ensureDb(); const r = await db.get('plan', 'me'); return r ? { plan: r.plan, source: r.source } : null; },
     async savePlan(plan, source) {
-      const { error } = await sb.from('user_plans').upsert({ user_id: userId, plan, source }, { onConflict: 'user_id' });
-      if (error && isSchemaError(error)) api.schemaStale = true; else if (error) throw error;
-      lsSet(`gt_plan_${userId}`, { plan, source });
+      await ensureDb();
+      const old = await db.get('plan', 'me');
+      await db.put('plan', { key: 'me', plan, source, updated_at: old?.updated_at });
+      await enqueue({ table: 'user_plans', op: 'upsert', id: 'me', data: { plan, source } });
     },
-    // ---- Registro de comidas (con cola sin conexión) ----
-    async listFoodLogs(from) {
-      let remote;
-      try {
-        const { data, error } = await sb.from('food_logs').select(FOOD_COLS).gte('logged_on', from).order('logged_on', { ascending: true }).limit(5000);
-        if (error) throw error;
-        remote = data.map(normFood); lsSet(`gt_food_${userId}`, remote);
-      } catch (err) { if (isSchemaError(err)) api.schemaStale = true; else if (!isNetworkError(err)) throw err; remote = lsGet(`gt_food_${userId}`, []).filter((e) => e.logged_on >= from); }
-      const have = new Set(remote.map((e) => e.id));
-      const q = lsGet(fKey(), []).filter((e) => !have.has(e.id) && e.logged_on >= from);
-      const del = new Set(lsGet(`gt_fdel_${userId}`, []));
-      return [...remote.filter((e) => !del.has(e.id)), ...q];
-    },
+    async listFoodLogs(from) { await ensureDb(); return (await db.getAll('food')).filter((e) => e.logged_on >= from).map(stripTs).sort((a, b) => a.logged_on.localeCompare(b.logged_on)); },
     async saveFoodLog(e) {
-      try { const { error } = await sb.from('food_logs').upsert(foodRow(e), { onConflict: 'id' }); if (error) throw error; return { queued: false }; }
-      catch (err) {
-        if (!isNetworkError(err)) throw err;
-        const q = lsGet(fKey(), []).filter((x) => x.id !== e.id); q.push(e); lsSet(fKey(), q); return { queued: true };
-      }
+      await ensureDb();
+      const old = await db.get('food', e.id);
+      await db.put('food', { ...normFood(e), updated_at: old?.updated_at });
+      await enqueue({ table: 'food_logs', op: 'upsert', id: e.id, data: foodRow(e) });
+      return { queued: !navigator.onLine };
     },
-    async deleteFoodLog(id) {
-      const q = lsGet(fKey(), []); if (q.some((x) => x.id === id)) { lsSet(fKey(), q.filter((x) => x.id !== id)); return; }
-      try { const { error } = await sb.from('food_logs').delete().eq('id', id); if (error) throw error; }
-      catch (err) { if (!isNetworkError(err)) throw err; lsSet(`gt_fdel_${userId}`, [...lsGet(`gt_fdel_${userId}`, []), id]); }
-    },
-    pendingCount() { return userId ? lsGet(qKey(), []).length + lsGet(fKey(), []).length : 0; },
-    pendingList() { return userId ? lsGet(qKey(), []) : []; },
+    async deleteFoodLog(id) { await ensureDb(); await db.del('food', id); await enqueue({ table: 'food_logs', op: 'delete', id }); },
+    pendingCount: () => outboxCount,
+    pendingList: () => [],
     async listWorkouts() {
-      let remote = null;
-      try {
-        const q = (cols) => sb.from('workouts').select(`id,performed_on,plan_day,notes,created_at,workout_exercises(id,exercise_id,position,sets(${cols}))`).order('performed_on', { ascending: false }).limit(1000);
-        const cols = () => `id,set_no,weight_kg,reps,rir${unitCol.on ? ',unit' : ''}${unitCol.drops ? ',drops' : ''}`;
-        let { data, error } = await q(cols());
-        for (let i = 0; error && i < 2; i++) { // migración pendiente: desactiva la columna que falta y reintenta
-          if (unitCol.drops && /drops/i.test(error.message || '')) { unitCol.drops = false; api.schemaStale = true; }
-          else if (unitCol.on && /unit/i.test(error.message || '')) unitCol.on = false;
-          else break;
-          ({ data, error } = await q(cols()));
-        }
-        if (error) throw error;
-        const local = lsGet(`gt_drops_${userId}`, {}); // drops guardados solo en este dispositivo
-        remote = data.map(normalizeWorkout);
-        remote.forEach((w) => w.exercises.forEach((e) => e.sets.forEach((x) => { if (!x.drops.length && local[x.id]) x.drops = cleanDrops(local[x.id]); })));
-        lsSet(cKey(), remote);
-      } catch (err) {
-        if (isSchemaError(err)) api.schemaStale = true; else if (!isNetworkError(err)) throw err;
-        remote = lsGet(cKey(), []);
-      }
-      const have = new Set(remote.map((w) => w.id));
-      const pend = lsGet(qKey(), []).filter((w) => !have.has(w.id)).map((w) => ({ ...w, pending: true }));
-      return [...pend, ...remote].sort((a, b) => b.performed_on.localeCompare(a.performed_on));
+      await ensureDb();
+      const pend = new Set((await db.getAll('outbox')).filter((o) => o.table === 'workouts').map((o) => o.id));
+      return (await db.getAll('workouts')).map((w) => { const { updated_at, ...rest } = w; void updated_at; return pend.has(w.id) ? { ...rest, pending: true } : rest; }).sort((a, b) => b.performed_on.localeCompare(a.performed_on));
     },
     async saveWorkout(w) {
-      try { await pushWorkout(sb, w, { onSchema: () => { api.schemaStale = true; }, uid: userId }); return { queued: false }; }
-      catch (err) {
-        if (!isNetworkError(err)) throw err;
-        const q = lsGet(qKey(), []); q.push(w); if (!lsSet(qKey(), q)) throw new Error('Sin conexión y sin espacio local para guardar.');
-        return { queued: true };
-      }
+      await ensureDb();
+      await db.put('workouts', { ...w });
+      await enqueue({ table: 'workouts', op: 'upsert', id: w.id });
+      return { queued: !navigator.onLine };
     },
-    async flush() {
-      if (!userId) return 0;
-      let ok = 0;
-      const fq = lsGet(fKey(), []), frest = [];
-      for (const e of fq) { try { const { error } = await sb.from('food_logs').upsert(foodRow(e), { onConflict: 'id' }); if (error) throw error; ok++; } catch (err) { if (isNetworkError(err)) frest.push(e); } }
-      lsSet(fKey(), frest);
-      const dels = lsGet(`gt_fdel_${userId}`, []), drest = [];
-      for (const id of dels) { try { const { error } = await sb.from('food_logs').delete().eq('id', id); if (error) throw error; } catch (err) { if (isNetworkError(err)) drest.push(id); } }
-      lsSet(`gt_fdel_${userId}`, drest);
-      const q = lsGet(qKey(), []); if (!q.length) return ok;
-      const rest = [];
-      for (const w of q) {
-        try { await pushWorkout(sb, w, { onSchema: () => { api.schemaStale = true; }, uid: userId }); ok++; }
-        catch (err) { if (isNetworkError(err)) rest.push(w); else console.warn('Entrenamiento descartado de la cola:', err.message); }
-      }
-      lsSet(qKey(), rest); return ok;
-    },
+    async flush() { await ensureDb(); return sync.syncNow(); },
+    startSync() { return ensureDb().then(() => sync.start()); },
+    syncStatus: () => (sync ? sync.status() : { state: 'idle', pending: outboxCount, lastSync: null }),
+    onSync(fn) { syncListeners.add(fn); return () => syncListeners.delete(fn); },
+    onDataChange(fn) { changeListeners.add(fn); return () => changeListeners.delete(fn); },
     async exportAll() {
       const [workouts, profile, body_weights, plan, food_logs] = await Promise.all([api.listWorkouts(), api.getProfile(), api.listBodyWeights(), api.getPlan(), api.listFoodLogs('2000-01-01')]);
       return { exported_at: new Date().toISOString(), app: 'gym_tracker', email: api.user?.email || null, profile, body_weights, plan, food_logs, workouts };
     },
     async deleteAccount() {
       const { error } = await sb.rpc('delete_my_account'); if (error) throw error;
-      const uid = userId; for (const k of ['cache', 'profile', 'weights', 'plan', 'queue', 'fqueue', 'fdel', 'food']) lsDel(`gt_${k}_${uid}`); lsDel('gt_draft');
-      try { await sb.auth.signOut(); } catch { /* la cuenta ya no existe */ }
+      const uid = userId; sync?.stop(); await wipeLocal(uid); lsDel('gt_draft'); lsDel('gt_lastuser');
+      try { await sb.auth.signOut({ scope: 'local' }); } catch { /* la cuenta ya no existe */ }
     },
   };
+
+  // ---- Internos ----
+  let db = null, sync = null, outboxCount = 0, dbPromise = null;
+  const syncListeners = new Set(), changeListeners = new Set();
+  const stripTs = (r) => { const { updated_at, ...rest } = r; void updated_at; return rest; };
+  const stripLocal = (r) => { const { key, updated_at, ...rest } = r; void key; void updated_at; return rest; };
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((res) => setTimeout(res, ms))]);
+  async function enqueue(op) { await db.add('outbox', { ...op, ts: Date.now(), tries: 0 }); outboxCount++; sync.notifyPending(); if (navigator.onLine) sync.syncNow(); }
+  async function wipeLocal(uid) {
+    try { await db?.clear(); db?.close(); } catch { /* ya cerrada */ }
+    db = null; dbPromise = null; sync = null; outboxCount = 0;
+    try { indexedDB.deleteDatabase(`gt_${uid}`); } catch { /* sin IndexedDB */ }
+    for (const k of ['cache', 'profile', 'weights', 'plan', 'queue', 'fqueue', 'fdel', 'food', 'drops']) lsDel(`gt_${k}_${uid}`);
+  }
+  function ensureDb() {
+    if (!userId) return Promise.reject(new Error('Sin sesión'));
+    dbPromise ||= (async () => {
+      db = await openDb(`gt_${userId}`);
+      sync = createSync({ db, isNetwork: isNetworkError, push: (op) => pushOp(sb, op, api, userId, db), pull: (t, cur) => pullTable(sb, t, cur, api), apply: (t, rows) => applyPull(db, t, rows, api),
+        canSync: async () => ensureSession(), onChange: (st) => { outboxCount = st.pending; syncListeners.forEach((f) => f(st)); if (st.changed) changeListeners.forEach((f) => f(st)); } });
+      await migrateLegacy(db, userId);
+      await sync.init(); outboxCount = sync.status().pending;
+    })();
+    return dbPromise;
+  }
+  // Sesión válida para sincronizar; si el token venció y no hay red, se sigue offline sin cerrar sesión
+  async function ensureSession() {
+    try {
+      let { data } = await sb.auth.getSession();
+      if (!data.session) { const r = await sb.auth.refreshSession(); data = r.data || {}; if (r.error && !isNetworkError(r.error)) { api.needsLogin = true; return false; } if (r.error) throw r.error; }
+      if (data.session) { api.user = data.session.user; api.offlineUser = false; api.needsLogin = false; lsSet('gt_lastuser', { id: api.user.id, email: api.user.email }); }
+      return !!data.session;
+    } catch (err) { if (isNetworkError(err)) throw err; api.needsLogin = true; return false; }
+  }
   return api;
 }
 
@@ -259,6 +249,108 @@ async function pushWorkout(sb, w, { onSchema, uid } = {}) {
     }
     if (r.error) throw r.error;
   }
+}
+
+// ---------- Sincronización: subir (bandeja de salida) y bajar (cambios desde la última vez) ----------
+const PROFILE_VARIANTS = [`${PROFILE_COLS},updated_at`, PROFILE_COLS, '*'];
+async function firstOk(variants, run, api) { // prueba variantes de columnas hasta que la BD tenga todas (esquema desactualizado)
+  let last;
+  for (const cols of variants) {
+    const r = await run(cols);
+    if (!r.error) return r.data;
+    if (!isSchemaError(r.error)) throw r.error;
+    api.schemaStale = true; last = r.error;
+  }
+  throw last;
+}
+async function pushOp(sb, op, api, uid, db) {
+  const up = async (table, row, conflict) => { const r = await sb.from(table).upsert(row, { onConflict: conflict }); if (r.error) throw r.error; };
+  switch (op.table) {
+    case 'profiles': {
+      let r = await sb.from('profiles').upsert(op.data, { onConflict: 'user_id' });
+      if (r.error && isSchemaError(r.error)) { api.schemaStale = true; const basic = { ...op.data }; OPTIONAL_PROFILE_COLS.forEach((k) => delete basic[k]); r = await sb.from('profiles').upsert(basic, { onConflict: 'user_id' }); }
+      if (r.error) throw r.error; return;
+    }
+    case 'body_weights': return up('body_weights', op.data, 'user_id,measured_on');
+    case 'user_plans': return up('user_plans', { user_id: uid, ...op.data }, 'user_id');
+    case 'food_logs': {
+      if (op.op === 'delete') {
+        let r = await sb.from('food_logs').update({ deleted_at: new Date().toISOString() }).eq('id', op.id);
+        if (r.error && isSchemaError(r.error)) { api.schemaStale = true; r = await sb.from('food_logs').delete().eq('id', op.id); }
+        if (r.error) throw r.error; return;
+      }
+      return up('food_logs', op.data, 'id');
+    }
+    case 'workouts': { const w = await db.get('workouts', op.id); if (w) await pushWorkout(sb, w, { onSchema: () => { api.schemaStale = true; }, uid }); return; }
+    default: return;
+  }
+}
+async function pullTable(sb, t, cursor, api) {
+  const since = (qb) => (cursor ? qb.gte('updated_at', cursor) : qb);
+  switch (t) {
+    case 'profiles': { const d = await firstOk(PROFILE_VARIANTS, (c) => sb.from('profiles').select(c).maybeSingle(), api); return d ? [d] : []; }
+    case 'user_plans': { const d = await firstOk(['plan,source,updated_at', 'plan,source'], (c) => sb.from('user_plans').select(c).maybeSingle(), api); return d ? [d] : []; }
+    case 'body_weights': return firstOk(['measured_on,weight_kg,updated_at', 'measured_on,weight_kg'], (c) => (c.includes('updated_at') ? since(sb.from('body_weights').select(c)).order('updated_at', { ascending: true }) : sb.from('body_weights').select(c)).limit(5000), api);
+    case 'food_logs': return firstOk([`${FOOD_COLS},updated_at,deleted_at`, FOOD_COLS], (c) => (c.includes('updated_at') ? since(sb.from('food_logs').select(c)).order('updated_at', { ascending: true }) : sb.from('food_logs').select(c).order('logged_on', { ascending: false })).limit(5000), api);
+    case 'workouts': {
+      const cols = () => `id,set_no,weight_kg,reps,rir${unitCol.on ? ',unit' : ''}${unitCol.drops ? ',drops' : ''}`;
+      for (let i = 0; i < 4; i++) {
+        for (const ts of [',updated_at', '']) {
+          const sel = `id,performed_on,plan_day,notes,created_at${ts},workout_exercises(id,exercise_id,position,sets(${cols()}))`;
+          const r = await (ts ? since(sb.from('workouts').select(sel)).order('updated_at', { ascending: true }) : sb.from('workouts').select(sel).order('performed_on', { ascending: false })).limit(1000);
+          if (!r.error) return r.data;
+          if (!isSchemaError(r.error)) throw r.error;
+          api.schemaStale = true;
+          if (/drops/i.test(r.error.message || '') && unitCol.drops) { unitCol.drops = false; break; }
+          if (/\bunit\b/i.test(r.error.message || '') && unitCol.on) { unitCol.on = false; break; }
+        }
+      }
+      throw new Error('No se pudieron leer los entrenamientos');
+    }
+    default: return [];
+  }
+}
+async function applyPull(db, t, rows, api) {
+  void api;
+  const pend = new Set((await db.getAll('outbox')).filter((o) => o.table === t).map((o) => o.id));
+  const cursor = maxTs(rows);
+  let changed = 0;
+  const single = async (store, make) => {
+    const r = rows[0]; if (!r || pend.size) return;
+    const l = await db.get(store, 'me');
+    if (!l || !l.updated_at || !r.updated_at || r.updated_at >= l.updated_at) { await db.put(store, { ...make(r), key: 'me', updated_at: r.updated_at }); changed++; }
+  };
+  if (t === 'profiles') await single('profile', (r) => { const { updated_at, ...rest } = r; void updated_at; return rest; });
+  else if (t === 'user_plans') await single('plan', (r) => ({ plan: r.plan, source: r.source }));
+  else {
+    const cfg = { body_weights: ['weights', 'measured_on', (r) => ({ measured_on: r.measured_on, weight_kg: Number(r.weight_kg), updated_at: r.updated_at, deleted_at: r.deleted_at })],
+      food_logs: ['food', 'id', (r) => ({ ...normFood(r), updated_at: r.updated_at, deleted_at: r.deleted_at })],
+      workouts: ['workouts', 'id', (r) => ({ ...normalizeWorkout(r), updated_at: r.updated_at })] }[t];
+    const [store, key, norm] = cfg;
+    const local = await db.getAll(store);
+    const { upsert, remove } = mergeRows(local, rows.map(norm), { key, pending: pend });
+    for (const r of upsert) { const { deleted_at, ...clean } = r; void deleted_at; await db.put(store, clean); changed++; }
+    for (const id of remove) { await db.del(store, id); changed++; }
+  }
+  return { changed, cursor };
+}
+
+// Migra (una sola vez) lo que dejó la versión anterior en localStorage: cachés y colas pendientes → IndexedDB + bandeja de salida.
+async function migrateLegacy(db, uid) {
+  if ((await db.get('kv', 'migrated'))?.value) return;
+  const take = (k, d) => { const v = lsGet(`gt_${k}_${uid}`, d); lsDel(`gt_${k}_${uid}`); return v; };
+  const drops = lsGet(`gt_drops_${uid}`, {}); lsDel(`gt_drops_${uid}`);
+  const put = async (store, rows) => { for (const r of rows) await db.put(store, r); };
+  const withDrops = (w) => ({ ...w, exercises: (w.exercises || []).map((e) => ({ ...e, sets: (e.sets || []).map((x) => ({ ...x, drops: x.drops?.length ? x.drops : cleanDrops(drops[x.id]) })) })) });
+  await put('workouts', take('cache', []).map(withDrops));
+  for (const w of take('queue', [])) { await db.put('workouts', withDrops(w)); await db.add('outbox', { table: 'workouts', op: 'upsert', id: w.id, ts: Date.now(), tries: 0 }); }
+  const prof = take('profile', null); if (prof && !(await db.get('profile', 'me'))) await db.put('profile', { ...prof, key: 'me' });
+  await put('weights', take('weights', []));
+  const plan = take('plan', null); if (plan && !(await db.get('plan', 'me'))) await db.put('plan', { key: 'me', plan: plan.plan, source: plan.source });
+  await put('food', take('food', []));
+  for (const e of take('fqueue', [])) { await db.put('food', e); await db.add('outbox', { table: 'food_logs', op: 'upsert', id: e.id, data: foodRow(e), ts: Date.now(), tries: 0 }); }
+  for (const id of take('fdel', [])) { await db.del('food', id); await db.add('outbox', { table: 'food_logs', op: 'delete', id, ts: Date.now(), tries: 0 }); }
+  await db.put('kv', { key: 'migrated', value: true });
 }
 
 // ============================== Demo ==============================
