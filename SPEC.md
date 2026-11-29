@@ -104,6 +104,9 @@ Comida → Proteínas → "Proteína en polvo" (`data/protein_powders.json`, val
 - **Indicador** en el encabezado: «Sin conexión · cambios guardados en el teléfono (N pendientes)», «Sincronizando…», «Al día ✓»; al tocarlo, detalle y «Sincronizar ahora».
 - Los datos legados de localStorage (cola, caché) se migran a IDB/bandeja la primera vez.
 
+## Rutina recomendada
+Base: sesión de la semana pasada (mismo día ±1) → cambios por estancamiento → huecos del semáforo (máx. 2 extra, 8 en total); el plan es respaldo. Quitar un ejercicio de la rutina guarda `profiles.rec_feedback` (`{id: {removed_count, last_removed_at}}`); quitado 2+ veces en 28 días no se vuelve a sugerir. «Última vez» y sobrecarga usan la unidad propia de cada ejercicio.
+
 ## Seguridad (obligatorio)
 - RLS activado en todas las tablas; políticas `user_id = auth.uid()` para select/insert/update/delete. Ningún service key en el cliente.
 - Content-Security-Policy en `<meta>`: `default-src 'self'`; scripts solo 'self' + cdn.jsdelivr.net; `connect-src` 'self' + https://*.supabase.co + wss://*.supabase.co; `img-src` 'self' data: cdn.jsdelivr.net; `frame-ancestors` no aplica en meta (documentarlo); sin `unsafe-inline` en scripts (nada de JS inline ni handlers `onclick=`).

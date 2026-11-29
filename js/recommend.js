@@ -51,6 +51,17 @@ export function pickForMuscle(exercises, muscleId, n = 1, used = new Set()) {
     .slice(0, n);
 }
 
+// ---- Retroalimentación: ejercicios que el usuario quita de la rutina recomendada ----
+export const REC_WINDOW_DAYS = 28, REC_MAX_REMOVALS = 2;
+export function recordRemoval(fb, id, date) {
+  const cur = fb?.[id];
+  const fresh = cur && cur.last_removed_at && cur.last_removed_at >= addDays(date, -REC_WINDOW_DAYS);
+  return { ...(fb || {}), [id]: { removed_count: (fresh ? cur.removed_count || 0 : 0) + 1, last_removed_at: date } };
+}
+export function removedIds(fb, today) {
+  return Object.entries(fb || {}).filter(([, v]) => (v?.removed_count || 0) >= REC_MAX_REMOVALS && v.last_removed_at >= addDays(today, -REC_WINDOW_DAYS)).map(([id]) => id);
+}
+
 // ---- Rutina basada en el historial (semana pasada) ----
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];

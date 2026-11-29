@@ -138,6 +138,9 @@ alter table public.sets add constraint sets_drops_chk check (jsonb_typeof(drops)
 
 -- Versión 6: proteínas en polvo personalizadas del usuario (máx. 10, tamaño acotado). Migración segura.
 alter table public.profiles add column if not exists custom_powders jsonb;
+alter table public.profiles add column if not exists rec_feedback jsonb;
+alter table public.profiles drop constraint if exists profiles_rec_feedback_chk;
+alter table public.profiles add constraint profiles_rec_feedback_chk check (rec_feedback is null or (jsonb_typeof(rec_feedback) = 'object' and pg_column_size(rec_feedback) < 16000));
 alter table public.profiles drop constraint if exists profiles_custom_powders_chk;
 alter table public.profiles add constraint profiles_custom_powders_chk check (custom_powders is null or (jsonb_typeof(custom_powders) = 'array' and jsonb_array_length(custom_powders) <= 10 and pg_column_size(custom_powders) < 8000));
 

@@ -715,3 +715,15 @@ test('rutina: sin historial vuelve al plan', () => {
   const r = callH({ workouts: [] });
   assert.ok(!r.basis); assert.equal(r.items[0].source, 'plan'); assert.equal(r.items[0].exercise.id, 'banca');
 });
+
+test('rutina: ejercicios quitados 2+ veces en 4 semanas no se vuelven a sugerir', () => {
+  let fb = rec.recordRemoval({}, 'curl', '2026-11-10');
+  assert.deepEqual(rec.removedIds(fb, '2026-11-30'), []);           // 1 vez: aún se sugiere
+  fb = rec.recordRemoval(fb, 'curl', '2026-11-20');
+  assert.equal(fb.curl.removed_count, 2);
+  assert.deepEqual(rec.removedIds(fb, '2026-11-30'), ['curl']);
+  assert.deepEqual(rec.removedIds(fb, '2027-01-30'), []);           // pasaron más de 4 semanas
+  assert.equal(rec.recordRemoval(fb, 'curl', '2027-02-01').curl.removed_count, 1); // el conteo caduca
+  const r = callH({ removed: rec.removedIds(fb, '2026-11-30') });
+  assert.ok(!r.items.some((i) => i.exercise.id === 'curl'));
+});
