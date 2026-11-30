@@ -37,7 +37,10 @@ export const cors = (): Record<string, string> => ({
   'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Vary': 'Origin', 'Content-Type': 'application/json; charset=utf-8',
 });
 const out = (status: number, body: unknown): Out => ({ status, headers: cors(), body });
-const err = (status: number, code: string, message: string): Out => out(status, { error: code, message });
+const err = (status: number, code: string, message: string, detail?: string): Out => out(status, detail ? { error: code, message, detail } : { error: code, message });
+// Diagnóstico seguro: nunca incluye la imagen ni la llave; solo estado y el mensaje de error del proveedor recortado.
+export const safeDetail = (s: unknown) => String(s ?? '').replace(/AIza[0-9A-Za-z_\-]{20,}|sk-[0-9A-Za-z_\-]{10,}|sb_secret_[0-9A-Za-z_\-]+/g, '[llave]').replace(/[\u0000-\u001f<>`{}\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
+const providerMsg = (text: string) => { try { const j = JSON.parse(text); return j?.error?.message || j?.error?.status || text; } catch { return text; } };
 
 // ---------- saneado ----------
 export const cleanText = (v: unknown, max = 80): string => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>`{}\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
@@ -119,7 +122,8 @@ async function post(f: typeof fetch, url: string, headers: Record<string, string
   if (res.status >= 500) res = await f(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) }); // reintento único
   return res;
 }
-const modelInvalid = (status: number, text: string) => status === 404 || (status === 400 && /not found|not supported|invalid model|model.*(?:invalid|unknown)|NOT_FOUND/i.test(text));
+// Solo es "modelo inválido" si el error habla del modelo en sí (no de una opción como thinking o el esquema).
+const modelInvalid = (status: number, text: string) => status === 404 || (status === 400 && !/thinking|schema|mime/i.test(text) && /NOT_FOUND|model[^.]*not found|not found for API version|not supported for generateContent|invalid model|unknown model|model[^.]*(?:invalid|unknown)/i.test(text));
 const schemaInvalid = (status: number, text: string) => status === 400 && /schema|responseJsonSchema|response_schema|response_mime/i.test(text);
 
 export async function callGemini(d: Deps, mode: string, catalog: Catalog, image: string, mime: string): Promise<string> {
@@ -129,18 +133,20 @@ export async function callGemini(d: Deps, mode: string, catalog: Catalog, image:
   const sys = `${RULES}\n${mode === 'dish' ? `Catálogo (id|nombre|porción):\n${catalogText(catalog)}` : ''}`;
   const level = d.env.AI_THINKING || 'low';
   for (const model of ordered) {
-    const mk = (withSchema: boolean) => ({
+    const mk = (withSchema: boolean, withThinking = true) => ({
       systemInstruction: { parts: [{ text: sys }] },
       contents: [{ role: 'user', parts: [{ text: userPrompt(mode) }, { inline_data: { mime_type: mime, data: image } }] }],
-      generationConfig: { responseMimeType: 'application/json', ...(withSchema ? { responseJsonSchema: mode === 'dish' ? DISH_SCHEMA : LABEL_SCHEMA } : {}), thinkingConfig: { thinkingLevel: level } },
+      generationConfig: { responseMimeType: 'application/json', ...(withSchema ? { responseJsonSchema: mode === 'dish' ? DISH_SCHEMA : LABEL_SCHEMA } : {}), ...(withThinking ? { thinkingConfig: { thinkingLevel: level } } : {}) },
     });
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const headers = { 'x-goog-api-key': key };
     let res = await post(d.fetchImpl, url, headers, mk(true));
     let text = res.ok ? '' : await res.text().catch(() => '');
     if (!res.ok && schemaInvalid(res.status, text) && !modelInvalid(res.status, text)) { res = await post(d.fetchImpl, url, headers, mk(false)); text = res.ok ? '' : await res.text().catch(() => ''); }
+    // Cualquier otro 400 (p. ej. el modelo no acepta thinkingLevel): un intento mínimo sin esquema ni thinking.
+    if (!res.ok && res.status === 400 && !modelInvalid(res.status, text) && !/API[_ ]KEY|api key/i.test(text)) { res = await post(d.fetchImpl, url, headers, mk(false, false)); text = res.ok ? '' : await res.text().catch(() => ''); }
     if (res.status === 429) throw new ProviderError('rate', 'limite');
-    if (!res.ok) { if (modelInvalid(res.status, text)) continue; throw new ProviderError(res.status >= 500 ? 'upstream' : 'bad', `gemini ${res.status}`); }
+    if (!res.ok) { if (modelInvalid(res.status, text)) continue; throw new ProviderError(res.status >= 500 ? 'upstream' : 'bad', `gemini ${model} ${res.status}: ${safeDetail(providerMsg(text))}`); }
     const j: any = await res.json().catch(() => null);
     const parts = j?.candidates?.[0]?.content?.parts;
     const t = Array.isArray(parts) ? parts.map((p: any) => (typeof p?.text === 'string' ? p.text : '')).join('') : '';
@@ -157,7 +163,7 @@ export async function callAnthropic(d: Deps, mode: string, catalog: Catalog, ima
   const body = { model: d.env.AI_MODEL || ANTHROPIC_MODEL, max_tokens: 1500, system, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: mime, data: image } }, { type: 'text', text: userPrompt(mode) }] }] };
   const res = await post(d.fetchImpl, 'https://api.anthropic.com/v1/messages', { 'x-api-key': key, 'anthropic-version': '2023-06-01' }, body);
   if (res.status === 429) throw new ProviderError('rate', 'limite');
-  if (!res.ok) throw new ProviderError(res.status >= 500 ? 'upstream' : 'bad', `anthropic ${res.status}`);
+  if (!res.ok) throw new ProviderError(res.status >= 500 ? 'upstream' : 'bad', `anthropic ${res.status}: ${safeDetail(providerMsg(await res.text().catch(() => '')))}`);
   const j: any = await res.json().catch(() => null);
   return Array.isArray(j?.content) ? j.content.map((p: any) => (p?.type === 'text' && typeof p.text === 'string' ? p.text : '')).join('') : '';
 }
@@ -201,8 +207,10 @@ export async function handle(req: { method: string; headers: (k: string) => stri
   } catch (e) {
     await d.refundQuota().catch(() => {});
     if (e instanceof ProviderError && e.kind === 'rate') return err(429, 'provider_rate', 'El servicio gratuito llegó a su límite, intenta en un minuto');
-    if (e instanceof ProviderError && e.kind === 'config') return err(503, 'config', 'La función no está configurada');
-    return err(502, 'upstream', 'El servicio de IA no respondió. Intenta de nuevo.');
+    if (e instanceof ProviderError && e.kind === 'config') { console.error('scan-food config:', safeDetail(e.message)); return err(503, 'config', 'La función no está configurada'); }
+    const detail = safeDetail(e instanceof Error ? e.message : e);
+    console.error('scan-food error:', detail);
+    return err(502, 'upstream', 'El servicio de IA no respondió. Intenta de nuevo.', detail);
   }
 }
 
@@ -213,7 +221,7 @@ let catalogCache: { at: number; data: any[] } | null = null;
 async function getCatalog() {
   if (catalogCache && Date.now() - catalogCache.at < 6 * 3600_000) return catalogCache.data;
   const r = await fetch(catalogUrl(Deno.env.toObject()));
-  if (!r.ok) throw new Error('catalogo');
+  if (!r.ok) throw new Error(`catálogo ${r.status}`);
   const data = await r.json();
   catalogCache = { at: Date.now(), data: Array.isArray(data) ? data : [] };
   return catalogCache.data;

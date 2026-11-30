@@ -87,7 +87,7 @@ async function callScan(ctx, mode, canvas) {
   let r; try { r = await fetch(SCAN_FUNCTION_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ mode, mime: 'image/jpeg', image }) }); } catch { return { error: 'offline' }; }
   let j = null; try { j = await r.json(); } catch { /* sin cuerpo */ }
   if (r.status === 404 || (r.status === 503 && j?.error === 'config')) return { error: 'inactive' };
-  if (!r.ok) return { error: 'http', status: r.status, message: T(j?.message, 160) };
+  if (!r.ok) return { error: 'http', status: r.status, message: T(j?.message, 160) + (j?.detail ? ` (Detalle: ${T(j.detail, 180)})` : '') };
   return { result: j?.result ?? null };
 }
 const MSG = { inactive: 'La foto con IA aún no está activada.', notconfigured: 'El análisis con IA aún no está configurado en esta app (no configurado).', offline: 'Sin conexión: el análisis con IA necesita internet.', noauth: 'Inicia sesión para usar el análisis con IA.' };

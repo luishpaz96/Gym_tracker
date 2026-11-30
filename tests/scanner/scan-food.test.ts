@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { catalogUrl, resolveKeys, SITE_BASE, handle, validateDish, validateLabel, parseModelJson, ORIGIN, MAX_IMAGE_BYTES, _resetModelMemory, type Deps, type Catalog } from '../../supabase/functions/scan-food/core.ts';
+import { catalogUrl, resolveKeys, SITE_BASE, handle, safeDetail, validateDish, validateLabel, parseModelJson, ORIGIN, MAX_IMAGE_BYTES, _resetModelMemory, type Deps, type Catalog } from '../../supabase/functions/scan-food/core.ts';
 
 const CAT: Catalog = [['anto_taco_pastor', 'Taco de pastor', 'tacos|al pastor', 'taco'], ['beb_cola', 'Refresco de cola', 'coca', 'lata']];
 const IMG = Buffer.from('x'.repeat(2000)).toString('base64');
@@ -175,4 +175,23 @@ test('deploy/index.ts: la parte del núcleo funciona con handle() y mocks', asyn
   const { deps } = mk({ replies: [gem(good)] });
   const r = await m.handle(req(ok), deps); expect(r.status).toBe(200); expect((r.body as any).result.items[0].catalog_id).toBe('anto_taco_pastor');
   expect((await m.handle(req(ok, { origin: ORIGIN }), mk().deps)).status).toBe(401);
+});
+
+test('gemini: 400 inesperado (p. ej. thinkingLevel no soportado) → reintento mínimo sin esquema ni thinking', async () => {
+  _resetModelMemory();
+  const bad = new Response(JSON.stringify({ error: { code: 400, message: 'Thinking level is not supported for this model.', status: 'INVALID_ARGUMENT' } }), { status: 400 });
+  const { deps, calls } = mk({ replies: [bad, gem(good)] });
+  const r = await handle(req(ok), deps); expect(r.status).toBe(200);
+  expect(calls.length).toBe(2); expect(calls[1].body.generationConfig.thinkingConfig).toBeUndefined(); expect(calls[1].body.generationConfig.responseJsonSchema).toBeUndefined();
+});
+test('gemini: llave inválida → 502 con detalle legible, sin la llave y con reembolso', async () => {
+  _resetModelMemory();
+  const bad = () => new Response(JSON.stringify({ error: { code: 400, message: 'API key not valid. Please pass a valid API key. AIzaSyA1234567890abcdefghijklmnop', status: 'INVALID_ARGUMENT' } }), { status: 400 });
+  const { deps, calls, state } = mk({ replies: [bad()] });
+  const r = await handle(req(ok), deps); expect(r.status).toBe(502);
+  const d = (r.body as any).detail as string; expect(d).toContain('API key not valid'); expect(d).not.toContain('AIzaSy'); expect(state.refunds).toBe(1); expect(calls.length).toBe(1);
+});
+test('safeDetail recorta y quita llaves y HTML', () => {
+  expect(safeDetail('x sk-ant-abcdefghijklmno <b>y</b>')).toBe('x [llave] b y /b');
+  expect(safeDetail('a'.repeat(500)).length).toBe(180);
 });

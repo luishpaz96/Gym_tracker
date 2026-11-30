@@ -7,7 +7,7 @@ let catalogCache: { at: number; data: any[] } | null = null;
 async function getCatalog() {
   if (catalogCache && Date.now() - catalogCache.at < 6 * 3600_000) return catalogCache.data;
   const r = await fetch(catalogUrl(Deno.env.toObject()));
-  if (!r.ok) throw new Error('catalogo');
+  if (!r.ok) throw new Error(`catálogo ${r.status}`);
   const data = await r.json();
   catalogCache = { at: Date.now(), data: Array.isArray(data) ? data : [] };
   return catalogCache.data;
