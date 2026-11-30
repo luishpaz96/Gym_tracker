@@ -12,5 +12,5 @@ export const APP_URL = 'https://luishpaz96.github.io/gym_tracker/';
 export const isConfigured = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 // URL de la función de Supabase que analiza fotos con IA (ver supabase/functions/scan-food/README.md).
-// Vacío = "no configurado": la app ofrece el buscador manual de platillos. Debe coincidir con connect-src en index.html.
-export const SCAN_FUNCTION_URL = '';
+// Por defecto sale de SUPABASE_URL (connect-src ya permite *.supabase.co). Si la función no está desplegada (404) o responde 503, la app lo avisa y ofrece el buscador de Platillos.
+export const SCAN_FUNCTION_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/scan-food` : '';

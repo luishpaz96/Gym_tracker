@@ -330,32 +330,34 @@ drop policy if exists ai_usage_select on public.ai_usage;
 create policy ai_usage_select on public.ai_usage for select to authenticated using (user_id = (select auth.uid()));
 
 -- Devuelve 'ok' (y suma 1), 'user' (límite del usuario) o 'global' (tope diario global).
-create or replace function public.ai_take_quota(p_limit integer, p_global integer)
+-- SOLO service_role (la llama la función con el uid ya verificado): si un usuario pudiera llamarla por RPC con topes
+-- arbitrarios podría agotar el tope global de todos.
+drop function if exists public.ai_take_quota(integer, integer);
+create or replace function public.ai_take_quota(p_user uuid, p_limit integer, p_global integer)
 returns text
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  uid uuid := auth.uid();
   total integer;
   mine integer;
 begin
-  if uid is null then raise exception 'No autenticado' using errcode = '28000'; end if;
+  if p_user is null then raise exception 'Usuario requerido' using errcode = '22023'; end if;
   if p_limit is null or p_limit < 1 or p_limit > 1000 or p_global is null or p_global < 1 or p_global > 100000 then
     raise exception 'Parámetros no válidos' using errcode = '22023';
   end if;
   perform pg_advisory_xact_lock(hashtext('ai_take_quota'));   -- serializa para que los topes sean exactos
   select coalesce(sum(count), 0) into total from public.ai_usage where day = current_date;
-  select coalesce(count, 0) into mine from public.ai_usage where user_id = uid and day = current_date;
+  select coalesce(count, 0) into mine from public.ai_usage where user_id = p_user and day = current_date;
   if mine >= p_limit then return 'user'; end if;
   if total >= p_global then return 'global'; end if;
-  insert into public.ai_usage (user_id, day, count) values (uid, current_date, 1)
+  insert into public.ai_usage (user_id, day, count) values (p_user, current_date, 1)
     on conflict (user_id, day) do update set count = public.ai_usage.count + 1;
   return 'ok';
 end $$;
-revoke all on function public.ai_take_quota(integer, integer) from public, anon;
-grant execute on function public.ai_take_quota(integer, integer) to authenticated;
+revoke all on function public.ai_take_quota(uuid, integer, integer) from public, anon, authenticated;
+grant execute on function public.ai_take_quota(uuid, integer, integer) to service_role;
 
 -- Devuelve la unidad si el proveedor falló. SOLO la puede llamar la función (service_role): si la pudiera llamar el
 -- usuario, podría "reembolsarse" sus propios análisis y saltarse el límite.

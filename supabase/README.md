@@ -77,3 +77,6 @@ La app ya incluye el flujo de código SMS, apagado por defecto.
 - **frame-ancestors**: GitHub Pages no permite enviar cabeceras HTTP propias y `frame-ancestors` no funciona en `<meta>`. La app no puede impedir que otro sitio la incruste en un iframe; es un riesgo de *clickjacking* que Pages no deja mitigar. Si necesitas esa protección, sirve el sitio tras Cloudflare/Netlify con cabecera `Content-Security-Policy: frame-ancestors 'none'`.
 - **Borrar cuenta**: el botón *Borrar mi cuenta y datos* llama a la función `delete_my_account()` (SECURITY DEFINER, `search_path` fijo) que elimina únicamente al usuario autenticado y todos sus datos.
 - **Exportar datos**: *Cuenta → Exportar mis datos* descarga un JSON con todo lo guardado.
+
+## Escáner (IA y user_foods)
+Vuelve a ejecutar `schema.sql` (tabla `user_foods`, `ai_usage`, `ai_take_quota`, `ai_refund_quota`). Para activar la foto con IA sigue `supabase/functions/scan-food/README.md`.

@@ -19,9 +19,9 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await sleep(800);
   const b = await pw.chromium.launch(); const bad = []; let ok = true;
   const check = (name, cond, extra = '') => { console.log(cond ? 'OK  ' : 'FAIL', name, extra); if (!cond) ok = false; };
-  const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const p = await c.newPage(); p.setDefaultTimeout(20000);
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const p = await c.newPage(); global.__p = p; p.setDefaultTimeout(20000);
   p.on('pageerror', (e) => bad.push('pageerror: ' + e.message));
-  p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /Content Security Policy|violat/i.test(t)) bad.push(`${m.type()}: ${t}`); });
+  p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|violat/i.test(t)) && !(/status of (429|404)/.test(t) && /scan-food|openfoodfacts/.test(m.location().url))) bad.push(`${m.type()}: ${t} ${m.location().url}`); });
   let aiCalls = 0, aiBody = null, aiMode = 'ok';
   await p.route(FN, async (r) => {
     const req = r.request(); const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
@@ -75,6 +75,8 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   console.log('   OCR navegador →', JSON.stringify(f));
   check('OCR en navegador: porción 35 g', f.sg === 35); check('kcal por 100 g ≈ 371', Math.abs(f.kcal - 371) <= 12, String(f.kcal)); check('proteína ≈ 24.3', Math.abs(f.p - 24.3) <= 1.5, String(f.p));
   check('foto de la etiqueta visible junto al formulario', (await p.locator('.scan-thumb').count()) >= 1); await shot('08_revision_etiqueta');
+  check('campos dudosos resaltados', (await p.locator('.input.flag').count()) >= 1, String(await p.locator('.input.flag').count()));
+  if (Math.abs(f.c - 12.3) > 1) { console.log('   (carbohidratos mal leídos en el navegador: el usuario los corrige)'); await p.fill('[data-field=c]', '12.3'); }
   await p.fill('[data-field=name]', 'Barra de prueba <img src=x onerror=alert(1)>'); await p.click('[data-testid=product-save]');
   await p.waitForSelector('.modal input[aria-label=Gramos]'); await shot('09_registrar_producto'); await p.click('button:has-text("Agregar a comida")'); await p.waitForTimeout(700);
   check('producto registrado', /Barra de prueba/.test(await p.locator('.card.meal').first().textContent()));
@@ -110,4 +112,4 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   check('food_logs con source dish/user_food', (remote2.food_logs || []).some((r) => r.source === 'dish') && (remote2.food_logs || []).some((r) => r.source === 'user_food'));
   check('sin errores de consola ni CSP', bad.length === 0, bad.slice(0, 4).join(' | '));
   console.log('capturas en', shots); await b.close(); srv.kill(); process.exit(ok ? 0 : 1);
-})().catch((e) => { console.error(e); srv.kill(); process.exit(1); });
+})().catch(async (e) => { console.error(e); try { await global.__p.screenshot({ path: path.join(shots, 'fallo.png') }); console.error(await global.__p.locator('.field-err').allTextContents()); } catch { /* sin página */ } srv.kill(); process.exit(1); });

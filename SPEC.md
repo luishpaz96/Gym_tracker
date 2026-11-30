@@ -120,3 +120,6 @@ Base: sesión de la semana pasada (mismo día ±1) → cambios por estancamiento
 
 ## Diseño
 Mobile first (360–430 px), barra de navegación inferior (Track, Summary, Biblioteca), modo oscuro por defecto con tema claro, botones grandes (≥ 44 px), tipografía del sistema, colores del semáforo accesibles con etiqueta de texto (no solo color). Offline-first: ver la sección «Offline-first».
+
+## Escáner de comida (resumen)
+Tres modos desde Comida: foto del platillo (Edge Function scan-food → IA, con catálogo de platillos), etiqueta nutrimental (OCR tesseract-core en un worker, parser propio) y código de barras (decodificador propio + Open Food Facts). Todo dato externo se muestra con textContent y se valida; nada se registra sin confirmar. Nuevas fuentes en `food_logs.source`: `dish`, `user_food`. Tabla `user_foods` con sincronización offline-first. Contrato completo en `SCANNER_SPEC.md`.

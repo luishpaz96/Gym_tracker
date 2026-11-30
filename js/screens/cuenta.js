@@ -45,7 +45,7 @@ export async function render(ctx, root) {
   root.append(planCard);
 
   // Uso sin internet
-  root.append(await offlineCard(ctx));
+  root.append(await offlineCard(ctx), await ocrCard());
 
   // Datos
   root.append(el('section', { class: 'card' }, el('h2', { text: 'Mis datos' }),
@@ -100,4 +100,17 @@ async function offlineCard(ctx) {
     el('p', { class: 'muted small', text: 'La app, tus ejercicios, comidas y recetas funcionan sin conexión. Lo que registres se guarda en el teléfono y se sincroniza al reconectar.' }), info, dl, prog, del, persist);
   paint();
   return card;
+}
+
+// Lector de etiquetas (OCR) para usar sin internet: se descarga una vez (~9 MB) a su propia caché.
+async function ocrCard() {
+  const { ocrReady, downloadOcr, clearOcr, OCR_TOTAL_MB } = await import('../scan/ocr.js');
+  const info = el('p', { class: 'muted small', 'aria-live': 'polite' }), prog = el('progress', { max: '1', value: '0', class: 'hidden', 'aria-label': 'Descarga del lector de etiquetas' });
+  const dl = el('button', { class: 'btn block', type: 'button' }, `Descargar el lector de etiquetas (~${OCR_TOTAL_MB} MB)`);
+  const del = el('button', { class: 'btn danger-o block', type: 'button' }, 'Borrar el lector de etiquetas');
+  async function paint() { const ok = await ocrReady().catch(() => false); info.textContent = ok ? 'Lector de etiquetas instalado: funciona sin internet.' : 'Sin instalar: se descarga la primera vez que escaneas una etiqueta.'; dl.classList.toggle('hidden', ok); del.classList.toggle('hidden', !ok); }
+  dl.addEventListener('click', async () => { dl.disabled = true; prog.classList.remove('hidden'); try { await downloadOcr({ onProgress: (p) => { prog.value = p; } }); toast('Lector de etiquetas listo'); } catch { toast('No se pudo descargar. Revisa tu conexión.', 'bad'); } dl.disabled = false; prog.classList.add('hidden'); paint(); });
+  del.addEventListener('click', async () => { await clearOcr(); toast('Lector borrado'); paint(); });
+  await paint();
+  return el('section', { class: 'card' }, el('h2', { text: 'Escáner de etiquetas' }), info, dl, prog, del);
 }

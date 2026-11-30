@@ -119,3 +119,8 @@ máximas, números validados. Sin innerHTML. Permiso de cámara solo al tocar el
    navegador → revisión → guardado; código de barras → OFF → guardado; sin red; permiso denegado; sin errores de
    consola ni de CSP; viewport de iPhone.
 Informe final con tabla de resultados por prueba.
+
+## Actualización (implementación)
+- Proveedor por defecto: Gemini (plan gratuito), modelos `gemini-3.5-flash-lite,gemini-3.1-flash-lite` con respaldo ante 404, `thinkingLevel: low`, llave en el header `x-goog-api-key`. Anthropic (`claude-haiku-5-5`) sigue disponible con `AI_PROVIDER=anthropic`.
+- La función valida la sesión con `auth.getUser` (Verify JWT desactivado en el gateway); cuota con `ai_take_quota(p_user, p_limit, p_global)` solo para service_role.
+- URL de la función por defecto: `${SUPABASE_URL}/functions/v1/scan-food`.

@@ -40,3 +40,6 @@ Animaciones de ejercicios: [free-exercise-db](https://github.com/yuhonas/free-ex
 
 ## Offline
 Tras cambiar archivos de la app: `python3 tools/build_sw_manifest.py` (regenera el precaché y la versión del service worker). E2E sin red: `NODE_PATH=$(npm root -g) node tests/e2e/offline.cjs`.
+
+## Escáner de comida
+Desde Comida, el botón de cámara ofrece Foto del platillo (IA), Etiqueta (OCR en el teléfono, ~9 MB una vez) y Código de barras (Open Food Facts). Detalles: `SCANNER_SPEC.md`, `supabase/functions/scan-food/README.md`, resultados en `tests/scanner/RESULTS.md`.

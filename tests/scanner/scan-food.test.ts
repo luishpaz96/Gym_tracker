@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { handle, validateDish, validateLabel, parseModelJson, ORIGIN, MAX_IMAGE_BYTES, _resetModelMemory, type Deps, type Catalog } from '../../supabase/functions/scan-food/core.ts';
+import { catalogUrl, resolveKeys, SITE_BASE, handle, validateDish, validateLabel, parseModelJson, ORIGIN, MAX_IMAGE_BYTES, _resetModelMemory, type Deps, type Catalog } from '../../supabase/functions/scan-food/core.ts';
 
 const CAT: Catalog = [['anto_taco_pastor', 'Taco de pastor', 'tacos|al pastor', 'taco'], ['beb_cola', 'Refresco de cola', 'coca', 'lata']];
 const IMG = Buffer.from('x'.repeat(2000)).toString('base64');
@@ -134,4 +134,21 @@ test('modo label: no manda catálogo y valida', async () => {
 test('parseModelJson tolera cercas de código', () => { expect(parseModelJson('```json\n{"a":1}\n```')).toEqual({ a: 1 }); expect(parseModelJson('xx')).toBeNull(); });
 test('la respuesta nunca incluye la imagen ni la llave', async () => {
   _resetModelMemory(); const { deps } = mk({ replies: [gem(good)] }); const r = await handle(req(ok), deps); const s = JSON.stringify(r); expect(s).not.toContain(IMG.slice(0, 40)); expect(s).not.toContain('"k"');
+});
+
+test('URL del catálogo: carpeta del sitio (no solo el origen), sobreescribible', () => {
+  expect(catalogUrl({})).toBe('https://luishpaz96.github.io/gym_tracker/data/dishes_index.json');
+  expect(catalogUrl({ SITE_URL: 'https://otro.example/app/' })).toBe('https://otro.example/app/data/dishes_index.json'); expect(SITE_BASE).toContain('/gym_tracker');
+});
+test('llaves nuevas de Supabase primero, legacy de respaldo, 503 si faltan', () => {
+  const k = resolveKeys({ SUPABASE_URL: 'u', SUPABASE_PUBLISHABLE_KEYS: '{"default":"sb_publishable_x"}', SUPABASE_SECRET_KEYS: '{"a":"sb_secret_y"}', SUPABASE_ANON_KEY: 'legacy', SUPABASE_SERVICE_ROLE_KEY: 'legacy2' });
+  expect(k).toEqual({ url: 'u', publishable: 'sb_publishable_x', secret: 'sb_secret_y' });
+  expect(resolveKeys({ SUPABASE_URL: 'u', SUPABASE_ANON_KEY: 'a', SUPABASE_SERVICE_ROLE_KEY: 's' })).toEqual({ url: 'u', publishable: 'a', secret: 's' });
+  expect(resolveKeys({ SUPABASE_URL: 'u', SUPABASE_PUBLISHABLE_KEYS: 'no json', SUPABASE_ANON_KEY: 'a' })).toBeNull();
+  expect(resolveKeys({})).toBeNull();
+});
+test('Content-Length enorme → 413 sin leer el cuerpo', async () => {
+  const { deps } = mk(); let read = false;
+  const r = await handle({ method: 'POST', headers: (k) => ({ authorization: 'Bearer t', origin: ORIGIN, 'content-length': '5000000' } as any)[k.toLowerCase()] ?? null, json: async () => { read = true; return ok; } }, deps);
+  expect(r.status).toBe(413); expect(read).toBe(false);
 });

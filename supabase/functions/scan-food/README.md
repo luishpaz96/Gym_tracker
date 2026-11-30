@@ -13,13 +13,13 @@ productos (la app lo avisa en pantalla). Si prefieres Claude, ver "Cambiar de pr
 
 ## 2. Preparar la base de datos
 En Supabase → **SQL Editor**, pega y ejecuta de nuevo todo `supabase/schema.sql` (es re-ejecutable). Crea `ai_usage`
-(contador diario por usuario) y las funciones `ai_take_quota` y `ai_refund_quota`.
+(contador diario por usuario) y las funciones `ai_take_quota` y `ai_refund_quota`. Solo la función puede ejecutarlas (rol `service_role`): ningún usuario puede llamarlas directo.
 
 ## 3. Crear la función (sin instalar nada)
 1. Supabase → **Edge Functions** → **Deploy a new function** → **Via Editor**.
 2. Nombre: `scan-food` (exacto).
 3. Borra el código de ejemplo y pega el contenido de `index.ts`. Usa **Add file** para crear `core.ts` y pega su contenido.
-4. Deja activada la opción **Verify JWT** (en Function settings): solo usuarios con sesión pueden llamarla.
+4. **Desactiva** "Verify JWT" / "Enforce JWT verification" (Function settings). Con las llaves nuevas de Supabase (`sb_publishable_…` / `sb_secret_…`) la verificación del gateway puede rechazar tokens válidos. Sigue siendo seguro: la función exige `Authorization: Bearer <sesión>` y valida la sesión con `auth.getUser(token)` ANTES de hacer cualquier cosa costosa (cuota o llamada al modelo); sin sesión válida responde 401.
 5. **Deploy**.
 
 ## 4. Secretos
@@ -39,9 +39,9 @@ recuerda el que funciona. Con límite gratuito excedido (429) la app muestra "El
 intenta en un minuto" y no cuenta ese intento en tu cuota diaria.
 
 ## 5. Conectar la app
-En `js/config.js` pon la URL de la función: `https://<tu-proyecto>.supabase.co/functions/v1/scan-food` (campo
-`SCAN_FUNCTION_URL`) y publica el sitio. Con el campo vacío la app muestra "no configurado" y ofrece el buscador manual de
-platillos (pestaña **Platillos**). La URL se añade a `connect-src` en `index.html`.
+No hay que editar nada: la app usa `https://<tu-proyecto>.supabase.co/functions/v1/scan-food` (sale de `SUPABASE_URL`) y la CSP ya permite `*.supabase.co`. Mientras la función no esté desplegada (404) o falte la llave (503), la app muestra "La foto con IA aún no está activada" y ofrece el buscador manual (pestaña **Platillos**).
+
+Las llaves de Supabase (`SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`, o las legacy `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY`) las inyecta Supabase solo; no las pegues. Opcional: secreto `SITE_URL` si el sitio cambia de dirección (por defecto `https://luishpaz96.github.io/gym_tracker`, de donde se lee `data/dishes_index.json`).
 
 ## 6. Probar
 1. Abre la app con sesión iniciada → Comida → botón de cámara → **Foto del platillo**.
@@ -54,7 +54,7 @@ platillos (pestaña **Platillos**). La URL se añade a `connect-src` en `index.h
 privacidad de la app si dejas de usar Gemini.
 
 ## Seguridad
-Solo POST; CORS solo para `https://luishpaz96.github.io`; JWT obligatorio; imagen ≤ 1.5 MB; cuota por usuario y global
+Solo POST; CORS solo para `https://luishpaz96.github.io`; sesión obligatoria (validada con `auth.getUser`); cuerpo ≤ 2.2 MB (413 antes de leerlo) e imagen ≤ 1.5 MB; cuota por usuario y global
 (atómica en la base); la respuesta del modelo se valida y sanea (máx. 8 elementos, textos ≤ 80, números acotados,
 `catalog_id` debe existir en el catálogo). El texto dentro de la imagen se trata como dato, nunca como instrucción.
 

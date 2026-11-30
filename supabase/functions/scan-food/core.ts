@@ -1,6 +1,18 @@
 // Lógica pura de la función scan-food (sin Deno ni red directa): validación, cuota, proveedores y saneado de respuestas.
 // Todo lo que devuelve el modelo se trata como dato no confiable: se valida contra un esquema estricto antes de salir.
-export const ORIGIN = 'https://luishpaz96.github.io';
+export const ORIGIN = 'https://luishpaz96.github.io'; // solo para CORS
+export const SITE_BASE = 'https://luishpaz96.github.io/gym_tracker'; // donde vive el sitio (catálogo de platillos)
+export const catalogUrl = (env: Env) => `${(env.SITE_URL || SITE_BASE).replace(/\/+$/, '')}/data/dishes_index.json`;
+export const MAX_BODY_BYTES = 2_200_000;
+// Llaves de Supabase: las nuevas (SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS, JSON) primero; las legacy como respaldo.
+export function resolveKeys(env: Env): { url: string; publishable: string; secret: string } | null {
+  const pick = (json: string | undefined, legacy: string | undefined) => {
+    try { const o = JSON.parse(json || ''); const v = o && typeof o === 'object' ? (typeof o.default === 'string' ? o.default : Object.values(o).find((x) => typeof x === 'string')) : null; if (typeof v === 'string' && v) return v; } catch { /* sin JSON válido */ }
+    return legacy || '';
+  };
+  const url = env.SUPABASE_URL || '', publishable = pick(env.SUPABASE_PUBLISHABLE_KEYS, env.SUPABASE_ANON_KEY), secret = pick(env.SUPABASE_SECRET_KEYS, env.SUPABASE_SERVICE_ROLE_KEY);
+  return url && publishable && secret ? { url, publishable, secret } : null;
+}
 export const MAX_IMAGE_BYTES = 1_500_000;
 export const GEMINI_MODELS = 'gemini-3.5-flash-lite,gemini-3.1-flash-lite';
 export const ANTHROPIC_MODEL = 'claude-haiku-5-5';
@@ -17,7 +29,7 @@ export interface Deps {
 }
 export interface Out { status: number; headers: Record<string, string>; body: unknown }
 
-const cors = (): Record<string, string> => ({
+export const cors = (): Record<string, string> => ({
   'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info',
   'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Vary': 'Origin', 'Content-Type': 'application/json; charset=utf-8',
 });
@@ -158,6 +170,8 @@ export async function handle(req: { method: string; headers: (k: string) => stri
   if (!token) return err(401, 'auth', 'Inicia sesión para usar esta función');
   const user = await d.getUser(token).catch(() => null);
   if (!user) return err(401, 'auth', 'Sesión no válida');
+  const len = Number(req.headers('content-length') || 0);
+  if (Number.isFinite(len) && len > MAX_BODY_BYTES) return err(413, 'size', 'La imagen es demasiado grande');
   let b: any; try { b = await req.json(); } catch { return err(400, 'json', 'Solicitud no válida'); }
   if (!b || typeof b !== 'object') return err(400, 'json', 'Solicitud no válida');
   if (b.mode !== 'dish' && b.mode !== 'label') return err(400, 'mode', 'Modo no válido');
