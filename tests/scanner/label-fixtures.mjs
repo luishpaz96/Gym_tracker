@@ -559,3 +559,62 @@ Proteínas 3,1 g
 Grasas totales 9 g
 Hidratos de carbono disponibles 25 g
 Azúcares 14 g`, { serving: { kcal: 195, p: 3.1, c: 25, f: 9, sugar: 14 }, serving_g: 47 });
+
+// ---------- Cuarta revisión: OCR real de etiquetas MX sin encabezado legible ----------
+X('mx-real-por100-y', `
+Información nutrimental
+Tamaño de la porción: 46 g
+Porciones por envase: 2
+Por 100 y
+Contenido energético 1900 kJ (454 kcal)
+Proteínas 6.5 9
+Grasas totales 239
+Grasas saturadas 109
+Grasas trans 25 mg
+Hidratos de carbono disponibles 539
+Azúcares 2.89
+Azúcares añadidos 2.29
+Fibra dietética 459
+Sodio 671 mg
+Contenido energético por envase: 209 kcal`, { per100: { kcal: 454, p: 6.5, c: 53, f: 23, sugar: 2.8, fiber: 4.5, sodium_mg: 671 }, serving_g: 46 });
+X('mx-real-por-1009', `
+Información nutrimental
+Tamaño de la porción: 46 g
+Por 1009
+Contenido energético 1900 kJ (454 kcal)
+Proteínas 6.5 g
+Grasas totales 23 g
+Hidratos de carbono disponibles 53 g`, { per100: { kcal: 454, p: 6.5, c: 53, f: 23 }, serving_g: 46 });
+X('mx-sin-encabezado', `
+INFORMACIÓN NUTRIMENTAL
+Tamaño de la porción 46 g
+Contenido energético 1900 kJ (454 kcal)
+Proteínas 6.5 g
+Grasas totales 23 g
+Hidratos de carbono disponibles 53 g
+Azúcares 2.8 g`, { per100: { kcal: 454, p: 6.5, c: 53, f: 23, sugar: 2.8 }, serving_g: 46 });
+X('mx-energia-partida', `
+Información nutrimental
+Tamaño de la porción 31 g
+Por 100 g Por porción (31 g)
+Contenido energético
+1 703 kJ (407 126 kcal / kcal)
+Proteínas 8 g 2.5 g
+Grasas totales 15 g 4.7 g
+Hidratos de carbono disponibles 55 g 17 g`, { per100: { kcal: 407, p: 8, f: 15, c: 55 }, serving: { kcal: 126, p: 2.5, f: 4.7, c: 17 }, serving_g: 31 });
+X('us-fat-cal-120', `
+Nutrition Facts
+Serving Size 1 cup (240g)
+Calories 350   Fat Cal 120
+Total Fat 13g
+Total Carbohydrate 45g
+Protein 12g`, { serving: { kcal: 350, p: 12, c: 45, f: 13 }, serving_g: 240 });
+X('us-2col-grande', `
+Nutrition Facts
+Serving size 1 bar (50g)
+        Per serving   Per container
+Calories 350  1050
+Total Fat 13g  39g
+Total Carbohydrate 45g  135g
+Total Sugars 37g  111g
+Protein 6g  18g`, { serving: { kcal: 350, p: 6, c: 45, f: 13, sugar: 37 }, serving_g: 50 });

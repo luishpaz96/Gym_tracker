@@ -5,7 +5,7 @@
   const save = (d) => localStorage.setItem(KEY, JSON.stringify(d));
   let tick = Date.now();
   const stamp = () => new Date(++tick).toISOString();
-  const PK = { profiles: 'user_id', user_plans: 'user_id', body_weights: 'measured_on', workouts: 'id', workout_exercises: 'id', sets: 'id', food_logs: 'id' };
+  const PK = { profiles: 'user_id', user_plans: 'user_id', body_weights: 'measured_on', workouts: 'id', workout_exercises: 'id', sets: 'id', food_logs: 'id', user_foods: 'id' };
   const net = () => { if (!navigator.onLine) throw new TypeError('Failed to fetch'); };
   function from(t) {
     const st = { op: 'select', cols: '*', filters: [], order: null, limit: 1e9, single: false };

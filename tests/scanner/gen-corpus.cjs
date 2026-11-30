@@ -4,14 +4,14 @@ const pw = require('playwright'); const fs = require('fs'); const path = require
 const out = process.argv[2]; const N = Number(process.argv[3] || 24); fs.mkdirSync(out, { recursive: true });
 let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
 const pick = (a) => a[Math.floor(rnd() * a.length)]; const r1 = (x) => Math.round(x * 10) / 10;
-const FONTS = ['DejaVu Sans', 'Carlito', 'Fira Sans', 'Liberation Sans', 'Bitter', 'DM Sans', 'Crimson Text', 'Caladea'];
+const FONTS = ['Liberation Sans Narrow', 'FreeSans', 'Montserrat', 'DejaVu Sans', 'Carlito', 'Fira Sans', 'Liberation Sans', 'Bitter', 'DM Sans', 'Crimson Text', 'Caladea'];
 const THEMES = [
   { bg: '#ffffff', fg: '#111', panel: '#fff', pk: '#d33' }, { bg: '#f3e9d2', fg: '#222', panel: '#fffdf5', pk: '#2a6' },
   { bg: '#1c5c3a', fg: '#101010', panel: '#f7f7f0', pk: '#fc0' }, { bg: '#c0392b', fg: '#000', panel: '#fff', pk: '#fff' },
   { bg: '#222', fg: '#f2f2f2', panel: '#2b2b2b', pk: '#fa0' }, { bg: '#ffd84a', fg: '#111', panel: '#fffbe6', pk: '#c00' },
   { bg: '#2c4a8a', fg: '#0b0b0b', panel: '#eef2fb', pk: '#fff' },
 ];
-const LAYOUTS = ['mx2', 'mx1', 'us', 'eu', 'mxnew', 'bi', 'mx3', 'mxpar', 'usold', 'us2', 'uk'];
+const LAYOUTS = ['mx2', 'mx1', 'us', 'eu', 'mxnew', 'bi', 'mx3', 'mxpar', 'usold', 'us2', 'uk', 'mxnom', 'mxnarrow'];
 const NAMES = ['Barra proteica choco', 'Galletas integrales', 'Cereal de avena', 'Yogurt griego natural', 'Granola con miel', 'Papas sabor queso', 'Leche deslactosada', 'Atún en agua', 'Bebida de proteína', 'Crema de cacahuate', 'Chocolate amargo 70%', 'Tortilla de nopal'];
 function product(i) {
   const layout = LAYOUTS[i % LAYOUTS.length];
@@ -41,6 +41,10 @@ function table(pr) {
     ${R('<b>Calories</b>', b.kcal, Math.round(b.kcal * spp))}${R('<b>Total Fat</b>', g(b.f), g(b.f * spp))}${R('<b>Total Carbohydrate</b>', g(b.c), g(b.c * spp))}${R('&nbsp;&nbsp;Dietary Fiber', g(b.fiber), g(b.fiber * spp))}${R('&nbsp;&nbsp;Total Sugars', g(b.sugar), g(b.sugar * spp))}${R('<b>Protein</b>', g(b.p), g(b.p * spp))}</table></div>`;
   if (layout === 'uk') return `<h2>Nutrition</h2><table><tr class="h"><td>Typical values</td><td>per 100g</td><td>Each ${sg}g portion contains</td></tr>
     ${R('Energy', `${kj(a.kcal)}kJ/${a.kcal}kcal`, `${kj(b.kcal)}kJ/${b.kcal}kcal`)}${R('Fat', g(a.f), g(b.f))}${R('Carbohydrate', g(a.c), g(b.c))}${R('of which sugars', g(a.sugar), g(b.sugar))}${R('Fibre', g(a.fiber), g(b.fiber))}${R('Protein', g(a.p), g(b.p))}${R('Salt', `${num(a.sodium_mg * 2.5 / 1000, 2)}g`, `${num(b.sodium_mg * 2.5 / 1000, 2)}g`)}</table>`;
+  if (layout === 'mxnom') return `<h2>Información nutrimental</h2><p>Tamaño de la porción: ${sg} g<br>Porciones por envase: ${spp}</p><table><tr class="h"><td></td><td>Por 100 g</td></tr>
+    ${R('Contenido energético', `${kj(a.kcal)} kJ (${a.kcal} kcal)`)}${R('Proteínas', `${num(a.p)} g`)}${R('Grasas totales', `${num(a.f)}g`)}${R('Hidratos de carbono disponibles', `${num(a.c)}g`)}${R('Azúcares', g(a.sugar))}${R('Fibra dietética', `${num(a.fiber)}g`)}${R('Sodio', `${a.sodium_mg} mg`)}${R('Contenido energético por envase:', `${Math.round(b.kcal * spp)} kcal`)}</table>`;
+  if (layout === 'mxnarrow') return `<h2>INFORMACIÓN NUTRIMENTAL</h2><p>Tamaño de la porción ${sg} g</p><table class="narrow"><tr class="h"><td></td><td>Por 100 g</td><td>Por porción (${sg} g)</td></tr>
+    <tr><td class="l">Contenido energético</td><td>${kj(a.kcal)} kJ<br>(${a.kcal}<br>kcal)</td><td>${kj(b.kcal)} kJ<br>(${b.kcal}<br>kcal)</td></tr>${R('Proteínas', `${num(a.p)}g`, `${num(b.p)}g`)}${R('Grasas totales', `${num(a.f)}g`, `${num(b.f)}g`)}${R('Hidratos de carbono disponibles', `${num(a.c)}g`, `${num(b.c)}g`)}${R('Azúcares', `${num(a.sugar)}g`, `${num(b.sugar)}g`)}</table>`;
   if (layout === 'mx2') return `<h2>INFORMACIÓN NUTRIMENTAL</h2><p>Tamaño de la porción ${sg} g<br>Porciones por envase: ${spp}</p><table><tr class="h"><td></td><td>Por 100 g</td><td>Por porción</td></tr>
     ${R('Contenido energético', `${kj(a.kcal)} kJ (${a.kcal} kcal)`, `${kj(b.kcal)} kJ (${b.kcal} kcal)`)}${R('Proteínas', g(a.p), g(b.p))}${R('Grasas totales', g(a.f), g(b.f))}${R('Hidratos de carbono disponibles', g(a.c), g(b.c))}${R('&nbsp;&nbsp;Azúcares', g(a.sugar), g(b.sugar))}${R('Fibra dietética', g(a.fiber), g(b.fiber))}${R('Sodio', `${a.sodium_mg} mg`, `${b.sodium_mg} mg`)}</table>`;
   if (layout === 'mx1') return `<h2>Información nutrimental</h2><p>Tamaño de la porción: 1 pieza (${sg} g)<br>Porciones por envase: ${spp}</p><table>
@@ -63,7 +67,7 @@ function html(pr) {
   .panel{position:absolute;left:${120 + Math.floor(rnd() * 80)}px;top:${230 + Math.floor(rnd() * 90)}px;width:${760 + pr.tableSize * 6}px;background:${t.panel};color:${t.fg};padding:36px 40px;border:5px solid ${t.fg};font-size:${pr.tableSize + 14}px}
   h1{font-size:64px;margin:0 0 6px;border-bottom:10px solid ${t.fg}} h2{font-size:44px;margin:0 0 12px;border-bottom:4px solid ${t.fg}} small{font-size:26px} p{margin:8px 0 14px;line-height:1.35}
   table{width:100%;border-collapse:collapse} td{padding:7px 4px;border-bottom:2px solid ${t.fg}77;text-align:right;white-space:nowrap} td.l{text-align:left;white-space:normal} tr.h td{font-weight:bold;border-bottom:4px solid ${t.fg}}
-  .thick{border-top:12px solid ${t.fg};margin:4px 0} tr.cal td{font-size:1.5em;border-bottom:8px solid ${t.fg}} .foot{position:absolute;left:60px;bottom:60px;font-size:30px;color:${t.pk};max-width:1000px}
+  .thick{border-top:12px solid ${t.fg};margin:4px 0} table.narrow td{white-space:normal;line-height:1.1} tr.cal td{font-size:1.5em;border-bottom:8px solid ${t.fg}} .foot{position:absolute;left:60px;bottom:60px;font-size:30px;color:${t.pk};max-width:1000px}
   </style><div class=brand>${pr.name.split(' ')[0].toUpperCase()}</div><div class=tag>¡Nuevo sabor!</div><div class=panel>${table(pr)}</div>
   <div class=foot>${pr.name} · Consumir preferentemente antes de la fecha indicada · Lote L${100 + pr.i}</div>`;
 }
@@ -73,8 +77,8 @@ function html(pr) {
   for (let i = 0; i < N; i++) {
     const pr = product(i); await pg.setContent(html(pr)); await pg.waitForTimeout(150);
     const id = `lab${String(i).padStart(2, '0')}_${pr.layout}`; await pg.screenshot({ path: path.join(out, `${id}.png`) });
-    const primary = ['mx2', 'eu', 'mxnew', 'mx3', 'mxpar', 'uk'].includes(pr.layout) ? 'per100' : 'serving';
-    truth.push({ id, layout: pr.layout, font: pr.font, primary, per100: pr.per100, serving: pr.serving, serving_g: pr.layout === 'mxnew' ? null : pr.serving_g, spp: pr.spp, shows: ['mx2', 'eu', 'mx3', 'uk'].includes(pr.layout) ? 'both' : primary });
+    const primary = ['mx2', 'eu', 'mxnew', 'mx3', 'mxpar', 'uk', 'mxnom', 'mxnarrow'].includes(pr.layout) ? 'per100' : 'serving';
+    truth.push({ id, layout: pr.layout, font: pr.font, primary, per100: pr.per100, serving: pr.serving, serving_g: pr.layout === 'mxnew' ? null : pr.serving_g, spp: pr.spp, shows: ['mx2', 'eu', 'mx3', 'uk', 'mxnarrow'].includes(pr.layout) ? 'both' : primary });
   }
   fs.writeFileSync(path.join(out, 'truth.json'), JSON.stringify(truth, null, 1)); await b.close(); console.log('base', truth.length);
 })();

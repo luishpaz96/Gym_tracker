@@ -64,6 +64,7 @@ const ICONS = {
   g_core: 'M8 4h8v16H8zM8 9h8M8 14h8M12 4v16',
   g_pantorrilla: 'M10 3c-1 4 0 7 2 9s2 5 0 9M14 3c1 4 0 7-2 9',
   g_otro: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12',
+  camara: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
   borrar: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
 };
 export function icon(name) {

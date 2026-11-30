@@ -91,6 +91,7 @@ export function createRemoteApi() {
       userId = api.user?.id || null;
       return api.user;
     },
+    async accessToken() { try { const r = await sb.auth.getSession(); return r.data.session?.access_token || null; } catch { return null; } },
     async resendConfirmation(email) { const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: APP_URL } }); if (error) throw error; },
     onAuthChange(cb) {
       return sb.auth.onAuthStateChange((event, session) => {
@@ -391,6 +392,7 @@ export function createDemoApi(seed) {
     async listFoodLogs(from) { return lsGet(K.f, []).filter((e) => e.logged_on >= from); },
     async saveFoodLog(e) { const l = lsGet(K.f, []).filter((x) => x.id !== e.id); l.push(e); lsSet(K.f, l); return { queued: false }; },
     async deleteFoodLog(id) { lsSet(K.f, lsGet(K.f, []).filter((x) => x.id !== id)); },
+    async accessToken() { return null; },
     async listUserFoods() { return lsGet(K.u, []).sort((a, b) => a.name.localeCompare(b.name, 'es')); },
     async saveUserFood(u) { const row = normUserFood({ ...u, created_at: u.created_at || new Date().toISOString() }); lsSet(K.u, [...lsGet(K.u, []).filter((x) => x.id !== row.id), row]); return row; },
     async deleteUserFood(id) { lsSet(K.u, lsGet(K.u, []).filter((x) => x.id !== id)); },

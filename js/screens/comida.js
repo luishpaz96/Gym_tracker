@@ -1,6 +1,7 @@
 // Alimentación: metas diarias, plan de comidas y registro por comida; proteínas populares.
 import { el, clear, icon, toast, fmtNum, openModal, confirmDialog, openSheet, pageHead, emptyState } from '../ui.js';
-import { loadFoods, loadRecipes } from '../data.js';
+import { loadFoods, loadRecipes, loadDishes } from '../data.js';
+import { scanButton, containsTags } from './scan.js';
 import { allPowders, renderPowders, openPowder, matchPowder, quickAddScoop, favoritePowder, powderTitle } from './powders.js';
 import { normalize } from '../search.js';
 import { today, targetsOf } from '../stats.js';
@@ -71,7 +72,7 @@ function dia(ctx, host, targets, redraw, favP) {
     if (targets) { const pr = el('progress', { max: '100', 'aria-label': `${m.name}: avance de calorías` }); pr.value = Math.min(100, Math.round((t.kcal / m.kcal) * 100)); card.append(pr); }
     if (entries.length) card.append(el('ul', { class: 'list' }, entries.map((e) => el('li', { class: 'list-item' },
       el('div', { class: 'grow' }, el('strong', { text: e.label || e.ref_id }),
-        el('div', { class: 'muted small', text: `${e.source === 'recipe' ? `${fmtNum(e.servings, 2)} porc.` : e.source === 'powder' ? `${fmtNum(e.servings, 2)} scoop` : describeFoodAmount(e, foodMap[e.ref_id], (g) => fmtNum(g, 1))} · ${fmtNum(e.kcal)} kcal · P ${fmtNum(e.p, 1)} g` })),
+        el('div', { class: 'muted small', text: `${e.source === 'recipe' || e.source === 'dish' ? `${fmtNum(e.servings, 2)} porc.` : e.source === 'powder' ? `${fmtNum(e.servings, 2)} scoop` : describeFoodAmount(e, foodMap[e.ref_id], (g) => fmtNum(g, 1))} · ${fmtNum(e.kcal)} kcal · P ${fmtNum(e.p, 1)} g` })),
       el('button', { class: 'btn small', type: 'button', 'aria-label': `Editar ${e.label}`, on: { click: () => openEditEntry(ctx, e, redraw) } }, 'Editar'),
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': `Quitar ${e.label}`, on: { click: async () => { try { await ctx.api.deleteFoodLog(e.id); await ctx.refreshFood(); redraw(); } catch { toast('No se pudo quitar', 'bad'); } } } }, icon('borrar')))))); 
     const prev = mealEntries(logs, addDays(date, -1), m.slot);
@@ -81,6 +82,7 @@ function dia(ctx, host, targets, redraw, favP) {
     if (chipRow) card.append(chipRow);
     card.append(el('div', { class: 'row gap' },
       el('button', { class: 'btn small grow primary', type: 'button', on: { click: () => openPicker(ctx, { date, slot: m.slot, onSaved: redraw }) } }, '+ Agregar'),
+      scanButton(ctx, { date, slot: m.slot, onSaved: redraw }, ''),
       favP ? el('button', { class: 'btn small', type: 'button', 'aria-label': `Agregar 1 scoop de ${powderTitle(favP)} a ${m.name}`, on: { click: () => quickAddScoop(ctx, favP, date, m.slot, redraw) } }, '+1 scoop') : null,
       prev.length ? el('button', { class: 'btn small grow', type: 'button', on: { click: async () => {
         if (entries.length && !(await confirmDialog('Copiar de ayer', `Se agregarán ${prev.length} renglones a ${m.name}.`, 'Copiar'))) return;
@@ -92,7 +94,9 @@ function dia(ctx, host, targets, redraw, favP) {
 
 // ---- Selector para agregar: recetas / alimentos / proteínas ----
 export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alimentos' }) {
-  const [{ foods }, rd, powders] = await Promise.all([loadFoods(), loadRecipes(), allPowders(ctx)]);
+  const [{ foods }, rd, powders, dd, ufAll] = await Promise.all([loadFoods(), loadRecipes(), allPowders(ctx), loadDishes(), ctx.api.listUserFoods().catch(() => [])]);
+  const ufoods = ufAll.filter((u) => !u.deleted_at);
+  let dcat = null;
   let tab = initialTab, query = '';
   // Recientes: lo último que registraste (sin repetir), resuelto contra los catálogos
   const recents = (() => {
@@ -102,6 +106,8 @@ export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alime
       let item = null, kind = e.source;
       if (e.source === 'recipe') item = rd.recipeById?.[e.ref_id];
       else if (e.source === 'powder') { item = powders.find((x) => x.id === e.ref_id); }
+      else if (e.source === 'dish') item = dd.dishById?.[e.ref_id];
+      else if (e.source === 'user_food') item = ufoods.find((u) => u.id === e.ref_id);
       else item = foods.find((f) => f.id === e.ref_id);
       if (item) out.push({ kind, item });
       if (out.length >= 6) break;
@@ -110,8 +116,8 @@ export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alime
   })();
   const search = el('input', { class: 'input', type: 'search', placeholder: 'Buscar…', 'aria-label': 'Buscar', maxlength: 60, autocomplete: 'off' });
   const list = el('ul', { class: 'list' });
-  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Origen' });
-  const tabs = [['alimentos', 'Alimentos'], ['recetas', 'Recetas'], ['complementos', 'Complementos'], ['proteinas', 'Proteínas']];
+  const seg = el('div', { class: 'seg seg-wrap', role: 'group', 'aria-label': 'Origen' });
+  const tabs = [['alimentos', 'Alimentos'], ['platillos', 'Platillos'], ['recetas', 'Recetas'], ['misproductos', 'Mis productos'], ['complementos', 'Complementos'], ['proteinas', 'Proteínas']];
   tabs.forEach(([id, label]) => seg.append(el('button', { class: 'seg-btn', type: 'button', on: { click: () => { tab = id; fill(); } } }, label)));
   const match = (name, kws, q) => { if (!q) return true; const h = normalize(`${name} ${(kws || []).join(' ')}`); return q.split(' ').every((t) => h.includes(t)); };
   function fill() {
@@ -121,16 +127,27 @@ export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alime
     if (!q && recents.length && tab !== 'complementos') {
       list.append(el('h3', { class: 'sub', text: 'Recientes' }));
       recents.forEach(({ kind, item }) => {
-        const go = kind === 'recipe' ? () => openLogEntry(ctx, { kind: 'recipe', item, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } })
+        const go = kind === 'dish' || kind === 'user_food' ? () => openLogEntry(ctx, { kind, item, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } })
+          : kind === 'recipe' ? () => openLogEntry(ctx, { kind: 'recipe', item, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } })
           : kind === 'powder' ? () => openPowder(ctx, item, { date, slot, onChange: () => { box.close(); onSaved?.(); } })
           : () => openLogEntry(ctx, { kind: 'food', item, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } });
-        list.append(el('li', {}, el('button', { class: 'pick', type: 'button', on: { click: go } }, el('span', { class: 'grow' }, el('strong', { text: kind === 'powder' ? powderTitle(item) : item.name }), el('span', { class: 'muted small block', text: kind === 'recipe' ? 'Receta' : kind === 'powder' ? 'Proteína en polvo' : 'Alimento' })), el('span', { class: 'plus', 'aria-hidden': 'true', text: '+' }))));
+        list.append(el('li', {}, el('button', { class: 'pick', type: 'button', on: { click: go } }, el('span', { class: 'grow' }, el('strong', { text: kind === 'powder' ? powderTitle(item) : item.name }), el('span', { class: 'muted small block', text: kind === 'recipe' ? 'Receta' : kind === 'dish' ? 'Platillo' : kind === 'user_food' ? 'Mi producto' : kind === 'powder' ? 'Proteína en polvo' : 'Alimento' })), el('span', { class: 'plus', 'aria-hidden': 'true', text: '+' }))));
       });
       list.append(el('h3', { class: 'sub', text: 'Todo el catálogo' }));
     }
     let rows;
-    if (tab === 'complementos') { renderComplementRows(ctx, list, foods, { query, date, slot, onSaved }); return; }
-    if (tab === 'recetas') rows = rd.recipes.filter((r) => match(r.name, r.tags, q)).slice(0, 40).map((r) => ({ t: r.name, s: `${r.per_serving.kcal} kcal · P ${r.per_serving.p} g por porción`, go: () => openLogEntry(ctx, { kind: 'recipe', item: r, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } }) }));
+    if (tab === 'platillos') {
+      if (!q) {
+        const chips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Categoría' }, [[null, 'Todos'], ...dd.categories.map((c) => [c.id, c.name])].map(([id, name]) => el('button', { class: `chip${dcat === id ? ' on' : ''}`, type: 'button', 'aria-pressed': String(dcat === id), on: { click: () => { dcat = id; fill(); } } }, name)));
+        list.append(chips);
+      }
+      rows = dd.dishes.filter((d) => (q ? true : !dcat || d.cat === dcat) && match(d.name, d.aliases, q)).slice(0, 60).map((d) => { const tg = containsTags(d); return { t: d.name, s: `${d.per_portion.kcal} kcal · P ${d.per_portion.p} g por ${d.portion?.name || 'porción'}${tg.length ? ` · Contiene ${tg.join(' · ')}` : ''}`, go: () => openLogEntry(ctx, { kind: 'dish', item: d, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } }) }; });
+    } else if (tab === 'misproductos') {
+      rows = ufoods.filter((u) => match(`${u.brand || ''} ${u.name}`, [], q)).slice(0, 60).map((u) => ({ t: `${u.brand ? `${u.brand} ` : ''}${u.name}`, s: `${u.kcal} kcal · P ${u.p} g por 100 g`, go: () => openLogEntry(ctx, { kind: 'user_food', item: u, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } }) }));
+      if (!rows.length) { list.append(el('li', { class: 'muted pad', text: q ? 'Sin resultados.' : 'Aún no tienes productos. Escanea una etiqueta o un código de barras para guardarlos aquí.' })); return; }
+    } else if (tab === 'complementos') { renderComplementRows(ctx, list, foods, { query, date, slot, onSaved }); return; }
+    if (tab === 'platillos' || tab === 'misproductos') { /* ya armado */ }
+    else if (tab === 'recetas') rows = rd.recipes.filter((r) => match(r.name, r.tags, q)).slice(0, 40).map((r) => ({ t: r.name, s: `${r.per_serving.kcal} kcal · P ${r.per_serving.p} g por porción`, go: () => openLogEntry(ctx, { kind: 'recipe', item: r, date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } }) }));
     else {
       const src = tab === 'proteinas' ? foods.filter((f) => f.protein_pick).sort((a, b) => b.p - a.p) : foods;
       const prow = powders.filter((x) => matchPowder(x, query)).slice(0, tab === 'alimentos' && !q ? 5 : 20).map((x) => ({ t: powderTitle(x), s: `Proteína en polvo · P ${x.p} g · ${x.kcal} kcal por scoop`, go: () => openPowder(ctx, x, { date, slot, onChange: () => { box.close(); onSaved?.(); } }) }));
@@ -142,7 +159,7 @@ export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alime
   }
   search.addEventListener('input', () => { query = search.value; fill(); });
   const box = openSheet('Agregar a la comida');
-  box.body.append(el('div', { class: 'sheet-top' }, seg, el('div', { class: 'search' }, icon('buscar'), search)), list);
+  box.body.append(el('div', { class: 'sheet-top' }, seg, el('div', { class: 'row gap' }, el('div', { class: 'search grow' }, icon('buscar'), search), scanButton(ctx, { date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } }, 'Escanear'))), list);
   fill(); search.focus();
 }
 

@@ -68,12 +68,13 @@ export function decodeRuns(runs, firstDark = true) {
     r = tryEan(4, 4, false);
     if (r) { const code = r.digs.join(''); if (validCode(code)) out.push({ code, format: 'EAN_8', err: r.err, i0: i, i1: r.end }); }
     // UPC-E: 3 + 24 + 6 elementos
-    if (i + 33 <= runs.length) { // UPC-E: 3 + 24 + 6 corridas
+    // UPC-E es el formato más propenso a falsos positivos (un EAN-13 con su centro mal leído se parece): zona de silencio real ≥ 7 módulos, ancho total = 51 módulos y guarda final completa
+    if (i + 33 <= runs.length && runs[i - 1] >= 7 * m * 0.9) {
       let p = i + 3, tot = 0, sets = '', digs = [], bad = false;
       for (let k = 0; k < 6 && !bad; k++, p += 4) { const x = digitOf(runs.slice(p, p + 4), ['L', 'G']); if (x.err > MAX_DIGIT_ERR) bad = true; tot += x.err; sets += x.set; digs.push(x.d); }
       if (!bad) {
         const end = runs.slice(p, p + 6); const mm = end.reduce((a, b) => a + b, 0) / 6;
-        if (end.length === 6 && Math.max(...end) / Math.min(...end) < 2.4 && Math.abs(mm - m) / m < 0.5 && tot < MAX_TOTAL_ERR / 2 && (runs[p + 6] === undefined || p + 6 >= runs.length - 1 || runs[p + 6] >= 4 * m * 0.9)) {
+        if (end.length === 6 && Math.max(...end) / Math.min(...end) < 2.4 && Math.abs(mm - m) / m < 0.5 && tot < MAX_TOTAL_ERR / 2 && runs[p + 6] !== undefined && runs[p + 6] >= 5 * m * 0.9 && Math.abs(runs.slice(i, p + 6).reduce((x, y) => x + y, 0) / 51 - m) / m < 0.2) {
           for (let chk = 0; chk < 10; chk++) for (const ns of [0, 1]) {
             const pat = ns === 0 ? PARITY_E0[chk] : swapLG(PARITY_E0[chk]);
             if (pat === sets) { const full = expandUpcE(digs.join(''), ns, chk); if (validCode(full)) out.push({ code: full, format: 'UPC_E', err: tot, i0: i, i1: p + 6 }); }
@@ -135,7 +136,7 @@ function lineThrough(cx, cy, deg, w, h) {
 
 export const DEFAULT_ANGLES = [0, -4, 4, -8, 8, -12, 12, -16, 16, -20, 20, -25, 25, 90, 86, 94, 82, 98, 78, 102, 74, 106];
 // Decodifica una imagen en gris. Devuelve { code, format, votes } o null.
-export function decodeGray(gray, w, h, { angles = DEFAULT_ANGLES, lines = 24, minVotes = 2, os = 1 } = {}) {
+export function decodeGray(gray, w, h, { angles = DEFAULT_ANGLES, lines = 24, minVotes = 2, os = 1, deadline = 0 } = {}) {
   const votes = new Map();
   const add = (res, ang) => { const e = votes.get(res.code) || { code: res.code, format: res.format, votes: 0, err: 0, angles: new Set() }; e.votes++; e.err += res.err; e.angles.add(ang); votes.set(res.code, e); };
   const tryLine = (sig, ang) => {
@@ -145,7 +146,9 @@ export function decodeGray(gray, w, h, { angles = DEFAULT_ANGLES, lines = 24, mi
     const lastDark = runs.length % 2 === 1 ? rr.firstDark : !rr.firstDark; // lectura al revés (código boca abajo)
     for (const res of decodeRuns([...runs].reverse(), lastDark)) if (!seen.has(res.code)) { seen.add(res.code); add(res, ang); }
   };
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
   for (const ang of angles) {
+    if (deadline && now() > deadline) break; // presupuesto de tiempo agotado: se decide con lo leído hasta ahora
     const a = (ang * Math.PI) / 180; const nx = -Math.sin(a), ny = Math.cos(a);
     const span = Math.abs(nx) * w + Math.abs(ny) * h; // extensión perpendicular
     for (let k = 0; k < lines; k++) {
@@ -161,23 +164,32 @@ export function decodeGray(gray, w, h, { angles = DEFAULT_ANGLES, lines = 24, mi
   const ranked = [...votes.values()].sort((a, b) => b.votes - a.votes || a.err - b.err);
   const best = ranked[0];
   if (!best || best.votes < minVotes) return null;
+  if (best.format === 'UPC_E' && (best.votes < 4 || ranked.some((r) => r !== best && r.format !== 'UPC_E'))) return null; // UPC-E: ≥4 votos y ninguna lectura (ni parcial) de EAN/UPC-A en la imagen
   if (ranked[1] && ranked[1].votes === best.votes && ranked[1].code !== best.code && best.votes < 3) return null; // empate: ambiguo
   return { code: best.code, format: best.format, votes: best.votes, err: Math.round((best.err / best.votes) * 100) / 100, angles: best.angles.size };
 }
 
 // Escala si hace falta (imágenes enormes o diminutas) y prueba en gris. gray: Uint8ClampedArray
-export async function decodeBarcodeGray(gray, w, h, opts) {
+export async function decodeBarcodeGray(gray, w, h, opts = {}) {
+  // opts.live: cuadro de video (presupuesto ~150 ms, una sola pasada; opts.hard=true cada N cuadros activa la pasada extra)
+  // foto fija: presupuesto total ~600 ms (en el teléfono la CPU es más lenta, pero el presupuesto es de reloj, no de pasos)
   const { resizeGray } = await import('./preprocess.js');
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const t0 = now(), total = opts.budgetMs ?? (opts.live ? 150 : 600);
   const tries = [];
   const long = Math.max(w, h);
   if (long > 1500) { const k = 1400 / long; tries.push(resizeGray(gray, w, h, Math.round(w * k), Math.round(h * k))); }
   else tries.push({ data: gray, w, h });
-  if (long < 700) { const k = 1.6 * (700 / long); tries.push(resizeGray(gray, w, h, Math.round(w * k), Math.round(h * k))); }
-  else if (long > 1500) tries.push({ data: gray, w, h });
-  else { const k = 0.7; tries.push(resizeGray(gray, w, h, Math.round(w * k), Math.round(h * k))); }
-  for (const t of tries) { const r = decodeGray(t.data, t.w, t.h, opts); if (r) return r; }
-  // "Esforzarse más": códigos chicos/borrosos → muestreo ×2 a lo largo de la línea, más líneas y ángulos intermedios
-  const more = [0, -2, 2, -6, 6, -10, 10, -14, 14, -18, 18, -22, 22, 90, 88, 92, 84, 96, 80, 100];
-  for (const t of tries) { const r = decodeGray(t.data, t.w, t.h, { ...opts, os: 2, lines: 32, angles: more, minVotes: 3 }); if (r) return r; }
+  if (!opts.live) {
+    if (long < 700) { const k = 1.6 * (700 / long); tries.push(resizeGray(gray, w, h, Math.round(w * k), Math.round(h * k))); }
+    else if (long > 1500) tries.push({ data: gray, w, h });
+    else { const k = 0.7; tries.push(resizeGray(gray, w, h, Math.round(w * k), Math.round(h * k))); }
+  }
+  for (const t of tries) { if (now() - t0 > total) break; const r = decodeGray(t.data, t.w, t.h, { ...opts, deadline: t0 + total }); if (r) return r; }
+  // "Esforzarse más": códigos chicos/borrosos → muestreo ×2 a lo largo de la línea, más líneas y ángulos intermedios (solo foto fija o 1 de cada N cuadros)
+  if (!opts.live || opts.hard) {
+    const more = [0, -2, 2, -6, 6, -10, 10, -14, 14, -18, 18, -22, 22, 90, 88, 92, 84, 96, 80, 100];
+    for (const t of tries) { if (now() - t0 > total) break; const r = decodeGray(t.data, t.w, t.h, { ...opts, os: 2, lines: 32, angles: more, minVotes: 3, deadline: t0 + total }); if (r) return r; }
+  }
   return null;
 }

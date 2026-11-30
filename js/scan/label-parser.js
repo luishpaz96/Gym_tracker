@@ -5,7 +5,8 @@ export const FIELDS = ['kcal', 'p', 'c', 'f', 'fiber', 'sugar', 'sodium_mg'];
 const MAIN = ['kcal', 'p', 'c', 'f'];
 
 const strip = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
-const norm = (s) => strip(s).toLowerCase().replace(/[|¦_~]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = (s) => strip(s).toLowerCase().replace(/[|¦_~]/g, ' ').replace(/\s+/g, ' ').trim()
+  .replace(/\b(por|per|pour) ?1009\b/g, '$1 100 g').replace(/\b(por|per|pour) 100 [9yq]\b/g, '$1 100 g').replace(/\b(por|per|pour) 100 m[1i]\b/g, '$1 100 ml'); // encabezado "Por 100 g" mal leído
 
 // Correcciones típicas del OCR dentro de palabras numéricas: O→0, l/I→1, S→5, B→8 (solo si hay un dígito cerca)
 function fixDigits(line) {
@@ -137,6 +138,10 @@ function valuesOf(key, text, sodiumIsSalt) {
     const kc = toks.filter((t) => t.unit === 'kcal'), kj = toks.filter((t) => t.unit === 'kj');
     const out = [];
     const nu = toks.filter((t) => t.unit === null && t.v >= 1);
+    if (kj.length === 1 && kc.length === 1) { // energía partida en columnas: "1 703 kJ (407 126 kcal / kcal)" → 407 (por 100 g) y 126 (por porción)
+      const m = nu.find((t) => t !== kc[0] && Math.abs(t.v - kj[0].v / 4.184) <= Math.max(8, 0.05 * t.v));
+      if (m && m.idx < kc[0].idx) return [{ kcal: m.v, kj: kj[0].v }, { kcal: kc[0].v, kj: null }];
+    }
     if (kj.length && !kc.length) { // "1803 kJ / 431 kcal" con la unidad de kcal mal leída: número sin unidad ≈ kJ/4.184
       const m = nu.find((t) => Math.abs(t.v - kj[0].v / 4.184) <= Math.max(8, 0.07 * t.v));
       if (m) kc.push(m);
@@ -207,7 +212,7 @@ function parseOnce(text, { hint = {} } = {}) {
     : /informacion nutrimental|nutrimental|hidratos de carbono|contenido energetico|porcion/.test(joined) ? 'mx' : /per 100|pro 100|valeurs|nutrition information|typical values|energy/.test(joined) ? 'eu' : 'unknown';
   { // etiqueta partida alrededor de los valores: "lo 2301 kJ (550 kcal)" + "energético"
     for (let i = 0; i + 1 < lines.length; i++) {
-      if (!segments(lines[i]).length && tokens(lines[i]).filter((t) => t.unit).length && !/\d/.test(lines[i + 1]) && segments(lines[i + 1]).length === 1 && norm(lines[i + 1]).split(' ').length <= 3) { lines[i + 1] = `${lines[i + 1]} ${lines[i].replace(/^[a-zA-Z]{1,4}\s+(?=\d)/, '')}`; lines[i] = ''; }
+      if (!segments(lines[i]).length && !/\b(?:por|per|pour)\b|tamano|porcion|serving|size/.test(norm(lines[i])) && tokens(lines[i]).filter((t) => t.unit).length && !/\d/.test(lines[i + 1]) && segments(lines[i + 1]).length === 1 && norm(lines[i + 1]).split(' ').length <= 3) { lines[i + 1] = `${lines[i + 1]} ${lines[i].replace(/^[a-zA-Z]{1,4}\s+(?=\d)/, '')}`; lines[i] = ''; }
     }
     lines = lines.filter((l) => l.trim());
   }
@@ -316,7 +321,12 @@ function parseOnce(text, { hint = {} } = {}) {
   if (unk) {
     const per100Txt = /(?:por|per|pour)\s*100\s*(?:g|ml|gr|9)|\b100\s*(?:g|ml)\b\s*(?:por|per)?/.test(joined.replace(/(?:porcion|serving size|racion)[^0-9]{0,20}100\s*(?:g|ml)/g, ''));
     const servTxt = /tam\w{2,4} (?:de (?:la )?)?(?:porcion|racion)|serving size|por porcion|per serving|amount per serving|porcion:|contenido de la porcion|1 porcion|1 pieza|1 barra/.test(joined);
-    const place = cols.includes('per100') && !cols.includes('serving') ? 'per100' : cols.includes('serving') && !cols.includes('per100') ? 'serving' : format === 'us' ? 'serving' : servTxt && !per100Txt ? 'serving' : per100Txt ? 'per100' : serving.serving_g ? 'serving' : 'per100';
+    const tk0 = tokMap.get(unk) || {}, adj = (k) => { const t = tk0[k]; return t && t.noUnit && /\d[89]$/.test(String(t.raw)) && t.v >= 10 ? Math.floor(t.v / 10) : (unk[k] || 0); };
+    const spSum = adj('p') + adj('c') + adj('f');
+    const pieceCue = /\d\s*(?:pieza|piezas|pza|galleta|galletas|barra|barras|rebanada|rebanadas|taza|tazas|lata|botella|paquete|sobre|scoop|cucharada|cucharadita|vaso)\b|aprox|serving size/.test(joined);
+    const nomDefault = format === 'mx' && !cols.length && spSum <= 100 && !pieceCue && !/\bpor porcion\b|\bpor racion\b|\bper serving\b/.test(joined);
+    if (nomDefault) notes.add('assumed_per100');
+    const place = nomDefault ? 'per100' : cols.includes('per100') && !cols.includes('serving') ? 'per100' : cols.includes('serving') && !cols.includes('per100') ? 'serving' : format === 'us' ? 'serving' : servTxt && !per100Txt ? 'serving' : per100Txt ? 'per100' : serving.serving_g ? 'serving' : 'per100';
     const t = raw[place]; for (const [k, v] of Object.entries(unk)) if (t[k] == null) t[k] = v; if (tokMap.get(unk)) tokMap.set(t, { ...(tokMap.get(t) || {}), ...tokMap.get(unk) });
     if (!cols.length) notes.add('no_header');
   }
@@ -374,6 +384,7 @@ function parseOnce(text, { hint = {} } = {}) {
     if (notes.has(`unitless:${f}`) || notes.has(`lt:${f}`)) c = Math.min(c, 0.6);
     if (f === 'kcal' && (notes.has('kj_only') || notes.has('kj_mismatch'))) c = Math.min(c, 0.55);
     if (notes.has('ambiguous_col')) c = Math.min(c, 0.5);
+    if (notes.has('assumed_per100') && MAIN.includes(f)) c = Math.min(c, 0.6);
     if (notes.has('cols_guessed')) c = Math.min(c, 0.6);
     if (notes.has('no_header') && Object.keys(out.serving).length && Object.keys(out.per100).length) c = Math.min(c, 0.7);
     confidence[f] = c;

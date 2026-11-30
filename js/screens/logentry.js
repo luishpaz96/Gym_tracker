@@ -1,6 +1,8 @@
 // Diálogo para agregar un alimento o receta a una comida (y editar la cantidad de un renglón).
 import { el, toast, openModal, fmtNum } from '../ui.js';
 import { newId } from '../api.js';
+import { entryFromDish } from '../nutrition.js';
+import { entryFromUserFood } from '../scan/userfoods.js';
 import { mealPlanOf, macrosForFood, macrosForRecipe, macrosForPowder, entryFromFood, entryFromRecipe, entryFromPowder, rescaleEntry, gramsFromScoops } from '../nutrition.js';
 import { today } from '../stats.js';
 import { loadFoods } from '../data.js';
@@ -11,7 +13,11 @@ const num = (v) => Number(String(v).replace(',', '.'));
 const macroLine = (m) => `${fmtNum(m.kcal)} kcal · P ${fmtNum(m.p, 1)} g · C ${fmtNum(m.c, 1)} g · G ${fmtNum(m.f, 1)} g`;
 
 // kind: 'recipe' | 'food' | 'powder' (scoops). Con date/slot fijos se omiten esos selectores.
-export function openLogEntry(ctx, { kind, item, date, slot, defaultDate, onSaved }) {
+export function openLogEntry(ctx, { kind: kind0, item: item0, date, slot, defaultDate, onSaved }) {
+  // 'dish' se comporta como receta (porciones) y 'user_food' como alimento (gramos), pero se registran con su propio source.
+  let kind = kind0, item = item0;
+  if (kind0 === 'dish') { kind = 'recipe'; item = { ...item0, per_serving: item0.per_portion }; }
+  if (kind0 === 'user_food') { kind = 'food'; item = { ...item0, unit: item0.serving_g > 0 ? { name: item0.serving_name || 'porción', g: item0.serving_g } : undefined }; }
   const plan = mealPlanOf(ctx.profile);
   const dateIn = el('input', { class: 'input', type: 'date', value: date || defaultDate || today(), max: '2100-01-01', min: '2000-01-01', 'aria-label': 'Fecha' });
   const slotIn = el('select', { class: 'input', 'aria-label': 'Comida' }, plan.map((m) => el('option', { value: String(m.slot), text: `${m.name} (${m.time})` })));
@@ -29,14 +35,14 @@ export function openLogEntry(ctx, { kind, item, date, slot, defaultDate, onSaved
   qty.addEventListener('input', () => { if (kind === 'powder') { unitIn.value = String(gramsFromScoops(item, amount()) || ''); } else if (unitIn) { const c = amount() / item.unit.g; unitIn.value = Number.isFinite(c) ? String(Math.round(c * 100) / 100) : ''; } refresh(); });
   if (unitIn) unitIn.addEventListener('input', () => { if (kind === 'powder') { const sc = Math.round((num(unitIn.value) / item.serving_g) * 100) / 100; qty.value = Number.isFinite(sc) ? String(sc) : ''; } else { const g = Math.round(num(unitIn.value) * item.unit.g * 10) / 10; qty.value = Number.isFinite(g) ? String(g) : ''; } refresh(); });
   let accomp = null; const accompHost = el('div');
-  if (kind === 'recipe') loadFoods().then(({ foods }) => { accomp = accompaniment(ctx, foods); accompHost.append(accomp.node); });
+  if (kind === 'recipe' && kind0 !== 'dish') loadFoods().then(({ foods }) => { accomp = accompaniment(ctx, foods); accompHost.append(accomp.node); });
   const add = el('button', { class: 'btn primary block big', type: 'button' }, 'Agregar a comida');
   add.addEventListener('click', async () => {
     if (!valid()) { err.textContent = byServ ? 'Cantidad entre 0 y 100.' : 'Gramos entre 0 y 10 000.'; return; }
     if (!dateIn.value) { err.textContent = 'Elige una fecha.'; return; }
     add.disabled = true;
     const base = { id: newId(), logged_on: dateIn.value, meal_slot: Number(slotIn.value) };
-    const entry = kind === 'recipe' ? entryFromRecipe(item, amount(), base) : kind === 'powder' ? entryFromPowder(item, amount(), base) : entryFromFood(item, amount(), base);
+    const entry = kind0 === 'dish' ? entryFromDish(item0, amount(), base) : kind0 === 'user_food' ? entryFromUserFood(item0, amount(), base) : kind === 'recipe' ? entryFromRecipe(item, amount(), base) : kind === 'powder' ? entryFromPowder(item, amount(), base) : entryFromFood(item, amount(), base);
     try { await ctx.api.saveFoodLog(entry); for (const a of accomp?.collect() || []) await ctx.api.saveFoodLog(complementEntry(a.food, a.pieces, { id: newId(), logged_on: base.logged_on, meal_slot: base.meal_slot })); await ctx.refreshFood(); toast(`Agregado a ${plan[entry.meal_slot - 1]?.name || 'comida'}`); m.close(); onSaved?.(entry); }
     catch (e) { console.warn(e?.message); err.textContent = 'No se pudo guardar. Intenta de nuevo.'; add.disabled = false; }
   });
@@ -55,7 +61,7 @@ export function openLogEntry(ctx, { kind, item, date, slot, defaultDate, onSaved
 
 // Editar la cantidad de un renglón ya registrado (usa su propio snapshot).
 export function openEditEntry(ctx, entry, onSaved) {
-  const isRecipe = entry.source !== 'food';
+  const isRecipe = entry.source !== 'food' && entry.source !== 'user_food';
   const cur = isRecipe ? entry.servings : entry.grams;
   const qty = el('input', { class: 'input', type: 'text', inputmode: 'decimal', value: String(cur), maxlength: 7, 'aria-label': isRecipe ? 'Porciones / scoops' : 'Gramos' });
   const err = el('p', { class: 'field-err', role: 'alert' });

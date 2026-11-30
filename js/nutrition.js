@@ -62,6 +62,11 @@ export function entryFromFood(food, grams, { id, logged_on, meal_slot }) {
 export function entryFromRecipe(recipe, servings, { id, logged_on, meal_slot }) {
   return { id, logged_on, meal_slot, source: 'recipe', ref_id: recipe.id, label: recipe.name.slice(0, 80), servings: round(servings, 2), grams: null, ...macrosForRecipe(recipe, servings) };
 }
+// Platillo de data/dishes.json: porciones × per_portion.
+export function macrosForDish(d, n) { return macrosForRecipe({ per_serving: d.per_portion }, n); }
+export function entryFromDish(d, servings, { id, logged_on, meal_slot }) {
+  return { id, logged_on, meal_slot, source: 'dish', ref_id: d.id, label: d.name.slice(0, 80), servings: round(servings, 2), grams: null, ...macrosForDish(d, servings) };
+}
 // Recalcula un renglón con otra cantidad a partir de su propio snapshot (sin necesitar el catálogo).
 export function rescaleEntry(entry, factor) {
   const r = (v) => round(v * factor, 1);

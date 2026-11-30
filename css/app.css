@@ -257,3 +257,24 @@ body.scroll-lock { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 .sync-pill { flex: none; max-width: 46vw; min-height: 32px; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface2); color: var(--text); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sync-pill.ok { color: var(--good); border-color: var(--good); } .sync-pill.off { color: var(--warn); border-color: var(--warn); } .sync-pill.bad { color: var(--bad); border-color: var(--bad); } .sync-pill.busy { color: var(--accent); border-color: var(--accent); }
 .update-bar { position: fixed; left: 12px; right: 12px; bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 536px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+
+/* ---- Escáner ---- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.seg.seg-wrap { flex-wrap: wrap; } .seg.seg-wrap .seg-btn { flex: 1 1 30%; }
+.scan-choices { display: grid; gap: 10px; }
+.scan-choice { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 64px; }
+.scan-choice-ic .icon { width: 28px; height: 28px; }
+.scan-btn { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; justify-content: center; }
+.scan-btn .icon { width: 22px; height: 22px; }
+.scan-photo { margin: 8px 0; text-align: center; } .scan-thumb { max-width: 100%; max-height: 220px; border-radius: 10px; border: 1px solid var(--line); object-fit: contain; }
+.scan-results { display: grid; gap: 12px; padding: 0; list-style: none; }
+.scan-row { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 6px; } .scan-row.off { opacity: .55; }
+.scan-amt { max-width: 140px; }
+.db-badge, .ai-badge { justify-self: start; font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+.ai-badge { border-color: var(--warn); color: var(--warn); }
+.tag-note { color: var(--muted); margin: 0; }
+.privacy { margin: 4px 0 8px; }
+.flag-field > span { color: var(--warn); font-weight: 700; } .input.flag { border-color: var(--warn); box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 35%, transparent); }
+.scan-notes { padding-left: 18px; color: var(--muted); }
+.scan-video { display: none; width: 100%; max-height: 40vh; border-radius: 12px; background: #000; margin-bottom: 8px; } .scan-video.on { display: block; }
+.scan-wait { display: grid; gap: 10px; }
