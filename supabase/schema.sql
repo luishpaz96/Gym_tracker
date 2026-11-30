@@ -465,3 +465,11 @@ end $$;
 
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- ---- Permisos del rol de servidor (service_role) ----
+-- Las funciones (scan-food, send-reminders) usan la llave secreta = rol service_role. En proyectos nuevos de Supabase
+-- las tablas creadas por SQL no siempre le dan permisos a ese rol ("permission denied for table ..."); se otorgan
+-- explícitamente. service_role ya ignora RLS por diseño; ningún usuario de la app recibe estos permisos.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
