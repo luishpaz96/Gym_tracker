@@ -79,13 +79,17 @@ export function buildNotifications({ now, plan, profile, foodLogs = [], workouts
 }
 
 // Estado "leído" por usuario en este teléfono (no es crítico: si se pierde, solo reaparecen avisos del día).
-const key = (uid) => `gt-notif-read:${uid || 'anon'}`;
-export function readSet(uid) {
-  try { return new Set(JSON.parse(localStorage.getItem(key(uid)) || '[]')); } catch { return new Set(); }
-}
-export function markRead(uid, ids, keepDays = 14, today = null) {
-  const s = readSet(uid); ids.forEach((i) => s.add(i));
+// Leídos y eliminados se guardan por separado; los ids llevan la fecha, así que se purgan solos a los 14 días.
+const key = (uid, kind = 'read') => `gt-notif-${kind}:${uid || 'anon'}`;
+const getSet = (uid, kind) => { try { return new Set(JSON.parse(localStorage.getItem(key(uid, kind)) || '[]')); } catch { return new Set(); } };
+function addTo(uid, kind, ids, keepDays, today) {
+  const s = getSet(uid, kind); ids.forEach((i) => s.add(i));
   const cut = today ? addDays(today, -keepDays) : null;
   const kept = [...s].filter((i) => !cut || (i.split(':')[1] || '9999') >= cut);
-  try { localStorage.setItem(key(uid), JSON.stringify(kept.slice(-300))); } catch { /* sin almacenamiento */ }
+  try { localStorage.setItem(key(uid, kind), JSON.stringify(kept.slice(-300))); } catch { /* sin almacenamiento */ }
 }
+export const readSet = (uid) => getSet(uid, 'read');
+export const hiddenSet = (uid) => getSet(uid, 'hidden');
+export const markRead = (uid, ids, keepDays = 14, today = null) => addTo(uid, 'read', ids, keepDays, today);
+// Eliminar = marcar leído y ocultar (solo se permite con avisos ya leídos).
+export function hideNotifications(uid, ids, keepDays = 14, today = null) { addTo(uid, 'read', ids, keepDays, today); addTo(uid, 'hidden', ids, keepDays, today); }

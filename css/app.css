@@ -289,3 +289,6 @@ body.scroll-lock { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 .notif-ico { font-size: 20px; line-height: 1.2; }
 .notif-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .notif-at { white-space: nowrap; }
+.notif { align-items: center; }
+.notif-link { display: flex; gap: 12px; align-items: flex-start; flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+.notif-del { flex: none; color: var(--muted); }
