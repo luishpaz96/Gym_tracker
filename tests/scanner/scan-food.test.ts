@@ -152,3 +152,27 @@ test('Content-Length enorme → 413 sin leer el cuerpo', async () => {
   const r = await handle({ method: 'POST', headers: (k) => ({ authorization: 'Bearer t', origin: ORIGIN, 'content-length': '5000000' } as any)[k.toLowerCase()] ?? null, json: async () => { read = true; return ok; } }, deps);
   expect(r.status).toBe(413); expect(read).toBe(false);
 });
+
+// ---- Archivo único de despliegue (deploy/index.ts) ----
+import { execSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const DEPLOY = new URL('../../supabase/functions/scan-food/deploy/index.ts', import.meta.url).pathname;
+const CORE = new URL('../../supabase/functions/scan-food/core.ts', import.meta.url).pathname;
+test('deploy/index.ts está al día con core.ts + index.ts (python3 tools/build_scan_food.py)', () => {
+  let ok = true; try { execSync('python3 tools/build_scan_food.py --check', { cwd: new URL('../..', import.meta.url).pathname }); } catch { ok = false; }
+  expect(ok).toBe(true);
+});
+test('deploy/index.ts: sin imports relativos y trae el núcleo idéntico', () => {
+  const t = readFileSync(DEPLOY, 'utf8');
+  expect(t).not.toMatch(/from '\.\//); expect(t).toContain(readFileSync(CORE, 'utf8').trimEnd()); expect(t).toContain('Deno.serve');
+});
+test('deploy/index.ts: la parte del núcleo funciona con handle() y mocks', async () => {
+  const t = readFileSync(DEPLOY, 'utf8'); const core = t.slice(t.indexOf('export const ORIGIN'), t.indexOf('// ===== index.ts'));
+  const dir = mkdtempSync(join(tmpdir(), 'sf-')); const f = join(dir, 'core.ts'); writeFileSync(f, core);
+  const m: any = await import(f); _resetModelMemory(); m._resetModelMemory();
+  const { deps } = mk({ replies: [gem(good)] });
+  const r = await m.handle(req(ok), deps); expect(r.status).toBe(200); expect((r.body as any).result.items[0].catalog_id).toBe('anto_taco_pastor');
+  expect((await m.handle(req(ok, { origin: ORIGIN }), mk().deps)).status).toBe(401);
+});

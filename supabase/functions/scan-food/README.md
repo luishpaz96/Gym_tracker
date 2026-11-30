@@ -15,15 +15,17 @@ productos (la app lo avisa en pantalla). Si prefieres Claude, ver "Cambiar de pr
 En Supabase → **SQL Editor**, pega y ejecuta de nuevo todo `supabase/schema.sql` (es re-ejecutable). Crea `ai_usage`
 (contador diario por usuario) y las funciones `ai_take_quota` y `ai_refund_quota`. Solo la función puede ejecutarlas (rol `service_role`): ningún usuario puede llamarlas directo.
 
-## 3. Crear la función (sin instalar nada)
+## 3. Crear la función (sin instalar nada, un solo archivo)
 1. Supabase → **Edge Functions** → **Deploy a new function** → **Via Editor**.
 2. Nombre: `scan-food` (exacto).
-3. Borra el código de ejemplo y pega el contenido de `index.ts`. Usa **Add file** para crear `core.ts` y pega su contenido.
-4. **Desactiva** "Verify JWT" / "Enforce JWT verification" (Function settings). Con las llaves nuevas de Supabase (`sb_publishable_…` / `sb_secret_…`) la verificación del gateway puede rechazar tokens válidos. Sigue siendo seguro: la función exige `Authorization: Bearer <sesión>` y valida la sesión con `auth.getUser(token)` ANTES de hacer cualquier cosa costosa (cuota o llamada al modelo); sin sesión válida responde 401.
-5. **Deploy**.
+3. Borra el código de ejemplo y pega TODO el contenido de `supabase/functions/scan-food/deploy/index.ts` (es un solo archivo; no hace falta crear `core.ts`).
+4. Pulsa **Deploy function**.
+5. Abre los detalles de la función y **desactiva** "Verify JWT with legacy secret" / "Enforce JWT verification" (según cómo lo nombre el dashboard). Con las llaves nuevas de Supabase (`sb_publishable_…` / `sb_secret_…`) la verificación del gateway puede rechazar tokens válidos. Sigue siendo seguro: la función exige `Authorization: Bearer <sesión>` y valida la sesión con `auth.getUser(token)` ANTES de hacer cualquier cosa costosa (cuota o llamada al modelo); sin sesión válida responde 401.
+
+`deploy/index.ts` se genera con `python3 tools/build_scan_food.py` a partir de `core.ts` + `index.ts` (una prueba falla si no están al día); si cambias las fuentes, vuelve a generarlo y pega de nuevo.
 
 ## 4. Secretos
-Supabase → **Edge Functions** → **Secrets** (o Project Settings → Edge Functions → Secrets). Agrega:
+Supabase → **Edge Functions** → **Secrets** → **Add new secret** (Key / Value) → **Save**. Agrega:
 
 | Secreto | Valor | Obligatorio |
 |---|---|---|
