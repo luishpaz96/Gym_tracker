@@ -1,0 +1,50 @@
+// Punto de entrada Deno (Supabase Edge Function). La lógica vive en core.ts y webpush.ts.
+// @ts-nocheck
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { handle, resolveKeys, cors, sendPush } from './core.ts';
+
+const dayAdd = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+function makeStore(admin) {
+  const one = async (q) => { const { data, error } = await q; if (error) throw error; return data; };
+  return {
+    listSubscriptions: () => one(admin.from('push_subscriptions').select('id,user_id,endpoint,p256dh,auth,tz').limit(5000)),
+    listUserSubscriptions: (uid) => one(admin.from('push_subscriptions').select('id,user_id,endpoint,p256dh,auth,tz').eq('user_id', uid)),
+    async loadUserData(uid, date) {
+      const [profile, plan, food, wk, w] = await Promise.all([
+        one(admin.from('profiles').select('*').eq('user_id', uid).maybeSingle()),
+        one(admin.from('user_plans').select('plan').eq('user_id', uid).maybeSingle()),
+        one(admin.from('food_logs').select('*').eq('user_id', uid).gte('logged_on', dayAdd(date, -1)).is('deleted_at', null).limit(500)),
+        one(admin.from('workouts').select('performed_on,workout_exercises(sets(reps))').eq('user_id', uid).gte('performed_on', dayAdd(date, -10)).is('deleted_at', null).limit(100)),
+        one(admin.from('body_weights').select('measured_on,weight_kg').eq('user_id', uid).order('measured_on', { ascending: false }).limit(1)),
+      ]);
+      return { profile, plan: plan?.plan ?? null, foodLogs: food || [], workouts: (wk || []).map((x) => ({ performed_on: x.performed_on, exercises: (x.workout_exercises || []).map((e) => ({ sets: e.sets || [] })) })), weights: (w || []).reverse() };
+    },
+    async sentIds(uid, ids) { const d = await one(admin.from('push_sent').select('notif_id').eq('user_id', uid).in('notif_id', ids)); return new Set((d || []).map((r) => r.notif_id)); },
+    async markSent(uid, id) { await one(admin.from('push_sent').upsert({ user_id: uid, notif_id: id }, { onConflict: 'user_id,notif_id', ignoreDuplicates: true })); },
+    async deleteSubscription(id) { await one(admin.from('push_subscriptions').delete().eq('id', id)); },
+    async touchOk(id) { await one(admin.from('push_subscriptions').update({ last_ok_at: new Date().toISOString() }).eq('id', id)); },
+    async purgeSent(iso) { await one(admin.from('push_sent').delete().lt('sent_at', iso)); },
+    async getConfig(key) { const d = await one(admin.from('push_config').select('value').eq('key', key).maybeSingle()); return d?.value ?? null; },
+    async setConfig(key, value) { await one(admin.from('push_config').upsert({ key, value, updated_at: new Date().toISOString() }, { onConflict: 'key' })); },
+    async insertConfigIfAbsent(key, value) { await one(admin.from('push_config').upsert({ key, value }, { onConflict: 'key', ignoreDuplicates: true })); },
+  };
+}
+
+Deno.serve(async (req) => {
+  const keys = resolveKeys(Deno.env.toObject());
+  if (!keys) return new Response(JSON.stringify({ error: 'config', message: 'La función no está configurada' }), { status: req.method === 'OPTIONS' ? 204 : 503, headers: cors() });
+  const admin = createClient(keys.url, keys.secret, { auth: { persistSession: false } });
+  const client = createClient(keys.url, keys.publishable, { auth: { persistSession: false } });
+  try {
+    const out = await handle({ method: req.method, headers: (k) => req.headers.get(k), json: () => req.json() }, {
+      env: Deno.env.toObject(), store: makeStore(admin), now: () => new Date(),
+      push: (sub, payload, vapid) => sendPush(sub, payload, vapid),
+      getUser: async (token) => { const { data, error } = await client.auth.getUser(token); return error || !data?.user ? null : { id: data.user.id }; },
+    });
+    return new Response(out.body == null ? null : JSON.stringify(out.body), { status: out.status, headers: out.headers });
+  } catch (e) {
+    console.error('send-reminders:', String(e?.message || e).slice(0, 200)); // sin datos de usuarios
+    return new Response(JSON.stringify({ error: 'internal' }), { status: 500, headers: cors() });
+  }
+});

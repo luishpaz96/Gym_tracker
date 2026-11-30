@@ -2,7 +2,7 @@
 // en una caché con versión. Los archivos propios salen siempre de esa caché (la app abre al instante y sin red);
 // una versión nueva se instala aparte y solo se activa cuando la persona toca "Recargar" (sin mezclar versiones).
 // Nunca intercepta Supabase ni peticiones que no sean GET. La lista y la versión las genera tools/build_sw_manifest.py.
-const VERSION = 'gt-cb084b7502';
+const VERSION = 'gt-523bcf0fe2';
 /*MANIFEST*/
 const PRECACHE = [
   './',
@@ -32,6 +32,8 @@ const PRECACHE = [
   'js/plan-generator.js',
   'js/planctl.js',
   'js/profile.js',
+  'js/push.js',
+  'js/pushui.js',
   'js/recipe-photos.js',
   'js/recommend.js',
   'js/scan/barcode.js',
@@ -110,6 +112,23 @@ self.addEventListener('activate', (e) => {
     const keep = new Set([VERSION, MEDIA, PHOTOS, OCR]);
     await Promise.all((await caches.keys()).filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     await self.clients.claim();
+  })());
+});
+// ---- Notificaciones push (Web Push): el servicio push despierta al SW aunque la app esté cerrada ----
+const safeHref = (h) => (typeof h === 'string' && /^#\/[a-z]{1,20}$/.test(h) ? h : '#/');
+self.addEventListener('push', (e) => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = {}; }
+  const title = String(d.title || 'Gym Tracker').slice(0, 120);
+  // iOS exige mostrar siempre una notificación por cada push
+  e.waitUntil(self.registration.showNotification(title, { body: String(d.body || '').slice(0, 300), tag: String(d.id || 'gt').slice(0, 80), data: { href: safeHref(d.href) }, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL(`./${safeHref(e.notification.data?.href)}`, self.registration.scope).href;
+  e.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { await c.focus(); try { await c.navigate(url); } catch { /* sin navigate: se queda donde estaba */ } return; } }
+    await self.clients.openWindow(url);
   })());
 });
 self.addEventListener('message', (e) => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });

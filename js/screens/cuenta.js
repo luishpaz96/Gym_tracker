@@ -1,3 +1,4 @@
+import { pushControls } from '../pushui.js';
 import { el, toast, confirmWord, confirmDialog , pageHead } from '../ui.js';
 import { renderProfileForm } from './onboarding.js';
 import * as CFG from '../config.js';
@@ -35,7 +36,8 @@ export async function render(ctx, root) {
   } } }, 'Guardar');
   root.append(el('section', { class: 'card', id: 'notificaciones' }, el('h2', { text: 'Notificaciones' }),
     el('p', { class: 'muted small', text: 'La campanita de arriba te avisa qué toca entrenar, qué comida falta registrar (30 min después de su hora), cuánto te falta de calorías y proteína, y cuándo pesarte. Los horarios de comida se cambian en Comida → Plan.' }),
-    el('label', { class: 'field' }, el('span', { text: 'Hora a la que entrenas (aviso "es hora de ir al gym")' }), el('div', { class: 'row gap' }, tt, ttSave))));
+    el('label', { class: 'field' }, el('span', { text: 'Hora a la que entrenas (aviso "es hora de ir al gym")' }), el('div', { class: 'row gap' }, tt, ttSave)),
+    el('h3', { class: 'sub', text: 'Avisos con la app cerrada (push)' }), pushControls(ctx)));
 
   // Perfil y plan
   const prof = el('section', { class: 'card' }, el('h2', { text: 'Mi perfil' }));

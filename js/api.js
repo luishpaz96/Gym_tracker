@@ -92,6 +92,8 @@ export function createRemoteApi() {
       return api.user;
     },
     async accessToken() { try { const r = await sb.auth.getSession(); return r.data.session?.access_token || null; } catch { return null; } },
+    async registerPush(s) { const { error } = await sb.rpc('register_push', { p_endpoint: s.endpoint, p_p256dh: s.p256dh, p_auth: s.auth, p_tz: s.tz }); if (error) throw error; },
+    async unregisterPush(endpoint) { const { error } = await sb.from('push_subscriptions').delete().eq('endpoint', endpoint); if (error) throw error; },
     async resendConfirmation(email) { const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: APP_URL } }); if (error) throw error; },
     onAuthChange(cb) {
       return sb.auth.onAuthStateChange((event, session) => {
@@ -394,6 +396,8 @@ export function createDemoApi(seed) {
     async saveFoodLog(e) { const l = lsGet(K.f, []).filter((x) => x.id !== e.id); l.push(e); lsSet(K.f, l); return { queued: false }; },
     async deleteFoodLog(id) { lsSet(K.f, lsGet(K.f, []).filter((x) => x.id !== id)); },
     async accessToken() { return null; },
+    async registerPush() { throw new Error('demo'); },
+    async unregisterPush() { /* demo */ },
     async listUserFoods() { return lsGet(K.u, []).sort((a, b) => a.name.localeCompare(b.name, 'es')); },
     async saveUserFood(u) { const row = normUserFood({ ...u, created_at: u.created_at || new Date().toISOString() }); lsSet(K.u, [...lsGet(K.u, []).filter((x) => x.id !== row.id), row]); return row; },
     async deleteUserFood(id) { lsSet(K.u, lsGet(K.u, []).filter((x) => x.id !== id)); },
