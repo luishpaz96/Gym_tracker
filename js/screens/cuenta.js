@@ -1,5 +1,6 @@
 import { el, toast, confirmWord, confirmDialog , pageHead } from '../ui.js';
 import { renderProfileForm } from './onboarding.js';
+import * as CFG from '../config.js';
 import { regenerate, usePreset, PRESET_NAME, goalOf } from '../planctl.js';
 import { GOAL_LABEL, goalNotes } from '../plan-generator.js';
 import { allFrameUrls, estimateMB, cachedCount, downloadFrames, clearFrames, storageInfo, requestPersist, fmtBytes, hasCaches } from '../offline.js';
@@ -15,6 +16,7 @@ export async function render(ctx, root) {
   root.append(pageHead('Cuenta', 'Tu perfil, unidades, tema y datos.'));
   if (api.mode === 'demo') root.append(el('p', { class: 'banner warn', text: 'MODO DEMO: los datos son de muestra y viven solo en este navegador. No se conecta a Supabase.' }));
   root.append(el('section', { class: 'card' }, el('h2', { text: 'Sesión' }), el('p', {}, el('strong', { text: 'Correo: ' }), api.user?.email || api.user?.phone || '—')));
+  const don = donateCard(); if (don) root.append(don);
 
   // Preferencias
   const unitBtns = ['kg', 'lb'].map((u) => el('button', { class: `seg-btn${ctx.profile.unit === u ? ' on' : ''}`, type: 'button', 'aria-pressed': String(ctx.profile.unit === u), on: { click: async () => {
@@ -113,4 +115,13 @@ async function ocrCard() {
   del.addEventListener('click', async () => { await clearOcr(); toast('Lector borrado'); paint(); });
   await paint();
   return el('section', { class: 'card' }, el('h2', { text: 'Escáner de etiquetas' }), info, dl, prog, del);
+}
+
+// Botón de donaciones: solo aparece si config.js trae un enlace https válido.
+export function donateCard(url = CFG.DONATE_URL) {
+  let u; try { u = new URL(url || ''); } catch { return null; }
+  if (u.protocol !== 'https:') return null;
+  return el('section', { class: 'card' }, el('h2', { text: 'Apoya Gym Tracker' }),
+    el('p', { class: 'muted small', text: 'La app es gratis y sin anuncios. Si te sirve, puedes invitarme un café para ayudar a mantenerla.' }),
+    el('a', { class: 'btn primary block', href: u.href, target: '_blank', rel: 'noopener noreferrer' }, 'Donar'));
 }

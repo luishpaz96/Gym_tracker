@@ -14,3 +14,6 @@ export const isConfigured = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 // URL de la función de Supabase que analiza fotos con IA (ver supabase/functions/scan-food/README.md).
 // Por defecto sale de SUPABASE_URL (connect-src ya permite *.supabase.co). Si la función no está desplegada (404) o responde 503, la app lo avisa y ofrece el buscador de Platillos.
 export const SCAN_FUNCTION_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/scan-food` : '';
+
+// Enlace de donaciones (Ko-fi, PayPal.me, Mercado Pago, etc.). Vacío = no se muestra el botón. Solo https.
+export const DONATE_URL = '';
