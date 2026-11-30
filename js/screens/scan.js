@@ -2,7 +2,8 @@
 // Todo texto que viene del OCR, de la IA o de Open Food Facts es DATO: se muestra con textContent, con largo limitado.
 import { el, clear, toast, openModal, openSheet, icon, fmtNum } from '../ui.js';
 import { newId } from '../api.js';
-import { SCAN_FUNCTION_URL } from '../config.js';
+import * as CFG from '../config.js';
+const SCAN_FUNCTION_URL = CFG.SCAN_FUNCTION_URL || (CFG.SUPABASE_URL ? `${CFG.SUPABASE_URL}/functions/v1/scan-food` : ''); // tolera un config.js sin el campo
 import { loadDishes, loadRecipes } from '../data.js';
 import { entryFromDish, entryFromRecipe, entryFromFood } from '../nutrition.js';
 import { buildIndex, matchItem } from '../scan/matcher.js';
