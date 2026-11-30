@@ -279,3 +279,283 @@ Grasas totales
 6 g
 Hidratos de carbono disponibles
 14 g` });
+
+// ---------- Patrones de etiquetas reales de EE. UU. / Reino Unido (revisión independiente) ----------
+const X = (id, text, exp) => FIXTURES.push({ id, text: text.trim(), exp, noise: 0 });
+X('us-old-calfat-footer', `
+Nutrition Facts
+Serving Size 1 cup (228g)
+Servings Per Container 2
+Amount Per Serving
+Calories 250   Calories from Fat 110
+% Daily Value*
+Total Fat 12g 18%
+Saturated Fat 3g 15%
+Trans Fat 3g
+Cholesterol 30mg 10%
+Sodium 470mg 20%
+Total Carbohydrate 31g 10%
+Dietary Fiber 0g 0%
+Sugars 5g
+Protein 5g
+Vitamin A 4% • Vitamin C 2%
+* Percent Daily Values are based on a 2,000 calorie diet. Your Daily Values may be higher or lower depending on your calorie needs:
+Calories: 2,000 2,500
+Total Fat Less than 65g 80g
+Sat Fat Less than 20g 25g
+Cholesterol Less than 300mg 300mg
+Sodium Less than 2,400mg 2,400mg
+Total Carbohydrate 300g 375g
+Dietary Fiber 25g 30g`, { serving: { kcal: 250, p: 5, c: 31, f: 12, fiber: 0, sugar: 5 }, serving_g: 228, spp: 2 });
+X('us-old-calfat-misma-linea', `
+Nutrition Facts
+Serv. Size 1 Tbsp (15g)
+Amount Per Serving
+Calories 15 Calories from Fat 5
+Total Fat 0.5g 1%
+Sodium 120mg 5%
+Total Carbohydrate 2g 1%
+Sugars 1g
+Protein 0g`, { serving: { kcal: 15, p: 0, c: 2, f: 0.5 }, serving_g: 15 });
+X('us-old-fatcal', `
+NUTRITION FACTS
+Serving Size 1 bar (40g)
+Calories 190   Fat Cal. 70
+Total Fat 8g 12%
+Total Carbohydrate 24g 8%
+Dietary Fiber 3g 12%
+Sugars 12g
+Protein 6g`, { serving: { kcal: 190, p: 6, c: 24, f: 8, fiber: 3, sugar: 12 }, serving_g: 40 });
+X('us-dos-columnas', `
+Nutrition Facts
+2 servings per container
+Serving size 1 1/2 cup (220g)
+                       Per serving    Per container
+Calories               220            440
+Total Fat              8g             16g
+  Saturated Fat        1g             2g
+Total Carbohydrate     32g            64g
+  Dietary Fiber        6g             12g
+  Total Sugars         4g             8g
+Protein                5g             10g`, { serving: { kcal: 220, p: 5, c: 32, f: 8, fiber: 6, sugar: 4 }, serving_g: 220, spp: 2 });
+X('us-dos-columnas-b', `
+Nutrition Facts
+3 servings per container
+Serving size 1 cup (240mL)
+Amount per serving     Per container
+Calories 150           450
+Total Fat 3g 4%        9g 12%
+Total Carbohydrate 22g 8%   66g 24%
+Total Sugars 10g       30g
+Protein 11g            33g`, { serving: { kcal: 150, p: 11, c: 22, f: 3, sugar: 10 }, serving_g: 240, spp: 3 });
+X('us-alcohol-azucar', `
+Nutrition Facts
+Serving size 1 bar (60g)
+Calories 200
+Total Fat 8g
+Total Carbohydrate 24g 9%
+Dietary Fiber 3g 11%
+Total Sugars 2g
+Includes 1g Added Sugars 2%
+Sugar Alcohol 8g
+Protein 20g`, { serving: { kcal: 200, p: 20, c: 24, f: 8, fiber: 3, sugar: 2 }, serving_g: 60 });
+X('us-incl-added', `
+Nutrition Facts
+Serving size 1 bottle (355 mL)
+Calories 150
+Total Fat 0g
+Total Carbohydrate 39g
+Total Sugars 36g
+Incl. 32g Added Sugars 64%
+Protein 0g`, { serving: { kcal: 150, p: 0, c: 39, f: 0, sugar: 36 }, serving_g: 355 });
+X('us-botella', `
+Nutrition Facts
+Serving Size 1 Bottle (355 mL)
+Servings Per Container 1
+Calories 140
+Total Fat 0g 0%
+Sodium 45mg 2%
+Total Carbohydrate 35g 12%
+Sugars 35g
+Protein 0g`, { serving: { kcal: 140, p: 0, c: 35, f: 0, sugar: 35 }, serving_g: 355, spp: 1 });
+X('us-oz-g', `
+Nutrition Facts
+Serving size 2.5 oz (70g)
+Calories 190
+Total Fat 4.5g 6%
+Total Carbohydrate 30g 11%
+Protein 5g`, { serving: { kcal: 190, p: 5, c: 30, f: 4.5 }, serving_g: 70 });
+X('us-media-taza', `
+Nutrition Facts
+Serving size 1/2 Cup (130g)
+Calories 110
+Total Fat 2g
+Total Carbohydrate 20g
+Protein 3g`, { serving: { kcal: 110, p: 3, c: 20, f: 2 }, serving_g: 130 });
+X('us-dos-tercios-foto', `
+Nutrition Facts
+8 servings per container
+Serving Size 2/3 cup (109g)
+Calories 230
+Total Fat 8g
+Total Carbohydrate 37g
+Protein 3g`, { serving: { kcal: 230, p: 3, c: 37, f: 8 }, serving_g: 109, spp: 8 });
+X('uk-porcion', `
+Nutrition Information
+Typical values     per 100g     Each 828g portion contains
+Energy             440kJ/105kcal    3643kJ/868kcal
+Fat                4.1g         34g
+of which saturates 1.5g         12g
+Carbohydrate       11g          91g
+of which sugars    2.3g         19g
+Fibre              1.5g         12g
+Protein            6.2g         51g
+Salt               0.60g        5.0g`, { per100: { kcal: 105, p: 6.2, c: 11, f: 4.1, fiber: 1.5, sugar: 2.3 }, serving: { kcal: 868, p: 51, c: 91, f: 34 }, serving_g: 828 });
+X('uk-rebanada', `
+Nutrition
+Typical values     per 100g     Each slice (typically 44g) contains
+Energy             1060kJ/252kcal   466kJ/111kcal
+Fat                2.5g         1.1g
+Carbohydrate       47g          20.7g
+of which sugars    3.5g         1.5g
+Fibre              3.2g         1.4g
+Protein            9.4g         4.1g`, { per100: { kcal: 252, p: 9.4, c: 47, f: 2.5, fiber: 3.2, sugar: 3.5 }, serving: { kcal: 111, p: 4.1, c: 20.7, f: 1.1 }, serving_g: 44 });
+X('us-menor-que-1g', `
+Nutrition Facts
+Serving size 1 cup (30g)
+Calories 120
+Total Fat <1g
+Total Carbohydrate 26g
+Dietary Fiber Less than 1g
+Total Sugars 9g
+Protein 2g`, { serving: { kcal: 120, p: 2, c: 26, f: 0.5, sugar: 9 }, serving_g: 30 });
+X('us-horizontal-bloques', `
+Nutrition Facts
+Serving Size 1 cup (140g)
+Calories 280
+Total Fat 14g 18%   Total Carb. 30g 11%
+Sat. Fat 8g 40%     Dietary Fiber 1g 4%
+Protein 5g          Sugars 26g`, { serving: { kcal: 280, p: 5, c: 30, f: 14, fiber: 1, sugar: 26 }, serving_g: 140 });
+X('us-proteina-26-carb-32', `
+Nutrition Facts
+Serving size 1 scoop (36g)
+Calories from Fat 15  Calories 150
+Total Fat 1.5g 2%
+Total Carbohydrate 3g 1%
+Protein 26g`, { serving: { kcal: 150, p: 26, c: 3, f: 1.5 }, serving_g: 36 });
+X('us-calorias-5', `
+Nutrition Facts
+Serving size 1 tsp (5g)
+Calories 5
+Total Fat 0g
+Total Carbohydrate 1g
+Protein 0g`, { serving: { kcal: 5, p: 0, c: 1, f: 0 }, serving_g: 5 });
+
+// ---------- NOM-051: patrones de la tercera revisión independiente ----------
+X('mx-kj-slash-kcal', `
+INFORMACIÓN NUTRIMENTAL
+Tamaño de la porción 32 g
+Porciones por envase 3
+Por 100 g
+Contenido energético 1803 kJ / 431 kcal
+Proteínas 6.5 g
+Grasas totales 13 g
+Grasas saturadas 6.7 g
+Grasas trans 12 mg
+Hidratos de carbono disponibles 70 g
+Azúcares 23 g
+Azúcares añadidos 18.7 g
+Fibra dietética 2.7 g
+Sodio 345 mg`, { per100: { kcal: 431, p: 6.5, c: 70, f: 13, fiber: 2.7, sugar: 23, sodium_mg: 345 }, serving_g: 32, spp: 3 });
+X('mx-kj-espacio-miles', `
+INFORMACIÓN NUTRIMENTAL
+Porción: 40 g
+Por 100 g
+Contenido energético 1 912 kJ (457 kcal)
+Proteínas 9,5 g
+Grasas totales 16,2 g
+Hidratos de carbono 66 g
+Azúcares 12,4 g
+Fibra dietética 3,1 g
+Sodio 410 mg`, { per100: { kcal: 457, p: 9.5, c: 66, f: 16.2, fiber: 3.1, sugar: 12.4, sodium_mg: 410 }, serving_g: 40 });
+X('mx-kj-solo', `
+INFORMACIÓN NUTRIMENTAL
+Por 100 g
+Contenido energético 1674 kJ
+Proteínas 8 g
+Grasas totales 12 g
+Hidratos de carbono disponibles 62 g
+Azúcares 10 g`, { per100: { kcal: 400, p: 8, c: 62, f: 12, sugar: 10 } });
+X('mx-3col', `
+INFORMACIÓN NUTRIMENTAL
+Tamaño de la porción 33 g
+Porciones por envase 4
+                         Por 100 g   Por porción (33 g)   Por envase
+Contenido energético     1900 kJ / 454 kcal   627 kJ / 150 kcal   2508 kJ / 599 kcal
+Proteínas                6.5 g       2.1 g       8.6 g
+Grasas totales           22 g        7.3 g       29 g
+Hidratos de carbono disponibles  58 g   19 g   77 g
+Azúcares                 30 g        9.9 g       40 g
+Fibra dietética          2 g         0.7 g       2.6 g
+Sodio                    320 mg      106 mg      422 mg`, { per100: { kcal: 454, p: 6.5, c: 58, f: 22, sugar: 30, fiber: 2, sodium_mg: 320 }, serving: { kcal: 150, p: 2.1, c: 19, f: 7.3 }, serving_g: 33, spp: 4 });
+X('mx-3col-envase-dos', `
+INFORMACIÓN NUTRIMENTAL
+Contenido neto 200 g
+Porción 50 g
+              Por 100 g    Por porción    Por envase
+Contenido energético  380 kcal   190 kcal   760 kcal
+Proteínas    14.1 g    7.1 g    28.2 g
+Grasas totales   9 g   4.5 g    18 g
+Hidratos de carbono   60 g   30 g   120 g
+Azúcares   4 g  2 g   8 g`, { per100: { kcal: 380, p: 14.1, c: 60, f: 9, sugar: 4 }, serving: { kcal: 190, p: 7.1, c: 30, f: 4.5 }, serving_g: 50 });
+X('mx-envase-kcal-suelto', `
+INFORMACIÓN NUTRIMENTAL
+Tamaño de la porción 25 g
+Contenido energético por envase: 209 kcal
+Por 100 g
+Contenido energético 418 kJ / 100 kcal
+Proteínas 3 g
+Grasas totales 1 g
+Hidratos de carbono 20 g`, { per100: { kcal: 100, p: 3, c: 20, f: 1 }, serving_g: 25 });
+X('mx-parrafo', `
+INFORMACIÓN NUTRIMENTAL por 100 g: Contenido energético 1803 kJ / 431 kcal, Proteínas 6.5 g, Grasas totales 13g, Grasas saturadas 6.7 g, Grasas trans 12 mg, Hidratos de carbono disponibles 70g, Azúcares 23 g, Azúcares añadidos 18.7g, Fibra dietética 2.7g, Sodio 345 mg. Tamaño de la porción: 32 g. Contenido energético por porción 138 kcal.`,
+  { per100: { kcal: 431, p: 6.5, c: 70, f: 13, fiber: 2.7, sugar: 23, sodium_mg: 345 }, serving_g: 32 });
+X('mx-parrafo-cortado', `
+INFORMACIÓN NUTRIMENTAL por 100 g: Contenido energético 1803 kJ /
+431 kcal, Proteínas 6.5 g, Grasas totales 13g, Grasas
+saturadas 6.7 g, Grasas trans 12 mg, Hidratos de carbono
+disponibles 70g, Azúcares 23 g, Azúcares añadidos
+18.7g, Fibra dietética 2.7g, Sodio 345 mg. Tamaño de
+la porción: 32 g. Contenido energético por porción 138 kcal.`,
+  { per100: { kcal: 431, p: 6.5, c: 70, f: 13, fiber: 2.7, sugar: 23, sodium_mg: 345 }, serving_g: 32 });
+X('mx-parrafo-porcion-134', `
+Información nutrimental: Tamaño de la porción 134 g (1 pieza). Porciones por envase: 1. Por porción: Contenido energético 215 kcal, Proteínas 8,2 g, Grasas totales 9,6 g, Hidratos de carbono disponibles 24 g, Azúcares 5,8 g, Fibra dietética 1,5 g, Sodio 480 mg.`,
+  { serving: { kcal: 215, p: 8.2, c: 24, f: 9.6, sugar: 5.8, fiber: 1.5 }, serving_g: 134 });
+X('mx-coma-pegado', `
+INFORMACIÓN NUTRIMENTAL
+Tamaño de la porción 47 g
+Por porción
+Contenido energético 780 kJ (186 kcal)
+Proteínas 5,8 g
+Grasas totales 13g
+Hidratos de carbono 18.7g
+Azúcares 9,3g`, { serving: { kcal: 186, p: 5.8, c: 18.7, f: 13, sugar: 9.3 }, serving_g: 47 });
+X('mx-2col-pct-vd', `
+INFORMACIÓN NUTRIMENTAL
+Porción 43 g
+                       Por 100 g   Por porción   %VRN*
+Contenido energético   2150 kJ/514 kcal   924 kJ/221 kcal   11 %
+Proteínas              7 g    3 g    6 %
+Grasas totales         30 g   12.9 g   18 %
+Hidratos de carbono    52 g   22.4 g
+Azúcares               25 g   10.8 g
+Sodio                  400 mg   172 mg   9 %`, { per100: { kcal: 514, p: 7, c: 52, f: 30, sugar: 25, sodium_mg: 400 }, serving: { kcal: 221, p: 3, c: 22.4, f: 12.9 }, serving_g: 43 });
+X('mx-1col-porcion-sin-100', `
+INFORMACIÓN NUTRIMENTAL
+Tamaño de porción: 1 pieza (47 g)
+Porciones por envase: 1
+Contenido energético 195 kcal (816 kJ)
+Proteínas 3,1 g
+Grasas totales 9 g
+Hidratos de carbono disponibles 25 g
+Azúcares 14 g`, { serving: { kcal: 195, p: 3.1, c: 25, f: 9, sugar: 14 }, serving_g: 47 });

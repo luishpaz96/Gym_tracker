@@ -7,6 +7,7 @@ import { parseAuthUrl, linkNotice } from './authlink.js';
 import { openDb } from './idb.js';
 import { createSync } from './sync.js';
 import { mergeRows, maxTs } from './syncmerge.js';
+import { USER_FOOD_COLS, normUserFood, userFoodRow } from './scan/userfoods.js';
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
 export const newId = uuid;
@@ -161,6 +162,16 @@ export function createRemoteApi() {
       return { queued: !navigator.onLine };
     },
     async deleteFoodLog(id) { await ensureDb(); await db.del('food', id); await enqueue({ table: 'food_logs', op: 'delete', id }); },
+    async listUserFoods() { await ensureDb(); return (await db.getAll('ufoods')).map(stripTs).sort((a, b) => a.name.localeCompare(b.name, 'es')); },
+    async saveUserFood(u) {
+      await ensureDb();
+      const old = await db.get('ufoods', u.id);
+      const row = normUserFood({ ...u, created_at: u.created_at || old?.created_at || new Date().toISOString() });
+      await db.put('ufoods', { ...row, updated_at: old?.updated_at });
+      await enqueue({ table: 'user_foods', op: 'upsert', id: u.id, data: userFoodRow(row) });
+      return row;
+    },
+    async deleteUserFood(id) { await ensureDb(); await db.del('ufoods', id); await enqueue({ table: 'user_foods', op: 'delete', id }); },
     pendingCount: () => outboxCount,
     pendingList: () => [],
     async listWorkouts() {
@@ -180,8 +191,8 @@ export function createRemoteApi() {
     onSync(fn) { syncListeners.add(fn); return () => syncListeners.delete(fn); },
     onDataChange(fn) { changeListeners.add(fn); return () => changeListeners.delete(fn); },
     async exportAll() {
-      const [workouts, profile, body_weights, plan, food_logs] = await Promise.all([api.listWorkouts(), api.getProfile(), api.listBodyWeights(), api.getPlan(), api.listFoodLogs('2000-01-01')]);
-      return { exported_at: new Date().toISOString(), app: 'gym_tracker', email: api.user?.email || null, profile, body_weights, plan, food_logs, workouts };
+      const [workouts, profile, body_weights, plan, food_logs, user_foods] = await Promise.all([api.listWorkouts(), api.getProfile(), api.listBodyWeights(), api.getPlan(), api.listFoodLogs('2000-01-01'), api.listUserFoods()]);
+      return { exported_at: new Date().toISOString(), app: 'gym_tracker', email: api.user?.email || null, profile, body_weights, plan, food_logs, user_foods, workouts };
     },
     async deleteAccount() {
       const { error } = await sb.rpc('delete_my_account'); if (error) throw error;
@@ -281,6 +292,12 @@ async function pushOp(sb, op, api, uid, db) {
       }
       return up('food_logs', op.data, 'id');
     }
+    case 'user_foods': {
+      if (op.op === 'delete') { const r = await sb.from('user_foods').update({ deleted_at: new Date().toISOString() }).eq('id', op.id); if (r.error) { if (isSchemaError(r.error)) { api.schemaStale = true; return; } throw r.error; } return; }
+      const r = await sb.from('user_foods').upsert({ ...op.data, deleted_at: null }, { onConflict: 'id' });
+      if (r.error) { if (isSchemaError(r.error)) { api.schemaStale = true; return; } throw r.error; } // sin la tabla: queda en el teléfono (aviso de actualizar la base)
+      return;
+    }
     case 'workouts': { const w = await db.get('workouts', op.id); if (w) await pushWorkout(sb, w, { onSchema: () => { api.schemaStale = true; }, uid }); return; }
     default: return;
   }
@@ -292,6 +309,11 @@ async function pullTable(sb, t, cursor, api) {
     case 'user_plans': { const d = await firstOk(['plan,source,updated_at', 'plan,source'], (c) => sb.from('user_plans').select(c).maybeSingle(), api); return d ? [d] : []; }
     case 'body_weights': return firstOk(['measured_on,weight_kg,updated_at', 'measured_on,weight_kg'], (c) => (c.includes('updated_at') ? since(sb.from('body_weights').select(c)).order('updated_at', { ascending: true }) : sb.from('body_weights').select(c)).limit(5000), api);
     case 'food_logs': return firstOk([`${FOOD_COLS},updated_at,deleted_at`, FOOD_COLS], (c) => (c.includes('updated_at') ? since(sb.from('food_logs').select(c)).order('updated_at', { ascending: true }) : sb.from('food_logs').select(c).order('logged_on', { ascending: false })).limit(5000), api);
+    case 'user_foods': {
+      const r = await since(sb.from('user_foods').select(`${USER_FOOD_COLS},updated_at,deleted_at`)).order('updated_at', { ascending: true }).limit(5000);
+      if (r.error) { if (isSchemaError(r.error)) { api.schemaStale = true; return []; } throw r.error; }
+      return r.data;
+    }
     case 'workouts': {
       const cols = () => `id,set_no,weight_kg,reps,rir${unitCol.on ? ',unit' : ''}${unitCol.drops ? ',drops' : ''}`;
       for (let i = 0; i < 4; i++) {
@@ -325,6 +347,7 @@ async function applyPull(db, t, rows, api) {
   else {
     const cfg = { body_weights: ['weights', 'measured_on', (r) => ({ measured_on: r.measured_on, weight_kg: Number(r.weight_kg), updated_at: r.updated_at, deleted_at: r.deleted_at })],
       food_logs: ['food', 'id', (r) => ({ ...normFood(r), updated_at: r.updated_at, deleted_at: r.deleted_at })],
+      user_foods: ['ufoods', 'id', (r) => ({ ...normUserFood(r), updated_at: r.updated_at, deleted_at: r.deleted_at })],
       workouts: ['workouts', 'id', (r) => ({ ...normalizeWorkout(r), updated_at: r.updated_at })] }[t];
     const [store, key, norm] = cfg;
     const local = await db.getAll(store);
@@ -355,7 +378,7 @@ async function migrateLegacy(db, uid) {
 
 // ============================== Demo ==============================
 export function createDemoApi(seed) {
-  const K = { w: 'gt_demo_workouts', p: 'gt_demo_profile', b: 'gt_demo_weights', l: 'gt_demo_plan', f: 'gt_demo_food' };
+  const K = { w: 'gt_demo_workouts', p: 'gt_demo_profile', b: 'gt_demo_weights', l: 'gt_demo_plan', f: 'gt_demo_food', u: 'gt_demo_ufoods' };
   const plant = () => { const d = seed(); lsSet(K.w, d.workouts); lsSet(K.p, d.profile); lsSet(K.b, d.weights); lsSet(K.l, d.plan); lsSet(K.f, d.food || []); };
   const api = {
     mode: 'demo', user: { id: 'demo', email: 'demo@local' },
@@ -368,13 +391,16 @@ export function createDemoApi(seed) {
     async listFoodLogs(from) { return lsGet(K.f, []).filter((e) => e.logged_on >= from); },
     async saveFoodLog(e) { const l = lsGet(K.f, []).filter((x) => x.id !== e.id); l.push(e); lsSet(K.f, l); return { queued: false }; },
     async deleteFoodLog(id) { lsSet(K.f, lsGet(K.f, []).filter((x) => x.id !== id)); },
+    async listUserFoods() { return lsGet(K.u, []).sort((a, b) => a.name.localeCompare(b.name, 'es')); },
+    async saveUserFood(u) { const row = normUserFood({ ...u, created_at: u.created_at || new Date().toISOString() }); lsSet(K.u, [...lsGet(K.u, []).filter((x) => x.id !== row.id), row]); return row; },
+    async deleteUserFood(id) { lsSet(K.u, lsGet(K.u, []).filter((x) => x.id !== id)); },
     async getPlan() { return lsGet(K.l, null); },
     async savePlan(plan, source) { lsSet(K.l, { plan, source }); },
     pendingCount: () => 0, pendingList: () => [],
     async listWorkouts() { return lsGet(K.w, []).sort((a, b) => b.performed_on.localeCompare(a.performed_on)); },
     async saveWorkout(w) { const l = lsGet(K.w, []); l.push(w); lsSet(K.w, l); return { queued: false }; },
     async flush() { return 0; },
-    async exportAll() { return { exported_at: new Date().toISOString(), app: 'gym_tracker', demo: true, profile: await api.getProfile(), body_weights: await api.listBodyWeights(), food_logs: await api.listFoodLogs('2000-01-01'), workouts: await api.listWorkouts() }; },
+    async exportAll() { return { exported_at: new Date().toISOString(), app: 'gym_tracker', demo: true, profile: await api.getProfile(), body_weights: await api.listBodyWeights(), food_logs: await api.listFoodLogs('2000-01-01'), user_foods: await api.listUserFoods(), workouts: await api.listWorkouts() }; },
     async signOut() { Object.values(K).forEach(lsDel); lsDel('gt_draft'); },
     async deleteAccount() { await api.signOut(); },
     resetDemo() { plant(); lsDel('gt_draft'); },

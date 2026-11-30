@@ -2,7 +2,7 @@
 // en una caché con versión. Los archivos propios salen siempre de esa caché (la app abre al instante y sin red);
 // una versión nueva se instala aparte y solo se activa cuando la persona toca "Recargar" (sin mezclar versiones).
 // Nunca intercepta Supabase ni peticiones que no sean GET. La lista y la versión las genera tools/build_sw_manifest.py.
-const VERSION = 'gt-6ac40b56a8';
+const VERSION = 'gt-450cb29e63';
 /*MANIFEST*/
 const PRECACHE = [
   './',
@@ -32,7 +32,15 @@ const PRECACHE = [
   'js/profile.js',
   'js/recipe-photos.js',
   'js/recommend.js',
+  'js/scan/barcode.js',
   'js/scan/label-parser.js',
+  'js/scan/label-scan.js',
+  'js/scan/label-solve.js',
+  'js/scan/ocr-worker.js',
+  'js/scan/ocr.js',
+  'js/scan/off.js',
+  'js/scan/preprocess.js',
+  'js/scan/userfoods.js',
   'js/screens/biblioteca.js',
   'js/screens/bodymap_panel.js',
   'js/screens/charts_panel.js',
@@ -81,6 +89,7 @@ const PHOTOS_HOST = 'https://upload.wikimedia.org/';
 const MEDIA = 'gt-media';   // animaciones (se conserva entre versiones; la persona puede borrarla)
 const PHOTOS = 'gt-photos'; // fotos de recetas vistas, con tope (LRU)
 const PHOTO_CAP = 300;
+const OCR = 'gt-ocr';       // núcleo y modelos del OCR (se descargan al usar el modo etiqueta; nunca en el precaché)
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -94,7 +103,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    const keep = new Set([VERSION, MEDIA, PHOTOS]);
+    const keep = new Set([VERSION, MEDIA, PHOTOS, OCR]);
     await Promise.all((await caches.keys()).filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
@@ -118,6 +127,10 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === self.location.origin && url.pathname.includes('/vendor/tesseract/')) { // OCR: caché propia, sin mezclarlo con el precaché
+    e.respondWith((async () => { const hit = await (await caches.open(OCR)).match(req.url); return hit || fetch(req); })());
+    return;
+  }
   if (url.origin === self.location.origin) {
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);

@@ -1,6 +1,6 @@
 // Almacén local en IndexedDB (fuente de verdad en el dispositivo). Si IndexedDB no existe o falla
 // (p. ej. algunas ventanas privadas), usa una copia en memoria con la misma interfaz.
-const STORES = { kv: 'key', profile: 'key', plan: 'key', workouts: 'id', weights: 'measured_on', food: 'id', outbox: 'seq' };
+const STORES = { kv: 'key', profile: 'key', plan: 'key', workouts: 'id', weights: 'measured_on', food: 'id', ufoods: 'id', outbox: 'seq' };
 
 function memoryDb() {
   const data = Object.fromEntries(Object.keys(STORES).map((s) => [s, new Map()])); let seq = 0;
@@ -21,7 +21,7 @@ export function openDb(name) {
   if (typeof indexedDB === 'undefined') return Promise.resolve(memoryDb());
   return new Promise((resolve) => {
     let req;
-    try { req = indexedDB.open(name, 1); } catch { resolve(memoryDb()); return; }
+    try { req = indexedDB.open(name, 2); } catch { resolve(memoryDb()); return; }
     req.onupgradeneeded = () => {
       const db = req.result;
       for (const [s, kp] of Object.entries(STORES)) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, kp === 'seq' ? { keyPath: 'seq', autoIncrement: true } : { keyPath: kp });

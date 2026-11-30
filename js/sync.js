@@ -2,7 +2,7 @@
 // Nunca bloquea la interfaz; se dispara al abrir la app, al volver la conexión, al volver a primer plano y cada 5 min.
 import { compactOutbox, runOutbox, backoffMs } from './syncmerge.js';
 
-export const PULL_TABLES = ['profiles', 'body_weights', 'user_plans', 'food_logs', 'workouts'];
+export const PULL_TABLES = ['profiles', 'body_weights', 'user_plans', 'food_logs', 'user_foods', 'workouts'];
 
 // db: almacén local; push(op); pull(tabla, cursor) → filas; apply(tabla, filas) → { changed, cursor }
 export function createSync({ db, push, pull, apply, isNetwork, canSync, onChange }) {

@@ -112,16 +112,16 @@ create table if not exists public.food_logs (
   f          numeric(6,1) not null check (f between 0 and 2000),
   fiber      numeric(6,1) not null default 0 check (fiber between 0 and 500),
   created_at timestamptz not null default now(),
-  constraint food_logs_source_check check (source in ('recipe', 'food', 'powder')),
-  constraint food_logs_shape_check check ((source in ('recipe', 'powder') and servings is not null) or (source = 'food' and grams is not null))
+  constraint food_logs_source_check check (source in ('recipe', 'food', 'powder', 'user_food', 'dish')),
+  constraint food_logs_shape_check check ((source in ('recipe', 'powder', 'dish') and servings is not null) or (source in ('food', 'user_food') and grams is not null))
 );
 
 -- Versión 4: proteína en polvo ('powder': servings = scoops) y "mi proteína" favorita. Migración segura.
 alter table public.food_logs drop constraint if exists food_logs_check;
 alter table public.food_logs drop constraint if exists food_logs_source_check;
 alter table public.food_logs drop constraint if exists food_logs_shape_check;
-alter table public.food_logs add constraint food_logs_source_check check (source in ('recipe', 'food', 'powder'));
-alter table public.food_logs add constraint food_logs_shape_check check ((source in ('recipe', 'powder') and servings is not null) or (source = 'food' and grams is not null));
+alter table public.food_logs add constraint food_logs_source_check check (source in ('recipe', 'food', 'powder', 'user_food', 'dish'));
+alter table public.food_logs add constraint food_logs_shape_check check ((source in ('recipe', 'powder', 'dish') and servings is not null) or (source in ('food', 'user_food') and grams is not null));
 alter table public.profiles add column if not exists favorite_powder text;
 alter table public.profiles drop constraint if exists profiles_fav_powder_chk;
 alter table public.profiles add constraint profiles_fav_powder_chk check (favorite_powder is null or (char_length(favorite_powder) <= 64 and favorite_powder ~ '^[a-zA-Z0-9_-]+$'));
@@ -276,6 +276,44 @@ create index if not exists food_logs_user_upd_idx   on public.food_logs (user_id
 create index if not exists user_plans_user_upd_idx  on public.user_plans (user_id, updated_at);
 create index if not exists profiles_user_upd_idx    on public.profiles (user_id, updated_at);
 
+-- ============ Mis productos (escáner de etiquetas y códigos de barras) ============
+-- Alimentos propios con macros por 100 g. Sincronizan como las demás tablas (updated_at / deleted_at); RLS por usuario.
+create table if not exists public.user_foods (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  name         text not null check (char_length(name) between 1 and 80),
+  brand        text check (brand is null or char_length(brand) <= 60),
+  barcode      text check (barcode is null or barcode ~ '^[0-9]{8,14}$'),
+  serving_g    numeric(7,1) check (serving_g is null or (serving_g > 0 and serving_g <= 2000)),
+  serving_name text check (serving_name is null or char_length(serving_name) <= 30),
+  kcal         numeric(6,1) not null check (kcal between 0 and 1000),
+  p            numeric(5,1) not null check (p between 0 and 100),
+  c            numeric(5,1) not null check (c between 0 and 100),
+  f            numeric(5,1) not null check (f between 0 and 100),
+  fiber        numeric(5,1) check (fiber is null or fiber between 0 and 100),
+  sugar        numeric(5,1) check (sugar is null or sugar between 0 and 100),
+  sodium_mg    numeric(8,1) check (sodium_mg is null or sodium_mg between 0 and 40000),
+  source       text not null default 'manual' check (source in ('barcode_off', 'label_ocr', 'label_ai', 'photo_ai', 'manual')),
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now(),
+  deleted_at   timestamptz
+);
+create unique index if not exists user_foods_user_barcode_uidx on public.user_foods (user_id, barcode) where barcode is not null and deleted_at is null;
+create index if not exists user_foods_user_upd_idx on public.user_foods (user_id, updated_at);
+alter table public.user_foods enable row level security;
+revoke all on public.user_foods from anon;
+grant select, insert, update, delete on public.user_foods to authenticated;
+drop policy if exists uf_select on public.user_foods;
+drop policy if exists uf_insert on public.user_foods;
+drop policy if exists uf_update on public.user_foods;
+drop policy if exists uf_delete on public.user_foods;
+create policy uf_select on public.user_foods for select to authenticated using (user_id = (select auth.uid()));
+create policy uf_insert on public.user_foods for insert to authenticated with check (user_id = (select auth.uid()));
+create policy uf_update on public.user_foods for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy uf_delete on public.user_foods for delete to authenticated using (user_id = (select auth.uid()));
+drop trigger if exists user_foods_touch on public.user_foods;
+create trigger user_foods_touch before insert or update on public.user_foods for each row execute function public.touch_updated_at_ins_upd();
+
 -- ============ Borrar mi cuenta y mis datos ============
 -- SECURITY DEFINER con search_path fijo: solo borra al usuario de la sesión (auth.uid()).
 create or replace function public.delete_my_account()
@@ -294,6 +332,7 @@ begin
   delete from public.workout_exercises where user_id = uid;
   delete from public.workouts where user_id = uid;
   delete from public.food_logs where user_id = uid;
+  delete from public.user_foods where user_id = uid;
   delete from public.body_weights where user_id = uid;
   delete from public.user_plans where user_id = uid;
   delete from public.profiles where user_id = uid;
