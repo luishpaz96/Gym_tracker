@@ -711,6 +711,18 @@ test('rutina: no agrega músculos que otra sesión del plan cubrirá esta semana
   const r = callH({ today: '2026-11-23', workouts: HIST.filter((w) => w.performed_on < '2026-11-16'), plan: { ...PLAN, phases: [{ ...PLAN.phases[0], sessions: { ...PLAN.phases[0].sessions, 3: { name: 'X', exercises: [{ id: 'lateral', sets: [3] }] } } }] } });
   assert.ok(!r.items.some((i) => i.exercise.id === 'lateral' && i.source === 'deficit'));
 });
+test('rutina: nunca toma ejercicios de otro grupo como base (espalda el día de pecho)', () => {
+  // Solo hay una sesión de espalda el viernes; el lunes toca pecho y bíceps.
+  const plan = { ...PLAN, phases: [{ ...PLAN.phases[0], sessions: { ...PLAN.phases[0].sessions, 5: { name: 'Espalda', exercises: [{ id: 'remo', sets: [3, 3] }] } } }] };
+  const r = callH({ plan, workouts: [WK('2026-11-27', [['remo', [[45, 12], [45, 12], [45, 12]]]])] });
+  assert.ok(!r.items.some((i) => i.exercise.group === 'Espalda'), JSON.stringify(r.items.map((i) => i.exercise.id)));
+  assert.equal(r.items[0].exercise.id, 'banca');
+  // Con historial mixto: conserva lo de pecho/bíceps, descarta la espalda y completa con el plan.
+  const r2 = callH({ plan, workouts: [WK('2026-11-23', [['banca', [[60, 8], [60, 8], [60, 8]]], ['remo', [[45, 12], [45, 12]]]])] });
+  const ids = r2.items.map((i) => i.exercise.id);
+  assert.ok(ids.includes('banca') && ids.includes('curl') && !ids.includes('remo'), ids.join());
+  assert.equal(r2.items.find((i) => i.exercise.id === 'curl').source, 'plan');
+});
 test('rutina: sin historial vuelve al plan', () => {
   const r = callH({ workouts: [] });
   assert.ok(!r.basis); assert.equal(r.items[0].source, 'plan'); assert.equal(r.items[0].exercise.id, 'banca');
