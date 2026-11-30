@@ -2,8 +2,8 @@
 
 App web móvil (PWA) en español de México para registrar entrenamientos. Menús: **Track** (rutina recomendada, registro de series con "última vez" y sugerencia de sobrecarga, calificación A–D), **Summary** (mapa corporal con semáforo semanal, peso corporal, consejos y gráficas) y **Comida** (metas de calorías y macros, plan de comidas y registro por comida), **Recetas** (1 200 recetas por categoría con "Agregar a comida"), **Biblioteca** (ejercicios con animación y técnica). La cuenta está en el engrane. Tras registrarte, un onboarding (edad, sexo, estatura, peso, peso meta, días por semana) genera tu plan personalizado.
 
-**App:** <https://luishpaz96.github.io/gym_tracker/>
-**Demo sin cuenta:** <https://luishpaz96.github.io/gym_tracker/?demo=1> (datos de muestra en tu navegador; no usa Supabase).
+**App:** <https://luishpaz96.github.io/Gym_tracker/>
+**Demo sin cuenta:** <https://luishpaz96.github.io/Gym_tracker/?demo=1> (datos de muestra en tu navegador; no usa Supabase).
 
 El progreso de cada persona vive en **Supabase** (Auth + Postgres con RLS), nunca en este repositorio público.
 
@@ -11,7 +11,7 @@ El progreso de cada persona vive en **Supabase** (Auth + Postgres con RLS), nunc
 1. En GitHub: **Settings → Pages**.
 2. **Build and deployment → Source: Deploy from a branch**.
 3. **Branch: `main`** y carpeta **`/ (root)`** → **Save**.
-4. En ~1 minuto estará en `https://luishpaz96.github.io/gym_tracker/`.
+4. En ~1 minuto estará en `https://luishpaz96.github.io/Gym_tracker/`.
 
 ## Conectar Supabase
 Sigue [`supabase/README.md`](supabase/README.md) (crear proyecto, ejecutar `schema.sql`, configurar Auth) y pega `SUPABASE_URL` y `SUPABASE_ANON_KEY` en [`js/config.js`](js/config.js). Mientras estén vacíos, la app muestra "Configuración pendiente".

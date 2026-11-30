@@ -7,7 +7,7 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_p-edy-dPZqhYdDc0raoxIg_JdNdYac6
 export const PHONE_AUTH_ENABLED = false;
 
 export const MIN_PASSWORD = 10;
-export const APP_URL = 'https://luishpaz96.github.io/gym_tracker/';
+export const APP_URL = 'https://luishpaz96.github.io/Gym_tracker/';
 
 export const isConfigured = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 

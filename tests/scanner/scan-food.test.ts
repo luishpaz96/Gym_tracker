@@ -137,8 +137,8 @@ test('la respuesta nunca incluye la imagen ni la llave', async () => {
 });
 
 test('URL del catálogo: carpeta del sitio (no solo el origen), sobreescribible', () => {
-  expect(catalogUrl({})).toBe('https://luishpaz96.github.io/gym_tracker/data/dishes_index.json');
-  expect(catalogUrl({ SITE_URL: 'https://otro.example/app/' })).toBe('https://otro.example/app/data/dishes_index.json'); expect(SITE_BASE).toContain('/gym_tracker');
+  expect(catalogUrl({})).toBe('https://luishpaz96.github.io/Gym_tracker/data/dishes_index.json');
+  expect(catalogUrl({ SITE_URL: 'https://otro.example/app/' })).toBe('https://otro.example/app/data/dishes_index.json'); expect(SITE_BASE).toContain('/Gym_tracker');
 });
 test('llaves nuevas de Supabase primero, legacy de respaldo, 503 si faltan', () => {
   const k = resolveKeys({ SUPABASE_URL: 'u', SUPABASE_PUBLISHABLE_KEYS: '{"default":"sb_publishable_x"}', SUPABASE_SECRET_KEYS: '{"a":"sb_secret_y"}', SUPABASE_ANON_KEY: 'legacy', SUPABASE_SERVICE_ROLE_KEY: 'legacy2' });

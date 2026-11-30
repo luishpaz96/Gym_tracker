@@ -18,10 +18,10 @@ La app es un sitio estático; los datos de cada persona viven en Supabase (Auth 
 
 ## 3. Configuración de Auth (Authentication)
 **URL Configuration**
-- **Site URL**: `https://luishpaz96.github.io/gym_tracker/`
+- **Site URL**: `https://luishpaz96.github.io/Gym_tracker/`
 - **Redirect URLs** (agrega cada una):
-  - `https://luishpaz96.github.io/gym_tracker/`
-  - `https://luishpaz96.github.io/gym_tracker/**`
+  - `https://luishpaz96.github.io/Gym_tracker/`
+  - `https://luishpaz96.github.io/Gym_tracker/**`
   - Para desarrollo local (opcional): `http://localhost:8000/**`
 
 **Sign In / Providers → Email**

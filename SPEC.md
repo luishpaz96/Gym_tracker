@@ -2,7 +2,7 @@
 
 App web móvil (PWA) en español de México para registrar entrenamientos, con usuarios.
 Repo: https://github.com/luishpaz96/gym_tracker (público). Se publica con GitHub Pages desde `main` (raíz):
-https://luishpaz96.github.io/gym_tracker/
+https://luishpaz96.github.io/Gym_tracker/
 
 ## Arquitectura
 - Sitio estático, sin paso de build: `index.html`, `css/`, `js/` (módulos ES), `data/` (JSON de solo lectura), `sw.js`, `manifest.webmanifest`, `icons/`.

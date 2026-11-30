@@ -4,7 +4,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 // Lógica pura de la función scan-food (sin Deno ni red directa): validación, cuota, proveedores y saneado de respuestas.
 // Todo lo que devuelve el modelo se trata como dato no confiable: se valida contra un esquema estricto antes de salir.
 export const ORIGIN = 'https://luishpaz96.github.io'; // solo para CORS
-export const SITE_BASE = 'https://luishpaz96.github.io/gym_tracker'; // donde vive el sitio (catálogo de platillos)
+export const SITE_BASE = 'https://luishpaz96.github.io/Gym_tracker'; // donde vive el sitio (catálogo de platillos)
 export const catalogUrl = (env: Env) => `${(env.SITE_URL || SITE_BASE).replace(/\/+$/, '')}/data/dishes_index.json`;
 export const MAX_BODY_BYTES = 2_200_000;
 // Llaves de Supabase: las nuevas (SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS, JSON) primero; las legacy como respaldo.

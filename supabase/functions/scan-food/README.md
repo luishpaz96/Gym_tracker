@@ -43,7 +43,7 @@ intenta en un minuto" y no cuenta ese intento en tu cuota diaria.
 ## 5. Conectar la app
 No hay que editar nada: la app usa `https://<tu-proyecto>.supabase.co/functions/v1/scan-food` (sale de `SUPABASE_URL`) y la CSP ya permite `*.supabase.co`. Mientras la función no esté desplegada (404) o falte la llave (503), la app muestra "La foto con IA aún no está activada" y ofrece el buscador manual (pestaña **Platillos**).
 
-Las llaves de Supabase (`SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`, o las legacy `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY`) las inyecta Supabase solo; no las pegues. Opcional: secreto `SITE_URL` si el sitio cambia de dirección (por defecto `https://luishpaz96.github.io/gym_tracker`, de donde se lee `data/dishes_index.json`).
+Las llaves de Supabase (`SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`, o las legacy `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY`) las inyecta Supabase solo; no las pegues. Opcional: secreto `SITE_URL` si el sitio cambia de dirección (por defecto `https://luishpaz96.github.io/Gym_tracker`, de donde se lee `data/dishes_index.json`).
 
 ## 6. Probar
 1. Abre la app con sesión iniciada → Comida → botón de cámara → **Foto del platillo**.
