@@ -115,8 +115,8 @@ export function signalToRuns(sig) {
 }
 
 // Muestrea una línea (x0,y0)→(x1,y1) con interpolación bilineal
-function sampleLine(g, w, h, x0, y0, x1, y1) {
-  const len = Math.hypot(x1 - x0, y1 - y0) | 0; const out = new Float32Array(len);
+function sampleLine(g, w, h, x0, y0, x1, y1, os = 1) {
+  const len = (Math.hypot(x1 - x0, y1 - y0) * os) | 0; const out = new Float32Array(len);
   const dx = (x1 - x0) / len, dy = (y1 - y0) / len;
   for (let i = 0; i < len; i++) {
     const x = x0 + dx * i, y = y0 + dy * i; const xi = x | 0, yi = y | 0; if (xi < 0 || yi < 0 || xi >= w - 1 || yi >= h - 1) { out[i] = 255; continue; }
@@ -135,7 +135,7 @@ function lineThrough(cx, cy, deg, w, h) {
 
 export const DEFAULT_ANGLES = [0, -4, 4, -8, 8, -12, 12, -16, 16, -20, 20, -25, 25, 90, 86, 94, 82, 98, 78, 102, 74, 106];
 // Decodifica una imagen en gris. Devuelve { code, format, votes } o null.
-export function decodeGray(gray, w, h, { angles = DEFAULT_ANGLES, lines = 24, minVotes = 2 } = {}) {
+export function decodeGray(gray, w, h, { angles = DEFAULT_ANGLES, lines = 24, minVotes = 2, os = 1 } = {}) {
   const votes = new Map();
   const add = (res, ang) => { const e = votes.get(res.code) || { code: res.code, format: res.format, votes: 0, err: 0, angles: new Set() }; e.votes++; e.err += res.err; e.angles.add(ang); votes.set(res.code, e); };
   const tryLine = (sig, ang) => {
@@ -153,7 +153,7 @@ export function decodeGray(gray, w, h, { angles = DEFAULT_ANGLES, lines = 24, mi
       const cx = w / 2 + nx * off, cy = h / 2 + ny * off;
       const [x0, y0, x1, y1] = lineThrough(cx, cy, ang, w, h);
       if (Math.hypot(x1 - x0, y1 - y0) < 80) continue;
-      tryLine(sampleLine(gray, w, h, x0, y0, x1, y1), ang);
+      tryLine(sampleLine(gray, w, h, x0, y0, x1, y1, os), ang);
     }
     const top = [...votes.values()].sort((p, q) => q.votes - p.votes)[0];
     if (top && top.votes >= minVotes + 2) break; // lectura sobrada: no seguir probando ángulos
@@ -176,5 +176,8 @@ export async function decodeBarcodeGray(gray, w, h, opts) {
   else if (long > 1500) tries.push({ data: gray, w, h });
   else { const k = 0.7; tries.push(resizeGray(gray, w, h, Math.round(w * k), Math.round(h * k))); }
   for (const t of tries) { const r = decodeGray(t.data, t.w, t.h, opts); if (r) return r; }
+  // "Esforzarse más": códigos chicos/borrosos → muestreo ×2 a lo largo de la línea, más líneas y ángulos intermedios
+  const more = [0, -2, 2, -6, 6, -10, 10, -14, 14, -18, 18, -22, 22, 90, 88, 92, 84, 96, 80, 100];
+  for (const t of tries) { const r = decodeGray(t.data, t.w, t.h, { ...opts, os: 2, lines: 32, angles: more, minVotes: 3 }); if (r) return r; }
   return null;
 }
