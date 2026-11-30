@@ -44,7 +44,9 @@ Deno.serve(async (req) => {
     });
     return new Response(out.body == null ? null : JSON.stringify(out.body), { status: out.status, headers: out.headers });
   } catch (e) {
-    console.error('send-reminders:', String(e?.message || e).slice(0, 200)); // sin datos de usuarios
-    return new Response(JSON.stringify({ error: 'internal' }), { status: 500, headers: cors() });
+    // Mensaje técnico recortado (p. ej. "Could not find the table 'public.push_config'"): sin datos de usuarios ni llaves.
+    const detail = String(e?.message || e?.code || e).replace(/sb_secret_[\w-]+|eyJ[\w.-]{20,}/g, '[llave]').replace(/[<>`{}]/g, ' ').slice(0, 200);
+    console.error('send-reminders:', detail);
+    return new Response(JSON.stringify({ error: 'internal', detail }), { status: 500, headers: cors() });
   }
 });
