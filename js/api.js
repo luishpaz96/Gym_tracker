@@ -45,13 +45,13 @@ const normFood = (r) => ({ id: r.id, logged_on: r.logged_on, meal_slot: r.meal_s
   kcal: Number(r.kcal), p: Number(r.p), c: Number(r.c), f: Number(r.f), fiber: Number(r.fiber) });
 const foodRow = (e) => ({ id: e.id, logged_on: e.logged_on, meal_slot: e.meal_slot, source: e.source, ref_id: e.ref_id, label: e.label || null,
   servings: e.servings, grams: e.grams, kcal: e.kcal, p: e.p, c: e.c, f: e.f, fiber: e.fiber });
-const PROFILE_COLS = 'display_name,unit,bodyweight,birth_year,sex,height_cm,goal_weight_kg,days_per_week,meals_per_day,meal_plan,favorite_powder,custom_powders,rec_feedback';
+const PROFILE_COLS = 'display_name,unit,bodyweight,birth_year,sex,height_cm,goal_weight_kg,days_per_week,meals_per_day,meal_plan,favorite_powder,custom_powders,rec_feedback,train_time';
 const isNetworkError = (err) => !navigator.onLine || err instanceof TypeError || /failed to fetch|network|load failed/i.test(String(err?.message || err));
 
 // ============================== Supabase ==============================
 // Error de esquema: columna o tabla que aún no existe porque no se re-ejecutó supabase/schema.sql
 export const isSchemaError = (err) => ['42703', '42P01', 'PGRST204', 'PGRST205', 'PGRST200'].includes(err?.code) || /does not exist|schema cache|could not find/i.test(String(err?.message || ''));
-const OPTIONAL_PROFILE_COLS = ['meals_per_day', 'meal_plan', 'favorite_powder', 'custom_powders', 'rec_feedback'];
+const OPTIONAL_PROFILE_COLS = ['meals_per_day', 'meal_plan', 'favorite_powder', 'custom_powders', 'rec_feedback', 'train_time'];
 
 // ¿Hay una sesión persistida (aunque su token esté vencido)? Evita pedir login por estar sin red.
 async function sessionStored() {
@@ -134,7 +134,8 @@ export function createRemoteApi() {
       await ensureDb();
       const row = { user_id: userId, unit: p.unit === 'lb' ? 'lb' : 'kg', display_name: p.display_name || null, bodyweight: p.bodyweight || null,
         birth_year: p.birth_year ?? null, sex: p.sex ?? null, height_cm: p.height_cm ?? null, goal_weight_kg: p.goal_weight_kg ?? null, days_per_week: p.days_per_week ?? null,
-        meals_per_day: p.meals_per_day ?? null, meal_plan: p.meal_plan ?? null, favorite_powder: p.favorite_powder ?? null, custom_powders: p.custom_powders ?? null, rec_feedback: p.rec_feedback ?? null };
+        meals_per_day: p.meals_per_day ?? null, meal_plan: p.meal_plan ?? null, favorite_powder: p.favorite_powder ?? null, custom_powders: p.custom_powders ?? null, rec_feedback: p.rec_feedback ?? null,
+        train_time: /^\d{2}:\d{2}$/.test(p.train_time || '') ? p.train_time : null };
       const { user_id, ...local } = row; void user_id;
       const old = (await db.get('profile', 'me')) || {};
       await db.put('profile', { ...local, key: 'me', updated_at: old.updated_at });

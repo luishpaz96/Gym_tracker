@@ -739,3 +739,46 @@ test('rutina: ejercicios quitados 2+ veces en 4 semanas no se vuelven a sugerir'
   const r = callH({ removed: rec.removedIds(fb, '2026-11-30') });
   assert.ok(!r.items.some((i) => i.exercise.id === 'curl'));
 });
+
+// ---- Notificaciones (campanita) ----
+import * as nt from '../js/notify.js';
+{
+  const prof = { meals_per_day: 4 }; // Desayuno 08:00, Colación 11:30, Comida 14:30, Cena 20:00
+  const T = { kcal: 2600, p: 150, c: 300, f: 75 };
+  const at = (h, m = 0) => ({ date: '2026-11-30', minutes: h * 60 + m }); // lunes: toca Pecho y bíceps en PLAN
+  const ids = (xs) => xs.map((x) => x.id.split(':')[0]);
+  test('notificaciones: día de entrenamiento y comidas 30 min después de su hora', () => {
+    const r = nt.buildNotifications({ now: at(8, 29), plan: PLAN, profile: prof, weights: [{ measured_on: '2026-11-29', weight_kg: 74 }], targets: T });
+    assert.deepEqual(ids(r), ['train']); assert.match(r[0].title, /pecho y bíceps/);
+    const r2 = nt.buildNotifications({ now: at(8, 30), plan: PLAN, profile: prof, weights: [{ measured_on: '2026-11-29', weight_kg: 74 }], targets: T });
+    assert.ok(r2.some((x) => x.id === 'meal:2026-11-30:1' && /desayuno/.test(x.title)));
+    const logged = [{ logged_on: '2026-11-30', meal_slot: 1, kcal: 500, p: 30 }];
+    const r3 = nt.buildNotifications({ now: at(9), plan: PLAN, profile: prof, foodLogs: logged, weights: [{ measured_on: '2026-11-29', weight_kg: 74 }], targets: T });
+    assert.ok(!r3.some((x) => x.kind === 'meal'));
+  });
+  test('notificaciones: ya entrenó, pesarse cada semana, macros y mañana', () => {
+    const w = [{ performed_on: '2026-11-30', exercises: [{ exercise_id: 'banca', sets: [{ reps: 8, weight_kg: 60 }] }] }];
+    const r = nt.buildNotifications({ now: at(20, 40), plan: PLAN, profile: prof, workouts: w, weights: [{ measured_on: '2026-11-20', weight_kg: 74 }], targets: T,
+      foodLogs: [1, 2, 3].map((s) => ({ logged_on: '2026-11-30', meal_slot: s, kcal: 600, p: 35 })) });
+    assert.ok(!r.some((x) => x.kind === 'train'));
+    assert.ok(r.some((x) => x.kind === 'weigh'));
+    const mac = r.find((x) => x.kind === 'macros'); assert.match(mac.title, /Te faltan 800 kcal y 45 g de proteína/);
+    assert.ok(r.some((x) => x.kind === 'meal' && /cena/.test(x.title)));
+    assert.ok(!r.some((x) => x.kind === 'plan')); // martes no hay sesión en PLAN
+    const r2 = nt.buildNotifications({ now: { date: '2026-11-24', minutes: 19 * 60 + 5 }, plan: PLAN, profile: prof, weights: [{ measured_on: '2026-11-24', weight_kg: 74 }] });
+    assert.ok(r2.some((x) => x.kind === 'plan' && /pierna/.test(x.title)));
+  });
+  test('notificaciones: meta de proteína cumplida y sin datos no truena', () => {
+    const r = nt.buildNotifications({ now: at(21), plan: PLAN, profile: prof, weights: [{ measured_on: '2026-11-30', weight_kg: 74 }], targets: T,
+      foodLogs: [{ logged_on: '2026-11-30', meal_slot: 1, kcal: 2550, p: 160 }] });
+    assert.ok(r.some((x) => x.kind === 'ok'));
+    assert.ok(Array.isArray(nt.buildNotifications({ now: at(12), plan: null, profile: {} })));
+  });
+}
+test('notificaciones: hora de ir al gym solo en día de entreno y sin haber entrenado', () => {
+  const base = { plan: PLAN, profile: { meals_per_day: 4, train_time: '18:00' }, weights: [{ measured_on: '2026-11-30', weight_kg: 74 }] };
+  assert.ok(!nt.buildNotifications({ ...base, now: { date: '2026-11-30', minutes: 17 * 60 + 59 } }).some((x) => x.kind === 'gym'));
+  const g = nt.buildNotifications({ ...base, now: { date: '2026-11-30', minutes: 18 * 60 } }).find((x) => x.kind === 'gym');
+  assert.equal(g.id, 'gym:2026-11-30'); assert.match(g.text, /pecho y bíceps/);
+  assert.ok(!nt.buildNotifications({ ...base, now: { date: '2026-12-01', minutes: 18 * 60 } }).some((x) => x.kind === 'gym')); // martes sin sesión
+});

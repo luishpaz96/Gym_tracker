@@ -11,6 +11,7 @@ import { ensurePlan } from './planctl.js';
 import { renderOnboarding } from './screens/onboarding.js';
 import { renderIntro, introSeen } from './screens/intro.js';
 import { createSyncIndicator } from './syncui.js';
+import { createBell } from './notifyui.js';
 
 const demo = new URLSearchParams(location.search).get('demo') === '1';
 const viewEl = () => $('#view');
@@ -45,6 +46,7 @@ function shell(ctx) {
   const head = $('#app-header'); clear(head);
   head.append(...[el('span', { class: 'brand-sm', text: 'Gym Tracker' }), ctx.api.mode === 'demo' ? el('span', { class: 'demo-badge', text: 'MODO DEMO · datos de muestra' }) : null,
     ctx.api.startSync ? createSyncIndicator(ctx.api) : null,
+    (ctx.bell = createBell(ctx)),
     el('a', { class: 'icon-btn', href: '#/cuenta', 'aria-label': 'Cuenta y ajustes' }, icon('cuenta'))].filter(Boolean));
 }
 
@@ -72,7 +74,7 @@ async function startApp(api, data) {
     theme: getTheme,
     toggleTheme() { const t = getTheme() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(themeKey, t); } catch { /* sin almacenamiento */ } applyTheme(t); },
     async refresh() { ctx.workouts = await api.listWorkouts(); },
-    async refreshFood() { ctx.foodLogs = await api.listFoodLogs(foodFrom()); } };
+    async refreshFood() { ctx.foodLogs = await api.listFoodLogs(foodFrom()); ctx.bell?.refresh?.(); } };
   try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; } catch { /* se queda en kg */ }
   try { ctx.weights = await api.listBodyWeights(); } catch { /* sin conexión */ }
   if (!profileComplete(ctx.profile)) {
@@ -87,6 +89,7 @@ async function startApp(api, data) {
   if (api.startSync) { // sincronización en segundo plano (no bloquea la interfaz)
     api.onDataChange(async () => {
       try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; ctx.weights = await api.listBodyWeights(); await ctx.refresh(); await ctx.refreshFood(); const r = await api.getPlan(); if (r?.plan) { ctx.plan = r.plan; ctx.planSource = r.source; } } catch { /* se verá en la próxima visita */ }
+      ctx.bell?.refresh?.();
       toast('Datos actualizados desde la nube');
     });
     api.startSync();

@@ -94,6 +94,10 @@ alter table public.profiles drop constraint if exists profiles_meals_chk;
 alter table public.profiles add constraint profiles_meals_chk check (meals_per_day is null or meals_per_day between 3 and 6);
 alter table public.profiles drop constraint if exists profiles_meal_plan_chk;
 alter table public.profiles add constraint profiles_meal_plan_chk check (meal_plan is null or (jsonb_typeof(meal_plan) = 'array' and jsonb_array_length(meal_plan) <= 6 and pg_column_size(meal_plan) < 2000));
+-- Hora habitual de entrenamiento (HH:MM) para el aviso "es hora de ir al gym".
+alter table public.profiles add column if not exists train_time text;
+alter table public.profiles drop constraint if exists profiles_train_time_chk;
+alter table public.profiles add constraint profiles_train_time_chk check (train_time is null or train_time ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$');
 
 -- Cada renglón guarda un "snapshot" de macros para no depender del catálogo (que es estático).
 create table if not exists public.food_logs (

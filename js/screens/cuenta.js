@@ -26,6 +26,16 @@ export async function render(ctx, root) {
   } } }, u));
   const themeBtn = el('button', { class: 'btn', type: 'button', on: { click: () => { ctx.toggleTheme(); themeBtn.textContent = `Tema: ${ctx.theme() === 'dark' ? 'oscuro' : 'claro'} (cambiar)`; } } }, `Tema: ${ctx.theme() === 'dark' ? 'oscuro' : 'claro'} (cambiar)`);
   root.append(el('section', { class: 'card' }, el('h2', { text: 'Preferencias' }), el('p', { class: 'muted small', text: 'Unidad de peso (los datos se guardan siempre en kg)' }), el('div', { class: 'seg' }, unitBtns), themeBtn));
+  // Notificaciones: hora de entrenamiento (para el aviso "es hora de ir al gym")
+  const tt = el('input', { class: 'input', type: 'time', value: ctx.profile.train_time || '', 'aria-label': 'Hora a la que entrenas' });
+  const ttSave = el('button', { class: 'btn', type: 'button', on: { click: async () => {
+    const v = /^\d{2}:\d{2}$/.test(tt.value) ? tt.value : null;
+    ctx.profile = { ...ctx.profile, train_time: v };
+    try { await api.saveProfile(ctx.profile); ctx.bell?.refresh?.(); toast(v ? `Te avisaremos a las ${v} los días que toca entrenar` : 'Aviso de gym desactivado'); } catch { toast('No se pudo guardar', 'bad'); }
+  } } }, 'Guardar');
+  root.append(el('section', { class: 'card', id: 'notificaciones' }, el('h2', { text: 'Notificaciones' }),
+    el('p', { class: 'muted small', text: 'La campanita de arriba te avisa qué toca entrenar, qué comida falta registrar (30 min después de su hora), cuánto te falta de calorías y proteína, y cuándo pesarte. Los horarios de comida se cambian en Comida → Plan.' }),
+    el('label', { class: 'field' }, el('span', { text: 'Hora a la que entrenas (aviso "es hora de ir al gym")' }), el('div', { class: 'row gap' }, tt, ttSave))));
 
   // Perfil y plan
   const prof = el('section', { class: 'card' }, el('h2', { text: 'Mi perfil' }));
