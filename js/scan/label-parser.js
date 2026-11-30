@@ -19,7 +19,7 @@ function fixDigits(line) {
 // Números con unidad en un trozo de texto. unit: kcal|kj|g|mg|mcg|ml|% o null
 export function tokens(text) {
   const out = [];
-  const t = fixDigits(text.replace(/(?<![\d.,])(\d{1,2})\s(\d{3})(?=\s*(?:kj|kcal|mg|k\]))/gi, '$1$2').replace(/(\d)\s*[,]\s*(\d)/g, '$1,$2').replace(/(\d)\s+([.,])\s*(\d)/g, '$1$2$3'));
+  const t = fixDigits(text.replace(/(?<![A-Za-z0-9])[Oo](?=\s*(?:g|mg|m9|9)(?![A-Za-z]))/g, '0').replace(/(?<![\d.,])(\d{1,2})\s(\d{3})(?=\s*(?:kj|kcal|mg|k\]))/gi, '$1$2').replace(/(\d)\s*[,]\s*(\d)/g, '$1,$2').replace(/(\d)\s+([.,])\s*(\d)/g, '$1$2$3'));
   const re = /(\d+(?:[.,]\d+)?)\s*(kcal|kcai|kca1|keal|kca|kj|k\]|mcg|µg|ug|mg|m9|ml|g|(?:9|q)(?![.,]?\d)|%|)(?![a-z])/gi;
   let m;
   while ((m = re.exec(t))) {
@@ -29,7 +29,8 @@ export function tokens(text) {
     if (u === 'm9') u = 'mg';
     if (u === '9' || u === 'q') u = 'g?'; // "g" leída como 9: solo se acepta si el contexto lo confirma
     if (u === 'ug' || u === 'µg') u = 'mcg';
-    const raw = m[1];
+    let raw = m[1];
+    if (!u && /^0[89]$/.test(raw)) { raw = '0'; u = 'g?'; } // "0 g" leído como "09"
     let v = Number(raw.replace(',', '.'));
     if ((u === 'kj' || u === 'kcal' || u === 'mg') && /^\d{1,2}[.,]\d{3}$/.test(raw)) v = Number(raw.replace(/[.,]/, ''));
     const lt = /(?:<|less than|menos de|menor que)\s*$/i.test(t.slice(Math.max(0, m.index - 12), m.index));
@@ -289,6 +290,7 @@ function parseOnce(text, { hint = {} } = {}) {
     seen.add(k);
     if (k === 'kcal') { energyRaw.push(...vals); continue; }
     const key = k === 'carb' ? 'c' : k === 'fat' ? 'f' : k === 'sodium' ? 'sodium_mg' : k === 'salt' ? 'salt' : k === 'sugar' ? 'sugar' : k;
+    if (vals.length >= 2 && !cols.length && ['p', 'c', 'f'].includes(key)) notes.add('multi_nohdr');
     vals.forEach((v, idx) => {
       const col = colFor(idx, vals.length);
       let val = v.v;
@@ -376,6 +378,10 @@ function parseOnce(text, { hint = {} } = {}) {
   const best = Object.keys(out.per100).length ? out.per100 : out.serving;
   const bestLabel0 = Object.keys(out.per100).length ? 'per100' : 'serving';
   const bestLabel = derivedFrom[bestLabel0] ? (bestLabel0 === 'per100' ? 'serving' : 'per100') : bestLabel0;
+  // Coherencia de la etiqueta completa: kcal vs 4p+4c+9f (±15 %); si no cuadra se marcan kcal y macros
+  if (coherent(best, 0.15) === false) for (const m of MAIN) doubt.add(`${bestLabel}.${m}`);
+  const mainDoubt = MAIN.some((m) => doubt.has(`${bestLabel}.${m}`));
+  const scaleDoubt = ['ambiguous_col', 'cols_guessed', 'serving_mismatch', 'swapped_cols', 'multi_nohdr', 'assumed_per100', 'kj_mismatch'].some((n) => notes.has(n)) || doubt.has('serving_g');
   const confidence = {};
   for (const f of FIELDS) {
     if (best[f] == null) continue;
@@ -387,6 +393,7 @@ function parseOnce(text, { hint = {} } = {}) {
     if (notes.has('assumed_per100') && MAIN.includes(f)) c = Math.min(c, 0.6);
     if (notes.has('cols_guessed')) c = Math.min(c, 0.6);
     if (notes.has('no_header') && Object.keys(out.serving).length && Object.keys(out.per100).length) c = Math.min(c, 0.7);
+    if (mainDoubt || scaleDoubt) c = Math.min(c, 0.35); // todo lo que salió de la misma columna/escala se marca igual: fibra, azúcar y sodio incluidos
     confidence[f] = c;
   }
   confidence.serving_g = sg ? (doubt.has('serving_g') ? 0.35 : 0.85) : 0;

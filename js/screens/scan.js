@@ -17,6 +17,8 @@ import { openLogEntry } from './logentry.js';
 import { openPicker } from './comida.js';
 
 export const PRIVACY = 'La foto se envía a Google Gemini para analizarla. En el plan gratuito, Google puede usar lo que envías para mejorar sus productos. La app no guarda la foto.';
+// append que ignora null/undefined/false (el append nativo del DOM los convierte en el texto "null")
+const put = (n, ...c) => n.append(...c.flat(Infinity).filter((x) => x != null && x !== false));
 const T = (s, n = 80) => String(s ?? '').slice(0, n);
 const num = (v) => Number(String(v).replace(',', '.'));
 const PEND_KEY = 'gt_pending_barcodes';
@@ -57,7 +59,7 @@ export function openScan(ctx, opts) {
   async function foto() { const f = await pickFile(); if (!f) return; m.close(); photoFlow(ctx, opts, f); }
   async function etiqueta() { const f = await pickFile(); if (!f) return; m.close(); labelFlow(ctx, opts, f); }
   function barras() { m.close(); barcodeFlow(ctx, opts); }
-  body.append(btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'camara', foto), btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
+  put(body, btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'camara', foto), btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
     el('p', { class: 'muted small', text: 'La cámara solo se abre cuando eliges una opción. Nada se registra sin que lo confirmes.' }));
   return m;
 }
@@ -181,17 +183,18 @@ async function showDishResults(ctx, opts, res, thumb) {
       await ctx.refreshFood(); sheet.close(); toast(`Registrado${saved === 1 ? '' : 's'}: ${saved}`); opts.onSaved?.();
     } catch (e) { console.warn(e?.message); err.textContent = 'No se pudo guardar. Intenta de nuevo.'; add.disabled = false; }
   });
-  sheet.body.append(el('p', { class: 'muted small privacy', text: PRIVACY }), el('div', { class: 'scan-photo' }, thumb), list, total, err, add);
+  put(sheet.body, el('p', { class: 'muted small privacy', text: PRIVACY }), el('div', { class: 'scan-photo' }, thumb), list, total, err, add);
   paint();
 }
 
 // ---------- formulario de producto (etiqueta / código de barras / manual) ----------
+const shown = (k, v) => { if (v == null || v === '') return ''; const n = Number(v); if (!Number.isFinite(n) || ['name', 'brand', 'serving_name', 'barcode'].includes(k)) return String(v); return k === 'kcal' || k === 'sodium_mg' ? String(Math.round(n)) : String(Math.round(n * 10) / 10); }; // kcal entero, g con 1 decimal
 const FORM = [['name', 'Nombre', 'text'], ['brand', 'Marca', 'text'], ['serving_g', 'Porción (g)', 'decimal'], ['serving_name', 'Nombre de la porción', 'text'], ['kcal', 'Calorías por 100 g', 'decimal'], ['p', 'Proteína por 100 g', 'decimal'], ['c', 'Carbohidratos por 100 g', 'decimal'], ['f', 'Grasa por 100 g', 'decimal'], ['fiber', 'Fibra por 100 g', 'decimal'], ['sugar', 'Azúcares por 100 g', 'decimal'], ['sodium_mg', 'Sodio (mg) por 100 g', 'decimal'], ['barcode', 'Código de barras', 'numeric']];
 export function openProductForm(ctx, { draft, thumb, doubtful = new Set(), notes = [], opts, onAI }) {
   const sheet = openSheet('Revisa el producto');
   const inputs = {}, errs = {};
   const fields = FORM.map(([k, label, mode]) => {
-    const input = el('input', { class: `input${doubtful.has(k) ? ' flag' : ''}`, type: 'text', inputmode: mode === 'text' ? 'text' : mode, maxlength: k === 'name' ? 80 : k === 'brand' ? 60 : k === 'serving_name' ? 30 : 14, value: draft[k] == null ? '' : String(draft[k]), 'aria-label': label, 'aria-invalid': doubtful.has(k) ? 'true' : null, 'data-field': k });
+    const input = el('input', { class: `input${doubtful.has(k) ? ' flag' : ''}`, type: 'text', inputmode: mode === 'text' ? 'text' : mode, maxlength: k === 'name' ? 80 : k === 'brand' ? 60 : k === 'serving_name' ? 30 : 14, value: shown(k, draft[k]), 'aria-label': label, 'aria-invalid': doubtful.has(k) ? 'true' : null, 'data-field': k });
     inputs[k] = input; errs[k] = el('p', { class: 'field-err', role: 'alert' });
     return el('label', { class: `field${doubtful.has(k) ? ' flag-field' : ''}` }, el('span', { text: doubtful.has(k) ? `${label} · revisa este dato` : label }), input, errs[k]);
   });
@@ -208,7 +211,7 @@ export function openProductForm(ctx, { draft, thumb, doubtful = new Set(), notes
       if (andLog) openLogEntry(ctx, { kind: 'user_food', item: u, date: opts.date, slot: opts.slot, onSaved: () => opts.onSaved?.() }); else opts.onSaved?.();
     } catch (e) { console.warn(e?.message); status.textContent = 'No se pudo guardar. Intenta de nuevo.'; }
   };
-  sheet.body.append(
+  put(sheet.body, 
     thumb ? el('div', { class: 'scan-photo' }, thumb) : (draft.image ? el('img', { class: 'scan-thumb', src: draft.image, alt: 'Foto del producto', referrerpolicy: 'no-referrer' }) : null),
     notes.length ? el('ul', { class: 'scan-notes small' }, notes.map((n) => el('li', { text: n }))) : null,
     ...fields, onAI ? el('button', { class: 'btn block', type: 'button', 'data-testid': 'read-ai', on: { click: onAI } }, 'Leer con IA') : null, status,
@@ -305,7 +308,7 @@ export async function barcodeFlow(ctx, opts) {
   } } }, 'Subir o tomar una foto');
   const typed = el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'barcode-go', on: { click: () => { const c = manual.value.replace(/\s/g, ''); if (!validBarcode(c)) { status.textContent = 'El código debe tener de 8 a 14 dígitos.'; return; } found(c); } } }, 'Buscar');
   const pend = lsGet(PEND_KEY, []);
-  sheet.body.append(video, status, liveBtn, fileBtn, el('label', { class: 'field' }, el('span', { text: 'O escribe el código' }), manual), typed,
+  put(sheet.body, video, status, liveBtn, fileBtn, el('label', { class: 'field mt' }, el('span', { text: 'O escribe el código' }), manual), typed,
     pend.length ? el('div', {}, el('h3', { class: 'sub', text: 'Pendientes (sin conexión)' }), pend.map((c) => el('button', { class: 'btn small block', type: 'button', on: { click: () => found(c) } }, `Buscar ${T(c, 14)}`))) : null);
 }
 async function handleCode(ctx, opts, code, sheet) {

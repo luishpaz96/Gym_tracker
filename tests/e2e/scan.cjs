@@ -38,7 +38,7 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await p.goto('http://localhost:8792/index.html#/comida'); await p.waitForSelector('[name=age], .nav-item');
   if (await p.locator('[name=age]').count()) { await p.fill('[name=age]', '30'); await p.selectOption('[name=sex]', 'F'); await p.fill('[name=height_cm]', '165'); await p.fill('[name=weight_kg]', '60'); await p.fill('[name=goal_weight_kg]', '58'); await p.selectOption('[name=days_per_week]', '4'); await p.click('button[type=submit]'); await p.waitForSelector('.intro'); await p.click('text=Entendido'); }
   await p.waitForSelector('.nav-item'); await p.evaluate(() => { location.hash = '#/comida'; }); await p.waitForSelector('.card.meal');
-  const shot = (n) => p.screenshot({ path: path.join(shots, n + '.png') });
+  const shot = async (n) => { const txt = await p.evaluate(() => document.body.innerText); if (/(^|\n)\s*(null|undefined|NaN)\s*(\n|$)/.test(txt)) bad.push('texto null/undefined visible en ' + n); await p.screenshot({ path: path.join(shots, n + '.png') }); };
   const meal = p.locator('.card.meal').first();
   check('botón de cámara visible en el día', (await meal.locator('[data-testid=scan-open]').count()) === 1); await shot('01_comida_dia');
   const filesFor = async (trigger, file) => { const [fc] = await Promise.all([p.waitForEvent('filechooser'), trigger()]); await fc.setFiles(file); };
@@ -73,7 +73,7 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   const val = async (k) => Number((await p.locator(`[data-field=${k}]`).inputValue()).replace(',', '.'));
   const f = { kcal: await val('kcal'), p: await val('p'), c: await val('c'), f: await val('f'), sg: await val('serving_g') };
   console.log('   OCR navegador →', JSON.stringify(f));
-  check('OCR en navegador: porción 35 g', f.sg === 35); check('kcal por 100 g ≈ 371', Math.abs(f.kcal - 371) <= 12, String(f.kcal)); check('proteína ≈ 24.3', Math.abs(f.p - 24.3) <= 1.5, String(f.p));
+  check('OCR en navegador: porción 35 g', f.sg === 35); check('kcal entero en el formulario', /^\d+$/.test(await p.locator('[data-field=kcal]').inputValue())); check('kcal por 100 g ≈ 371', Math.abs(f.kcal - 371) <= 12, String(f.kcal)); check('proteína ≈ 24.3', Math.abs(f.p - 24.3) <= 1.5, String(f.p));
   check('foto de la etiqueta visible junto al formulario', (await p.locator('.scan-thumb').count()) >= 1); await shot('08_revision_etiqueta');
   check('campos dudosos resaltados', (await p.locator('.input.flag').count()) >= 1, String(await p.locator('.input.flag').count()));
   if (Math.abs(f.c - 12.3) > 1) { console.log('   (carbohidratos mal leídos en el navegador: el usuario los corrige)'); await p.fill('[data-field=c]', '12.3'); }

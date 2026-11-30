@@ -278,3 +278,5 @@ body.scroll-lock { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 .scan-notes { padding-left: 18px; color: var(--muted); }
 .scan-video { display: none; width: 100%; max-height: 40vh; border-radius: 12px; background: #000; margin-bottom: 8px; } .scan-video.on { display: block; }
 .scan-wait { display: grid; gap: 10px; }
+
+.mt { margin-top: 16px; }
