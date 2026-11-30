@@ -314,6 +314,63 @@ create policy uf_delete on public.user_foods for delete to authenticated using (
 drop trigger if exists user_foods_touch on public.user_foods;
 create trigger user_foods_touch before insert or update on public.user_foods for each row execute function public.touch_updated_at_ins_upd();
 
+-- ============ Cuota de IA (función scan-food) ============
+-- El usuario solo LEE su propio contador; escribe únicamente la función SECURITY DEFINER (atómica, search_path fijo).
+create table if not exists public.ai_usage (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day date not null default current_date,
+  count integer not null default 0 check (count >= 0),
+  primary key (user_id, day)
+);
+alter table public.ai_usage enable row level security;
+revoke all on public.ai_usage from anon;
+revoke insert, update, delete on public.ai_usage from authenticated;
+grant select on public.ai_usage to authenticated;
+drop policy if exists ai_usage_select on public.ai_usage;
+create policy ai_usage_select on public.ai_usage for select to authenticated using (user_id = (select auth.uid()));
+
+-- Devuelve 'ok' (y suma 1), 'user' (límite del usuario) o 'global' (tope diario global).
+create or replace function public.ai_take_quota(p_limit integer, p_global integer)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+  total integer;
+  mine integer;
+begin
+  if uid is null then raise exception 'No autenticado' using errcode = '28000'; end if;
+  if p_limit is null or p_limit < 1 or p_limit > 1000 or p_global is null or p_global < 1 or p_global > 100000 then
+    raise exception 'Parámetros no válidos' using errcode = '22023';
+  end if;
+  perform pg_advisory_xact_lock(hashtext('ai_take_quota'));   -- serializa para que los topes sean exactos
+  select coalesce(sum(count), 0) into total from public.ai_usage where day = current_date;
+  select coalesce(count, 0) into mine from public.ai_usage where user_id = uid and day = current_date;
+  if mine >= p_limit then return 'user'; end if;
+  if total >= p_global then return 'global'; end if;
+  insert into public.ai_usage (user_id, day, count) values (uid, current_date, 1)
+    on conflict (user_id, day) do update set count = public.ai_usage.count + 1;
+  return 'ok';
+end $$;
+revoke all on function public.ai_take_quota(integer, integer) from public, anon;
+grant execute on function public.ai_take_quota(integer, integer) to authenticated;
+
+-- Devuelve la unidad si el proveedor falló. SOLO la puede llamar la función (service_role): si la pudiera llamar el
+-- usuario, podría "reembolsarse" sus propios análisis y saltarse el límite.
+create or replace function public.ai_refund_quota(p_user uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  update public.ai_usage set count = greatest(count - 1, 0) where user_id = p_user and day = current_date;
+end $$;
+revoke all on function public.ai_refund_quota(uuid) from public, anon, authenticated;
+grant execute on function public.ai_refund_quota(uuid) to service_role;
+
 -- ============ Borrar mi cuenta y mis datos ============
 -- SECURITY DEFINER con search_path fijo: solo borra al usuario de la sesión (auth.uid()).
 create or replace function public.delete_my_account()
@@ -333,6 +390,7 @@ begin
   delete from public.workouts where user_id = uid;
   delete from public.food_logs where user_id = uid;
   delete from public.user_foods where user_id = uid;
+  delete from public.ai_usage where user_id = uid;
   delete from public.body_weights where user_id = uid;
   delete from public.user_plans where user_id = uid;
   delete from public.profiles where user_id = uid;
