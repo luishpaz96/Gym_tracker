@@ -75,6 +75,9 @@ function mealPlanOf(profile) {
     share: d.shares[i]
   }));
 }
+function splitMeals(targets, plan) {
+  return plan.map((m) => ({ ...m, kcal: Math.round(targets.kcal * m.share), p: Math.round(targets.p * m.share) }));
+}
 var ZERO = { kcal: 0, p: 0, c: 0, f: 0, fiber: 0 };
 function sumEntries(entries) {
   const t = { ...ZERO };
@@ -95,6 +98,8 @@ var toMin = (hhmm) => {
   return h * 60 + m;
 };
 var hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+var FEM = /^(comida|cena|colaci[oó]n|merienda|botana|colaci)/i;
+var articleFor = (name) => FEM.test(String(name).trim()) ? "de la" : "del";
 var MEAL_DELAY_MIN = 30;
 var WEIGH_EVERY_DAYS = 7;
 function buildNotifications({ now, plan, profile, foodLogs = [], workouts = [], weights = [], targets = null }) {
@@ -109,13 +114,18 @@ function buildNotifications({ now, plan, profile, foodLogs = [], workouts = [], 
     out.push({ id: `gym:${date}`, kind: "gym", title: "¡Es hora de ir al gym!", text: `Hoy toca ${ses.session.name.toLowerCase()}. Tu rutina recomendada ya está en Track.`, href: "#/track", at: profile.train_time });
   }
   const meals = mealPlanOf(profile);
+  const shares = splitMeals(targets || { kcal: 0, p: 0 }, meals);
   for (const m of meals) {
-    const due = toMin(m.time) + MEAL_DELAY_MIN;
-    if (minutes < due || due >= 24 * 60)
-      continue;
     if (mealEntries(foodLogs, date, m.slot).length)
       continue;
-    out.push({ id: `meal:${date}:${m.slot}`, kind: "meal", title: `No olvides registrar tu ${m.name.toLowerCase()}`, text: `Estaba agendada a las ${m.time}. Regístrala en Comida (puedes usar la cámara).`, href: "#/comida", at: hhmm(due) });
+    const start = toMin(m.time), due = start + MEAL_DELAY_MIN;
+    if (minutes >= due && due < 24 * 60) {
+      out.push({ id: `meal:${date}:${m.slot}`, kind: "meal", title: `No olvides registrar tu ${m.name.toLowerCase()}`, text: `Estaba agendada a las ${m.time}. Regístrala en Comida (puedes usar la cámara).`, href: "#/comida", at: hhmm(due) });
+    } else if (minutes >= start) {
+      const sh = shares[m.slot - 1];
+      const goal = targets && sh?.kcal ? ` Te tocan unas ${sh.kcal} kcal y ${sh.p} g de proteína.` : "";
+      out.push({ id: `mealtime:${date}:${m.slot}`, kind: "mealtime", title: `Hora ${articleFor(m.name)} ${m.name.toLowerCase()}`, text: `Son las ${m.time}.${goal} Al terminar, regístrala en Comida.`, href: "#/comida", at: m.time });
+    }
   }
   if (targets && meals.length >= 2) {
     const from = toMin(meals[meals.length - 2].time) + MEAL_DELAY_MIN;

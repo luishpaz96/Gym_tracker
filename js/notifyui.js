@@ -4,7 +4,7 @@ import { buildNotifications, readSet, markRead } from './notify.js';
 import { targetsOf, today } from './stats.js';
 
 const nowOf = () => { const d = new Date(); return { date: today(), minutes: d.getHours() * 60 + d.getMinutes() }; };
-const ICON_OF = { gym: '💪', train: '🏋️', meal: '🍽️', macros: '📊', ok: '✅', weigh: '⚖️', plan: '📅', idle: '⏰' };
+const ICON_OF = { gym: '💪', train: '🏋️', meal: '🍽️', mealtime: '🥣', macros: '📊', ok: '✅', weigh: '⚖️', plan: '📅', idle: '⏰' };
 
 export function createBell(ctx) {
   const uid = ctx.api.user?.id || ctx.api.mode || 'anon';

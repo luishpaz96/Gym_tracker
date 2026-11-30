@@ -749,7 +749,7 @@ import * as nt from '../js/notify.js';
   const ids = (xs) => xs.map((x) => x.id.split(':')[0]);
   test('notificaciones: día de entrenamiento y comidas 30 min después de su hora', () => {
     const r = nt.buildNotifications({ now: at(8, 29), plan: PLAN, profile: prof, weights: [{ measured_on: '2026-11-29', weight_kg: 74 }], targets: T });
-    assert.deepEqual(ids(r), ['train']); assert.match(r[0].title, /pecho y bíceps/);
+    assert.deepEqual(ids(r), ['mealtime', 'train']); assert.match(r[1].title, /pecho y bíceps/);
     const r2 = nt.buildNotifications({ now: at(8, 30), plan: PLAN, profile: prof, weights: [{ measured_on: '2026-11-29', weight_kg: 74 }], targets: T });
     assert.ok(r2.some((x) => x.id === 'meal:2026-11-30:1' && /desayuno/.test(x.title)));
     const logged = [{ logged_on: '2026-11-30', meal_slot: 1, kcal: 500, p: 30 }];
@@ -781,4 +781,15 @@ test('notificaciones: hora de ir al gym solo en día de entreno y sin haber entr
   const g = nt.buildNotifications({ ...base, now: { date: '2026-11-30', minutes: 18 * 60 } }).find((x) => x.kind === 'gym');
   assert.equal(g.id, 'gym:2026-11-30'); assert.match(g.text, /pecho y bíceps/);
   assert.ok(!nt.buildNotifications({ ...base, now: { date: '2026-12-01', minutes: 18 * 60 } }).some((x) => x.kind === 'gym')); // martes sin sesión
+});
+test('notificaciones: "Hora del desayuno" a su hora y luego el recordatorio a los 30 min', () => {
+  const base = { plan: PLAN, profile: { meals_per_day: 4 }, weights: [{ measured_on: '2026-11-30', weight_kg: 74 }], targets: { kcal: 2600, p: 150, c: 300, f: 75 } };
+  const r = nt.buildNotifications({ ...base, now: { date: '2026-11-30', minutes: 8 * 60 + 5 } });
+  const t = r.find((x) => x.id === 'mealtime:2026-11-30:1');
+  assert.equal(t.title, 'Hora del desayuno'); assert.equal(t.at, '08:00'); assert.match(t.text, /650 kcal y 38 g de proteína/);
+  const r2 = nt.buildNotifications({ ...base, now: { date: '2026-11-30', minutes: 14 * 60 + 40 } });
+  assert.ok(r2.some((x) => x.id === 'mealtime:2026-11-30:3' && x.title === 'Hora de la comida'));
+  assert.ok(r2.some((x) => x.id === 'meal:2026-11-30:1') && !r2.some((x) => x.id === 'mealtime:2026-11-30:1')); // ya pasó: queda solo el recordatorio
+  const done = nt.buildNotifications({ ...base, now: { date: '2026-11-30', minutes: 8 * 60 + 5 }, foodLogs: [{ logged_on: '2026-11-30', meal_slot: 1, kcal: 500, p: 30 }] });
+  assert.ok(!done.some((x) => x.id.endsWith(':1') && x.kind.startsWith('meal')));
 });

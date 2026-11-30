@@ -2,10 +2,13 @@
 // así funcionan sin internet. Cada aviso tiene un id estable por día para recordar si ya se leyó.
 import { addDays, round } from './calc.js';
 import { sessionFor } from './recommend.js';
-import { mealPlanOf, dayTotals, mealEntries } from './nutrition.js';
+import { mealPlanOf, dayTotals, mealEntries, splitMeals } from './nutrition.js';
 
 const toMin = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };
 const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+// "Hora del desayuno" / "Hora de la comida" (contracción del + sustantivo masculino)
+const FEM = /^(comida|cena|colaci[oó]n|merienda|botana|colaci)/i;
+const articleFor = (name) => (FEM.test(String(name).trim()) ? 'de la' : 'del');
 export const MEAL_DELAY_MIN = 30;   // avisar 30 min después de la hora de la comida
 export const WEIGH_EVERY_DAYS = 7;  // recordar pesarse cada semana
 
@@ -26,13 +29,19 @@ export function buildNotifications({ now, plan, profile, foodLogs = [], workouts
   if (ses && !trainedToday && /^\d{2}:\d{2}$/.test(profile?.train_time || '') && minutes >= toMin(profile.train_time)) {
     out.push({ id: `gym:${date}`, kind: 'gym', title: '¡Es hora de ir al gym!', text: `Hoy toca ${ses.session.name.toLowerCase()}. Tu rutina recomendada ya está en Track.`, href: '#/track', at: profile.train_time });
   }
-  // 2. Comidas sin registrar, 30 min después de su hora
+  // 2. Comidas: aviso a la hora agendada ("Hora del desayuno") y recordatorio 30 min después si sigue sin registrar
   const meals = mealPlanOf(profile);
+  const shares = splitMeals(targets || { kcal: 0, p: 0 }, meals);
   for (const m of meals) {
-    const due = toMin(m.time) + MEAL_DELAY_MIN;
-    if (minutes < due || due >= 24 * 60) continue;
     if (mealEntries(foodLogs, date, m.slot).length) continue;
-    out.push({ id: `meal:${date}:${m.slot}`, kind: 'meal', title: `No olvides registrar tu ${m.name.toLowerCase()}`, text: `Estaba agendada a las ${m.time}. Regístrala en Comida (puedes usar la cámara).`, href: '#/comida', at: hhmm(due) });
+    const start = toMin(m.time), due = start + MEAL_DELAY_MIN;
+    if (minutes >= due && due < 24 * 60) {
+      out.push({ id: `meal:${date}:${m.slot}`, kind: 'meal', title: `No olvides registrar tu ${m.name.toLowerCase()}`, text: `Estaba agendada a las ${m.time}. Regístrala en Comida (puedes usar la cámara).`, href: '#/comida', at: hhmm(due) });
+    } else if (minutes >= start) {
+      const sh = shares[m.slot - 1];
+      const goal = targets && sh?.kcal ? ` Te tocan unas ${sh.kcal} kcal y ${sh.p} g de proteína.` : '';
+      out.push({ id: `mealtime:${date}:${m.slot}`, kind: 'mealtime', title: `Hora ${articleFor(m.name)} ${m.name.toLowerCase()}`, text: `Son las ${m.time}.${goal} Al terminar, regístrala en Comida.`, href: '#/comida', at: m.time });
+    }
   }
   // 3. Macros del día: a partir de la penúltima comida, cuánto falta
   if (targets && meals.length >= 2) {
