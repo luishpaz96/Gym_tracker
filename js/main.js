@@ -12,6 +12,7 @@ import { renderOnboarding } from './screens/onboarding.js';
 import { renderIntro, introSeen } from './screens/intro.js';
 import { createSyncIndicator } from './syncui.js';
 import { createBell } from './notifyui.js';
+import { installViewportFix } from './viewport.js';
 
 const demo = new URLSearchParams(location.search).get('demo') === '1';
 const viewEl = () => $('#view');
@@ -130,6 +131,7 @@ async function boot() {
   show();
 }
 
+installViewportFix();
 boot();
 // Service worker: la app abre sin red; una versión nueva espera a que la persona toque "Recargar"
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

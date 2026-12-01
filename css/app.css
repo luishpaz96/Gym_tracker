@@ -292,3 +292,8 @@ body.scroll-lock { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 .notif { align-items: center; }
 .notif-link { display: flex; gap: 12px; align-items: flex-start; flex: 1; min-width: 0; color: inherit; text-decoration: none; }
 .notif-del { flex: none; color: var(--muted); }
+
+/* Teclado abierto (iOS): el menú de abajo y los avisos fijos se ocultan para que no floten a media pantalla */
+body.kb-open .bottom-nav, body.kb-open .update-bar { display: none; }
+body.kb-open .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
+body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
