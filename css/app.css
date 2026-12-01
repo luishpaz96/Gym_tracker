@@ -297,3 +297,4 @@ body.scroll-lock { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 body.kb-open .bottom-nav, body.kb-open .update-bar { display: none; }
 body.kb-open .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
 body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+.privacy-btn { margin-top: 12px; }

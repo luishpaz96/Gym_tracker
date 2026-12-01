@@ -26,7 +26,7 @@ let fail = 0; const ok = (c, m) => { console.log(c ? 'OK  ' : 'FALLA', m); if (!
     await page.addInitScript(stubs);
     await page.addInitScript(() => localStorage.setItem('gt_profile_u1', JSON.stringify({ unit: 'kg', birth_year: 1990, sex: 'F', height_cm: 165, goal_weight_kg: 58, days_per_week: 4, bodyweight: 60 })));
     await page.goto('http://localhost:8765/index.html' + (variant === 'iphone-browser' ? '' : '?standalone') + '#/cuenta');
-    await page.waitForSelector('[data-testid=push-status]', { timeout: 8000 }).catch(async (e) => { console.log((await page.textContent('body')).slice(0, 400), errs); throw e; });
+    await page.waitForSelector('[data-testid=push-status]', { state: 'attached', timeout: 8000 }).catch(async (e) => { console.log((await page.textContent('body')).slice(0, 400), errs); throw e; });
     const status = () => page.textContent('[data-testid=push-status]');
     if (variant === 'iphone-browser') {
       ok(/Compartir → Agregar a inicio/.test(await status()), 'iPhone en navegador: pide agregar a pantalla de inicio');
@@ -34,14 +34,12 @@ let fail = 0; const ok = (c, m) => { console.log(c ? 'OK  ' : 'FALLA', m); if (!
     } else if (variant === 'standalone') {
       await page.waitForSelector('[data-testid=push-enable]');
       ok(await page.evaluate(() => window.__perm) === 0, 'el permiso NO se pidió al abrir Cuenta');
-      await page.click('[data-testid=push-enable]'); await page.waitForSelector('[data-testid=push-test]');
+      await page.click('[data-testid=push-enable]'); await page.waitForSelector('[data-testid=push-disable]');
       ok(await page.evaluate(() => window.__perm) === 1, 'el permiso se pidió una vez, al tocar');
       ok((await page.evaluate(() => window.__opts.userVisibleOnly)) === true, 'suscripción con userVisibleOnly');
       const rpc = await page.evaluate(() => window.__rpc.filter((x) => x[0] === 'register_push'));
       ok(rpc.length === 1 && rpc[0][1].p_endpoint === 'https://web.push.apple.com/abc' && rpc[0][1].p_tz.length > 2, 'register_push con endpoint y zona horaria');
-      ok(/Activas/.test(await status()), 'estado: activas');
-      await page.click('[data-testid=push-test]'); await page.waitForTimeout(400);
-      ok(posts.length === 1 && posts[0][0] === 'Bearer tok123' && posts[0][1] === '{"action":"test"}', 'probar: POST con el JWT de la sesión');
+      ok(/Desactivar notificaciones/.test(await page.textContent('[data-testid=push-disable]')) && !(await status()).trim(), 'activas: solo el botón de desactivar, sin texto');
       await page.screenshot({ path: require('os').tmpdir() + '/push_active.png' });
       await page.click('[data-testid=push-disable]'); await page.waitForSelector('[data-testid=push-enable]');
       ok(await page.evaluate(() => window.__sub === null && window.__del.includes('push_subscriptions')), 'desactivar: borra la fila y la suscripción');

@@ -1,8 +1,9 @@
 import { pushControls } from '../pushui.js';
+import { openPrivacy } from '../privacy.js';
 import { el, toast, confirmWord, confirmDialog , pageHead } from '../ui.js';
 import { renderProfileForm } from './onboarding.js';
 import * as CFG from '../config.js';
-import { regenerate, usePreset, PRESET_NAME, goalOf } from '../planctl.js';
+import { regenerate, PRESET_NAME, goalOf } from '../planctl.js';
 import { GOAL_LABEL, goalNotes } from '../plan-generator.js';
 import { allFrameUrls, estimateMB, cachedCount, downloadFrames, clearFrames, storageInfo, requestPersist, fmtBytes, hasCaches } from '../offline.js';
 
@@ -32,12 +33,10 @@ export async function render(ctx, root) {
   const ttSave = el('button', { class: 'btn', type: 'button', on: { click: async () => {
     const v = /^\d{2}:\d{2}$/.test(tt.value) ? tt.value : null;
     ctx.profile = { ...ctx.profile, train_time: v };
-    try { await api.saveProfile(ctx.profile); ctx.bell?.refresh?.(); toast(v ? `Te avisaremos a las ${v} los días que toca entrenar` : 'Aviso de gym desactivado'); } catch { toast('No se pudo guardar', 'bad'); }
+    try { await api.saveProfile(ctx.profile); ctx.bell?.refresh?.(); toast(v ? `Horario guardado: ${v}` : 'Horario borrado'); } catch { toast('No se pudo guardar', 'bad'); }
   } } }, 'Guardar');
-  root.append(el('section', { class: 'card', id: 'notificaciones' }, el('h2', { text: 'Notificaciones' }),
-    el('p', { class: 'muted small', text: 'La campanita de arriba te avisa qué toca entrenar, qué comida falta registrar (30 min después de su hora), cuánto te falta de calorías y proteína, y cuándo pesarte. Los horarios de comida se cambian en Comida → Plan.' }),
-    el('label', { class: 'field' }, el('span', { text: 'Hora a la que entrenas (aviso "es hora de ir al gym")' }), el('div', { class: 'row gap' }, tt, ttSave)),
-    el('h3', { class: 'sub', text: 'Avisos con la app cerrada (push)' }), pushControls(ctx)));
+  root.append(el('section', { class: 'card', id: 'notificaciones' }, el('h2', { text: 'Notificaciones' }), pushControls(ctx)));
+  root.append(el('section', { class: 'card', id: 'horario' }, el('h2', { text: 'Horario de entrenamiento' }), el('div', { class: 'row gap' }, tt, ttSave)));
 
   // Perfil y plan
   const prof = el('section', { class: 'card' }, el('h2', { text: 'Mi perfil' }));
@@ -51,11 +50,7 @@ export async function render(ctx, root) {
     el('button', { class: 'btn block', type: 'button', on: { click: async () => {
       if (!(await confirmDialog('Regenerar plan', 'Se creará un plan nuevo con tu perfil actual y reemplazará el activo.', 'Regenerar'))) return;
       try { await regenerate(ctx); toast('Plan regenerado'); location.reload(); } catch { toast('No se pudo guardar el plan', 'bad'); }
-    } } }, 'Regenerar mi plan'),
-    el('button', { class: 'btn block', type: 'button', on: { click: async () => {
-      if (!(await confirmDialog('Usar plan preset', `Se usará "${PRESET_NAME}" en lugar de tu plan generado.`, 'Usar preset'))) return;
-      try { await usePreset(ctx); toast('Plan preset activo'); location.reload(); } catch { toast('No se pudo guardar el plan', 'bad'); }
-    } } }, `Usar "${PRESET_NAME}"`));
+    } } }, 'Regenerar mi plan'));
   root.append(planCard);
 
   // Uso sin internet
@@ -67,7 +62,8 @@ export async function render(ctx, root) {
 
   if (api.mode === 'demo') {
     root.append(el('section', { class: 'card' }, el('button', { class: 'btn block', type: 'button', on: { click: () => { api.resetDemo(); location.hash = '#/track'; location.reload(); } } }, 'Reiniciar datos de la demo'),
-      el('a', { class: 'btn block', href: location.pathname }, 'Salir de la demo')));
+      el('a', { class: 'btn block', href: location.pathname }, 'Salir de la demo'),
+      el('button', { class: 'btn block', type: 'button', 'data-testid': 'privacy-btn', on: { click: () => openPrivacy() } }, 'Aviso de privacidad')));
     return;
   }
   root.append(el('section', { class: 'card' },
@@ -77,6 +73,7 @@ export async function render(ctx, root) {
       if (n > 0 && !(await confirmDialog('Cambios sin sincronizar', `Hay ${n} cambio(s) guardados solo en este teléfono. Si cierras sesión ahora se perderán.`, 'Cerrar sesión igual', true))) return;
       await api.signOut({ force: true }); location.hash = '#/track';
     } } }, 'Cerrar sesión'),
+    el('button', { class: 'btn block privacy-btn', type: 'button', 'data-testid': 'privacy-btn', on: { click: () => openPrivacy() } }, 'Aviso de privacidad'),
     el('h2', { class: 'danger-t', text: 'Zona de peligro' }),
     el('p', { class: 'muted small', text: 'Borra tu cuenta y todos tus entrenamientos de forma permanente. No se puede deshacer.' }),
     el('button', { class: 'btn danger block', type: 'button', on: { click: async () => {

@@ -16,7 +16,7 @@ import { ocrReady, downloadOcr, createOcr, OCR_TOTAL_MB } from '../scan/ocr.js';
 import { openLogEntry } from './logentry.js';
 import { openPicker } from './comida.js';
 
-export const PRIVACY = 'La foto se envía a Google Gemini para analizarla. En el plan gratuito, Google puede usar lo que envías para mejorar sus productos. La app no guarda la foto.';
+export const PRIVACY = 'Powered by Gemini';
 // append que ignora null/undefined/false (el append nativo del DOM los convierte en el texto "null")
 const put = (n, ...c) => n.append(...c.flat(Infinity).filter((x) => x != null && x !== false));
 const T = (s, n = 80) => String(s ?? '').slice(0, n);

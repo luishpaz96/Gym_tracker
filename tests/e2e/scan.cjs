@@ -50,7 +50,7 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await p.waitForSelector('.scan-results'); await sleep(300);
   check('IA recibió JWT e imagen', aiCalls === 1 && /^Bearer /.test(aiBody.auth) && aiBody.image?.length > 1000 && aiBody.mode === 'dish');
   check('imagen ≤1024 px de lado (re-encode JPEG)', await p.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/jpeg;base64,' + b64; await im.decode(); return Math.max(im.width, im.height) <= 1024; }, aiBody.image));
-  check('aviso de privacidad', (await p.locator('.privacy').textContent()).includes('Google Gemini'));
+  check('aviso de privacidad', (await p.locator('.privacy').textContent()).trim() === 'Powered by Gemini');
   check('"según nuestra base" y "estimado por IA"', (await p.locator('.db-badge').count()) === 1 && (await p.locator('.ai-badge').count()) === 1);
   check('etiqueta Contiene cerdo', (await p.locator('.tag-note').first().textContent()).includes('cerdo'));
   await shot('03_resultados_foto');

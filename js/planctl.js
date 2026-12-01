@@ -4,7 +4,7 @@ import { weekStart } from './calc.js';
 import { profileComplete } from './profile.js';
 import { today } from './stats.js';
 
-export const PRESET_NAME = 'Plan Regreso al gym (3 días)';
+export const PRESET_NAME = 'Plan base de 3 días';
 
 export const latestWeight = (weights) => (weights.length ? weights[weights.length - 1].weight_kg : null);
 export const goalOf = (profile, weights) => {
