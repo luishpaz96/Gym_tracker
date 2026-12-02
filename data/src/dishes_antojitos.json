@@ -859,11 +859,15 @@
   "ingredients": [
    {
     "food": "tortilla_maiz_taquera",
-    "g": 36
+    "g": 30
    },
    {
     "food": "frijoles_refritos_caseros",
-    "g": 40
+    "g": 35
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 4
    }
   ],
   "tags": [
@@ -887,11 +891,11 @@
   "ingredients": [
    {
     "food": "tortilla_maiz_taquera",
-    "g": 36
+    "g": 30
    },
    {
     "food": "papa_cocida",
-    "g": 50
+    "g": 40
    },
    {
     "food": "aceite_vegetal",
@@ -923,15 +927,19 @@
   "ingredients": [
    {
     "food": "tortilla_maiz_taquera",
-    "g": 36
+    "g": 30
    },
    {
     "food": "chicharron_prensado",
-    "g": 30
+    "g": 12
    },
    {
     "food": "salsa_verde_taqueria",
     "g": 15
+   },
+   {
+    "food": "aceite_vegetal",
+    "g": 5
    }
   ],
   "tags": [
@@ -955,15 +963,19 @@
   "ingredients": [
    {
     "food": "tortilla_maiz_taquera",
-    "g": 36
+    "g": 30
    },
    {
     "food": "cerdo_lomo",
-    "g": 50
+    "g": 20
+   },
+   {
+    "food": "papa_cocida",
+    "g": 10
    },
    {
     "food": "salsa_roja_taqueria",
-    "g": 20
+    "g": 10
    },
    {
     "food": "aceite_vegetal",
@@ -995,11 +1007,11 @@
    },
    {
     "food": "chicharron_prensado",
-    "g": 35
+    "g": 20
    },
    {
     "food": "salsa_verde_taqueria",
-    "g": 25
+    "g": 30
    }
   ],
   "tags": [
@@ -1477,11 +1489,11 @@
    },
    {
     "food": "pechuga_pollo_cocida",
-    "g": 100
+    "g": 60
    },
    {
     "food": "aceite_vegetal",
-    "g": 20
+    "g": 15
    },
    {
     "food": "crema_mexicana",
@@ -1522,11 +1534,11 @@
    },
    {
     "food": "carne_deshebrada_res",
-    "g": 100
+    "g": 60
    },
    {
     "food": "aceite_vegetal",
-    "g": 20
+    "g": 15
    },
    {
     "food": "crema_mexicana",
@@ -1567,11 +1579,11 @@
    },
    {
     "food": "pechuga_pollo_cocida",
-    "g": 100
+    "g": 75
    },
    {
     "food": "aceite_vegetal",
-    "g": 20
+    "g": 18
    },
    {
     "food": "crema_mexicana",
