@@ -1,7 +1,7 @@
 // Alimentación: metas diarias, plan de comidas y registro por comida; proteínas populares.
 import { el, clear, icon, toast, fmtNum, openModal, confirmDialog, openSheet, pageHead, emptyState } from '../ui.js';
 import { loadFoods, loadRecipes, loadDishes } from '../data.js';
-import { scanButton, containsTags } from './scan.js';
+import { scanButton, textButton, containsTags } from './scan.js';
 import { allPowders, renderPowders, openPowder, matchPowder, quickAddScoop, favoritePowder, powderTitle } from './powders.js';
 import { normalize } from '../search.js';
 import { today, targetsOf } from '../stats.js';
@@ -160,7 +160,8 @@ export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alime
   }
   search.addEventListener('input', () => { query = search.value; fill(); });
   const box = openSheet('Agregar a la comida');
-  box.body.append(el('div', { class: 'sheet-top' }, seg, el('div', { class: 'row gap' }, el('div', { class: 'search grow' }, icon('buscar'), search), scanButton(ctx, { date, slot, onSaved: (e) => { box.close(); onSaved?.(e); } }, 'Escanear'))), list);
+  const done = (e) => { box.close(); onSaved?.(e); };
+  box.body.append(el('div', { class: 'sheet-top' }, seg, el('div', { class: 'row gap' }, el('div', { class: 'search grow' }, icon('buscar'), search), scanButton(ctx, { date, slot, onSaved: done }, 'Escanear')), textButton(ctx, { date, slot, onSaved: done })), list);
   fill(); search.focus();
 }
 

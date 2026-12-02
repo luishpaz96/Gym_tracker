@@ -54,18 +54,21 @@ const thumbOf = (canvas) => { const t = el('canvas', { class: 'scan-thumb', 'ari
 // ---------- entrada ----------
 export function openScan(ctx, opts) {
   const body = el('div', { class: 'scan-choices' });
-  const m = openModal('Agregar con IA o cámara', body);
+  const m = openModal('Escanear comida', body);
   const btn = (label, sub, ic, go) => el('button', { class: 'btn block big scan-choice', type: 'button', 'data-scan': go.name, on: { click: () => go() } }, el('span', { class: 'scan-choice-ic' }, icon(ic)), el('span', { class: 'grow' }, el('strong', { text: label }), el('span', { class: 'muted small block', text: sub })));
   async function foto() { const f = await pickFile(); if (!f) return; m.close(); photoFlow(ctx, opts, f); }
   async function etiqueta() { const f = await pickFile(); if (!f) return; m.close(); labelFlow(ctx, opts, f); }
   function barras() { m.close(); barcodeFlow(ctx, opts); }
-  function texto() { m.close(); textFlow(ctx, opts); }
-  put(body, btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'camara', foto), btn('Describir con texto', 'Escribe qué comiste y la IA calcula los macros', 'texto', texto), btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
+  put(body, btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'camara', foto), btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
     el('p', { class: 'muted small', text: 'La cámara solo se abre cuando eliges una opción. Nada se registra sin que lo confirmes.' }));
   return m;
 }
+// Botón "Describir con IA" del menú Agregar a la comida (sin cámara)
+export function textButton(ctx, opts) {
+  return el('button', { class: 'btn block text-ai', type: 'button', 'data-testid': 'text-open', on: { click: () => textFlow(ctx, opts) } }, icon('texto'), el('span', { text: 'Describir con IA' }));
+}
 export function scanButton(ctx, opts, label = 'Escanear') {
-  return el('button', { class: 'btn small scan-btn', type: 'button', 'aria-label': 'Agregar con IA o cámara: foto, texto, etiqueta o código de barras', 'data-testid': 'scan-open', on: { click: () => openScan(ctx, opts) } }, icon('camara'), label ? el('span', { text: label }) : null);
+  return el('button', { class: 'btn small scan-btn', type: 'button', 'aria-label': 'Escanear: foto del platillo, etiqueta o código de barras', 'data-testid': 'scan-open', on: { click: () => openScan(ctx, opts) } }, icon('camara'), label ? el('span', { text: label }) : null);
 }
 
 // ---------- foto del platillo ----------
@@ -109,7 +112,7 @@ export async function photoFlow(ctx, opts, file) {
 // ---------- describir con texto (sin foto) ----------
 export const MAX_TEXT = 300;
 export function textFlow(ctx, opts, initial = '') {
-  const ta = el('textarea', { class: 'input', rows: 3, maxlength: MAX_TEXT, 'data-testid': 'text-meal', placeholder: 'Ej.: un muffin de chocolate de Costco y un café americano', 'aria-label': 'Qué comiste' });
+  const ta = el('textarea', { class: 'input', rows: 3, maxlength: MAX_TEXT, 'data-testid': 'text-meal', 'aria-label': 'Qué comiste' });
   ta.value = initial;
   const count = el('span', { class: 'muted small', text: `0/${MAX_TEXT}` });
   const err = el('p', { class: 'field-err', role: 'alert' });

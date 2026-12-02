@@ -44,7 +44,7 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   const filesFor = async (trigger, file) => { const [fc] = await Promise.all([p.waitForEvent('filechooser'), trigger()]); await fc.setFiles(file); };
   // ---- chooser ----
   await meal.locator('[data-testid=scan-open]').click(); await p.waitForSelector('.scan-choices');
-  check('cuatro opciones (foto, texto, etiqueta, barras)', (await p.locator('.scan-choice').count()) === 4, (await p.locator('.scan-choice').allTextContents()).join('|').slice(0, 120)); await shot('02_chooser');
+  check('tres opciones (foto, etiqueta, barras)', (await p.locator('.scan-choice').count()) === 3, (await p.locator('.scan-choice').allTextContents()).join('|').slice(0, 120)); await shot('02_chooser');
   // ---- foto del platillo ----
   await filesFor(() => p.locator('[data-scan=foto]').click(), LABEL);
   await p.waitForSelector('.scan-results'); await sleep(300);
@@ -60,13 +60,13 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await p.waitForSelector('.card.meal .list-item'); const dayText = await p.locator('.card.meal .list').first().textContent();
   check('platillo registrado como "3 tacos"', /Taco de pastor/.test(dayText) && /3 tacos/.test(dayText), dayText.slice(0, 120)); await shot('04_registrado');
   // ---- describir con texto ----
-  aiCalls = 0; await meal.locator('[data-testid=scan-open]').click(); await p.locator('[data-scan=texto]').click();
+  aiCalls = 0; await meal.locator('text=+ Agregar').click(); await p.waitForSelector('.sheet'); await shot('04a_picker'); await p.click('.sheet [data-testid=text-open]');
   await p.fill('[data-testid=text-meal]', 'un muffin de chocolate de Costco');
   await p.click('[data-testid=text-go]'); await p.waitForSelector('.scan-results'); await sleep(200);
   check('texto: la IA recibe solo texto (sin imagen)', aiCalls === 1 && aiBody.mode === 'text' && aiBody.text === 'un muffin de chocolate de Costco' && !aiBody.image);
   check('texto: resultados sin foto', (await p.locator('.scan-results').count()) === 1 && (await p.locator('.scan-photo').count()) === 0);
   await shot('04b_texto');
-  await p.keyboard.press('Escape'); await sleep(300); check('texto: cerrar sin registrar', (await p.locator('.scan-results').count()) === 0);
+  await p.keyboard.press('Escape'); await sleep(300); check('texto: cerrar sin registrar', (await p.locator('.scan-results').count()) === 0); await p.keyboard.press('Escape'); await sleep(300);
   // ---- 429 ----
   aiMode = '429'; await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('[data-scan=foto]').click(), LABEL);
   await p.waitForSelector('text=El servicio gratuito llegó a su límite'); check('429 muestra mensaje amable', true); await shot('05_limite_429');
