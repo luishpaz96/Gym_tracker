@@ -5,7 +5,7 @@ import { newId } from '../api.js';
 import * as CFG from '../config.js';
 const SCAN_FUNCTION_URL = CFG.SCAN_FUNCTION_URL || (CFG.SUPABASE_URL ? `${CFG.SUPABASE_URL}/functions/v1/scan-food` : ''); // tolera un config.js sin el campo
 import { loadDishes, loadRecipes } from '../data.js';
-import { entryFromDish, entryFromRecipe, entryFromFood } from '../nutrition.js';
+import { entryFromDish, entryFromRecipe, entryFromFood, plWord } from '../nutrition.js';
 import { buildIndex, matchItem } from '../scan/matcher.js';
 import { validateUserFood, entryFromUserFood, findByBarcode } from '../scan/userfoods.js';
 import { lookupBarcode, validBarcode } from '../scan/off.js';
@@ -138,7 +138,11 @@ async function showDishResults(ctx, opts, res, thumb) {
     if (o.kind === 'food') { const k = r.amount / 100; return { kcal: o.item.kcal * k, p: o.item.p * k, c: o.item.c * k, f: o.item.f * k }; }
     const e = o.item.est, g = r.it.grams, k = g ? r.amount / g : r.amount / 100; return { kcal: e.kcal * (g ? k : k), p: (e.p || 0) * k, c: (e.c || 0) * k, f: (e.f || 0) * k };
   };
-  const unitLabel = (o) => (o?.kind === 'dish' || o?.kind === 'recipe' ? 'Porciones' : 'Gramos');
+  const unitLabel = (o) => {
+    if (o?.kind === 'dish' && o.item.portion?.name) { const [w, ...rest] = o.item.portion.name.split(' '); return `Cantidad (${[plWord(w), ...rest].join(' ')})`; }
+    return o?.kind === 'dish' || o?.kind === 'recipe' ? 'Porciones' : 'Gramos';
+  };
+  const portionHint = (o) => (o?.kind === 'dish' && o.item.portion?.name ? `1 = ${o.item.portion.name}${o.item.portion_g ? ` (≈ ${o.item.portion_g} g)` : ''}` : o?.kind === 'recipe' ? '1 = 1 porción de la receta' : '');
   function paint() {
     clear(list); let kc = 0, n = 0;
     rows.forEach((r) => {
@@ -152,7 +156,7 @@ async function showDishResults(ctx, opts, res, thumb) {
         el('label', { class: 'row gap' }, el('input', { type: 'checkbox', checked: r.on ? '' : null, 'aria-label': `Incluir ${T(r.it.name)}`, on: { change: (e) => { r.on = e.target.checked; summary(); } } }), el('strong', { class: 'grow', text: o ? (o.kind === 'ai' ? T(o.item.name) : T(o.item.name)) : T(r.it.name) })),
         el('div', { class: o && o.kind !== 'ai' ? 'db-badge' : 'ai-badge', text: o && o.kind !== 'ai' ? 'según nuestra base' : 'estimado por IA' }),
         r.options.length > 1 ? el('div', { class: 'chips' }, chips) : null,
-        el('label', { class: 'field' }, el('span', { text: unitLabel(o) }), amount), macroEl,
+        el('label', { class: 'field' }, el('span', { text: unitLabel(o) }), amount), portionHint(o) ? el('span', { class: 'muted small block', 'data-testid': 'portion-hint', text: portionHint(o) }) : null, macroEl,
         tags.length ? el('p', { class: 'tag-note small', text: `Contiene ${tags.join(' · ')}` }) : null));
       if (r.on && m) { kc += m.kcal; n++; }
     });

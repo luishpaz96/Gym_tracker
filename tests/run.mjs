@@ -793,3 +793,12 @@ test('notificaciones: "Hora del desayuno" a su hora y luego el recordatorio a lo
   const done = nt.buildNotifications({ ...base, now: { date: '2026-11-30', minutes: 8 * 60 + 5 }, foodLogs: [{ logged_on: '2026-11-30', meal_slot: 1, kcal: 500, p: 30 }] });
   assert.ok(!done.some((x) => x.id.endsWith(':1') && x.kind.startsWith('meal')));
 });
+test('platillos: cantidad en su propia porción ("3 tacos", "1 orden de 3 tacos dorados")', async () => {
+  const n = await import('../js/nutrition.js');
+  assert.equal(n.describeDishAmount(3, { name: 'taco', count: 1 }), '3 tacos');
+  assert.equal(n.describeDishAmount(1, { name: 'orden de 3 tacos dorados', count: 1 }), '1 orden de 3 tacos dorados');
+  assert.equal(n.describeDishAmount(2, { name: 'bolsa de 45 g', count: 1 }), '2 bolsas de 45 g');
+  assert.equal(n.describeDishAmount(2, { name: 'tazón', count: 1 }), '2 tazones');
+  assert.equal(n.describeDishAmount(1.5, { name: 'plato', count: 1 }), '1½ platos');
+  assert.equal(n.describeDishAmount(1, null), '1 porc.');
+});

@@ -5,7 +5,7 @@ import { entryFromDish } from '../nutrition.js';
 import { entryFromUserFood } from '../scan/userfoods.js';
 import { mealPlanOf, macrosForFood, macrosForRecipe, macrosForPowder, entryFromFood, entryFromRecipe, entryFromPowder, rescaleEntry, gramsFromScoops } from '../nutrition.js';
 import { today } from '../stats.js';
-import { loadFoods } from '../data.js';
+import { loadFoods, loadDishes } from '../data.js';
 import { accompaniment } from './complements.js';
 import { complementEntry } from '../nutrition.js';
 
@@ -84,5 +84,8 @@ export function openEditEntry(ctx, entry, onSaved) {
     try { await ctx.api.saveFoodLog(rescaleEntry(entry, v / cur)); await ctx.refreshFood(); m.close(); onSaved?.(); }
     catch { err.textContent = 'No se pudo guardar.'; ok.disabled = false; }
   });
-  const m = openModal(entry.label || entry.ref_id, el('div', {}, el('label', { class: 'field' }, el('span', { text: isRecipe ? 'Porciones' : 'Gramos' }), qty), piecesHost, err, ok));
+  const lbl = el('span', { text: isRecipe ? 'Porciones' : 'Gramos' });
+  // Platillos: decir a qué equivale 1 (p. ej. "1 = taco (≈ 81 g)")
+  if (entry.source === 'dish') loadDishes().then(({ dishById }) => { const d = dishById?.[entry.ref_id]; if (d?.portion?.name) lbl.textContent = `Cantidad · 1 = ${d.portion.name}${d.portion_g ? ` (≈ ${d.portion_g} g)` : ''}`; }).catch(() => {});
+  const m = openModal(entry.label || entry.ref_id, el('div', {}, el('label', { class: 'field' }, lbl, qty), piecesHost, err, ok));
 }

@@ -177,8 +177,22 @@ export const complementMacros = (food, pieces) => macrosForFood(food, round((foo
 export const chipLabel = (food, pieces = 1) => `+${pieces} ${food.name.replace(/\s*\(.*?\)\s*/g, ' ').trim().toLowerCase()}`;
 
 // ---- Cantidades en piezas ----
-const plWord = (w) => (/[aeiouáéíóú]$/i.test(w) ? `${w}s` : /z$/i.test(w) ? `${w.slice(0, -1)}ces` : `${w}es`);
+const DEACC = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' };
+// tortilla→tortillas, pan→panes, tazón→tazones, lápiz→lápices, porción→porciones
+const IRREG = { orden: 'órdenes', 'órden': 'órdenes', imagen: 'imágenes' };
+export const plWord = (w) => IRREG[String(w).toLowerCase()] || (/[aeiouáéíóú]$/i.test(w) ? `${w}s` : /z$/i.test(w) ? `${w.slice(0, -1)}ces`
+  : /[áéíóú][ns]$/i.test(w) ? `${w.slice(0, -2)}${DEACC[w.slice(-2, -1).toLowerCase()]}${w.slice(-1)}es` : `${w}es`);
 export const pluralUnit = (name, n) => (n > 1 ? String(name).split(' ').map(plWord).join(' ') : String(name));
+// Cantidad de un platillo en su propia porción: "3 tacos", "1 orden de 3 tacos dorados", "1½ platos".
+// Solo se pluraliza la primera palabra ("bolsas de 45 g", no "bolsas des 45 gs").
+export function describeDishAmount(servings, portion) {
+  const n = Number(servings) || 0;
+  if (!portion?.name) return `${Math.round(n * 100) / 100} porc.`;
+  const k = n * (Number(portion.count) || 1);
+  const [first, ...rest] = String(portion.name).split(' ');
+  const shown = Math.abs(k * 2 - Math.round(k * 2)) < 1e-6 ? fmtPieces(k) : String(Math.round(k * 100) / 100);
+  return `${shown} ${[k > 1 ? plWord(first) : first, ...rest].join(' ')}`;
+}
 export const fmtPieces = (n) => { const w = Math.floor(n), half = n - w >= 0.5; return half ? (w ? `${w}½` : '½') : String(w); };
 // Piezas si grams/unit.g está a ±3 % de un múltiplo de 0.5 (y ≥ 0.5); si no, null
 export function piecesOf(entry, food) {

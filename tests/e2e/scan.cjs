@@ -58,7 +58,7 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   check('nada registrado antes de confirmar', before === 0);
   await p.click('[data-testid=scan-confirm]'); await p.waitForSelector('.scan-results', { state: 'detached' });
   await p.waitForSelector('.card.meal .list-item'); const dayText = await p.locator('.card.meal .list').first().textContent();
-  check('platillo registrado (3 porciones)', /Taco de pastor/.test(dayText) && /3 porc/.test(dayText), dayText.slice(0, 120)); await shot('04_registrado');
+  check('platillo registrado como "3 tacos"', /Taco de pastor/.test(dayText) && /3 tacos/.test(dayText), dayText.slice(0, 120)); await shot('04_registrado');
   // ---- 429 ----
   aiMode = '429'; await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('.scan-choice').nth(0).click(), LABEL);
   await p.waitForSelector('text=El servicio gratuito llegó a su límite'); check('429 muestra mensaje amable', true); await shot('05_limite_429');
