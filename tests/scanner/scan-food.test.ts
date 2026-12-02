@@ -195,3 +195,21 @@ test('safeDetail recorta y quita llaves y HTML', () => {
   expect(safeDetail('x sk-ant-abcdefghijklmno <b>y</b>')).toBe('x [llave] b y /b');
   expect(safeDetail('a'.repeat(500)).length).toBe(180);
 });
+
+test('texto: describe la comida sin foto → solo texto, dentro de <descripcion>, mismo esquema y validación', async () => {
+  _resetModelMemory();
+  const { deps, calls } = mk({ replies: [gem(good)] });
+  const r = await handle(req({ mode: 'text', text: 'Me cené un muffin de chocolate del Costco <script>alert(1)</script>' }), deps);
+  expect(r.status).toBe(200); expect((r.body as any).mode).toBe('text');
+  const parts = calls[0].body.contents[0].parts;
+  expect(parts.length).toBe(1); expect(parts[0].inline_data).toBeUndefined();
+  expect(parts[0].text).toContain('<descripcion>Me cené un muffin de chocolate del Costco script alert(1) /script</descripcion>');
+  expect(calls[0].body.systemInstruction.parts[0].text).toContain('Catálogo');
+});
+test('texto: vacío o demasiado largo → 400 sin gastar cuota', async () => {
+  const { deps, state } = mk({ replies: [] });
+  expect((await handle(req({ mode: 'text', text: ' ' }), deps)).status).toBe(400);
+  expect((await handle(req({ mode: 'text', text: 'x'.repeat(301) }), deps)).status).toBe(400);
+  expect((await handle(req({ mode: 'text' }), deps)).status).toBe(400);
+  expect(state.quotaCalls).toBe(0);
+});

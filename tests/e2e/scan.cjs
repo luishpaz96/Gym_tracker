@@ -44,9 +44,9 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   const filesFor = async (trigger, file) => { const [fc] = await Promise.all([p.waitForEvent('filechooser'), trigger()]); await fc.setFiles(file); };
   // ---- chooser ----
   await meal.locator('[data-testid=scan-open]').click(); await p.waitForSelector('.scan-choices');
-  check('tres opciones', (await p.locator('.scan-choice').count()) === 3, (await p.locator('.scan-choice').allTextContents()).join('|').slice(0, 120)); await shot('02_chooser');
+  check('cuatro opciones (foto, texto, etiqueta, barras)', (await p.locator('.scan-choice').count()) === 4, (await p.locator('.scan-choice').allTextContents()).join('|').slice(0, 120)); await shot('02_chooser');
   // ---- foto del platillo ----
-  await filesFor(() => p.locator('.scan-choice').nth(0).click(), LABEL);
+  await filesFor(() => p.locator('[data-scan=foto]').click(), LABEL);
   await p.waitForSelector('.scan-results'); await sleep(300);
   check('IA recibió JWT e imagen', aiCalls === 1 && /^Bearer /.test(aiBody.auth) && aiBody.image?.length > 1000 && aiBody.mode === 'dish');
   check('imagen ≤1024 px de lado (re-encode JPEG)', await p.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/jpeg;base64,' + b64; await im.decode(); return Math.max(im.width, im.height) <= 1024; }, aiBody.image));
@@ -59,15 +59,23 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await p.click('[data-testid=scan-confirm]'); await p.waitForSelector('.scan-results', { state: 'detached' });
   await p.waitForSelector('.card.meal .list-item'); const dayText = await p.locator('.card.meal .list').first().textContent();
   check('platillo registrado como "3 tacos"', /Taco de pastor/.test(dayText) && /3 tacos/.test(dayText), dayText.slice(0, 120)); await shot('04_registrado');
+  // ---- describir con texto ----
+  aiCalls = 0; await meal.locator('[data-testid=scan-open]').click(); await p.locator('[data-scan=texto]').click();
+  await p.fill('[data-testid=text-meal]', 'un muffin de chocolate de Costco');
+  await p.click('[data-testid=text-go]'); await p.waitForSelector('.scan-results'); await sleep(200);
+  check('texto: la IA recibe solo texto (sin imagen)', aiCalls === 1 && aiBody.mode === 'text' && aiBody.text === 'un muffin de chocolate de Costco' && !aiBody.image);
+  check('texto: resultados sin foto', (await p.locator('.scan-results').count()) === 1 && (await p.locator('.scan-photo').count()) === 0);
+  await shot('04b_texto');
+  await p.keyboard.press('Escape'); await sleep(300); check('texto: cerrar sin registrar', (await p.locator('.scan-results').count()) === 0);
   // ---- 429 ----
-  aiMode = '429'; await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('.scan-choice').nth(0).click(), LABEL);
+  aiMode = '429'; await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('[data-scan=foto]').click(), LABEL);
   await p.waitForSelector('text=El servicio gratuito llegó a su límite'); check('429 muestra mensaje amable', true); await shot('05_limite_429');
   await p.click('text=Buscar en Platillos'); await p.waitForSelector('.sheet'); check('abre pestaña Platillos', (await p.locator('.sheet .seg-btn.on').textContent()) === 'Platillos');
   check('categorías de platillos', (await p.locator('.sheet .chips .chip').count()) >= 10); await p.fill('.sheet input[type=search]', 'suadero'); await p.waitForTimeout(300);
   check('búsqueda con etiquetas', (await p.locator('.sheet .pick').count()) >= 1); await shot('06_platillos'); await p.click('.sheet .icon-btn[aria-label=Cerrar]');
   aiMode = 'ok';
   // ---- etiqueta con OCR real ----
-  await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('.scan-choice').nth(1).click(), LABEL);
+  await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('[data-scan=etiqueta]').click(), LABEL);
   await p.waitForSelector('text=Descargar'); await shot('07_descarga_ocr'); await p.click('button:has-text("Descargar")');
   await p.waitForSelector('[data-field=kcal]', { timeout: 240000 }); await sleep(300);
   const val = async (k) => Number((await p.locator(`[data-field=${k}]`).inputValue()).replace(',', '.'));
@@ -82,7 +90,7 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   check('producto registrado', /Barra de prueba/.test(await p.locator('.card.meal').first().textContent()));
   check('el HTML del nombre quedó como texto', (await p.locator('.card.meal img').count()) === 0);
   // ---- código de barras → OFF ----
-  await meal.locator('[data-testid=scan-open]').click(); await p.locator('.scan-choice').nth(2).click(); await p.waitForSelector('[data-testid=barcode-file]'); await shot('10_barras');
+  await meal.locator('[data-testid=scan-open]').click(); await p.locator('[data-scan=barras]').click(); await p.waitForSelector('[data-testid=barcode-file]'); await shot('10_barras');
   await filesFor(() => p.click('[data-testid=barcode-file]'), BARCODE);
   await p.waitForSelector('[data-field=name]'); check('OFF consultado con el código leído', offCalls === 1);
   check('nombre saneado (largo/sin HTML ejecutable)', (await p.locator('[data-field=name]').inputValue()).startsWith('Galleta')); check('kcal 450', (await val('kcal')) === 450); check('sodio 300 mg', (await val('sodium_mg')) === 300);
@@ -90,20 +98,20 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await p.click('[data-testid=product-save]'); await p.waitForSelector('.modal input[aria-label=Gramos]'); await p.click('button:has-text("Agregar a comida")'); await p.waitForTimeout(600);
   check('barras registrado', /Galleta/.test(await p.locator('.card.meal').first().textContent()));
   // ---- mismo código otra vez → se reutiliza sin consultar OFF ----
-  await meal.locator('[data-testid=scan-open]').click(); await p.locator('.scan-choice').nth(2).click(); await p.fill('[data-testid=barcode-manual]', '7504364837560'); await p.click('[data-testid=barcode-go]');
+  await meal.locator('[data-testid=scan-open]').click(); await p.locator('[data-scan=barras]').click(); await p.fill('[data-testid=barcode-manual]', '7504364837560'); await p.click('[data-testid=barcode-go]');
   await p.waitForSelector('.modal input[aria-label=Gramos]'); check('código repetido reutiliza Mis productos (sin OFF)', offCalls === 1); await p.click('.modal .icon-btn[aria-label=Cerrar], .modal button:has-text("Cerrar")').catch(() => p.keyboard.press('Escape'));
   // ---- no encontrado ----
-  offMode = 'notfound'; await meal.locator('[data-testid=scan-open]').click(); await p.locator('.scan-choice').nth(2).click(); await p.fill('[data-testid=barcode-manual]', '1234567890128'); await p.click('[data-testid=barcode-go]');
+  offMode = 'notfound'; await meal.locator('[data-testid=scan-open]').click(); await p.locator('[data-scan=barras]').click(); await p.fill('[data-testid=barcode-manual]', '1234567890128'); await p.click('[data-testid=barcode-go]');
   await p.waitForSelector('text=Producto no encontrado'); check('ofrece "Escanear la etiqueta"', (await p.locator('text=Escanear la etiqueta').count()) === 1); await shot('12_no_encontrado'); await p.click('text=Capturar a mano'); await p.waitForSelector('[data-field=name]'); await p.keyboard.press('Escape');
   // ---- permiso de cámara denegado ----
   await meal.locator('[data-testid=scan-open]').click().catch(() => {});
   if (!(await p.locator('.scan-choice').count())) { await p.keyboard.press('Escape'); await meal.locator('[data-testid=scan-open]').click(); }
-  await p.locator('.scan-choice').nth(2).click(); await p.click('[data-testid=barcode-live]'); await p.waitForSelector('text=Sin permiso para la cámara'); check('permiso denegado: mensaje claro', true); await shot('13_permiso_denegado'); await p.keyboard.press('Escape');
+  await p.locator('[data-scan=barras]').click(); await p.click('[data-testid=barcode-live]'); await p.waitForSelector('text=Sin permiso para la cámara'); check('permiso denegado: mensaje claro', true); await shot('13_permiso_denegado'); await p.keyboard.press('Escape');
   // ---- Mis productos ----
   await p.click('.card.meal >> nth=0 >> text=+ Agregar'); await p.waitForSelector('.sheet'); await p.click('.sheet .seg-btn:has-text("Mis productos")'); await p.waitForTimeout(300);
   check('Mis productos lista lo guardado', (await p.locator('.sheet .pick').count()) >= 2); await shot('14_mis_productos'); await p.keyboard.press('Escape');
   // ---- sin red ----
-  await c.setOffline(true); aiCalls = 0; await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('.scan-choice').nth(0).click(), LABEL);
+  await c.setOffline(true); aiCalls = 0; await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('[data-scan=foto]').click(), LABEL);
   await p.waitForSelector('text=Sin conexión'); check('sin red: mensaje y sin llamar a la función', aiCalls === 0); await shot('15_sin_red'); await p.keyboard.press('Escape'); await c.setOffline(false);
   const remote = await p.evaluate(() => JSON.parse(localStorage.getItem('fake_remote') || '{}'));
   await p.waitForFunction(() => document.querySelector('.sync-pill')?.textContent.includes('Al día'), null, { timeout: 20000 }).catch(() => {});

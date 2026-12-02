@@ -54,17 +54,18 @@ const thumbOf = (canvas) => { const t = el('canvas', { class: 'scan-thumb', 'ari
 // ---------- entrada ----------
 export function openScan(ctx, opts) {
   const body = el('div', { class: 'scan-choices' });
-  const m = openModal('Escanear comida', body);
+  const m = openModal('Agregar con IA o cámara', body);
   const btn = (label, sub, ic, go) => el('button', { class: 'btn block big scan-choice', type: 'button', 'data-scan': go.name, on: { click: () => go() } }, el('span', { class: 'scan-choice-ic' }, icon(ic)), el('span', { class: 'grow' }, el('strong', { text: label }), el('span', { class: 'muted small block', text: sub })));
   async function foto() { const f = await pickFile(); if (!f) return; m.close(); photoFlow(ctx, opts, f); }
   async function etiqueta() { const f = await pickFile(); if (!f) return; m.close(); labelFlow(ctx, opts, f); }
   function barras() { m.close(); barcodeFlow(ctx, opts); }
-  put(body, btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'camara', foto), btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
+  function texto() { m.close(); textFlow(ctx, opts); }
+  put(body, btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'camara', foto), btn('Describir con texto', 'Escribe qué comiste y la IA calcula los macros', 'texto', texto), btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
     el('p', { class: 'muted small', text: 'La cámara solo se abre cuando eliges una opción. Nada se registra sin que lo confirmes.' }));
   return m;
 }
 export function scanButton(ctx, opts, label = 'Escanear') {
-  return el('button', { class: 'btn small scan-btn', type: 'button', 'aria-label': 'Escanear con la cámara: foto, etiqueta o código de barras', 'data-testid': 'scan-open', on: { click: () => openScan(ctx, opts) } }, icon('camara'), label ? el('span', { text: label }) : null);
+  return el('button', { class: 'btn small scan-btn', type: 'button', 'aria-label': 'Agregar con IA o cámara: foto, texto, etiqueta o código de barras', 'data-testid': 'scan-open', on: { click: () => openScan(ctx, opts) } }, icon('camara'), label ? el('span', { text: label }) : null);
 }
 
 // ---------- foto del platillo ----------
@@ -78,13 +79,13 @@ function fallbackPicker(ctx, opts, why) {
   const box = openModal('Foto del platillo', el('div', {}, el('p', { text: why }), el('p', { class: 'muted small', text: 'Mientras tanto puedes buscar el platillo a mano.' }),
     el('button', { class: 'btn primary block', type: 'button', on: { click: () => { box.close(); openPicker(ctx, { ...opts, initialTab: 'platillos' }); } } }, 'Buscar en Platillos')));
 }
-async function callScan(ctx, mode, canvas) {
+async function callScan(ctx, mode, canvas, text = '') {
   if (!SCAN_FUNCTION_URL) return { error: 'notconfigured' };
   if (!navigator.onLine) return { error: 'offline' };
   const token = await ctx.api.accessToken?.();
   if (!token) return { error: 'noauth' };
-  const image = await toB64(canvas);
-  let r; try { r = await fetch(SCAN_FUNCTION_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ mode, mime: 'image/jpeg', image }) }); } catch { return { error: 'offline' }; }
+  const payload = mode === 'text' ? { mode, text } : { mode, mime: 'image/jpeg', image: await toB64(canvas) };
+  let r; try { r = await fetch(SCAN_FUNCTION_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(payload) }); } catch { return { error: 'offline' }; }
   let j = null; try { j = await r.json(); } catch { /* sin cuerpo */ }
   if (r.status === 404 || (r.status === 503 && j?.error === 'config')) return { error: 'inactive' };
   if (!r.ok) return { error: 'http', status: r.status, message: T(j?.message, 160) + (j?.detail ? ` (Detalle: ${T(j.detail, 180)})` : '') };
@@ -105,11 +106,39 @@ export async function photoFlow(ctx, opts, file) {
   showDishResults(ctx, opts, res, thumbOf(canvas));
 }
 
+// ---------- describir con texto (sin foto) ----------
+export const MAX_TEXT = 300;
+export function textFlow(ctx, opts, initial = '') {
+  const ta = el('textarea', { class: 'input', rows: 3, maxlength: MAX_TEXT, 'data-testid': 'text-meal', placeholder: 'Ej.: un muffin de chocolate de Costco y un café americano', 'aria-label': 'Qué comiste' });
+  ta.value = initial;
+  const count = el('span', { class: 'muted small', text: `0/${MAX_TEXT}` });
+  const err = el('p', { class: 'field-err', role: 'alert' });
+  const go = el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'text-go' }, 'Calcular con IA');
+  const upd = () => { count.textContent = `${ta.value.length}/${MAX_TEXT}`; go.disabled = ta.value.trim().length < 2; };
+  ta.addEventListener('input', upd); upd();
+  const box = openModal('Describir lo que comiste', el('div', {},
+    el('label', { class: 'field' }, el('span', { text: 'Qué y cuánto comiste (marca o lugar si lo sabes)' }), ta), el('div', { class: 'row end' }, count), err, go,
+    el('p', { class: 'muted small privacy', text: PRIVACY })));
+  go.addEventListener('click', async () => {
+    const text = ta.value.trim().slice(0, MAX_TEXT); if (text.length < 2) return;
+    go.disabled = true; go.textContent = 'Calculando…'; err.textContent = '';
+    const out = await callScan(ctx, 'text', null, text).catch(() => ({ error: 'offline' }));
+    go.disabled = false; go.textContent = 'Calcular con IA';
+    if (out.error === 'http') { err.textContent = out.message || 'El análisis con IA falló. Intenta de nuevo.'; return; }
+    if (out.error) { err.textContent = MSG[out.error] || 'No se pudo analizar.'; return; }
+    const res = out.result;
+    if (!res || !res.is_food || !Array.isArray(res.items) || !res.items.length) { err.textContent = 'No identifiqué comida en lo que escribiste. Intenta con más detalle (qué, cuánto, marca).'; return; }
+    box.close(); showDishResults(ctx, opts, res, null, 'Resultado de tu descripción');
+  });
+  setTimeout(() => ta.focus(), 50);
+  return box;
+}
+
 const TAGS = [['cerdo', 'cerdo'], ['lácteos', 'lácteos'], ['mariscos', 'mariscos']];
 export const containsTags = (dish) => TAGS.filter(([k]) => (dish?.tags || []).includes(k)).map(([, label]) => label);
 const clampN = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? n : d; };
 
-async function showDishResults(ctx, opts, res, thumb) {
+async function showDishResults(ctx, opts, res, thumb, title = 'Resultados de la foto') {
   const { idx } = await catalogIndex();
   const rows = res.items.slice(0, 8).map((it) => {
     const mt = matchItem(it, idx);
@@ -126,7 +155,7 @@ async function showDishResults(ctx, opts, res, thumb) {
     return clampN(r.it.grams ?? 100, 1, 3000, 100);
   };
   rows.forEach((r) => { r.amount = Math.round(defAmount(r) * 100) / 100; });
-  const sheet = openSheet('Resultados de la foto');
+  const sheet = openSheet(title);
   const list = el('ul', { class: 'list scan-results' });
   const total = el('p', { class: 'macro-line', 'aria-live': 'polite' });
   const err = el('p', { class: 'field-err', role: 'alert' });
@@ -187,7 +216,7 @@ async function showDishResults(ctx, opts, res, thumb) {
       await ctx.refreshFood(); sheet.close(); toast(`Registrado${saved === 1 ? '' : 's'}: ${saved}`); opts.onSaved?.();
     } catch (e) { console.warn(e?.message); err.textContent = 'No se pudo guardar. Intenta de nuevo.'; add.disabled = false; }
   });
-  put(sheet.body, el('p', { class: 'muted small privacy', text: PRIVACY }), el('div', { class: 'scan-photo' }, thumb), list, total, err, add);
+  put(sheet.body, el('p', { class: 'muted small privacy', text: PRIVACY }), thumb ? el('div', { class: 'scan-photo' }, thumb) : null, list, total, err, add);
   paint();
 }
 
