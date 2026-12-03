@@ -249,16 +249,21 @@ test('coach: contexto obligatorio, objeto y acotado', async () => {
 test('routine sin catálogo de ejercicios configurado → 503', async () => {
   const { deps } = mk(); expect((await handle(req({ mode: 'routine', context: ctxOk }), deps)).status).toBe(503);
 });
-test('review: camino feliz y saneado', async () => {
-  const rv = { headline: 'Vas bien', training_up: ['Banca +8 %'], training_down: ['Faltan piernas'], food_up: [], food_down: ['Proteína baja 4 de 7 días'], weight: '-0.4 kg/sem', tips: ['Come 30 g de proteína en el desayuno', '`rm -rf`'] };
+test('review: felicitación, áreas de mejora y objetivos con consejos', async () => {
+  const rv = { praise: '¡Felicidades! Entrenaste 4 de 4 días.', wins: ['Banca +8 %'], weight: '-0.4 kg/sem',
+    improve: [{ area: 'alimentacion', title: 'Más proteína', detail: 'Promedias 98 g de 140 g.' }, { area: 'rara', title: 'Pierna', detail: 'x' }, { area: 'peso', title: '', detail: 'sin título' }],
+    goals: [{ area: 'alimentacion', title: 'Llegar a 140 g', now: '98 g', target: '140 g', actions: ['2 huevos en el desayuno: +12 g', '`rm -rf`'] }, { area: 'peso', title: 'Sin acciones', now: '', target: '', actions: [] }] };
   const { deps, calls } = mk({ replies: [gem(rv)] });
   const r = await handle(req({ mode: 'review', context: ctxOk }), deps); expect(r.status).toBe(200);
-  const res = (r.body as any).result; expect(res.headline).toBe('Vas bien'); expect(res.tips[1]).not.toContain('`');
-  expect(calls[0].body.generationConfig.responseJsonSchema.required).toContain('training_down');
+  const res = (r.body as any).result;
+  expect(res.praise).toContain('Felicidades'); expect(res.improve.length).toBe(2); expect(res.improve[1].area).toBe('entrenamiento');
+  expect(res.goals.length).toBe(1); expect(res.goals[0].actions[1]).not.toContain('`');
+  const schema = calls[0].body.generationConfig.responseJsonSchema; expect(schema.required).toEqual(['praise', 'wins', 'improve', 'goals', 'weight']);
+  expect(calls[0].body.contents[0].parts[0].text).toContain('empieza SIEMPRE por lo positivo');
   expect(validateReview({})).toBe(null); expect(validateReview([])).toBe(null);
 });
 test('review con Anthropic: sin imagen, datos en texto', async () => {
-  const rv = { headline: 'ok', training_up: [], training_down: [], food_up: [], food_down: [], weight: '', tips: ['a'] };
+  const rv = { praise: 'Bien', wins: [], improve: [], goals: [], weight: '' };
   const { deps, calls } = mk({ provider: 'anthropic', replies: [new Response(JSON.stringify({ content: [{ type: 'text', text: JSON.stringify(rv) }] }), { status: 200 })] });
   const r = await handle(req({ mode: 'review', context: ctxOk }), deps); expect(r.status).toBe(200);
   const content = calls[0].body.messages[0].content; expect(content.length).toBe(1); expect(content[0].type).toBe('text'); expect(content[0].text).toContain('<datos>');

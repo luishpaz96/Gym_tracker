@@ -1,6 +1,7 @@
 import { el, clear, icon, pageHead } from '../ui.js';
 import { searchExercises } from '../search.js';
 import { openTechnique, playButton } from '../technique.js';
+import { isNoGym } from '../unavailable.js';
 
 export async function render(ctx, root) {
   let group = null, query = '', limit = 60;
@@ -17,7 +18,7 @@ export async function render(ctx, root) {
     const res = searchExercises(ctx.data.exercises, { query, group });
     count.textContent = `${res.length} ejercicio${res.length === 1 ? '' : 's'}`;
     res.slice(0, limit).forEach((e) => list.append(el('li', { class: 'list-item tight' }, playButton(e.id, e.name), el('button', { class: 'pick nb', type: 'button', 'aria-label': `Ficha de ${e.name}`, on: { click: () => openTechnique(e.id) } },
-      el('span', { class: 'grow' }, el('strong', { text: e.name }), el('span', { class: 'muted small block', text: `${e.group} · ${e.equipment}` }))))));
+      el('span', { class: 'grow' }, el('strong', { text: e.name }), el('span', { class: 'muted small block', text: `${e.group} · ${e.equipment}${isNoGym(ctx, e.id) ? ' · No está en tu gym' : ''}` }))))));
     if (res.length > limit) list.append(el('li', {}, el('button', { class: 'btn block', type: 'button', on: { click: () => { limit += 60; fill(); } } }, `Mostrar más (${res.length - limit} restantes)`)));
     if (!res.length) list.append(el('li', { class: 'muted pad', text: 'Sin resultados.' }));
   }

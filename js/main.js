@@ -13,6 +13,8 @@ import { renderIntro, introSeen } from './screens/intro.js';
 import { createSyncIndicator } from './syncui.js';
 import { createBell } from './notifyui.js';
 import { installViewportFix } from './viewport.js';
+import { setTechniqueExtra } from './technique.js';
+import { noGymButton } from './unavailable.js';
 
 const demo = new URLSearchParams(location.search).get('demo') === '1';
 const viewEl = () => $('#view');
@@ -87,6 +89,9 @@ async function startApp(api, data) {
   try { await ctx.refreshFood(); } catch (e) { console.warn(e?.message); }
   try { await ctx.refresh(); } catch (e) { console.warn(e?.message); toast('No se pudieron cargar tus entrenamientos', 'bad'); }
   shell(ctx);
+  // Ficha del ejercicio: "No está en mi gym". Al cambiarlo se vuelve a dibujar la pantalla (recomendaciones al día).
+  setTechniqueExtra((ex, m) => noGymButton(ctx, ex, () => m.close()));
+  window.addEventListener('gt:unavailable', () => { if (/^#\/(track|biblioteca)?$/.test(location.hash || '#/')) route(ctx); });
   if (api.startSync) { // sincronización en segundo plano (no bloquea la interfaz)
     api.onDataChange(async () => {
       try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; ctx.weights = await api.listBodyWeights(); await ctx.refresh(); await ctx.refreshFood(); const r = await api.getPlan(); if (r?.plan) { ctx.plan = r.plan; ctx.planSource = r.source; } } catch { /* se verá en la próxima visita */ }

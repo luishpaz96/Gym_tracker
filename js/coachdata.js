@@ -1,8 +1,9 @@
 // Resumen de tus datos para la IA ("Rutina con IA" en Track y "Análisis con IA" en Summary). Funciones puras.
-// Privacidad: solo números y nombres de ejercicios del catálogo. Nunca nombre, correo, id de usuario ni nombres de comidas.
+// Privacidad: números, nombres de ejercicios del catálogo y nombres genéricos de alimentos del catálogo de la app.
+// Nunca nombre, correo, id de usuario ni productos o comidas que tú hayas escrito.
 import { addDays, weekStart, round, bestE1RM, effectiveSetCount, workoutVolume } from './calc.js';
 import { exerciseTrend, phaseFor } from './recommend.js';
-import { dayTotals, dayEntries, dayAdheres } from './nutrition.js';
+import { dayTotals, dayEntries, dayAdheres, mealPlanOf, sumEntries } from './nutrition.js';
 import { weeklyAverages } from './weight.js';
 
 export const MAX_CONTEXT_CHARS = 20_000; // la función acepta hasta 24 000 tras limpiar
@@ -47,7 +48,7 @@ export function fit(obj, lists, max = MAX_CONTEXT_CHARS) {
 }
 
 /** Contexto para "Rutina con IA". rt = routine(ctx), status = weekStatus(ctx). */
-export function routineContext({ profile, weights, workouts, plan, byId, rt, status, removed = [], goal, today, note = '' }) {
+export function routineContext({ profile, weights, workouts, plan, byId, rt, status, removed = [], unavailable = [], goal, today, note = '' }) {
   const next = rt?.next, phase = next ? phaseFor(plan, next.date) : null;
   const groups = (se) => [...new Set((se?.exercises || []).map((e) => byId[e.id]?.group).filter(Boolean))];
   const recent = [...(workouts || [])].filter((w) => w.performed_on <= today).sort((a, b) => b.performed_on.localeCompare(a.performed_on)).slice(0, 12);
@@ -60,14 +61,44 @@ export function routineContext({ profile, weights, workouts, plan, byId, rt, sta
     rutina_sugerida_por_la_app: (rt?.items || []).map((i) => ({ id: i.exercise.id, series: i.sets, reps: i.reps, motivo: i.reason })),
     tendencias: exerciseTrends(workouts, byId, today),
     quitados_por_el_usuario: removed.filter((id) => byId[id]),
+    no_disponibles_en_su_gym: unavailable.filter((id) => byId[id]).map((id) => ({ id, nombre: byId[id].name })),
     indicaciones_del_usuario: String(note || '').slice(0, 160) || null,
     historial: recent.map((w) => ({ fecha: w.performed_on, sesion: w.plan_day || null,
       ejercicios: (w.exercises || []).filter((e) => byId[e.exercise_id] && done(e).length).map((e) => ({ id: e.exercise_id, series: done(e).slice(0, 6).map(setTxt) })) })),
   }, ['historial', 'tendencias']);
 }
 
+// Músculos con pocas series esta semana y ejercicios disponibles para cada uno (primero los que ya hace).
+export function lowMuscles(status, exercises, workouts, unavailable = [], max = 6) {
+  const noGym = new Set(unavailable), done = {};
+  for (const w of workouts || []) for (const e of w.exercises || []) if ((e.sets || []).some((s) => +s.reps > 0)) done[e.exercise_id] = (done[e.exercise_id] || 0) + 1;
+  return (status || []).filter((m) => m.target > 0 && (m.status === 'red' || m.status === 'yellow')).sort((a, b) => (b.target - b.sets) - (a.target - a.sets)).slice(0, max).map((m) => ({
+    musculo: m.name, series_semana: m.sets, meta_semana: m.target,
+    opciones_de_ejercicio: (exercises || []).filter((e) => !noGym.has(e.id) && (e.primary || []).includes(m.id))
+      .sort((a, b) => (done[b.id] || 0) - (done[a.id] || 0) || (a.primary.length + a.secondary.length) - (b.primary.length + b.secondary.length) || a.id.localeCompare(b.id))
+      .slice(0, 4).map((e) => (done[e.id] ? `${e.name} (ya lo haces)` : e.name)),
+  }));
+}
+// Promedios por comida del día y alimentos del catálogo que más registra (últimos `days` días).
+const CATALOG_SOURCES = new Set(['food', 'dish', 'recipe', 'powder']);
+export function foodHabits(foodLogs, profile, today, days = 14) {
+  const from = addDays(today, -days + 1), logs = (foodLogs || []).filter((e) => e.logged_on >= from && e.logged_on <= today);
+  const logged = new Set(logs.map((e) => e.logged_on));
+  const meals = mealPlanOf(profile).map((m) => {
+    const ds = [...logged].filter((d) => logs.some((e) => e.logged_on === d && +e.meal_slot === m.slot));
+    const tot = sumEntries(logs.filter((e) => +e.meal_slot === m.slot));
+    return { comida: m.name, hora: m.time, dias_registrada: ds.length, de_dias_con_registro: logged.size,
+      kcal_prom: ds.length ? Math.round(tot.kcal / ds.length) : null, proteina_prom_g: ds.length ? round(tot.p / ds.length, 0) : null };
+  });
+  const freq = {};
+  for (const e of logs) if (CATALOG_SOURCES.has(e.source) && e.label) { const f = (freq[e.label] ||= { veces: 0, p: 0, kcal: 0 }); f.veces++; f.p += +e.p || 0; f.kcal += +e.kcal || 0; }
+  const top = Object.entries(freq).sort((a, b) => b[1].veces - a[1].veces).slice(0, 10)
+    .map(([n, f]) => ({ alimento: String(n).slice(0, 60), veces: f.veces, proteina_prom_g: round(f.p / f.veces, 0), kcal_prom: Math.round(f.kcal / f.veces) }));
+  return { por_comida_ultimas_2_semanas: meals, alimentos_frecuentes: top };
+}
+
 /** Contexto para "Análisis con IA". targets = targetsOf(ctx) o null. */
-export function reviewContext({ profile, weights, workouts, foodLogs, byId, status, targets, goal, today }) {
+export function reviewContext({ profile, weights, workouts, foodLogs, byId, exercises = Object.values(byId || {}), status, targets, goal, today, unavailable = [] }) {
   const ws0 = weekStart(today);
   const weeksBack = (n) => Array.from({ length: n }, (_, i) => addDays(ws0, -7 * (n - 1 - i)));
   const training = weeksBack(8).map((wk) => {
@@ -87,8 +118,9 @@ export function reviewContext({ profile, weights, workouts, foodLogs, byId, stat
   return fit({
     hoy: today, perfil: profileOf(profile, weights, goal, today),
     metas_diarias: targets ? { kcal: targets.kcal, proteina_g: targets.p, carbs_g: targets.c, grasa_g: targets.f } : null,
-    entrenamiento: { por_semana: training, semaforo_esta_semana: statusOf(status), ejercicios: exerciseTrends(workouts, byId, today, 8, 15) },
-    alimentacion: { por_semana: food, regla_dia_en_meta: 'kcal dentro de ±10 % y proteína ≥ 90 % de la meta' },
+    entrenamiento: { por_semana: training, semaforo_esta_semana: statusOf(status), musculos_con_pocas_series: lowMuscles(status, exercises, workouts, unavailable),
+      ejercicios: exerciseTrends(workouts, byId, today, 8, 15), no_disponibles_en_su_gym: unavailable.filter((id) => byId[id]).map((id) => byId[id].name) },
+    alimentacion: { por_semana: food, regla_dia_en_meta: 'kcal dentro de ±10 % y proteína ≥ 90 % de la meta', ...foodHabits(foodLogs, profile, today) },
     peso: { promedio_semanal: wAvg.map((a) => ({ semana: a.week, kg: r1(a.avg), registros: a.n })), meta_kg: profile?.goal_weight_kg ? r1(profile.goal_weight_kg) : null },
-  }, ['entrenamiento.ejercicios']);
+  }, ['entrenamiento.ejercicios', 'alimentacion.alimentos_frecuentes']);
 }

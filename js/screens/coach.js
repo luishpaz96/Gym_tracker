@@ -3,7 +3,7 @@
 import { el, clear, openModal, openSheet } from '../ui.js';
 import * as CFG from '../config.js';
 import { routine, weekStatus, today, targetsOf } from '../stats.js';
-import { removedIds } from '../recommend.js';
+import { removedIds, unavailableIds } from '../recommend.js';
 import { goalOf } from '../planctl.js';
 import { routineContext, reviewContext } from '../coachdata.js';
 import { aiButton, noteAiResponse } from '../aiquota.js';
@@ -33,7 +33,7 @@ const cacheKey = (ctx, kind) => `gt-ai-${kind}:${ctx.api.user?.id || ctx.api.mod
 const cacheGet = (ctx, kind) => { try { const v = JSON.parse(localStorage.getItem(cacheKey(ctx, kind)) || 'null'); return v && v.date === today() && v.result ? v : null; } catch { return null; } };
 const cacheSet = (ctx, kind, result) => { try { localStorage.setItem(cacheKey(ctx, kind), JSON.stringify({ date: today(), at: Date.now(), result })); } catch { /* sin almacenamiento */ } };
 const hhmm = (ms) => new Date(ms).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-const common = (ctx) => ({ profile: ctx.profile, weights: ctx.weights || [], workouts: ctx.workouts || [], byId: ctx.data.exById, status: weekStatus(ctx), goal: goalOf(ctx.profile, ctx.weights || []), today: today() });
+const common = (ctx) => ({ unavailable: unavailableIds(ctx.profile?.rec_feedback), profile: ctx.profile, weights: ctx.weights || [], workouts: ctx.workouts || [], byId: ctx.data.exById, status: weekStatus(ctx), goal: goalOf(ctx.profile, ctx.weights || []), today: today() });
 
 // ---------- Rutina con IA ----------
 const FOCUS = { progresar: 'Para progresar', corregir: 'Para corregir', semaforo: 'Para el semáforo', nuevo: 'Nuevo' };
@@ -69,7 +69,8 @@ export function openAiRoutine(ctx, onUse) {
   }
   function show(res, at) {
     clear(body);
-    const items = (res.items || []).filter((i) => ctx.data.exById[i.exercise_id]);
+    const noGym = new Set(unavailableIds(ctx.profile?.rec_feedback));
+    const items = (res.items || []).filter((i) => ctx.data.exById[i.exercise_id] && !noGym.has(i.exercise_id));
     if (!items.length) return form('La IA no propuso ejercicios válidos. Intenta de nuevo.');
     put(body,
       res.title ? el('h3', { class: 'sub', text: T(res.title, 60) }) : null,
@@ -99,14 +100,14 @@ export function openAiReview(ctx) {
     clear(sh.body);
     const go = aiButton(ctx, { label: 'Generar análisis', testid: 'ai-review-go' });
     const err = el('p', { class: 'field-err', role: 'alert', text: msg });
-    put(sh.body, el('p', { class: 'muted', text: 'Compara tus últimas semanas: en qué mejoraste y en qué vas mal en tus entrenamientos, comidas y peso, con consejos para mejorar.' }), err, go,
+    put(sh.body, el('p', { class: 'muted', text: 'Te dice qué estás haciendo bien, dónde puedes mejorar y te propone objetivos con consejos concretos para tus entrenamientos y tu alimentación.' }), err, go,
       el('p', { class: 'muted small privacy', text: POWERED }));
     go.addEventListener('click', async () => {
       go.disabled = true; go.setLabel('Analizando…'); err.textContent = '';
       let out;
       try {
         let targets = null; try { targets = targetsOf(ctx); } catch { /* sin perfil */ }
-        out = await callCoach(ctx, 'review', reviewContext({ ...common(ctx), foodLogs: ctx.foodLogs || [], targets }));
+        out = await callCoach(ctx, 'review', reviewContext({ ...common(ctx), exercises: ctx.data.exercises, foodLogs: ctx.foodLogs || [], targets }));
       } catch { out = { error: 'http', message: 'No se pudo preparar tu información.' }; }
       if (out.error) { go.disabled = false; go.setLabel('Generar análisis'); err.textContent = errText(out); return; }
       cacheSet(ctx, 'review', out.result); show(out.result, Date.now());
@@ -116,10 +117,34 @@ export function openAiReview(ctx) {
   const area = (title, up, down) => (up.length || down.length) ? el('section', { class: 'card ai-area' }, el('h3', { class: 'sub', text: title }),
     up.length ? el('p', { class: 'ai-lab good', text: 'Mejoraste' }) : null, up.length ? list(up, 'good') : null,
     down.length ? el('p', { class: 'ai-lab bad', text: 'Vas mal' }) : null, down.length ? list(down, 'bad') : null) : null;
+  const AREA = { entrenamiento: ['🏋️', 'Entrenamiento'], alimentacion: ['🍽️', 'Alimentación'], peso: ['⚖️', 'Peso'] };
+  const areaTag = (a) => el('span', { class: 'ai-area-tag' }, el('span', { 'aria-hidden': 'true', text: (AREA[a] || AREA.entrenamiento)[0] }), ` ${(AREA[a] || AREA.entrenamiento)[1]}`);
   function show(r, at) {
     clear(sh.body);
+    if (!r.praise && !r.goals && r.headline) return showOld(r, at); // análisis guardado con el formato anterior
     put(sh.body,
-      r.headline ? el('p', { class: 'ai-headline', text: T(r.headline, 180) }) : null,
+      // 1) Lo que estás haciendo bien
+      el('section', { class: 'card ai-area ai-praise' },
+        el('h3', { class: 'sub', text: '¡Vas bien!' }),
+        r.praise ? el('p', { class: 'ai-headline', text: T(r.praise, 240) }) : null,
+        (r.wins || []).length ? list(r.wins, 'good') : null),
+      // 2) Áreas de mejora, en palabras simples
+      (r.improve || []).length ? el('section', { class: 'card ai-area' }, el('h3', { class: 'sub', text: 'Dónde puedes mejorar' }),
+        el('ul', { class: 'ai-improve' }, r.improve.map((x) => el('li', {}, areaTag(x.area), el('strong', { text: T(x.title, 70) }), x.detail ? el('p', { class: 'muted', text: T(x.detail, 240) }) : null)))) : null,
+      // 3) Objetivos con consejos concretos
+      (r.goals || []).length ? el('h3', { class: 'sub ai-goals-h', text: 'Tus objetivos para las próximas 2 semanas' }) : null,
+      (r.goals || []).map((g, i) => el('section', { class: 'card ai-area ai-goal' },
+        el('div', { class: 'row gap wrap' }, el('span', { class: 'ai-goal-n', text: String(i + 1) }), el('strong', { class: 'grow', text: T(g.title, 90) }), areaTag(g.area)),
+        g.now || g.target ? el('div', { class: 'ai-goal-meta' }, g.now ? el('span', {}, el('span', { class: 'muted', text: 'Hoy: ' }), T(g.now, 140)) : null, g.target ? el('span', {}, el('span', { class: 'muted', text: 'Meta: ' }), el('strong', { text: T(g.target, 60) })) : null) : null,
+        el('p', { class: 'ai-lab', text: 'Cómo lograrlo' }),
+        el('ul', { class: 'ai-actions' }, (g.actions || []).map((t) => el('li', { text: T(t, 180) }))))),
+      r.weight ? el('section', { class: 'card ai-area' }, el('h3', { class: 'sub', text: 'Peso' }), el('p', { text: T(r.weight, 220) })) : null,
+      el('button', { class: 'btn block', type: 'button', 'data-testid': 'ai-review-again', on: { click: () => intro() } }, 'Actualizar análisis'),
+      el('p', { class: 'muted small privacy', text: `${POWERED}${at ? ` · ${hhmm(at)}` : ''}` }));
+  }
+  function showOld(r, at) {
+    put(sh.body,
+      el('p', { class: 'ai-headline', text: T(r.headline, 180) }),
       area('Entrenamiento', r.training_up || [], r.training_down || []),
       area('Alimentación', r.food_up || [], r.food_down || []),
       r.weight ? el('section', { class: 'card ai-area' }, el('h3', { class: 'sub', text: 'Peso' }), el('p', { text: T(r.weight, 220) })) : null,

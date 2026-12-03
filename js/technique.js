@@ -48,6 +48,10 @@ export function buildAnimation(frames, alt) {
   return el('div', { class: 'anim-wrap' }, box, toggle);
 }
 
+// Contenido extra al final de la ficha (p. ej. "No está en mi gym"); lo registra main.js con el contexto de la app.
+let extra = null;
+export const setTechniqueExtra = (fn) => { extra = fn; };
+
 export async function openTechnique(exerciseId) {
   const { exById, muscleById } = await loadData();
   const ex = exById[exerciseId];
@@ -65,5 +69,6 @@ export async function openTechnique(exerciseId) {
     t.fitwillUrl ? el('a', { class: 'btn primary block', href: t.fitwillUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Ver video en Fitwill') : null,
     el('p', { class: 'muted tiny' }, 'Animación: free-exercise-db (dominio público).'));
   const m = openModal(ex.name, body);
+  const more = extra?.(ex, m); if (more) body.append(more);
   body.append(el('button', { class: 'btn block', type: 'button', on: { click: () => m.close() } }, 'Cerrar'));
 }

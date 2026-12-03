@@ -118,12 +118,16 @@ export function validateRoutine(raw: any, exIds: Set<string>) {
   if (!items.length) return null;
   return { title: cleanText(raw.title, 60), summary: cleanText(raw.summary, 280), items, tips: strList(raw.tips, 3, 180) };
 }
+const AREAS = ['entrenamiento', 'alimentacion', 'peso'];
+const areaOf = (v: unknown) => (AREAS.includes(v as string) ? v as string : 'entrenamiento');
 export function validateReview(raw: any) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  const r = { headline: cleanText(raw.headline, 180), training_up: strList(raw.training_up, 5, 220), training_down: strList(raw.training_down, 5, 220),
-    food_up: strList(raw.food_up, 5, 220), food_down: strList(raw.food_down, 5, 220), weight: cleanText(raw.weight, 220), tips: strList(raw.tips, 5, 220) };
-  const any = r.headline || r.tips.length || r.training_up.length || r.training_down.length || r.food_up.length || r.food_down.length;
-  return any ? r : null;
+  const objs = (v: unknown, n: number) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && !Array.isArray(x)).slice(0, n) : []);
+  const improve = objs(raw.improve, 4).map((x: any) => ({ area: areaOf(x.area), title: cleanText(x.title, 70), detail: cleanText(x.detail, 240) })).filter((x) => x.title);
+  const goals = objs(raw.goals, 3).map((x: any) => ({ area: areaOf(x.area), title: cleanText(x.title, 90), now: cleanText(x.now, 140), target: cleanText(x.target, 60), actions: strList(x.actions, 4, 180) }))
+    .filter((x) => x.title && x.actions.length);
+  const r = { praise: cleanText(raw.praise, 240), wins: strList(raw.wins, 4, 200), improve, goals, weight: cleanText(raw.weight, 220) };
+  return r.praise || r.wins.length || r.improve.length || r.goals.length ? r : null;
 }
 // Receta con IA: ingredientes del catálogo de alimentos (food_id) o, si no existe, macros estimados por 100 g.
 export const RECIPE_TAGS = ['alta en proteína', 'rápida', 'vegetariana', 'sin gluten', 'sin lácteos', 'económica', 'meal prep'];
@@ -201,24 +205,30 @@ Reglas:
 const ROUTINE_TASK = `Arma la rutina de HOY usando SOLO ejercicios del catálogo (usa su id exacto en "exercise_id").
 - Respeta los grupos musculares de la sesión de hoy del plan si existe; no metas grupos que tienen su propio día en otra sesión de la semana.
 - Combina: ejercicios donde va bien (tendencia up o same) para seguir progresando, y atiende lo que flaquea (estancado, bajó, músculos en rojo o amarillo del semáforo). Si un ejercicio lleva 3+ sesiones estancado, cámbialo por una variante del mismo músculo.
+- Nunca uses ejercicios de "no_disponibles_en_su_gym" ni de "quitados_por_el_usuario".
 - Prefiere ejercicios que ya ha hecho (más fácil medir progreso); máximo 2 nuevos. Considera la rutina que sugiere la app como punto de partida.
 - 5 a 8 ejercicios; compuestos primero. "sets" 2-5, "reps" como rango ("8-10"), "rest_s" en segundos.
 - "focus": "progresar" (va bien, súbele), "corregir" (flaquea o cambió), "semaforo" (le faltan series a ese músculo esta semana) o "nuevo".
 - "reason": una frase concreta citando el dato (p. ej. "Subiste de 8 a 10 reps en 2 sesiones").
 - "title": nombre corto de la sesión; "summary": 1-2 frases del enfoque de hoy; "tips": hasta 3 consejos breves para esta sesión.`;
-const REVIEW_TASK = `Analiza cómo va el usuario comparando sus semanas recientes con las anteriores: entrenamiento, alimentación y peso.
-- "headline": una frase de cómo va en general.
-- "training_up" y "food_up": en qué mejoró, con datos concretos (%, series, días, reps). "training_down" y "food_down": en qué va mal o empeoró. 1-4 puntos cada uno; si no hay datos de un área, un solo punto diciendo qué registrar.
-- "weight": una frase sobre su peso frente a su meta (vacío si no hay datos).
-- "tips": 3-5 consejos accionables para la próxima semana, del más importante al menos.
-- Sé honesto: si algo va mal, dilo con claridad y sin regaños.`;
+const REVIEW_TASK = `Haz un análisis personal, útil y fácil de entender de cómo va el usuario (semanas recientes contra las anteriores) en entrenamiento, alimentación y peso, pensado en SU objetivo.
+Orden y tono: empieza SIEMPRE por lo positivo y felicítalo de forma cálida y específica; luego lo que puede mejorar, en palabras sencillas; luego un plan concreto. Evita tecnicismos ("series efectivas", "e1RM", "volumen"): di "series", "fuerza", "peso que mueves".
+- "praise": 1-2 frases felicitándolo por algo concreto que sí está haciendo bien (constancia, una mejora de fuerza, días en meta…). Si casi no hay datos, felicítalo por empezar a registrar.
+- "wins": 2-4 logros concretos con su dato (p. ej. "Subiste 8 % tu fuerza en press de banca en 6 semanas").
+- "improve": 2-4 áreas de mejora. "area": entrenamiento, alimentacion o peso. "title": qué mejorar en pocas palabras ("Más proteína en el desayuno"). "detail": qué está pasando, con su dato, y por qué importa para su objetivo (1-2 frases sencillas).
+- "goals": 2-3 objetivos para las próximas 2 semanas, ligados a esas áreas. "title": la meta. "now": dónde está hoy con su dato. "target": la cifra meta, corta. "actions": 2-4 consejos prácticos y específicos, con cantidades: un ejercicio concreto de "opciones_de_ejercicio" con cuántas series por semana; más series para un músculo; un alimento concreto y cuánto aporta (p. ej. "Agrega 2 huevos al desayuno: +12 g de proteína"); en qué comida del día. Usa sus alimentos frecuentes y la comida del día con menos proteína cuando sirva.
+- Nunca sugieras ejercicios de "no_disponibles_en_su_gym".
+- "weight": una frase sobre su peso frente a su meta y su ritmo por semana (vacío si no hay datos).`;
 const ROUTINE_SCHEMA = { type: 'object', additionalProperties: false, required: ['title', 'summary', 'items', 'tips'],
   properties: { title: { type: 'string' }, summary: { type: 'string' }, tips: { type: 'array', maxItems: 3, items: { type: 'string' } },
     items: { type: 'array', maxItems: 10, items: { type: 'object', additionalProperties: false, required: ['exercise_id', 'sets', 'reps', 'rest_s', 'focus', 'reason'],
       properties: { exercise_id: { type: 'string' }, sets: { type: 'integer' }, reps: { type: 'string' }, rest_s: { type: 'integer' }, focus: { type: 'string', enum: FOCUS }, reason: { type: 'string' } } } } } };
 const LIST = { type: 'array', maxItems: 5, items: { type: 'string' } };
-const REVIEW_SCHEMA = { type: 'object', additionalProperties: false, required: ['headline', 'training_up', 'training_down', 'food_up', 'food_down', 'weight', 'tips'],
-  properties: { headline: { type: 'string' }, training_up: LIST, training_down: LIST, food_up: LIST, food_down: LIST, weight: { type: 'string' }, tips: LIST } };
+const REVIEW_SCHEMA = { type: 'object', additionalProperties: false, required: ['praise', 'wins', 'improve', 'goals', 'weight'],
+  properties: { praise: { type: 'string' }, wins: { ...LIST, maxItems: 4 }, weight: { type: 'string' },
+    improve: { type: 'array', maxItems: 4, items: { type: 'object', additionalProperties: false, required: ['area', 'title', 'detail'], properties: { area: { type: 'string', enum: AREAS }, title: { type: 'string' }, detail: { type: 'string' } } } },
+    goals: { type: 'array', maxItems: 3, items: { type: 'object', additionalProperties: false, required: ['area', 'title', 'now', 'target', 'actions'],
+      properties: { area: { type: 'string', enum: AREAS }, title: { type: 'string' }, now: { type: 'string' }, target: { type: 'string' }, actions: { type: 'array', maxItems: 4, items: { type: 'string' } } } } } } };
 const RECIPE_TASK = `Crea UNA receta casera con lo que el usuario tiene.
 - Ingredientes permitidos: SOLO los de "ingredientes_que_tengo" y los de "basicos_disponibles" (ya confirmó que los tiene o puede conseguirlos), más agua. NO agregues ningún otro ingrediente, ni siquiera sal, aceite o especias si no están en esas listas.
 - No tienes que usar todos: elige lo que haga un buen platillo. Si con eso no sale algo razonable, propón lo más sencillo posible y dilo en "intro".

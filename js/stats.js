@@ -1,6 +1,6 @@
 // Utilidades que combinan datos + lógica pura para varias pantallas.
 import { addDays, weekStart, localDateStr, muscleSeries, workoutVolume } from './calc.js';
-import { muscleStatus, recommend, removedIds } from './recommend.js';
+import { muscleStatus, recommend, removedIds, unavailableIds } from './recommend.js';
 
 export const today = () => localDateStr();
 
@@ -11,7 +11,7 @@ export function weekStatus(ctx) {
 }
 export const doneToday = (ctx) => ctx.workouts.some((w) => w.performed_on === today());
 export function routine(ctx) {
-  return recommend({ plan: ctx.plan, exercises: ctx.data.exercises, status: weekStatus(ctx), today: today(), doneToday: doneToday(ctx), workouts: ctx.workouts, removed: removedIds(ctx.profile?.rec_feedback, today()) });
+  return recommend({ plan: ctx.plan, exercises: ctx.data.exercises, status: weekStatus(ctx), today: today(), doneToday: doneToday(ctx), workouts: ctx.workouts, removed: removedIds(ctx.profile?.rec_feedback, today()), unavailable: unavailableIds(ctx.profile?.rec_feedback) });
 }
 export const unitLabel = (ctx) => (ctx.profile?.unit === 'lb' ? 'lb' : 'kg');
 export const sessionsByDateAsc = (ws) => [...ws].sort((a, b) => a.performed_on.localeCompare(b.performed_on));

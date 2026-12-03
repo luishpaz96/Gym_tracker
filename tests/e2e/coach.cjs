@@ -18,7 +18,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const check = (name, cond, extra = '') => { console.log(cond ? 'OK  ' : 'FAIL', name, extra); if (!cond) ok = false; };
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const p = await c.newPage(); p.setDefaultTimeout(15000);
   p.on('pageerror', (e) => bad.push('pageerror: ' + e.message));
-  p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|violat/i.test(t)) && !/status of 429/.test(t)) bad.push(`${m.type()}: ${t}`); });
+  p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|violat/i.test(t)) && !/status of 429|ERR_TUNNEL_CONNECTION_FAILED/.test(t)) bad.push(`${m.type()}: ${t}`); });
   let calls = 0, last = null, mode = 'ok', left = 25, quotaCalls = 0;
   await p.route(FN, async (r) => {
     const req = r.request(); const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
@@ -36,7 +36,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           { exercise_id: 'prensa', sets: 4, reps: '10-12', rest_s: 150, focus: 'progresar', reason: 'Subiste 2 sesiones seguidas' },
           { exercise_id: 'pecho_maq', sets: 3, reps: '8-10', rest_s: 90, focus: 'corregir', reason: '<b>Estancado</b> 3 sesiones' },
           { exercise_id: 'no_existe', sets: 3, reps: '10', rest_s: 60, focus: 'nuevo', reason: 'x' }] }
-      : { headline: 'Vas bien en constancia, falta proteína', training_up: ['Entrenaste 4 de 4 días'], training_down: ['Pierna estancada'], food_up: [], food_down: ['Proteína baja 5 de 7 días'], weight: 'Bajas 0.4 kg por semana, buen ritmo', tips: ['Agrega 30 g de proteína al desayuno', 'Duerme 7 h'] };
+      : { praise: '¡Felicidades! Entrenaste 4 de 4 días esta semana.', wins: ['Subiste 8 % tu fuerza en press de banca'], weight: 'Bajas 0.4 kg por semana, buen ritmo',
+          improve: [{ area: 'alimentacion', title: 'Más proteína en el desayuno', detail: 'Tu desayuno promedia 12 g; para tu meta conviene llegar a 30 g.' }],
+          goals: [{ area: 'alimentacion', title: 'Llegar a 140 g de proteína al día', now: '98 g en promedio', target: '140 g', actions: ['Agrega 2 huevos al desayuno: +12 g', 'Un licuado de proteína después de entrenar: +25 g'] },
+                  { area: 'entrenamiento', title: 'Más series de pierna', now: '4 de 10 series', target: '10 series/semana', actions: ['Prensa 3 series el miércoles'] }] };
     r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: last.mode, result, quota: { limit: 25, used: 25 - left, remaining: left } }) });
   });
   await p.goto('http://localhost:8793/index.html#/track'); await p.waitForSelector('[name=age], .nav-item');
@@ -66,13 +69,29 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('rutina cargada en la sesión', (await p.locator('.ex-head').count()) === 2);
   const draft = await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (/draft/i.test(k)) return JSON.parse(localStorage.getItem(k)); return null; });
   check('series, reps y descanso de la IA', draft?.exercises?.[0]?.sets?.length === 4 && draft.exercises[0].reps === '10-12' && draft.exercises[0].restSec === 150, JSON.stringify(draft?.exercises?.[0] || {}).slice(0, 160));
+  // ---- No está en mi gym ----
+  const firstName = (await p.locator('.ex-head').first().innerText()).split('\n')[0].trim();
+  await p.locator('[data-testid=nogym-card]').first().click(); await sleep(400);
+  if (await p.locator('#modal-root .modal').count()) { await p.locator('#modal-root button:has-text("Quitar")').last().click(); await sleep(400); }
+  check('no está en mi gym: se quita de la sesión', (await p.locator('.ex-head').count()) === 1, firstName);
+  await p.evaluate(() => { location.hash = '#/biblioteca'; }); await p.waitForSelector('.list-item');
+  await p.fill('input[type=search]', 'prensa'); await sleep(300);
+  check('Biblioteca lo marca', /No está en tu gym/.test(await p.locator('main').innerText()));
+  await p.locator('.list-item button.pick').filter({ hasText: /No está en tu gym/ }).first().click(); await p.waitForSelector('[data-testid=nogym-toggle]');
+  check('la ficha permite volver a activarlo', /Sí está en mi gym/.test(await p.locator('[data-testid=nogym-toggle]').innerText()));
+  await p.screenshot({ path: path.join(tmp, 'nogym.png') });
+  await p.click('[data-testid=nogym-toggle]'); await sleep(500);
+  await p.fill('input[type=search]', 'prensa'); await sleep(300);
+  check('al reactivarlo deja de marcarse', !/No está en tu gym/.test(await p.locator('main').innerText()));
   // ---- Summary ----
   await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForSelector('[data-testid=ai-review]');
   await p.screenshot({ path: path.join(tmp, 'summary.png') });
   await p.click('[data-testid=ai-review]'); await p.click('[data-testid=ai-review-go]'); await p.waitForSelector('.ai-headline');
   const n1 = calls; const st = await p.locator('.sheet-body').innerText();
   check('análisis: modo review con datos de comida y peso', last.mode === 'review' && Array.isArray(last.context?.alimentacion?.por_semana) && last.context?.metas_diarias?.kcal > 0);
-  check('análisis: secciones', /Mejoraste/i.test(st) && /Vas mal/i.test(st) && /Consejos/i.test(st) && /Peso/i.test(st) && /Alimentación/i.test(st));
+  const order = ['Vas bien', 'Dónde puedes mejorar', 'Tus objetivos', 'Cómo lograrlo', 'Peso'].map((t) => st.toLowerCase().indexOf(t.toLowerCase()));
+  check('análisis: empieza felicitando, luego mejoras y objetivos con consejos', order.every((i, k) => i >= 0 && (k === 0 || i > order[k - 1])) && /Felicidades/.test(st) && /2 huevos/.test(st), JSON.stringify(order));
+  check('análisis: manda opciones por músculo y hábitos de comida', Array.isArray(last.context?.alimentacion?.por_comida_ultimas_2_semanas) && Array.isArray(last.context?.entrenamiento?.musculos_con_pocas_series));
   await p.keyboard.press('Escape'); await p.click('.sheet-head button').catch(() => {}); await sleep(300);
   if (await p.locator('.sheet-body').count()) await p.locator('.sheet-head button').first().click();
   await p.click('[data-testid=ai-review]'); await p.waitForSelector('.ai-headline');

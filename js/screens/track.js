@@ -8,6 +8,7 @@ import { today, routine } from '../stats.js';
 import { recordRemoval } from '../recommend.js';
 import { fmtWeight } from '../units.js';
 import { aiRoutineButton } from './coach.js';
+import { setNoGym } from '../unavailable.js';
 import { lastTime, overloadSuggestion } from '../overload.js';
 import { playButton } from '../technique.js';
 import { renderGrade } from './grade.js';
@@ -150,7 +151,12 @@ export async function render(ctx, root) {
           ctx.profile = { ...ctx.profile, rec_feedback: recordRemoval(ctx.profile?.rec_feedback, def.id, today()) };
           Promise.resolve(ctx.api.saveProfile(ctx.profile)).catch(() => {});
         }
-      } } }, 'Quitar ejercicio')));
+      } } }, 'Quitar ejercicio')),
+      el('button', { class: 'link small nogym-link', type: 'button', 'data-testid': 'nogym-card', on: { click: async () => {
+        if ((doneN || ex.sets.some((x) => x.w || x.r)) && !(await confirmDialog('No está en mi gym', `Se quitará ${def.name} de esta sesión y ya no te lo recomendaremos. Puedes volver a activarlo desde su ficha (▶).`, 'Quitar', true))) return;
+        draft.exercises.splice(idx, 1); persist();
+        await setNoGym(ctx, def, true); draw();
+      } } }, 'No está en mi gym'));
     return card;
   }
 

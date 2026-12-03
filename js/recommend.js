@@ -108,7 +108,16 @@ export const REC_WINDOW_DAYS = 28, REC_MAX_REMOVALS = 2;
 export function recordRemoval(fb, id, date) {
   const cur = fb?.[id];
   const fresh = cur && cur.last_removed_at && cur.last_removed_at >= addDays(date, -REC_WINDOW_DAYS);
-  return { ...(fb || {}), [id]: { removed_count: (fresh ? cur.removed_count || 0 : 0) + 1, last_removed_at: date } };
+  return { ...(fb || {}), [id]: { ...(cur || {}), removed_count: (fresh ? cur.removed_count || 0 : 0) + 1, last_removed_at: date } };
+}
+// "No disponible en mi gym": permanente hasta que lo vuelvas a marcar como disponible. Se guarda en rec_feedback.
+export const isUnavailable = (fb, id) => !!fb?.[id]?.unavailable;
+export const unavailableIds = (fb) => Object.entries(fb || {}).filter(([, v]) => v?.unavailable).map(([id]) => id);
+export function setUnavailable(fb, id, on, date) {
+  const next = { ...(fb || {}) }, cur = next[id] || {};
+  if (on) next[id] = { ...cur, unavailable: true, unavailable_at: date };
+  else { const { unavailable, unavailable_at, ...rest } = cur; if (Object.keys(rest).length) next[id] = rest; else delete next[id]; }
+  return next;
 }
 export function removedIds(fb, today) {
   return Object.entries(fb || {}).filter(([, v]) => (v?.removed_count || 0) >= REC_MAX_REMOVALS && v.last_removed_at >= addDays(today, -REC_WINDOW_DAYS)).map(([id]) => id);
@@ -174,14 +183,15 @@ function altFor(ex, exercises, taken, usedEquip) {
   return pool[0] || null;
 }
 
-export function recommendFromHistory({ plan, exercises, status, today, doneToday = false, workouts, maxTotal = 8, maxExtras = 2, removed = [] }) {
-  const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
+export function recommendFromHistory({ plan, exercises: allEx, status, today, doneToday = false, workouts, maxTotal = 8, maxExtras = 2, removed = [], unavailable = [] }) {
+  const byId = Object.fromEntries(allEx.map((e) => [e.id, e]));
+  const noGym = new Set(unavailable), exercises = allEx.filter((e) => !noGym.has(e.id));
   const wp = weekPlan(plan, today, workouts, byId);
   const next = nextSession(plan, today, doneToday, 60, wp);
   const target = next?.date || today;
   const base = pickBaseSession(workouts, byId, target, next?.session);
   if (!base) return null;
-  const bw = base.workout, gone = new Set(removed);
+  const bw = base.workout, gone = new Set([...removed, ...unavailable]);
   const T = sessionTarget(next?.session, byId);
   const planEx = Object.fromEntries((next?.session?.exercises || []).map((e) => [e.id, e]));
   const usedEquip = new Set((workouts || []).flatMap((w) => (w.exercises || []).map((e) => byId[e.exercise_id]?.equipment)).filter(Boolean));
@@ -189,8 +199,14 @@ export function recommendFromHistory({ plan, exercises, status, today, doneToday
   const taken = new Set((bw.exercises || []).map((e) => e.exercise_id));
   const items = [];
   for (const be of bw.exercises || []) {
-    const ex = byId[be.exercise_id];
-    if (!ex || gone.has(ex.id) || !doneSets(be).length || !T.on(ex)) continue;
+    let ex = byId[be.exercise_id];
+    if (!ex || !doneSets(be).length || !T.on(ex)) continue;
+    if (noGym.has(ex.id)) { // no está en tu gym: otro del mismo músculo
+      const alt = altFor(ex, exercises, taken, usedEquip);
+      if (alt) { taken.add(alt.id); items.push({ exercise: alt, sets: clamp(doneSets(be).length, 1, 6), reps: planEx[ex.id]?.reps || null, rest: planEx[ex.id]?.rest || null, source: 'swap', reason: `En lugar de ${ex.name} (no está en tu gym)`, swapFor: ex, muscles: ex.primary || [], good: true }); }
+      continue;
+    }
+    if (gone.has(ex.id)) continue;
     const tr = exerciseTrend(workouts, ex.id, bw.performed_on);
     const pe = planEx[ex.id];
     const planned = pe ? planSets(pe.sets) : 0;
@@ -215,12 +231,12 @@ export function recommendFromHistory({ plan, exercises, status, today, doneToday
   const histIds = new Set((workouts || []).flatMap((w) => (w.exercises || []).filter((e) => doneSets(e).length).map((e) => e.exercise_id)));
   for (const pe of next?.session?.exercises || []) {
     if (items.length >= maxTotal) break;
-    const px = byId[pe.id]; if (!px || gone.has(px.id)) continue;
+    const px = byId[pe.id]; if (!px || (gone.has(px.id) && !noGym.has(px.id))) continue;
     const prim = px.primary || [];
     if (!prim.length || prim.some((m) => covered().has(m))) continue;
     // Preferir un ejercicio que ya hayas hecho para ese mismo músculo.
     const mine = exercises.find((e) => histIds.has(e.id) && !taken.has(e.id) && !gone.has(e.id) && (e.primary || [])[0] === prim[0] && exerciseTrend(workouts, e.id, today).last !== 'down');
-    const ex = taken.has(px.id) ? null : (mine || px);
+    const ex = mine || (noGym.has(px.id) ? altFor(px, exercises, taken, usedEquip) : taken.has(px.id) ? null : px);
     if (!ex) continue;
     taken.add(ex.id);
     items.push({ exercise: ex, sets: planSets(pe.sets) || 3, reps: pe.reps || null, rest: pe.rest || null, source: 'plan', reason: 'Del plan · toca hoy', muscles: prim, good: true });
@@ -275,8 +291,9 @@ export function recommend(args) {
 }
 
 // Sesión del plan (hoy, o la siguiente) ajustada con el semáforo de la semana.
-export function recommendFromPlan({ plan, exercises, status, today, doneToday = false, maxExtras = 4, workouts = [] }) {
-  const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
+export function recommendFromPlan({ plan, exercises: allEx, status, today, doneToday = false, maxExtras = 4, workouts = [], unavailable = [] }) {
+  const byId = Object.fromEntries(allEx.map((e) => [e.id, e]));
+  const noGym = new Set(unavailable), exercises = allEx.filter((e) => !noGym.has(e.id));
   const wp = weekPlan(plan, today, workouts, byId);
   const next = nextSession(plan, today, doneToday, 60, wp);
   const nameOf = Object.fromEntries(status.map((m) => [m.id, m.name]));
@@ -292,13 +309,20 @@ export function recommendFromPlan({ plan, exercises, status, today, doneToday = 
   const needy = needyAll.filter((m) => !postponed.has(m.id));
   const needIds = new Set(needyAll.map((m) => m.id));
   const items = [], covered = new Set();
+  const planIdsHere = new Set((next?.session?.exercises || []).map((pe) => pe.id)), taken = new Set();
   for (const pe of next?.session?.exercises || []) {
-    const ex = byId[pe.id];
+    let ex = byId[pe.id];
     if (!ex) continue;
+    let swapFor = null;
+    if (noGym.has(ex.id)) { // no está en tu gym: otro del mismo músculo
+      swapFor = ex; ex = altFor(ex, exercises, new Set([...planIdsHere, ...taken]), new Set());
+      if (!ex) continue;
+    }
+    taken.add(ex.id);
     const hits = (ex.primary || []).filter((m) => needIds.has(m));
     (ex.primary || []).forEach((m) => covered.add(m));
-    items.push({ exercise: ex, sets: planSets(pe.sets), reps: pe.reps || null, rest: pe.rest || null, source: 'plan',
-      reason: hits.length ? `Del plan · refuerza ${hits.map((m) => nameOf[m]).join(', ')}` : 'Del plan', muscles: hits });
+    items.push({ exercise: ex, sets: planSets(pe.sets), reps: pe.reps || null, rest: pe.rest || null, source: swapFor ? 'swap' : 'plan', ...(swapFor ? { swapFor } : {}),
+      reason: swapFor ? `En lugar de ${swapFor.name} (no está en tu gym)` : hits.length ? `Del plan · refuerza ${hits.map((m) => nameOf[m]).join(', ')}` : 'Del plan', muscles: hits });
   }
   const used = new Set(items.map((i) => i.exercise.id));
   let extras = 0;

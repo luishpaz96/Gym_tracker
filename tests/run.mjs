@@ -914,3 +914,27 @@ test('airecipe: guardar, listar y borrar (por usuario, máx. 30)', () => {
   air.rememberStaples('u1', ['Sal', 'Uranio']); assert.deepEqual(air.lastStaples('u1'), ['Sal']);
   delete globalThis.localStorage;
 });
+
+// ---- No está en mi gym ----
+import { setUnavailable, unavailableIds, isUnavailable, recordRemoval as recRem, removedIds as remIds, recommendFromPlan as recPlan, recommendFromHistory as recHist } from '../js/recommend.js';
+test('no está en mi gym: guardar, quitar y sobrevivir a recordRemoval', () => {
+  let fb = setUnavailable(null, 'banca', true, '2026-12-03');
+  assert.ok(isUnavailable(fb, 'banca')); assert.deepEqual(unavailableIds(fb), ['banca']);
+  fb = recRem(fb, 'banca', '2026-12-04'); assert.ok(isUnavailable(fb, 'banca')); assert.equal(fb.banca.removed_count, 1);
+  fb = setUnavailable(fb, 'banca', false, '2026-12-05'); assert.ok(!isUnavailable(fb, 'banca')); assert.equal(fb.banca.removed_count, 1);
+  assert.deepEqual(setUnavailable(setUnavailable({}, 'x', true, 'd'), 'x', false, 'd'), {});
+});
+test('no está en mi gym: plan e historial lo sustituyen por otro del mismo músculo', () => {
+  const EX = [
+    { id: 'banca', name: 'Press banca', group: 'Pecho', primary: ['pecho'], secondary: [], equipment: 'Barra' },
+    { id: 'pecho_maq', name: 'Press en máquina', group: 'Pecho', primary: ['pecho'], secondary: [], equipment: 'Máquina' },
+    { id: 'remo', name: 'Remo', group: 'Espalda', primary: ['espalda'], secondary: [], equipment: 'Barra' },
+  ];
+  const PLAN = { days: { 4: 'Jueves' }, phases: [{ name: 'Base', from: '2026-01-01', to: '2027-12-31', sessions: { 4: { name: 'Pecho', exercises: [{ id: 'banca', sets: 3, reps: '8-10' }] } } }] };
+  const r = recPlan({ plan: PLAN, exercises: EX, status: [], today: '2026-12-03', unavailable: ['banca'] });
+  assert.deepEqual(r.items.map((i) => i.exercise.id), ['pecho_maq']); assert.match(r.items[0].reason, /no está en tu gym/);
+  const ws = [{ performed_on: '2026-11-26', exercises: [{ exercise_id: 'banca', sets: [{ reps: 10, weight_kg: 60 }, { reps: 10, weight_kg: 60 }] }] }];
+  const h = recHist({ plan: PLAN, exercises: EX, status: [], today: '2026-12-03', workouts: ws, unavailable: ['banca'] });
+  assert.ok(h && !h.items.some((i) => i.exercise.id === 'banca') && h.items.some((i) => i.exercise.id === 'pecho_maq'), JSON.stringify(h?.items?.map((i) => i.exercise.id)));
+  assert.deepEqual(remIds({ banca: { unavailable: true } }, '2026-12-03'), []); // "quitado" y "no disponible" son cosas distintas
+});

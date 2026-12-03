@@ -352,3 +352,16 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .ai-recipe .cues li .chip-src { margin-left: 6px; }
 .btn.danger-outline { color: var(--bad); border-color: var(--bad); background: transparent; }
 .ai-recipe > .btn, .ai-box > .btn { margin-top: 10px; }
+.nogym-box { margin-top: 12px; } .nogym-box .chip-tag { display: inline-block; margin-bottom: 6px; }
+.nogym-link { display: block; margin: 8px auto 0; color: var(--muted); }
+/* Análisis con IA: felicitación, áreas de mejora y objetivos */
+.ai-praise { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); background: color-mix(in srgb, var(--good) 7%, var(--surface)); }
+.ai-praise h3 { color: var(--good); }
+.ai-improve { list-style: none; margin: 0; padding: 0; } .ai-improve li { padding: 8px 0; border-top: 1px solid var(--line); } .ai-improve li:first-child { border-top: 0; padding-top: 0; }
+.ai-improve strong { display: block; margin-top: 2px; } .ai-improve p { margin: 2px 0 0; }
+.ai-area-tag { font-size: .75rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.ai-goals-h { margin: 18px 0 8px; }
+.ai-goal-n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ai-tint); color: var(--ai-ink); font-weight: 800; font-size: .8rem; border: 1px solid color-mix(in srgb, var(--ai-a) 45%, transparent); flex: none; }
+.ai-goal-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 2px; font-size: .9rem; }
+.ai-actions { margin: 0; padding-left: 0; list-style: none; } .ai-actions li { position: relative; padding-left: 22px; margin-bottom: 6px; }
+.ai-actions li::before { content: '✓'; position: absolute; left: 2px; color: var(--good); font-weight: 800; }
