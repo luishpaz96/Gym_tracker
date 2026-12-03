@@ -39,7 +39,19 @@ export async function render(ctx, root) {
   let rest = null, restDoneAt = 0, timerEl = null, progEl = null;
   const started = () => !!draft.startedAt || draft.exercises.length > 0;
 
-  const newUnit = (id) => resolveExerciseUnit(ctx.workouts, id, du);
+  // La última unidad que elegiste en esta sesión manda sobre el historial: si cambias un ejercicio a lb,
+  // los siguientes (aún sin pesos escritos) y los que agregues también quedan en lb.
+  // Entre sesiones también se recuerda (en este teléfono) para ejercicios sin historial.
+  const LU_KEY = `gt-last-unit:${ctx.api.user?.id || 'anon'}`;
+  const storedUnit = () => { try { const v = localStorage.getItem(LU_KEY); return v === 'lb' || v === 'kg' ? v : null; } catch { return null; } };
+  const newUnit = (id) => (draft?.lastUnit ? normUnit(draft.lastUnit) : resolveExerciseUnit(ctx.workouts, id, storedUnit() || du));
+  const untouched = (e) => !e.unitPinned && e.sets.every((x) => x.w === '' && !(x.drops || []).some((d) => d.w !== ''));
+  function setExerciseUnit(ex, u) {
+    const conv = (e) => { e.sets.forEach((x) => { x.w = convertTyped(x.w, e.unit, u); (x.drops || []).forEach((d) => { d.w = convertTyped(d.w, e.unit, u); }); }); e.unit = u; };
+    conv(ex); ex.unitPinned = true; draft.lastUnit = u; try { localStorage.setItem(LU_KEY, u); } catch { /* sin almacenamiento */ }
+    draft.exercises.forEach((e) => { if (e !== ex && e.unit !== u && untouched(e)) conv(e); });
+    persist(); draw();
+  }
 
   function numInput(label, value, attrs, onInput) {
     const i = el('input', { class: 'input num', type: 'text', inputmode: attrs.inputmode || 'decimal', 'aria-label': label, value, maxlength: 7, placeholder: attrs.placeholder || '', autocomplete: 'off' });
@@ -123,7 +135,7 @@ export async function render(ctx, root) {
       playButton(def.id, def.name)));
     if (!open) return card;
     card.append(lastLine(ex, def));
-    card.append(el('div', { class: 'row between gap' }, el('span', { class: 'muted small', text: 'Unidad de este ejercicio' }), unitToggle(ex.unit, (u) => { ex.sets.forEach((x) => { x.w = convertTyped(x.w, ex.unit, u); (x.drops || []).forEach((d) => { d.w = convertTyped(d.w, ex.unit, u); }); }); ex.unit = u; persist(); draw(); }, `Unidad de ${def.name}`)));
+    card.append(el('div', { class: 'row between gap' }, el('span', { class: 'muted small', text: 'Unidad de este ejercicio' }), unitToggle(ex.unit, (u) => setExerciseUnit(ex, u), `Unidad de ${def.name}`)));
     ex.sets.forEach((s, j) => card.append(setBlock(ex, s, j, l)));
     card.append(el('div', { class: 'row gap' },
       el('button', { class: 'btn grow', type: 'button', on: { click: () => {
@@ -256,7 +268,7 @@ export async function render(ctx, root) {
 
   async function setUnit(u) {
     draft.exercises.forEach((e) => { e.sets.forEach((x) => { x.w = convertTyped(x.w, e.unit, u); (x.drops || []).forEach((d) => { d.w = convertTyped(d.w, e.unit, u); }); }); e.unit = u; });
-    du = u; draft.unit = u; persist();
+    du = u; draft.unit = u; draft.lastUnit = u; try { localStorage.setItem(LU_KEY, u); } catch { /* sin almacenamiento */ } persist();
     ctx.profile = { ...ctx.profile, unit: u };
     try { await ctx.api.saveProfile(ctx.profile); } catch { toast('Unidad cambiada (no se pudo guardar la preferencia)', 'bad'); }
     draw();
