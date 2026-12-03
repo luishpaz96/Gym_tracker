@@ -299,3 +299,14 @@ body.kb-open .bottom-nav, body.kb-open .update-bar { display: none; }
 body.kb-open .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
 body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .privacy-btn { margin-top: 12px; }
+
+/* IA de entrenador (Rutina con IA / Análisis con IA) */
+.ai-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.ai-btn .icon, .ai-box .btn .icon, .sheet-body .btn .icon { width: 18px; height: 18px; }
+.ai-box .btn.block { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.ai-list .list-item { align-items: flex-start; }
+.ai-headline { font-size: 1.05rem; font-weight: 700; margin: 6px 0 12px; }
+.ai-area { margin-bottom: 12px; } .ai-area h3 { margin-top: 0; }
+.ai-lab { margin: 8px 0 2px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.ai-lab.good { color: var(--good); } .ai-lab.bad { color: var(--warn); }
+.ai-points, .ai-tips { margin: 0; padding-left: 20px; } .ai-points li, .ai-tips li { margin-bottom: 6px; }

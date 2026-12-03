@@ -11,6 +11,7 @@ import { goalOf } from '../planctl.js';
 import { LIMITS } from '../profile.js';
 import * as body from './bodymap_panel.js';
 import * as charts from './charts_panel.js';
+import { aiReviewButton } from './coach.js';
 
 const short = (s) => s.slice(8) + '/' + s.slice(5, 7);
 
@@ -75,6 +76,7 @@ export async function render(ctx, root) {
     kpi(String(new Set(weekW.map((w) => w.performed_on)).size), 'sesiones esta semana'),
     kpi(weekW.length ? `${fmtNum(toDisplay(totalVolume(weekW), unit))} ${unit}` : '—', 'volumen semana'),
     kpi(lastAvg ? `${fmtNum(toDisplay(lastAvg, unit, 0.1), 1)} ${unit}` : '—', 'peso promedio')));
+  root.append(aiReviewButton(ctx));
   if (!ctx.workouts.length) root.append(emptyState('Aún no hay entrenamientos', 'Registra tu primera sesión en Track y aquí verás tu semana, tus gráficas y consejos.', el('a', { class: 'btn primary', href: '#/track' }, 'Ir a Track')));
   await body.render(ctx, root);
   root.append(weightCard(ctx));

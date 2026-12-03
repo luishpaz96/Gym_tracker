@@ -1,4 +1,7 @@
-# scan-food: foto del platillo con IA
+# scan-food: IA de la app (platillos, etiquetas, texto, rutina y análisis)
+
+Modos: `dish` (foto del platillo), `label` (etiqueta), `text` (describir comida), `routine` (Rutina con IA en Track) y `review` (Análisis con IA en Summary).
+Los modos `routine` y `review` reciben un resumen de datos del usuario (sin nombre ni correo, máx. 24 000 caracteres tras limpiarlo) y leen el catálogo de ejercicios de `data/exercises.json` del sitio; todos comparten la cuota diaria.
 
 Función de Supabase (Edge Function) que recibe una foto desde la app, la manda al modelo de visión y devuelve alimentos
 con macros. La llave del proveedor vive **solo** como secreto de Supabase; nunca en la app ni en el repo. La foto no se guarda.

@@ -1,0 +1,71 @@
+// E2E de la IA de entrenador: "Rutina con IA" en Track y "Análisis con IA" en Summary (IA simulada).
+// Uso: NODE_PATH=$(npm root -g) node tests/e2e/coach.cjs
+const pw = require('playwright'); const { execSync, spawn } = require('child_process'); const fs = require('fs'); const path = require('path'); const os = require('os');
+const repo = path.resolve(__dirname, '../..'); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-coach-')); const app = path.join(tmp, 'app');
+const shots = process.argv[2] || path.join(tmp, 'shots'); fs.mkdirSync(shots, { recursive: true });
+execSync(`mkdir -p ${app} && cd ${repo} && tar cf - --exclude=.git --exclude=data/src --exclude=tests . | tar xf - -C ${app}`);
+fs.mkdirSync(`${app}/tools`, { recursive: true }); fs.copyFileSync(`${repo}/tools/build_sw_manifest.py`, `${app}/tools/build_sw_manifest.py`);
+fs.copyFileSync(`${repo}/tests/e2e/fake-sb.js`, `${app}/js/fake-sb.js`);
+let html = fs.readFileSync(`${app}/index.html`, 'utf8'); html = html.replace(/<script src="https:\/\/cdn[^>]*><\/script>/g, '<script src="js/fake-sb.js"></script>'); fs.writeFileSync(`${app}/index.html`, html);
+const FN = 'https://x.supabase.co/functions/v1/scan-food';
+fs.writeFileSync(`${app}/js/config.js`, `export const SUPABASE_URL='https://x.supabase.co';export const SUPABASE_ANON_KEY='k';export const PHONE_AUTH_ENABLED=false;export const MIN_PASSWORD=10;export const APP_URL='http://localhost:8793/';export const isConfigured=()=>true;export const SCAN_FUNCTION_URL='${FN}';\n`);
+execSync(`cd ${app} && python3 tools/build_sw_manifest.py`);
+const srv = spawn('python3', ['-m', 'http.server', '8793'], { cwd: app, stdio: 'ignore' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  await sleep(800);
+  const b = await pw.chromium.launch(); const bad = []; let ok = true;
+  const check = (name, cond, extra = '') => { console.log(cond ? 'OK  ' : 'FAIL', name, extra); if (!cond) ok = false; };
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const p = await c.newPage(); p.setDefaultTimeout(15000);
+  p.on('pageerror', (e) => bad.push('pageerror: ' + e.message));
+  p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|violat/i.test(t)) && !/status of 429/.test(t)) bad.push(`${m.type()}: ${t}`); });
+  let calls = 0, last = null, mode = 'ok';
+  await p.route(FN, async (r) => {
+    const req = r.request(); const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+    if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+    calls++; last = JSON.parse(req.postData() || '{}');
+    if (mode === '429') return r.fulfill({ status: 429, headers: cors, contentType: 'application/json', body: JSON.stringify({ error: 'quota', message: 'Llegaste al límite diario de análisis con IA. Vuelve mañana.' }) });
+    const result = last.mode === 'routine'
+      ? { title: 'Pierna y empuje', summary: 'Hoy subes carga en prensa y corriges el pecho.', tips: ['Calienta 5 min'], items: [
+          { exercise_id: 'prensa', sets: 4, reps: '10-12', rest_s: 150, focus: 'progresar', reason: 'Subiste 2 sesiones seguidas' },
+          { exercise_id: 'pecho_maq', sets: 3, reps: '8-10', rest_s: 90, focus: 'corregir', reason: '<b>Estancado</b> 3 sesiones' },
+          { exercise_id: 'no_existe', sets: 3, reps: '10', rest_s: 60, focus: 'nuevo', reason: 'x' }] }
+      : { headline: 'Vas bien en constancia, falta proteína', training_up: ['Entrenaste 4 de 4 días'], training_down: ['Pierna estancada'], food_up: [], food_down: ['Proteína baja 5 de 7 días'], weight: 'Bajas 0.4 kg por semana, buen ritmo', tips: ['Agrega 30 g de proteína al desayuno', 'Duerme 7 h'] };
+    r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: last.mode, result }) });
+  });
+  await p.goto('http://localhost:8793/index.html#/track'); await p.waitForSelector('[name=age], .nav-item');
+  if (await p.locator('[name=age]').count()) { await p.fill('[name=age]', '30'); await p.selectOption('[name=sex]', 'F'); await p.fill('[name=height_cm]', '165'); await p.fill('[name=weight_kg]', '60'); await p.fill('[name=goal_weight_kg]', '58'); await p.selectOption('[name=days_per_week]', '4'); await p.click('button[type=submit]'); await p.waitForSelector('.intro'); await p.click('text=Entendido'); }
+  await p.waitForSelector('.nav-item'); await p.evaluate(() => { location.hash = '#/track'; }); await p.waitForSelector('[data-testid=ai-routine]');
+  check('Track: botón Rutina con IA antes de empezar', true); await p.screenshot({ path: path.join(tmp, 'track.png') });
+  // error de cuota: mensaje claro
+  mode = '429'; await p.click('[data-testid=ai-routine]'); await p.click('[data-testid=ai-go]'); await p.waitForSelector('.ai-box .field-err:has-text("límite")');
+  check('cuota: mensaje claro', true); mode = 'ok';
+  await p.fill('[data-testid=ai-note]', 'Tengo 45 min'); await p.click('[data-testid=ai-go]'); await p.waitForSelector('[data-testid=ai-use]');
+  check('pide modo routine con contexto', last.mode === 'routine' && last.context?.perfil?.edad === 30 && last.context?.indicaciones_del_usuario === 'Tengo 45 min', JSON.stringify(last.context?.perfil));
+  const raw = JSON.stringify(last.context);
+  check('sin correo ni id de usuario en lo enviado', !/@/.test(raw) && !/user_id|email|correo/.test(raw));
+  check('contexto acotado', raw.length < 20000, String(raw.length));
+  await p.screenshot({ path: path.join(tmp, 'routine.png') });
+  const txt = await p.locator('.ai-box').innerText();
+  check('muestra solo ejercicios válidos', (await p.locator('.ai-list .list-item').count()) === 2 && /Prensa/i.test(txt) && !/no_existe/.test(txt));
+  check('HTML de la IA como texto', (await p.locator('.ai-box b').count()) === 0 && txt.includes('<b>Estancado</b>'));
+  check('Powered by Gemini', txt.includes('Powered by Gemini'));
+  await p.click('[data-testid=ai-use]'); await p.waitForSelector('.ex-head');
+  check('rutina cargada en la sesión', (await p.locator('.ex-head').count()) === 2);
+  const draft = await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (/draft/i.test(k)) return JSON.parse(localStorage.getItem(k)); return null; });
+  check('series, reps y descanso de la IA', draft?.exercises?.[0]?.sets?.length === 4 && draft.exercises[0].reps === '10-12' && draft.exercises[0].restSec === 150, JSON.stringify(draft?.exercises?.[0] || {}).slice(0, 160));
+  // ---- Summary ----
+  await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForSelector('[data-testid=ai-review]');
+  await p.click('[data-testid=ai-review]'); await p.click('[data-testid=ai-review-go]'); await p.waitForSelector('.ai-headline');
+  const n1 = calls; const st = await p.locator('.sheet-body').innerText();
+  check('análisis: modo review con datos de comida y peso', last.mode === 'review' && Array.isArray(last.context?.alimentacion?.por_semana) && last.context?.metas_diarias?.kcal > 0);
+  check('análisis: secciones', /Mejoraste/i.test(st) && /Vas mal/i.test(st) && /Consejos/i.test(st) && /Peso/i.test(st) && /Alimentación/i.test(st));
+  await p.keyboard.press('Escape'); await p.click('.sheet-head button').catch(() => {}); await sleep(300);
+  if (await p.locator('.sheet-body').count()) await p.locator('.sheet-head button').first().click();
+  await p.click('[data-testid=ai-review]'); await p.waitForSelector('.ai-headline');
+  check('reabrir usa el análisis de hoy sin gastar otra consulta', calls === n1);
+  await p.screenshot({ path: path.join(tmp, 'review.png') });
+  check('sin errores de consola ni CSP', bad.length === 0, bad.join(' | ').slice(0, 300));
+  console.log('capturas en', tmp);
+  await b.close(); srv.kill(); process.exit(ok ? 0 : 1);
+})().catch(async (e) => { console.error(e); srv.kill(); process.exit(1); });

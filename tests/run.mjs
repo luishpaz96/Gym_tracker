@@ -802,3 +802,23 @@ test('platillos: cantidad en su propia porción ("3 tacos", "1 orden de 3 tacos 
   assert.equal(n.describeDishAmount(1.5, { name: 'plato', count: 1 }), '1½ platos');
   assert.equal(n.describeDishAmount(1, null), '1 porc.');
 });
+
+// ---- IA de entrenador: resumen de datos ----
+import * as coach from '../js/coachdata.js';
+test('coachdata: tendencias, privacidad y límite de tamaño', () => {
+  const W = (d, w, r) => ({ performed_on: d, plan_day: 'Pecho', user_id: 'u-secreto', exercises: [{ exercise_id: 'banca', sets: [S(w, r), S(w, r)] }] });
+  const ws = [W('2026-11-10', 60, 8), W('2026-11-17', 62.5, 8), W('2026-11-24', 65, 8)];
+  const tr = coach.exerciseTrends(ws, BY, '2026-11-25');
+  assert.equal(tr.length, 1); assert.equal(tr[0].tendencia, 'up'); assert.ok(tr[0].cambio_pct > 8);
+  const prof = { sex: 'M', birth_year: 1996, height_cm: 175, goal_weight_kg: 80, days_per_week: 4, unit: 'lb', email: 'a@b.com', name: 'Luis' };
+  const ctx = coach.routineContext({ profile: prof, weights: [{ measured_on: '2026-11-20', weight_kg: 85 }], workouts: ws, plan: null, byId: BY, rt: { items: [] }, status: [], goal: 'lose', today: '2026-11-25', note: 'x'.repeat(400) });
+  const raw = JSON.stringify(ctx);
+  assert.ok(!raw.includes('a@b.com') && !raw.includes('Luis') && !raw.includes('u-secreto'));
+  assert.equal(ctx.perfil.unidad_preferida, 'lb'); assert.equal(ctx.indicaciones_del_usuario.length, 160); assert.equal(ctx.historial.length, 3);
+  const big = { historial: Array.from({ length: 500 }, (_, i) => ({ i, t: 'x'.repeat(100) })) };
+  coach.fit(big, ['historial'], 5000); assert.ok(JSON.stringify(big).length <= 5000);
+  const rv = coach.reviewContext({ profile: prof, weights: [], workouts: ws, foodLogs: [{ logged_on: '2026-11-24', kcal: 2000, p: 150, c: 200, f: 60, fiber: 20, name: 'Comida secreta' }], byId: BY, status: [], targets: { kcal: 2000, p: 160, c: 200, f: 60 }, goal: 'lose', today: '2026-11-25' });
+  assert.ok(!JSON.stringify(rv).includes('Comida secreta'));
+  assert.equal(rv.alimentacion.por_semana.at(-1).dias_registrados, 1); assert.equal(rv.alimentacion.por_semana.at(-1).dias_en_meta, 1);
+  assert.equal(rv.entrenamiento.por_semana.length, 8);
+});

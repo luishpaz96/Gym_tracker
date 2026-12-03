@@ -7,6 +7,7 @@ import { buildWorkout, lsGet, lsSet, lsDel } from '../api.js';
 import { today, routine } from '../stats.js';
 import { recordRemoval } from '../recommend.js';
 import { fmtWeight } from '../units.js';
+import { aiRoutineButton } from './coach.js';
 import { lastTime, overloadSuggestion } from '../overload.js';
 import { playButton } from '../technique.js';
 import { renderGrade } from './grade.js';
@@ -194,6 +195,13 @@ export async function render(ctx, root) {
     persist(); draw();
   }
 
+  // Rutina con IA: reemplaza la sesión (solo se ofrece antes de empezar) con los ejercicios que propuso la IA.
+  function useAiRoutine(res) {
+    draft = { performed_on: today(), plan_day: rt.next?.date === today() ? rt.next.session.name : (res.title || null), notes: '', unit: du, startedAt: Date.now(),
+      exercises: res.items.map((i, k) => ({ exercise_id: i.exercise_id, unit: newUnit(i.exercise_id), reps: i.reps || planReps[i.exercise_id] || null, ...(i.rest_s ? { restSec: i.rest_s } : {}), open: k === 0, sets: Array.from({ length: i.sets }, emptySet) })) };
+    persist(); draw(); return true;
+  }
+
   function routineCard() {
     const card = el('section', { class: 'card routine' }, el('p', { class: 'eyebrow', text: 'Rutina recomendada' }));
     if (!rt.next && !rt.items.length) { card.append(el('p', { class: 'muted', text: 'No hay sesión del plan próxima. Empieza un entrenamiento libre y elige tus ejercicios.' })); return card; }
@@ -315,6 +323,7 @@ export async function render(ctx, root) {
         el('div', { class: 'start-box' },
           el('button', { class: 'btn primary big block', type: 'button', on: { click: () => { begin(); draw(); openPicker(); } } }, 'Empezar entrenamiento'),
           rt.items.length ? el('button', { class: 'btn big block', type: 'button', on: { click: useRoutine } }, 'Usar rutina recomendada') : null,
+          aiRoutineButton(ctx, useAiRoutine),
           el('p', { class: 'muted center small', text: 'Elige tus ejercicios, marca cada serie como hecha y te avisamos cuando termine el descanso.' })),
         routineCard());
       return;

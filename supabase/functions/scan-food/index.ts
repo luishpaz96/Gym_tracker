@@ -1,7 +1,7 @@
 // Punto de entrada Deno (Supabase Edge Function). Toda la lógica vive en core.ts.
 // @ts-nocheck
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { handle, resolveKeys, catalogUrl, cors } from './core.ts';
+import { handle, resolveKeys, catalogUrl, exercisesUrl, cors } from './core.ts';
 
 let catalogCache: { at: number; data: any[] } | null = null;
 async function getCatalog() {
@@ -11,6 +11,16 @@ async function getCatalog() {
   const data = await r.json();
   catalogCache = { at: Date.now(), data: Array.isArray(data) ? data : [] };
   return catalogCache.data;
+}
+
+let exCache: { at: number; data: any[] } | null = null;
+async function getExercises() {
+  if (exCache && Date.now() - exCache.at < 6 * 3600_000) return exCache.data;
+  const r = await fetch(exercisesUrl(Deno.env.toObject()));
+  if (!r.ok) throw new Error(`ejercicios ${r.status}`);
+  const data = await r.json();
+  exCache = { at: Date.now(), data: (Array.isArray(data) ? data : []).filter((e) => e && typeof e.id === 'string').map((e) => [e.id, String(e.name || ''), String(e.group || ''), String(e.equipment || '')]) };
+  return exCache.data;
 }
 
 Deno.serve(async (req) => {
@@ -27,6 +37,7 @@ Deno.serve(async (req) => {
     takeQuota: async (userLimit, globalCap) => { const { data, error } = await admin.rpc('ai_take_quota', { p_user: uid, p_limit: userLimit, p_global: globalCap }); if (error) throw error; return data; },
     refundQuota: async () => { if (uid) await admin.rpc('ai_refund_quota', { p_user: uid }); },
     getCatalog,
+    getExercises,
   });
   return new Response(out.body == null ? null : JSON.stringify(out.body), { status: out.status, headers: out.headers });
 });
