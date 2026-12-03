@@ -68,6 +68,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('series, reps y descanso de la IA', draft?.exercises?.[0]?.sets?.length === 4 && draft.exercises[0].reps === '10-12' && draft.exercises[0].restSec === 150, JSON.stringify(draft?.exercises?.[0] || {}).slice(0, 160));
   // ---- Summary ----
   await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForSelector('[data-testid=ai-review]');
+  await p.screenshot({ path: path.join(tmp, 'summary.png') });
   await p.click('[data-testid=ai-review]'); await p.click('[data-testid=ai-review-go]'); await p.waitForSelector('.ai-headline');
   const n1 = calls; const st = await p.locator('.sheet-body').innerText();
   check('análisis: modo review con datos de comida y peso', last.mode === 'review' && Array.isArray(last.context?.alimentacion?.por_semana) && last.context?.metas_diarias?.kcal > 0);
@@ -80,6 +81,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // ---- Recetas: crear receta con IA ----
   await p.keyboard.press('Escape'); await sleep(200); if (await p.locator('.sheet-body').count()) await p.locator('.sheet-head button').first().click();
   await p.evaluate(() => { location.hash = '#/recetas'; }); await p.waitForSelector('[data-testid=ai-recipe]');
+  await p.waitForFunction(() => document.querySelector('[data-testid=ai-recipe] [data-testid=ai-count]')?.textContent.length > 0); await p.screenshot({ path: path.join(tmp, 'recetas.png') });
   check('Recetas: botón premium con contador', (await p.locator('[data-testid=ai-recipe] [data-testid=ai-count]').count()) === 1);
   await p.click('[data-testid=ai-recipe]'); await p.click('[data-testid=ai-next]');
   check('pide al menos un ingrediente', /al menos un ingrediente/.test(await p.locator('.ai-recipe').innerText()));

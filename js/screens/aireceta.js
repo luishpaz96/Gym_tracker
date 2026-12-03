@@ -14,7 +14,7 @@ const put = (n, ...c) => n.append(...c.flat(Infinity).filter((x) => x != null &&
 const perMealOf = (ctx) => { try { const t = targetsOf(ctx); const n = mealPlanOf(ctx.profile).length || 3; return t ? { kcal: t.kcal / n, p: t.p / n } : null; } catch { return null; } };
 
 export function aiRecipeButton(ctx, onChange) {
-  return aiButton(ctx, { label: 'Crear receta con IA', testid: 'ai-recipe', cls: 'big', onClick: () => openAiRecipeWizard(ctx, onChange) });
+  return aiButton(ctx, { label: 'Crear receta con IA', testid: 'ai-recipe', cls: 'big ai-cta', onClick: () => openAiRecipeWizard(ctx, onChange) });
 }
 
 function seg(options, value, onPick, label) {

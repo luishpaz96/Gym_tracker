@@ -90,7 +90,7 @@ export function openAiRoutine(ctx, onUse) {
 
 // ---------- Análisis con IA ----------
 export function aiReviewButton(ctx) {
-  return aiButton(ctx, { label: 'Análisis con IA', testid: 'ai-review', onClick: () => openAiReview(ctx) });
+  return aiButton(ctx, { label: 'Análisis con IA', testid: 'ai-review', cls: 'ai-cta', onClick: () => openAiReview(ctx) });
 }
 
 export function openAiReview(ctx) {
