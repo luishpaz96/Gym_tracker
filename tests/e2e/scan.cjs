@@ -26,7 +26,9 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await p.route(FN, async (r) => {
     const req = r.request(); const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
     if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
-    aiCalls++; aiBody = JSON.parse(req.postData() || '{}'); aiBody.auth = req.headers().authorization;
+    const bodyIn = JSON.parse(req.postData() || '{}');
+    if (bodyIn.mode === 'quota') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: 'quota', quota: { limit: 25, used: 0, remaining: 25 } }) });
+    aiCalls++; aiBody = bodyIn; aiBody.auth = req.headers().authorization;
     if (aiMode === '429') return r.fulfill({ status: 429, headers: cors, contentType: 'application/json', body: JSON.stringify({ error: 'provider_rate', message: 'El servicio gratuito llegó a su límite, intenta en un minuto' }) });
     const result = { is_food: true, note: '', items: [
       { catalog_id: 'anto_taco_pastor', name: 'Tacos al pastor', confidence: 0.9, portion_multiplier: 3, grams: null, est: { kcal: 600, p: 35, c: 55, f: 25, fiber: 6 } },

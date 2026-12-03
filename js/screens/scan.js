@@ -1,6 +1,7 @@
 // Escáner: foto del platillo (IA), etiqueta nutrimental (OCR en el teléfono) y código de barras.
 // Todo texto que viene del OCR, de la IA o de Open Food Facts es DATO: se muestra con textContent, con largo limitado.
 import { el, clear, toast, openModal, openSheet, icon, fmtNum } from '../ui.js';
+import { aiButton, quotaBadge, noteAiResponse } from '../aiquota.js';
 import { newId } from '../api.js';
 import * as CFG from '../config.js';
 const SCAN_FUNCTION_URL = CFG.SCAN_FUNCTION_URL || (CFG.SUPABASE_URL ? `${CFG.SUPABASE_URL}/functions/v1/scan-food` : ''); // tolera un config.js sin el campo
@@ -59,13 +60,15 @@ export function openScan(ctx, opts) {
   async function foto() { const f = await pickFile(); if (!f) return; m.close(); photoFlow(ctx, opts, f); }
   async function etiqueta() { const f = await pickFile(); if (!f) return; m.close(); labelFlow(ctx, opts, f); }
   function barras() { m.close(); barcodeFlow(ctx, opts); }
-  put(body, btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'camara', foto), btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
+  const fotoBtn = btn('Foto del platillo', 'La IA identifica el platillo y propone porciones', 'ia', foto);
+  fotoBtn.classList.add('ai-premium'); fotoBtn.append(quotaBadge(ctx) || '');
+  put(body, fotoBtn, btn('Etiqueta', 'Lee la tabla nutrimental, sin internet', 'camara', etiqueta), btn('Código de barras', 'Busca el producto en Open Food Facts', 'camara', barras),
     el('p', { class: 'muted small', text: 'La cámara solo se abre cuando eliges una opción. Nada se registra sin que lo confirmes.' }));
   return m;
 }
-// Botón "Describir con IA" del menú Agregar a la comida (sin cámara)
+// Botón "Agregar con IA" del menú Agregar a la comida (describes con texto, sin cámara)
 export function textButton(ctx, opts) {
-  return el('button', { class: 'btn block text-ai', type: 'button', 'data-testid': 'text-open', on: { click: () => textFlow(ctx, opts) } }, icon('texto'), el('span', { text: 'Describir con IA' }));
+  return aiButton(ctx, { label: 'Agregar con IA', testid: 'text-open', cls: 'text-ai', onClick: () => textFlow(ctx, opts) });
 }
 export function scanButton(ctx, opts, label = 'Escanear') {
   return el('button', { class: 'btn small scan-btn', type: 'button', 'aria-label': 'Escanear: foto del platillo, etiqueta o código de barras', 'data-testid': 'scan-open', on: { click: () => openScan(ctx, opts) } }, icon('camara'), label ? el('span', { text: label }) : null);
@@ -90,6 +93,7 @@ async function callScan(ctx, mode, canvas, text = '') {
   const payload = mode === 'text' ? { mode, text } : { mode, mime: 'image/jpeg', image: await toB64(canvas) };
   let r; try { r = await fetch(SCAN_FUNCTION_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(payload) }); } catch { return { error: 'offline' }; }
   let j = null; try { j = await r.json(); } catch { /* sin cuerpo */ }
+  noteAiResponse(ctx, r.status, j);
   if (r.status === 404 || (r.status === 503 && j?.error === 'config')) return { error: 'inactive' };
   if (!r.ok) return { error: 'http', status: r.status, message: T(j?.message, 160) + (j?.detail ? ` (Detalle: ${T(j.detail, 180)})` : '') };
   return { result: j?.result ?? null };
@@ -116,17 +120,17 @@ export function textFlow(ctx, opts, initial = '') {
   ta.value = initial;
   const count = el('span', { class: 'muted small', text: `0/${MAX_TEXT}` });
   const err = el('p', { class: 'field-err', role: 'alert' });
-  const go = el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'text-go' }, 'Calcular con IA');
+  const go = aiButton(ctx, { label: 'Calcular con IA', testid: 'text-go' });
   const upd = () => { count.textContent = `${ta.value.length}/${MAX_TEXT}`; go.disabled = ta.value.trim().length < 2; };
   ta.addEventListener('input', upd); upd();
-  const box = openModal('Describir lo que comiste', el('div', {},
+  const box = openModal('Agregar con IA', el('div', {},
     el('label', { class: 'field' }, el('span', { text: 'Qué y cuánto comiste (marca o lugar si lo sabes)' }), ta), el('div', { class: 'row end' }, count), err, go,
     el('p', { class: 'muted small privacy', text: PRIVACY })));
   go.addEventListener('click', async () => {
     const text = ta.value.trim().slice(0, MAX_TEXT); if (text.length < 2) return;
-    go.disabled = true; go.textContent = 'Calculando…'; err.textContent = '';
+    go.disabled = true; go.setLabel('Calculando…'); err.textContent = '';
     const out = await callScan(ctx, 'text', null, text).catch(() => ({ error: 'offline' }));
-    go.disabled = false; go.textContent = 'Calcular con IA';
+    go.disabled = false; go.setLabel('Calcular con IA');
     if (out.error === 'http') { err.textContent = out.message || 'El análisis con IA falló. Intenta de nuevo.'; return; }
     if (out.error) { err.textContent = MSG[out.error] || 'No se pudo analizar.'; return; }
     const res = out.result;
@@ -250,7 +254,7 @@ export function openProductForm(ctx, { draft, thumb, doubtful = new Set(), notes
   put(sheet.body, 
     thumb ? el('div', { class: 'scan-photo' }, thumb) : (draft.image ? el('img', { class: 'scan-thumb', src: draft.image, alt: 'Foto del producto', referrerpolicy: 'no-referrer' }) : null),
     notes.length ? el('ul', { class: 'scan-notes small' }, notes.map((n) => el('li', { text: n }))) : null,
-    ...fields, onAI ? el('button', { class: 'btn block', type: 'button', 'data-testid': 'read-ai', on: { click: onAI } }, 'Leer con IA') : null, status,
+    ...fields, onAI ? aiButton(ctx, { label: 'Leer con IA', testid: 'read-ai', onClick: onAI }) : null, status,
     el('div', { class: 'row gap' }, el('button', { class: 'btn grow', type: 'button', on: { click: mk(false) } }, 'Solo guardar'), el('button', { class: 'btn primary grow', type: 'button', 'data-testid': 'product-save', on: { click: mk(true) } }, 'Guardar y registrar')));
   return sheet;
 }

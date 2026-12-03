@@ -320,12 +320,15 @@ create trigger user_foods_touch before insert or update on public.user_foods for
 
 -- ============ Cuota de IA (función scan-food) ============
 -- El usuario solo LEE su propio contador; escribe únicamente la función SECURITY DEFINER (atómica, search_path fijo).
+-- El día de la cuota de IA es el de la Ciudad de México (se reinicia a la medianoche de México, no a la de UTC).
+create or replace function public.ai_today() returns date language sql stable set search_path = '' as $$ select (now() at time zone 'America/Mexico_City')::date $$;
 create table if not exists public.ai_usage (
   user_id uuid not null references auth.users(id) on delete cascade,
-  day date not null default current_date,
+  day date not null default public.ai_today(),
   count integer not null default 0 check (count >= 0),
   primary key (user_id, day)
 );
+alter table public.ai_usage alter column day set default public.ai_today();
 alter table public.ai_usage enable row level security;
 revoke all on public.ai_usage from anon;
 revoke insert, update, delete on public.ai_usage from authenticated;
@@ -352,11 +355,11 @@ begin
     raise exception 'Parámetros no válidos' using errcode = '22023';
   end if;
   perform pg_advisory_xact_lock(hashtext('ai_take_quota'));   -- serializa para que los topes sean exactos
-  select coalesce(sum(count), 0) into total from public.ai_usage where day = current_date;
-  select coalesce(count, 0) into mine from public.ai_usage where user_id = p_user and day = current_date;
+  select coalesce(sum(count), 0) into total from public.ai_usage where day = public.ai_today();
+  select coalesce(sum(count), 0) into mine from public.ai_usage where user_id = p_user and day = public.ai_today();
   if mine >= p_limit then return 'user'; end if;
   if total >= p_global then return 'global'; end if;
-  insert into public.ai_usage (user_id, day, count) values (p_user, current_date, 1)
+  insert into public.ai_usage (user_id, day, count) values (p_user, public.ai_today(), 1)
     on conflict (user_id, day) do update set count = public.ai_usage.count + 1;
   return 'ok';
 end $$;
@@ -372,10 +375,25 @@ security definer
 set search_path = ''
 as $$
 begin
-  update public.ai_usage set count = greatest(count - 1, 0) where user_id = p_user and day = current_date;
+  update public.ai_usage set count = greatest(count - 1, 0) where user_id = p_user and day = public.ai_today();
 end $$;
 revoke all on function public.ai_refund_quota(uuid) from public, anon, authenticated;
 grant execute on function public.ai_refund_quota(uuid) to service_role;
+
+-- Cuánto llevas hoy (tuyo y de todos) para el contador de la app. Solo lectura; SOLO service_role.
+create or replace function public.ai_quota_status(p_user uuid)
+returns json
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select json_build_object(
+    'mine', coalesce((select sum(count) from public.ai_usage where user_id = p_user and day = public.ai_today()), 0),
+    'total', coalesce((select sum(count) from public.ai_usage where day = public.ai_today()), 0));
+$$;
+revoke all on function public.ai_quota_status(uuid) from public, anon, authenticated;
+grant execute on function public.ai_quota_status(uuid) to service_role;
 
 -- ============ Notificaciones push (función send-reminders) ============
 -- Suscripciones: una por teléfono/navegador. El usuario solo ve, crea y borra las suyas.

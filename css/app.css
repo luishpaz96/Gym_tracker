@@ -310,3 +310,32 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .ai-lab { margin: 8px 0 2px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .ai-lab.good { color: var(--good); } .ai-lab.bad { color: var(--warn); }
 .ai-points, .ai-tips { margin: 0; padding-left: 20px; } .ai-points li, .ai-tips li { margin-bottom: 6px; }
+
+/* Funciones de IA (premium): degradado violeta-magenta con brillo y contador de consultas del día */
+.btn.ai-premium {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: #fff; font-weight: 700; border: 1px solid rgba(255, 255, 255, .18);
+  background: linear-gradient(120deg, #5b21b6 0%, #9d174d 55%, #be185d 100%);
+  box-shadow: 0 6px 20px -6px rgba(190, 24, 93, .65), 0 2px 8px -2px rgba(91, 33, 182, .55), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+.btn.ai-premium .icon { width: 18px; height: 18px; color: #fde68a; filter: drop-shadow(0 0 4px rgba(253, 230, 138, .7)); flex: none; }
+.btn.ai-premium::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+  transform: translateX(-120%); animation: ai-shine 4s ease-in-out infinite;
+}
+.btn.ai-premium:hover:not(:disabled) { filter: brightness(1.08); }
+.btn.ai-premium:disabled { opacity: .75; }
+.btn.ai-premium:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+@keyframes ai-shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .btn.ai-premium::after { animation: none; display: none; } }
+.ai-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 20px; padding: 0 7px; margin-left: 2px;
+  border-radius: 999px; background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .4); color: #fff;
+  font-size: .74rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.ai-count.empty { background: rgba(0, 0, 0, .3); border-color: rgba(255, 255, 255, .25); color: #ffd1d1; }
+.scan-choice.ai-premium .scan-choice-ic { background: rgba(255, 255, 255, .16); }
+.scan-choice.ai-premium .muted { color: rgba(255, 255, 255, .85); }
+.scan-choice.ai-premium { justify-content: flex-start; text-align: left; }
+.btn.scan-choice.ai-premium .scan-choice-ic .icon { width: 28px; height: 28px; }

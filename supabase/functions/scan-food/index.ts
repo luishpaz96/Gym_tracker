@@ -36,6 +36,8 @@ Deno.serve(async (req) => {
     getUser: async (token) => { const { data, error } = await client.auth.getUser(token); if (error || !data?.user) return null; uid = data.user.id; return { id: uid }; },
     takeQuota: async (userLimit, globalCap) => { const { data, error } = await admin.rpc('ai_take_quota', { p_user: uid, p_limit: userLimit, p_global: globalCap }); if (error) throw error; return data; },
     refundQuota: async () => { if (uid) await admin.rpc('ai_refund_quota', { p_user: uid }); },
+    // Si aún no corres el schema nuevo (sin ai_quota_status) regresa null y la app solo no muestra el contador exacto.
+    quotaStatus: async () => { const { data, error } = await admin.rpc('ai_quota_status', { p_user: uid }); if (error) throw error; return data; },
     getCatalog,
     getExercises,
   });

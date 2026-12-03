@@ -1,11 +1,12 @@
 // IA de entrenador: "Rutina con IA" (Track) y "Análisis con IA" (Summary). Usa la misma función scan-food (modos routine/review).
 // Todo lo que devuelve la IA es DATO: se pinta con textContent y ya viene validado por la función.
-import { el, clear, openModal, openSheet, icon } from '../ui.js';
+import { el, clear, openModal, openSheet } from '../ui.js';
 import * as CFG from '../config.js';
 import { routine, weekStatus, today, targetsOf } from '../stats.js';
 import { removedIds } from '../recommend.js';
 import { goalOf } from '../planctl.js';
 import { routineContext, reviewContext } from '../coachdata.js';
+import { aiButton, noteAiResponse } from '../aiquota.js';
 
 const FN_URL = CFG.SCAN_FUNCTION_URL || (CFG.SUPABASE_URL ? `${CFG.SUPABASE_URL}/functions/v1/scan-food` : '');
 export const POWERED = 'Powered by Gemini';
@@ -20,6 +21,7 @@ export async function callCoach(ctx, mode, context) {
   if (!token) return { error: 'noauth' };
   let r; try { r = await fetch(FN_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ mode, context }) }); } catch { return { error: 'offline' }; }
   let j = null; try { j = await r.json(); } catch { /* sin cuerpo */ }
+  noteAiResponse(ctx, r.status, j);
   if (r.status === 404 || (r.status === 503 && j?.error === 'config')) return { error: 'inactive' };
   if (!r.ok) return { error: 'http', message: T(j?.message, 160) || 'La IA no respondió. Intenta de nuevo.' };
   return j?.result ? { result: j.result } : { error: 'http', message: 'La IA no respondió. Intenta de nuevo.' };
@@ -39,7 +41,7 @@ const FOCUS_CLS = { progresar: 'last', corregir: 'swap', semaforo: 'deficit', nu
 const restTxt = (s) => (s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} min` : `${s} s`);
 
 export function aiRoutineButton(ctx, onUse) {
-  return el('button', { class: 'btn big block ai-btn', type: 'button', 'data-testid': 'ai-routine', on: { click: () => openAiRoutine(ctx, onUse) } }, icon('ia'), el('span', { text: 'Rutina con IA' }));
+  return aiButton(ctx, { label: 'Rutina con IA', testid: 'ai-routine', cls: 'big', onClick: () => openAiRoutine(ctx, onUse) });
 }
 
 export function openAiRoutine(ctx, onUse) {
@@ -48,20 +50,20 @@ export function openAiRoutine(ctx, onUse) {
   const note = el('textarea', { class: 'input', rows: 2, maxlength: 160, 'data-testid': 'ai-note', 'aria-label': 'Algo que deba considerar' });
   function form(msg = '') {
     clear(body);
-    const go = el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'ai-go' }, icon('ia'), el('span', { text: 'Generar rutina' }));
+    const go = aiButton(ctx, { label: 'Generar rutina', testid: 'ai-go' });
     const err = el('p', { class: 'field-err', role: 'alert', text: msg });
     put(body, el('p', { class: 'muted small', text: 'Analiza tu historial, tu semáforo y tu plan para armar la rutina de hoy.' }),
       el('label', { class: 'field' }, el('span', { text: '¿Algo que deba considerar? (opcional)' }), note, el('span', { class: 'muted tiny', text: 'Tiempo, equipo o molestias' })),
       err, go, el('p', { class: 'muted small privacy', text: POWERED }));
     go.addEventListener('click', async () => {
-      go.disabled = true; go.lastChild.textContent = 'Armando tu rutina…'; err.textContent = '';
+      go.disabled = true; go.setLabel('Armando tu rutina…'); err.textContent = '';
       let out;
       try {
         const rt = routine(ctx);
         const context = routineContext({ ...common(ctx), plan: ctx.plan, rt, removed: removedIds(ctx.profile?.rec_feedback, today()), note: note.value.trim() });
         out = await callCoach(ctx, 'routine', context);
       } catch { out = { error: 'http', message: 'No se pudo preparar tu información.' }; }
-      if (out.error) { go.disabled = false; go.lastChild.textContent = 'Generar rutina'; err.textContent = errText(out); return; }
+      if (out.error) { go.disabled = false; go.setLabel('Generar rutina'); err.textContent = errText(out); return; }
       cacheSet(ctx, 'routine', out.result); show(out.result, Date.now());
     });
   }
@@ -88,25 +90,25 @@ export function openAiRoutine(ctx, onUse) {
 
 // ---------- Análisis con IA ----------
 export function aiReviewButton(ctx) {
-  return el('button', { class: 'btn block ai-btn', type: 'button', 'data-testid': 'ai-review', on: { click: () => openAiReview(ctx) } }, icon('ia'), el('span', { text: 'Análisis con IA' }));
+  return aiButton(ctx, { label: 'Análisis con IA', testid: 'ai-review', onClick: () => openAiReview(ctx) });
 }
 
 export function openAiReview(ctx) {
   const sh = openSheet('Análisis con IA');
   function intro(msg = '') {
     clear(sh.body);
-    const go = el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'ai-review-go' }, icon('ia'), el('span', { text: 'Generar análisis' }));
+    const go = aiButton(ctx, { label: 'Generar análisis', testid: 'ai-review-go' });
     const err = el('p', { class: 'field-err', role: 'alert', text: msg });
     put(sh.body, el('p', { class: 'muted', text: 'Compara tus últimas semanas: en qué mejoraste y en qué vas mal en tus entrenamientos, comidas y peso, con consejos para mejorar.' }), err, go,
       el('p', { class: 'muted small privacy', text: POWERED }));
     go.addEventListener('click', async () => {
-      go.disabled = true; go.lastChild.textContent = 'Analizando…'; err.textContent = '';
+      go.disabled = true; go.setLabel('Analizando…'); err.textContent = '';
       let out;
       try {
         let targets = null; try { targets = targetsOf(ctx); } catch { /* sin perfil */ }
         out = await callCoach(ctx, 'review', reviewContext({ ...common(ctx), foodLogs: ctx.foodLogs || [], targets }));
       } catch { out = { error: 'http', message: 'No se pudo preparar tu información.' }; }
-      if (out.error) { go.disabled = false; go.lastChild.textContent = 'Generar análisis'; err.textContent = errText(out); return; }
+      if (out.error) { go.disabled = false; go.setLabel('Generar análisis'); err.textContent = errText(out); return; }
       cacheSet(ctx, 'review', out.result); show(out.result, Date.now());
     });
   }

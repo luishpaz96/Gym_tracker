@@ -29,6 +29,7 @@ export interface Deps {
   getUser: (token: string) => Promise<{ id: string } | null>;
   takeQuota: (userLimit: number, globalCap: number) => Promise<'ok' | 'user' | 'global'>;
   refundQuota: () => Promise<void>;
+  quotaStatus?: () => Promise<{ mine: number; total: number }>;
   getCatalog: () => Promise<Catalog>;
   getExercises?: () => Promise<ExCatalog>;
   fetchImpl: typeof fetch;
@@ -276,6 +277,16 @@ export async function handle(req: { method: string; headers: (k: string) => stri
   if (Number.isFinite(len) && len > MAX_BODY_BYTES) return err(413, 'size', 'La imagen es demasiado grande');
   let b: any; try { b = await req.json(); } catch { return err(400, 'json', 'Solicitud no válida'); }
   if (!b || typeof b !== 'object') return err(400, 'json', 'Solicitud no válida');
+  const userLimit = Math.max(1, Number(d.env.AI_DAILY_LIMIT) || 25), globalCap = Math.max(1, Number(d.env.AI_GLOBAL_DAILY_CAP) || 300);
+  // Saldo del día para el contador de la app: el menor entre tu límite y lo que queda del tope global.
+  const quota = async (fallbackMine?: number) => {
+    let st: { mine: number; total: number } | null = null;
+    try { st = d.quotaStatus ? await d.quotaStatus() : null; } catch { st = null; }
+    if (!st && fallbackMine === undefined) return null;
+    const mine = Math.max(0, Number(st?.mine ?? fallbackMine) || 0), total = Math.max(0, Number(st?.total) || 0);
+    return { limit: userLimit, used: Math.min(mine, userLimit), remaining: Math.max(0, Math.min(userLimit - mine, st ? globalCap - total : userLimit)) };
+  };
+  if (b.mode === 'quota') { const qt = await quota(); return qt ? out(200, { mode: 'quota', quota: qt }) : err(503, 'quota', 'No se pudo leer tu cuota'); }
   if (b.mode !== 'dish' && b.mode !== 'label' && b.mode !== 'text' && !COACH_MODES.includes(b.mode)) return err(400, 'mode', 'Modo no válido');
   const coach = COACH_MODES.includes(b.mode);
   let image = '', mime = 'image/jpeg', ctxText = '';
@@ -300,10 +311,10 @@ export async function handle(req: { method: string; headers: (k: string) => stri
   const provider = (d.env.AI_PROVIDER || 'gemini').toLowerCase();
   if (provider !== 'gemini' && provider !== 'anthropic') return err(503, 'config', 'La función no está configurada');
   if (!d.env.AI_API_KEY) return err(503, 'config', 'La función no está configurada');
-  const userLimit = Math.max(1, Number(d.env.AI_DAILY_LIMIT) || 25), globalCap = Math.max(1, Number(d.env.AI_GLOBAL_DAILY_CAP) || 300);
   const q = await d.takeQuota(userLimit, globalCap).catch(() => 'error' as const);
-  if (q === 'user') return err(429, 'quota', 'Llegaste al límite diario de análisis con IA. Vuelve mañana.');
-  if (q === 'global') return err(429, 'global', 'El servicio de IA llegó a su tope de hoy. Intenta mañana.');
+  const zero = { limit: userLimit, used: userLimit, remaining: 0 };
+  if (q === 'user') return out(429, { error: 'quota', message: 'Llegaste al límite diario de consultas con IA. Vuelve mañana.', quota: zero });
+  if (q === 'global') return out(429, { error: 'global', message: 'El servicio de IA llegó a su tope de hoy. Intenta mañana.', quota: { ...zero, used: 0 } });
   if (q !== 'ok') return err(503, 'quota', 'No se pudo verificar tu cuota');
   try {
     const catalog = !coach && b.mode !== 'label' ? await d.getCatalog() : [];
@@ -314,7 +325,7 @@ export async function handle(req: { method: string; headers: (k: string) => stri
     const result = b.mode === 'routine' ? validateRoutine(parsed, new Set(exercises.map((c) => c[0]))) : b.mode === 'review' ? validateReview(parsed)
       : b.mode !== 'label' ? validateDish(parsed, new Set(catalog.map((c) => c[0]))) : validateLabel(parsed);
     if (!result) { await d.refundQuota().catch(() => {}); return err(502, 'bad_response', coach ? 'No se pudo interpretar la respuesta de la IA. Intenta de nuevo.' : 'No se pudo interpretar la respuesta de la IA. Intenta con otra foto.'); }
-    return out(200, { mode: b.mode, result });
+    return out(200, { mode: b.mode, result, quota: await quota() });
   } catch (e) {
     await d.refundQuota().catch(() => {});
     if (e instanceof ProviderError && e.kind === 'rate') return err(429, 'provider_rate', 'El servicio gratuito llegó a su límite, intenta en un minuto');
@@ -361,6 +372,8 @@ Deno.serve(async (req) => {
     getUser: async (token) => { const { data, error } = await client.auth.getUser(token); if (error || !data?.user) return null; uid = data.user.id; return { id: uid }; },
     takeQuota: async (userLimit, globalCap) => { const { data, error } = await admin.rpc('ai_take_quota', { p_user: uid, p_limit: userLimit, p_global: globalCap }); if (error) throw error; return data; },
     refundQuota: async () => { if (uid) await admin.rpc('ai_refund_quota', { p_user: uid }); },
+    // Si aún no corres el schema nuevo (sin ai_quota_status) regresa null y la app solo no muestra el contador exacto.
+    quotaStatus: async () => { const { data, error } = await admin.rpc('ai_quota_status', { p_user: uid }); if (error) throw error; return data; },
     getCatalog,
     getExercises,
   });

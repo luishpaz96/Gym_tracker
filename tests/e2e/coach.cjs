@@ -19,28 +19,37 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const p = await c.newPage(); p.setDefaultTimeout(15000);
   p.on('pageerror', (e) => bad.push('pageerror: ' + e.message));
   p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|violat/i.test(t)) && !/status of 429/.test(t)) bad.push(`${m.type()}: ${t}`); });
-  let calls = 0, last = null, mode = 'ok';
+  let calls = 0, last = null, mode = 'ok', left = 25, quotaCalls = 0;
   await p.route(FN, async (r) => {
     const req = r.request(); const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
     if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
-    calls++; last = JSON.parse(req.postData() || '{}');
-    if (mode === '429') return r.fulfill({ status: 429, headers: cors, contentType: 'application/json', body: JSON.stringify({ error: 'quota', message: 'Llegaste al límite diario de análisis con IA. Vuelve mañana.' }) });
+    const bodyIn = JSON.parse(req.postData() || '{}');
+    if (bodyIn.mode === 'quota') { quotaCalls++; return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: 'quota', quota: { limit: 25, used: 25 - left, remaining: left } }) }); }
+    calls++; last = bodyIn;
+    if (mode === '429') return r.fulfill({ status: 429, headers: cors, contentType: 'application/json', body: JSON.stringify({ error: 'quota', message: 'Llegaste al límite diario de consultas con IA. Vuelve mañana.', quota: { limit: 25, used: 25, remaining: 0 } }) });
+    left--;
     const result = last.mode === 'routine'
       ? { title: 'Pierna y empuje', summary: 'Hoy subes carga en prensa y corriges el pecho.', tips: ['Calienta 5 min'], items: [
           { exercise_id: 'prensa', sets: 4, reps: '10-12', rest_s: 150, focus: 'progresar', reason: 'Subiste 2 sesiones seguidas' },
           { exercise_id: 'pecho_maq', sets: 3, reps: '8-10', rest_s: 90, focus: 'corregir', reason: '<b>Estancado</b> 3 sesiones' },
           { exercise_id: 'no_existe', sets: 3, reps: '10', rest_s: 60, focus: 'nuevo', reason: 'x' }] }
       : { headline: 'Vas bien en constancia, falta proteína', training_up: ['Entrenaste 4 de 4 días'], training_down: ['Pierna estancada'], food_up: [], food_down: ['Proteína baja 5 de 7 días'], weight: 'Bajas 0.4 kg por semana, buen ritmo', tips: ['Agrega 30 g de proteína al desayuno', 'Duerme 7 h'] };
-    r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: last.mode, result }) });
+    r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: last.mode, result, quota: { limit: 25, used: 25 - left, remaining: left } }) });
   });
   await p.goto('http://localhost:8793/index.html#/track'); await p.waitForSelector('[name=age], .nav-item');
   if (await p.locator('[name=age]').count()) { await p.fill('[name=age]', '30'); await p.selectOption('[name=sex]', 'F'); await p.fill('[name=height_cm]', '165'); await p.fill('[name=weight_kg]', '60'); await p.fill('[name=goal_weight_kg]', '58'); await p.selectOption('[name=days_per_week]', '4'); await p.click('button[type=submit]'); await p.waitForSelector('.intro'); await p.click('text=Entendido'); }
   await p.waitForSelector('.nav-item'); await p.evaluate(() => { location.hash = '#/track'; }); await p.waitForSelector('[data-testid=ai-routine]');
-  check('Track: botón Rutina con IA antes de empezar', true); await p.screenshot({ path: path.join(tmp, 'track.png') });
+  check('Track: botón Rutina con IA antes de empezar', true);
+  await p.waitForFunction(() => document.querySelector('[data-testid=ai-routine] [data-testid=ai-count]')?.textContent.startsWith('25'));
+  check('contador: empieza en 25 (saldo del servidor, sin gastar)', quotaCalls >= 1 && calls === 0);
+  const bg = await p.locator('[data-testid=ai-routine]').evaluate((e) => getComputedStyle(e).backgroundImage);
+  check('botón premium con degradado', /gradient/.test(bg), bg.slice(0, 60)); await p.screenshot({ path: path.join(tmp, 'track.png') });
   // error de cuota: mensaje claro
   mode = '429'; await p.click('[data-testid=ai-routine]'); await p.click('[data-testid=ai-go]'); await p.waitForSelector('.ai-box .field-err:has-text("límite")');
-  check('cuota: mensaje claro', true); mode = 'ok';
+  check('cuota: mensaje claro', true);
+  check('contador en 0 al llegar al límite', (await p.locator('[data-testid=ai-go] [data-testid=ai-count]').textContent()).startsWith('0')); mode = 'ok'; left = 25;
   await p.fill('[data-testid=ai-note]', 'Tengo 45 min'); await p.click('[data-testid=ai-go]'); await p.waitForSelector('[data-testid=ai-use]');
+  check('contador baja a 24 tras una consulta', (await p.locator('[data-testid=ai-routine] [data-testid=ai-count]').textContent()).startsWith('24'));
   check('pide modo routine con contexto', last.mode === 'routine' && last.context?.perfil?.edad === 30 && last.context?.indicaciones_del_usuario === 'Tengo 45 min', JSON.stringify(last.context?.perfil));
   const raw = JSON.stringify(last.context);
   check('sin correo ni id de usuario en lo enviado', !/@/.test(raw) && !/user_id|email|correo/.test(raw));

@@ -268,3 +268,30 @@ test('cleanContext: profundidad, tamaños y claves', () => {
   expect(c.ab.length).toBe(160); expect(c.n).toBe(null); expect(c.arr.length).toBe(60); expect(c.deep.a.b.c.d.e).toBe(null);
   expect(validateRoutine({ items: [] }, new Set())).toBe(null); expect(MAX_CONTEXT).toBeGreaterThan(10000);
 });
+
+// ---------- contador de consultas ----------
+test('quota: consulta el saldo sin gastar y sin llamar al modelo', async () => {
+  const { deps, calls, state } = mk(); deps.quotaStatus = async () => ({ mine: 7, total: 40 });
+  const r = await handle(req({ mode: 'quota' }), deps); expect(r.status).toBe(200);
+  expect((r.body as any).quota).toEqual({ limit: 25, used: 7, remaining: 18 });
+  expect(state.quotaCalls).toBe(0); expect(calls.length).toBe(0);
+});
+test('quota: el tope global manda si queda menos; límite del secreto', async () => {
+  const { deps } = mk({ env: { AI_DAILY_LIMIT: '10', AI_GLOBAL_DAILY_CAP: '50' } }); deps.quotaStatus = async () => ({ mine: 2, total: 47 });
+  expect(((await handle(req({ mode: 'quota' }), deps)).body as any).quota).toEqual({ limit: 10, used: 2, remaining: 3 });
+});
+test('quota: sin función de estado (schema viejo) → 503 sin romper', async () => {
+  const { deps } = mk(); expect((await handle(req({ mode: 'quota' }), deps)).status).toBe(503);
+  const e = mk(); e.deps.quotaStatus = async () => { throw new Error('no existe'); }; expect((await handle(req({ mode: 'quota' }), e.deps)).status).toBe(503);
+});
+test('quota: cada análisis devuelve el saldo y el límite devuelve 0', async () => {
+  const { deps } = mk({ replies: [gem({ is_food: true, note: '', items: [{ catalog_id: null, name: 'Taco', confidence: 0.8, portion_multiplier: null, grams: 100, est: { kcal: 200, p: 10, c: 20, f: 8, fiber: 2 } }] })] });
+  deps.quotaStatus = async () => ({ mine: 1, total: 1 });
+  const r = await handle(req({ mode: 'text', text: 'un taco' }), deps); expect(r.status).toBe(200); expect((r.body as any).quota.remaining).toBe(24);
+  const u = mk({ quota: 'user' }); const ru = await handle(req({ mode: 'text', text: 'un taco' }), u.deps);
+  expect(ru.status).toBe(429); expect((ru.body as any).quota.remaining).toBe(0);
+});
+test('quota: sin sesión no revela nada', async () => {
+  const { deps } = mk({ user: false }); deps.quotaStatus = async () => ({ mine: 0, total: 0 });
+  expect((await handle(req({ mode: 'quota' }), deps)).status).toBe(401);
+});
