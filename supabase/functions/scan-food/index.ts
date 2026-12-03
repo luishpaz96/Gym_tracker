@@ -1,7 +1,7 @@
 // Punto de entrada Deno (Supabase Edge Function). Toda la lógica vive en core.ts.
 // @ts-nocheck
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { handle, resolveKeys, catalogUrl, exercisesUrl, cors } from './core.ts';
+import { handle, resolveKeys, catalogUrl, exercisesUrl, foodsUrl, cors } from './core.ts';
 
 let catalogCache: { at: number; data: any[] } | null = null;
 async function getCatalog() {
@@ -13,6 +13,15 @@ async function getCatalog() {
   return catalogCache.data;
 }
 
+let foodsCache: { at: number; data: any[] } | null = null;
+async function getFoods() {
+  if (foodsCache && Date.now() - foodsCache.at < 6 * 3600_000) return foodsCache.data;
+  const r = await fetch(foodsUrl(Deno.env.toObject()));
+  if (!r.ok) throw new Error(`alimentos ${r.status}`);
+  const data = await r.json();
+  foodsCache = { at: Date.now(), data: (Array.isArray(data) ? data : []).filter((f) => f && typeof f.id === 'string').map((f) => [f.id, String(f.name || '')]) };
+  return foodsCache.data;
+}
 let exCache: { at: number; data: any[] } | null = null;
 async function getExercises() {
   if (exCache && Date.now() - exCache.at < 6 * 3600_000) return exCache.data;
@@ -40,6 +49,7 @@ Deno.serve(async (req) => {
     quotaStatus: async () => { const { data, error } = await admin.rpc('ai_quota_status', { p_user: uid }); if (error) throw error; return data; },
     getCatalog,
     getExercises,
+    getFoods,
   });
   return new Response(out.body == null ? null : JSON.stringify(out.body), { status: out.status, headers: out.headers });
 });

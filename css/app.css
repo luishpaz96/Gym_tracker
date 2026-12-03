@@ -339,3 +339,13 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .scan-choice.ai-premium .muted { color: rgba(255, 255, 255, .85); }
 .scan-choice.ai-premium { justify-content: flex-start; text-align: left; }
 .btn.scan-choice.ai-premium .scan-choice-ic .icon { width: 28px; height: 28px; }
+
+/* Receta con IA */
+.ai-recipe .field-label, .ai-box .field-label { margin: 12px 0 2px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.ai-recipe .chips.wrap, .ai-box .chips.wrap { flex-wrap: wrap; overflow: visible; }
+.ai-question { font-size: 1.05rem; font-weight: 700; margin: 4px 0; }
+.staple-group { margin-bottom: 4px; }
+.ai-recipe-name { margin: 0 0 6px; font-size: 1.2rem; }
+.ai-recipe .cues li .chip-src { margin-left: 6px; }
+.btn.danger-outline { color: var(--bad); border-color: var(--bad); background: transparent; }
+.ai-recipe > .btn, .ai-box > .btn { margin-top: 10px; }

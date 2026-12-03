@@ -26,7 +26,7 @@ export async function callCoach(ctx, mode, context) {
   if (!r.ok) return { error: 'http', message: T(j?.message, 160) || 'La IA no respondió. Intenta de nuevo.' };
   return j?.result ? { result: j.result } : { error: 'http', message: 'La IA no respondió. Intenta de nuevo.' };
 }
-const errText = (out) => (out.error === 'http' ? out.message : MSG[out.error] || 'No se pudo completar.');
+export const errText = (out) => (out.error === 'http' ? out.message : MSG[out.error] || 'No se pudo completar.');
 
 // Último resultado del día por usuario (para no gastar la cuota al volver a abrir).
 const cacheKey = (ctx, kind) => `gt-ai-${kind}:${ctx.api.user?.id || ctx.api.mode || 'anon'}`;

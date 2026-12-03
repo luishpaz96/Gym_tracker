@@ -1,6 +1,6 @@
 # scan-food: IA de la app (platillos, etiquetas, texto, rutina y análisis)
 
-Modos: `dish` (foto del platillo), `label` (etiqueta), `text` (describir comida), `routine` (Rutina con IA en Track), `review` (Análisis con IA en Summary) y `quota` (saldo del día para el contador de la app; no gasta consultas).
+Modos: `dish` (foto del platillo), `label` (etiqueta), `text` (describir comida), `routine` (Rutina con IA en Track), `review` (Análisis con IA en Summary), `recipe` (Crear receta con IA en Recetas; lee `data/foods.json` del sitio) y `quota` (saldo del día para el contador de la app; no gasta consultas).
 El día de la cuota es el de la Ciudad de México (`ai_today()` en `schema.sql`). Cada respuesta trae `quota: { limit, used, remaining }`.
 Los modos `routine` y `review` reciben un resumen de datos del usuario (sin nombre ni correo, máx. 24 000 caracteres tras limpiarlo) y leen el catálogo de ejercicios de `data/exercises.json` del sitio; todos comparten la cuota diaria.
 

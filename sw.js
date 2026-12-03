@@ -2,7 +2,7 @@
 // en una caché con versión. Los archivos propios salen siempre de esa caché (la app abre al instante y sin red);
 // una versión nueva se instala aparte y solo se activa cuando la persona toca "Recargar" (sin mezclar versiones).
 // Nunca intercepta Supabase ni peticiones que no sean GET. La lista y la versión las genera tools/build_sw_manifest.py.
-const VERSION = 'gt-eef0e9f159';
+const VERSION = 'gt-6cf1a8c682';
 /*MANIFEST*/
 const PRECACHE = [
   './',
@@ -13,6 +13,7 @@ const PRECACHE = [
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'js/aiquota.js',
+  'js/airecipe.js',
   'js/api.js',
   'js/auth.js',
   'js/authlink.js',
@@ -49,6 +50,7 @@ const PRECACHE = [
   'js/scan/off.js',
   'js/scan/preprocess.js',
   'js/scan/userfoods.js',
+  'js/screens/aireceta.js',
   'js/screens/biblioteca.js',
   'js/screens/bodymap_panel.js',
   'js/screens/charts_panel.js',

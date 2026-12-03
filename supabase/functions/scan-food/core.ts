@@ -3,6 +3,7 @@
 export const ORIGIN = 'https://luishpaz96.github.io'; // solo para CORS
 export const SITE_BASE = 'https://luishpaz96.github.io/Gym_tracker'; // donde vive el sitio (catálogo de platillos)
 export const catalogUrl = (env: Env) => `${(env.SITE_URL || SITE_BASE).replace(/\/+$/, '')}/data/dishes_index.json`;
+export const foodsUrl = (env: Env) => `${(env.SITE_URL || SITE_BASE).replace(/\/+$/, '')}/data/foods.json`;
 export const exercisesUrl = (env: Env) => `${(env.SITE_URL || SITE_BASE).replace(/\/+$/, '')}/data/exercises.json`;
 export const MAX_BODY_BYTES = 2_200_000;
 // Llaves de Supabase: las nuevas (SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS, JSON) primero; las legacy como respaldo.
@@ -21,6 +22,7 @@ export const ANTHROPIC_MODEL = 'claude-haiku-5-5';
 export type Env = Record<string, string | undefined>;
 export type Catalog = [string, string, string, string][]; // [id, nombre, alias|alias, porción]
 export type ExCatalog = [string, string, string, string][]; // [id, nombre, grupo, equipo]
+export type FoodCatalog = [string, string][]; // [id, nombre]
 export interface Deps {
   env: Env;
   getUser: (token: string) => Promise<{ id: string } | null>;
@@ -29,6 +31,7 @@ export interface Deps {
   quotaStatus?: () => Promise<{ mine: number; total: number }>;
   getCatalog: () => Promise<Catalog>;
   getExercises?: () => Promise<ExCatalog>;
+  getFoods?: () => Promise<FoodCatalog>;
   fetchImpl: typeof fetch;
 }
 export interface Out { status: number; headers: Record<string, string>; body: unknown }
@@ -81,7 +84,7 @@ export function validateLabel(raw: any) {
 }
 // ---------- coach (rutina con IA y análisis de progreso) ----------
 export const MAX_CONTEXT = 24_000;
-export const COACH_MODES = ['routine', 'review'];
+export const COACH_MODES = ['routine', 'review', 'recipe'];
 // Los datos del usuario se limpian en profundidad: textos cortos sin <>{}, números finitos, listas y objetos acotados.
 export function cleanContext(v: unknown, depth = 0): unknown {
   if (depth > 5) return null;
@@ -121,6 +124,31 @@ export function validateReview(raw: any) {
     food_up: strList(raw.food_up, 5, 220), food_down: strList(raw.food_down, 5, 220), weight: cleanText(raw.weight, 220), tips: strList(raw.tips, 5, 220) };
   const any = r.headline || r.tips.length || r.training_up.length || r.training_down.length || r.food_up.length || r.food_down.length;
   return any ? r : null;
+}
+// Receta con IA: ingredientes del catálogo de alimentos (food_id) o, si no existe, macros estimados por 100 g.
+export const RECIPE_TAGS = ['alta en proteína', 'rápida', 'vegetariana', 'sin gluten', 'sin lácteos', 'económica', 'meal prep'];
+export function validateRecipe(raw: any, foodIds: Set<string>) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const name = cleanText(raw.name, 80);
+  const ingredients: any[] = [];
+  for (const it of Array.isArray(raw.ingredients) ? raw.ingredients.slice(0, 20) : []) {
+    if (!it || typeof it !== 'object') continue;
+    const g = num(it.g, 0.5, 3000), nm = cleanText(it.name, 60);
+    if (!g || !nm) continue;
+    const food_id = typeof it.food_id === 'string' && foodIds.has(it.food_id) ? it.food_id : null;
+    let est = null;
+    if (!food_id && it.est && typeof it.est === 'object') {
+      const e = { kcal: num(it.est.kcal, 0, 900), p: num(it.est.p, 0, 100), c: num(it.est.c, 0, 100), f: num(it.est.f, 0, 100) };
+      if (e.kcal !== null && e.p !== null && e.c !== null && e.f !== null && e.p + e.c + e.f <= 105) est = e;
+    }
+    ingredients.push({ food_id, name: nm, g: Math.round(g * 10) / 10, note: cleanText(it.note, 60), source: it.source === 'basico' ? 'basico' : 'tuyo', est });
+  }
+  const steps = strList(raw.steps, 12, 240);
+  if (!name || !ingredients.length || !steps.length) return null;
+  const servings = num(raw.servings, 1, 12), time = num(raw.time_min, 5, 240);
+  return { name, intro: cleanText(raw.intro, 240), servings: servings ? Math.round(servings) : 2, time_min: time ? Math.round(time) : 30,
+    level: raw.level === 'media' ? 'media' : 'fácil', ingredients, steps,
+    tags: (Array.isArray(raw.tags) ? raw.tags : []).filter((t: unknown) => RECIPE_TAGS.includes(t as string)).slice(0, 5), tips: strList(raw.tips, 3, 180) };
 }
 export function parseModelJson(text: unknown): any {
   if (typeof text !== 'string') return null;
@@ -191,11 +219,27 @@ const ROUTINE_SCHEMA = { type: 'object', additionalProperties: false, required: 
 const LIST = { type: 'array', maxItems: 5, items: { type: 'string' } };
 const REVIEW_SCHEMA = { type: 'object', additionalProperties: false, required: ['headline', 'training_up', 'training_down', 'food_up', 'food_down', 'weight', 'tips'],
   properties: { headline: { type: 'string' }, training_up: LIST, training_down: LIST, food_up: LIST, food_down: LIST, weight: { type: 'string' }, tips: LIST } };
+const RECIPE_TASK = `Crea UNA receta casera con lo que el usuario tiene.
+- Ingredientes permitidos: SOLO los de "ingredientes_que_tengo" y los de "basicos_disponibles" (ya confirmó que los tiene o puede conseguirlos), más agua. NO agregues ningún otro ingrediente, ni siquiera sal, aceite o especias si no están en esas listas.
+- No tienes que usar todos: elige lo que haga un buen platillo. Si con eso no sale algo razonable, propón lo más sencillo posible y dilo en "intro".
+- Respeta las porciones, el objetivo (p. ej. alta en proteína) y si la quiere rápida. Si vienen metas por comida, acércate a ellas por porción.
+- "ingredients": cantidades en gramos para la receta COMPLETA (pesados como se compran: crudo o cocido según el alimento del catálogo). "food_id": el id exacto del catálogo de alimentos si hay uno equivalente; si no hay, "" y llena "est" con kcal, p, c, f por 100 g realistas (si hay food_id, "est" en ceros). "source": "tuyo" si viene de lo que tiene, "basico" si viene de los básicos confirmados. "name": nombre corto en español. "note": preparación (picado, cocido…) o vacío.
+- "steps": pasos claros, cortos y en orden (máx. 10). "time_min" realista. "level": "fácil" o "media". "intro": una frase de qué es y por qué encaja. "tips": hasta 3 consejos (variantes, cómo guardarla).
+- "tags": solo de esta lista: alta en proteína, rápida, vegetariana, sin gluten, sin lácteos, económica, meal prep.
+- Cocina mexicana casera cuando encaje. Seguridad: pollo, cerdo, carne molida y huevo bien cocidos.`;
+const EST = { type: 'object', additionalProperties: false, required: ['kcal', 'p', 'c', 'f'], properties: { kcal: { type: 'number' }, p: { type: 'number' }, c: { type: 'number' }, f: { type: 'number' } } };
+const RECIPE_SCHEMA = { type: 'object', additionalProperties: false, required: ['name', 'intro', 'servings', 'time_min', 'level', 'ingredients', 'steps', 'tags', 'tips'],
+  properties: { name: { type: 'string' }, intro: { type: 'string' }, servings: { type: 'integer' }, time_min: { type: 'integer' }, level: { type: 'string', enum: ['fácil', 'media'] },
+    ingredients: { type: 'array', maxItems: 20, items: { type: 'object', additionalProperties: false, required: ['food_id', 'name', 'g', 'note', 'source', 'est'],
+      properties: { food_id: { type: 'string' }, name: { type: 'string' }, g: { type: 'number' }, note: { type: 'string' }, source: { type: 'string', enum: ['tuyo', 'basico'] }, est: EST } } },
+    steps: { type: 'array', maxItems: 12, items: { type: 'string' } }, tags: { type: 'array', maxItems: 5, items: { type: 'string', enum: RECIPE_TAGS } }, tips: { type: 'array', maxItems: 3, items: { type: 'string' } } } };
+const foodText = (c: FoodCatalog) => c.map(([id, name]) => `${id}|${name}`).join('\n');
 const exText = (c: ExCatalog) => c.map(([id, name, group, eq]) => `${id}|${name}|${group}|${eq}`).join('\n');
 
 // Un "trabajo" para el proveedor: instrucciones de sistema (+ bloque cacheable), texto del usuario, imagen opcional y esquema.
 export interface Job { system: string; cached?: string; text: string; image?: { data: string; mime: string }; schema: unknown; maxTokens?: number }
-export function buildJob(mode: string, o: { catalog?: Catalog; exercises?: ExCatalog; image?: string; mime?: string; ctxText?: string }): Job {
+export function buildJob(mode: string, o: { catalog?: Catalog; exercises?: ExCatalog; foods?: FoodCatalog; image?: string; mime?: string; ctxText?: string }): Job {
+  if (mode === 'recipe') return { system: COACH_RULES, cached: `Catálogo de alimentos (id|nombre):\n${foodText(o.foods || [])}`, text: `${RECIPE_TASK}\n<datos>${o.ctxText}</datos>`, schema: RECIPE_SCHEMA, maxTokens: 3000 };
   if (mode === 'routine') return { system: COACH_RULES, cached: `Catálogo de ejercicios (id|nombre|grupo|equipo):\n${exText(o.exercises || [])}`, text: `${ROUTINE_TASK}\n<datos>${o.ctxText}</datos>`, schema: ROUTINE_SCHEMA, maxTokens: 2500 };
   if (mode === 'review') return { system: COACH_RULES, text: `${REVIEW_TASK}\n<datos>${o.ctxText}</datos>`, schema: REVIEW_SCHEMA, maxTokens: 2500 };
   const cached = mode !== 'label' ? `Catálogo (id|nombre|porción):\n${catalogText(o.catalog || [])}` : undefined;
@@ -292,7 +336,7 @@ export async function handle(req: { method: string; headers: (k: string) => stri
     if (!b.context || typeof b.context !== 'object' || Array.isArray(b.context)) return err(400, 'context', 'Faltan tus datos');
     ctxText = JSON.stringify(cleanContext(b.context));
     if (ctxText.length > MAX_CONTEXT) return err(413, 'size', 'Demasiados datos para analizar');
-    if (b.mode === 'routine' && !d.getExercises) return err(503, 'config', 'La función no está configurada');
+    if ((b.mode === 'routine' && !d.getExercises) || (b.mode === 'recipe' && !d.getFoods)) return err(503, 'config', 'La función no está configurada');
   } else if (b.mode === 'text') {
     // Texto libre: sin controles ni etiquetas, máx. 300 caracteres. Se manda como dato dentro de <descripcion>.
     image = typeof b.text === 'string' ? b.text.replace(/[\u0000-\u001f\u007f<>`{}\\]/g, ' ').replace(/\s+/g, ' ').trim() : '';
@@ -316,10 +360,12 @@ export async function handle(req: { method: string; headers: (k: string) => stri
   try {
     const catalog = !coach && b.mode !== 'label' ? await d.getCatalog() : [];
     const exercises = b.mode === 'routine' && d.getExercises ? await d.getExercises() : [];
-    const job = buildJob(b.mode, { catalog, exercises, image, mime, ctxText });
+    const foods = b.mode === 'recipe' && d.getFoods ? await d.getFoods() : [];
+    const job = buildJob(b.mode, { catalog, exercises, foods, image, mime, ctxText });
     const text = provider === 'gemini' ? await callGemini(d, job) : await callAnthropic(d, job);
     const parsed = parseModelJson(text);
     const result = b.mode === 'routine' ? validateRoutine(parsed, new Set(exercises.map((c) => c[0]))) : b.mode === 'review' ? validateReview(parsed)
+      : b.mode === 'recipe' ? validateRecipe(parsed, new Set(foods.map((c) => c[0])))
       : b.mode !== 'label' ? validateDish(parsed, new Set(catalog.map((c) => c[0]))) : validateLabel(parsed);
     if (!result) { await d.refundQuota().catch(() => {}); return err(502, 'bad_response', coach ? 'No se pudo interpretar la respuesta de la IA. Intenta de nuevo.' : 'No se pudo interpretar la respuesta de la IA. Intenta con otra foto.'); }
     return out(200, { mode: b.mode, result, quota: await quota() });

@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { catalogUrl, resolveKeys, SITE_BASE, handle, safeDetail, validateDish, validateLabel, validateRoutine, validateReview, cleanContext, MAX_CONTEXT, parseModelJson, ORIGIN, MAX_IMAGE_BYTES, _resetModelMemory, type Deps, type Catalog } from '../../supabase/functions/scan-food/core.ts';
+import { catalogUrl, resolveKeys, SITE_BASE, handle, safeDetail, validateDish, validateLabel, validateRoutine, validateReview, validateRecipe, cleanContext, MAX_CONTEXT, parseModelJson, ORIGIN, MAX_IMAGE_BYTES, _resetModelMemory, type Deps, type Catalog } from '../../supabase/functions/scan-food/core.ts';
 
 const CAT: Catalog = [['anto_taco_pastor', 'Taco de pastor', 'tacos|al pastor', 'taco'], ['beb_cola', 'Refresco de cola', 'coca', 'lata']];
 const IMG = Buffer.from('x'.repeat(2000)).toString('base64');
@@ -294,4 +294,32 @@ test('quota: cada análisis devuelve el saldo y el límite devuelve 0', async ()
 test('quota: sin sesión no revela nada', async () => {
   const { deps } = mk({ user: false }); deps.quotaStatus = async () => ({ mine: 0, total: 0 });
   expect((await handle(req({ mode: 'quota' }), deps)).status).toBe(401);
+});
+
+// ---------- receta con IA ----------
+const FOODS: [string, string][] = [['pechuga_pollo', 'Pechuga de pollo sin piel (cruda)'], ['arroz_crudo', 'Arroz crudo'], ['sal', 'Sal']];
+const withFoods = (o: Parameters<typeof mk>[0] = {}) => { const m = mk(o); m.deps.getFoods = async () => FOODS; return m; };
+const recOk = { name: 'Arroz con pollo', intro: 'Rápido y alto en proteína.', servings: 2, time_min: 30, level: 'fácil', tags: ['alta en proteína', 'inventada'], tips: ['Guárdalo 3 días'],
+  steps: ['Cuece el arroz.', 'Dora el pollo.'], ingredients: [
+    { food_id: 'pechuga_pollo', name: 'Pechuga', g: 400, note: 'en cubos', source: 'tuyo', est: { kcal: 0, p: 0, c: 0, f: 0 } },
+    { food_id: 'no_existe', name: 'Brócoli', g: 200, note: '', source: 'tuyo', est: { kcal: 34, p: 2.8, c: 7, f: 0.4 } },
+    { food_id: '', name: 'Salsa rara', g: 20, note: '', source: 'basico', est: { kcal: 2000, p: 0, c: 0, f: 0 } },
+    { food_id: 'sal', name: 'Sal', g: 0, note: '', source: 'basico', est: { kcal: 0, p: 0, c: 0, f: 0 } }] };
+const recCtx = { ingredientes_que_tengo: ['pollo', 'arroz', 'brócoli'], basicos_disponibles: ['Sal', 'Aceite'], porciones: 2, objetivo: 'alta en proteína' };
+test('recipe: camino feliz, catálogo de alimentos y saneado', async () => {
+  _resetModelMemory(); const { deps, calls } = withFoods({ replies: [gem(recOk)] });
+  const r = await handle(req({ mode: 'recipe', context: recCtx }), deps); expect(r.status).toBe(200);
+  const res = (r.body as any).result;
+  expect(res.ingredients.map((i: any) => i.food_id)).toEqual(['pechuga_pollo', null, null]); // la sal con 0 g se descarta
+  expect(res.ingredients[1].est).toEqual({ kcal: 34, p: 2.8, c: 7, f: 0.4 }); expect(res.ingredients[2].est).toBe(null);
+  expect(res.ingredients[2].source).toBe('basico'); expect(res.tags).toEqual(['alta en proteína']);
+  const sys = calls[0].body.systemInstruction.parts[0].text; expect(sys).toContain('pechuga_pollo|Pechuga de pollo');
+  expect(calls[0].body.contents[0].parts[0].text).toContain('basicos_disponibles');
+  expect(calls[0].body.generationConfig.responseJsonSchema.required).toContain('ingredients');
+});
+test('recipe: sin pasos o ingredientes → 502 y devuelve la cuota; sin catálogo → 503', async () => {
+  const { deps, state } = withFoods({ replies: [gem({ ...recOk, steps: [] })] });
+  expect((await handle(req({ mode: 'recipe', context: recCtx }), deps)).status).toBe(502); expect(state.refunds).toBe(1);
+  const n = mk(); expect((await handle(req({ mode: 'recipe', context: recCtx }), n.deps)).status).toBe(503);
+  expect(validateRecipe({ name: 'x', ingredients: [], steps: ['a'] }, new Set())).toBe(null);
 });

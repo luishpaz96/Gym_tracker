@@ -4,6 +4,7 @@ import { loadRecipes } from '../data.js';
 import { normalize } from '../search.js';
 import { openLogEntry } from './logentry.js';
 import { attachPhoto } from '../recipe-photos.js';
+import { aiRecipeButton, openSavedRecipe, savedRecipes } from './aireceta.js';
 
 const PAGE = 30;
 const st = { cat: null, query: '', protein: false, quick: false, light: false, fav: false, shown: PAGE };
@@ -63,12 +64,19 @@ export async function render(ctx, root) {
   const markChips = () => [...chips.children].forEach((c, i) => { c.classList.toggle('on', st[defs[i][0]]); c.setAttribute('aria-pressed', String(st[defs[i][0]])); });
   defs.forEach(([k, label]) => chips.append(el('button', { class: 'chip', type: 'button', on: { click: () => { st[k] = !st[k]; st.shown = PAGE; markChips(); draw(); } } }, label)));
   search.addEventListener('input', () => { st.query = search.value; st.shown = PAGE; draw(); });
-  root.append(el('div', { class: 'search' }, icon('buscar'), search), chips, catsHost, listHost);
+  const mineHost = el('div');
+  root.append(aiRecipeButton(ctx, () => draw()), el('div', { class: 'search' }, icon('buscar'), search), chips, mineHost, catsHost, listHost);
   markChips();
 
   function draw() {
-    clear(catsHost); clear(listHost);
+    clear(catsHost); clear(listHost); clear(mineHost);
     const browsing = !st.cat && !st.query && !st.protein && !st.quick && !st.light && !st.fav;
+    const mine = savedRecipes(ctx);
+    if (browsing && mine.length) {
+      mineHost.append(el('h2', { class: 'sub', text: 'Mis recetas con IA' }), el('ul', { class: 'list', 'data-testid': 'ai-mine' }, mine.map((r) => el('li', { class: 'list-item' },
+        el('button', { class: 'pick nb', type: 'button', on: { click: () => openSavedRecipe(ctx, r, () => draw()) } }, el('span', { class: 'grow' }, el('strong', { text: r.name }),
+          el('span', { class: 'muted small block', text: `${r.time_min} min · ${fmtNum(r.per_serving.kcal)} kcal · P ${fmtNum(r.per_serving.p, 1)} g` })))))));
+    }
     if (browsing) {
       catsHost.append(el('div', { class: 'cat-grid' }, rd.categories.map((c) => el('button', { class: 'cat-btn', type: 'button', on: { click: () => { st.cat = c.id; st.shown = PAGE; draw(); window.scrollTo(0, 0); } } }, c.name, el('span', { text: `${c.count} recetas` })))));
       return;

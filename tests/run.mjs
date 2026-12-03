@@ -889,3 +889,28 @@ import { buildNotifications as buildN } from '../js/notify.js';
     assert.ok(nf.some((x) => x.id === `train:${FRI}` && /pierna/.test(x.title)));
   });
 }
+
+// ---- Receta con IA ----
+import * as air from '../js/airecipe.js';
+test('airecipe: ingredientes, contexto y macros calculados por la app', () => {
+  assert.deepEqual(air.splitIngredients('pollo, arroz y brócoli; <b>queso</b>\nhuevo, pollo'), ['pollo', 'arroz', 'brócoli', 'b queso /b', 'huevo']);
+  const c = air.recipeContext({ have: 'pollo, arroz', staples: ['Sal', 'Ajo', 'Caviar'], servings: 20, goal: 'raro', quick: true, perMeal: { kcal: 650.4, p: 45.6 } });
+  assert.deepEqual(c.basicos_disponibles, ['Sal', 'Ajo']); assert.equal(c.porciones, 8); assert.equal(c.objetivo, 'balanceada');
+  assert.deepEqual(c.metas_por_comida, { kcal: 650, proteina_g: 46 }); assert.equal(c.rapida_menos_de_30_min, true);
+  const foodById = { pechuga_pollo: { id: 'pechuga_pollo', name: 'Pechuga de pollo', kcal: 113, p: 22.5, c: 0, f: 2.6, fiber: 0 }, arroz_crudo: { id: 'arroz_crudo', name: 'Arroz crudo', kcal: 360, p: 7, c: 79, f: 0.6, fiber: 1.3 } };
+  const r = air.buildRecipe({ name: 'Arroz con pollo', servings: 2, time_min: 30, level: 'fácil', steps: ['a'], tags: [], tips: [], ingredients: [
+    { food_id: 'pechuga_pollo', name: 'x', g: 400, note: '', source: 'tuyo', est: null }, { food_id: 'arroz_crudo', name: 'x', g: 150, source: 'tuyo' },
+    { food_id: null, name: 'Brócoli', g: 200, source: 'tuyo', est: { kcal: 34, p: 2.8, c: 7, f: 0.4 } }, { food_id: null, name: 'Pimienta', g: 1, source: 'basico', est: null }] }, foodById, 'ai_test1');
+  assert.equal(r.per_serving.kcal, Math.round((113 * 4 + 360 * 1.5 + 34 * 2) / 2));
+  assert.equal(r.per_serving.p, 53.1); assert.equal(r.ingredients[0].name, 'Pechuga de pollo'); assert.ok(r.estimated); assert.deepEqual(r.unknown, ['Pimienta']);
+});
+test('airecipe: guardar, listar y borrar (por usuario, máx. 30)', () => {
+  const mem = {}; globalThis.localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+  const mk = (i) => ({ id: `ai_r${i}`, name: `R${i}`, per_serving: { kcal: 1, p: 1, c: 1, f: 1 } });
+  for (let i = 0; i < 35; i++) air.saveRecipe('u1', mk(i));
+  assert.equal(air.listSaved('u1').length, 30); assert.equal(air.listSaved('u1')[0].id, 'ai_r34'); assert.equal(air.listSaved('u2').length, 0);
+  air.deleteSaved('u1', 'ai_r34'); assert.equal(air.listSaved('u1')[0].id, 'ai_r33');
+  mem['gt-ai-recipes:u3'] = JSON.stringify([{ id: '../evil', per_serving: {} }, { id: 'ai_ok', per_serving: { kcal: 1 } }]); assert.deepEqual(air.listSaved('u3').map((r) => r.id), ['ai_ok']);
+  air.rememberStaples('u1', ['Sal', 'Uranio']); assert.deepEqual(air.lastStaples('u1'), ['Sal']);
+  delete globalThis.localStorage;
+});

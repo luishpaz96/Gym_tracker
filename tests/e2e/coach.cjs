@@ -28,7 +28,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     calls++; last = bodyIn;
     if (mode === '429') return r.fulfill({ status: 429, headers: cors, contentType: 'application/json', body: JSON.stringify({ error: 'quota', message: 'Llegaste al límite diario de consultas con IA. Vuelve mañana.', quota: { limit: 25, used: 25, remaining: 0 } }) });
     left--;
-    const result = last.mode === 'routine'
+    const result = last.mode === 'recipe'
+      ? { name: 'Arroz con pollo al ajo', intro: 'Alta en proteína con lo que tienes.', servings: 2, time_min: 30, level: 'fácil', tags: ['alta en proteína'], tips: ['<i>Guárdala</i> 3 días'], steps: ['Cuece el arroz.', 'Dora el pollo con ajo.'],
+          ingredients: [{ food_id: 'pechuga_pollo', name: 'Pechuga', g: 400, note: 'en cubos', source: 'tuyo', est: null }, { food_id: null, name: 'Brócoli', g: 200, note: '', source: 'tuyo', est: { kcal: 34, p: 2.8, c: 7, f: 0.4 } }, { food_id: 'ajo', name: 'Ajo', g: 6, note: '', source: 'basico', est: null }] }
+      : last.mode === 'routine'
       ? { title: 'Pierna y empuje', summary: 'Hoy subes carga en prensa y corriges el pecho.', tips: ['Calienta 5 min'], items: [
           { exercise_id: 'prensa', sets: 4, reps: '10-12', rest_s: 150, focus: 'progresar', reason: 'Subiste 2 sesiones seguidas' },
           { exercise_id: 'pecho_maq', sets: 3, reps: '8-10', rest_s: 90, focus: 'corregir', reason: '<b>Estancado</b> 3 sesiones' },
@@ -74,6 +77,34 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.click('[data-testid=ai-review]'); await p.waitForSelector('.ai-headline');
   check('reabrir usa el análisis de hoy sin gastar otra consulta', calls === n1);
   await p.screenshot({ path: path.join(tmp, 'review.png') });
+  // ---- Recetas: crear receta con IA ----
+  await p.keyboard.press('Escape'); await sleep(200); if (await p.locator('.sheet-body').count()) await p.locator('.sheet-head button').first().click();
+  await p.evaluate(() => { location.hash = '#/recetas'; }); await p.waitForSelector('[data-testid=ai-recipe]');
+  check('Recetas: botón premium con contador', (await p.locator('[data-testid=ai-recipe] [data-testid=ai-count]').count()) === 1);
+  await p.click('[data-testid=ai-recipe]'); await p.click('[data-testid=ai-next]');
+  check('pide al menos un ingrediente', /al menos un ingrediente/.test(await p.locator('.ai-recipe').innerText()));
+  await p.fill('[data-testid=ai-have]', 'pechuga de pollo, arroz y brócoli'); await p.click('.ai-recipe .seg-btn:has-text("4")');
+  const before = calls; await p.click('[data-testid=ai-next]');
+  await p.waitForSelector('[data-staple]');
+  check('paso 2: pregunta por los básicos antes de crear (sin gastar consulta)', calls === before && /Tienes o puedes conseguir/.test(await p.locator('.ai-recipe').innerText()) && (await p.locator('[data-staple].on').count()) === 0);
+  await p.click('[data-staple="Ajo"]'); await p.click('[data-staple="Huevo"]'); await p.click('[data-staple="Huevo"]'); await p.click('[data-staple="Sal"]');
+  await p.screenshot({ path: path.join(tmp, 'recipe_staples.png') });
+  await p.click('[data-testid=ai-recipe-go]'); await p.waitForSelector('[data-testid=ai-recipe-log]');
+  check('manda modo recipe con lo que tienes y SOLO los básicos marcados', last.mode === 'recipe' && JSON.stringify(last.context.ingredientes_que_tengo) === JSON.stringify(['pechuga de pollo', 'arroz', 'brócoli'])
+    && JSON.stringify(last.context.basicos_disponibles.sort()) === JSON.stringify(['Ajo', 'Sal']) && last.context.porciones === 4, JSON.stringify(last.context));
+  const rt = await p.locator('.ai-recipe').innerText();
+  check('receta: nombre, básico marcado, estimado y pasos', /Arroz con pollo al ajo/.test(rt) && /básico/.test(rt) && /estimado/.test(rt) && /Dora el pollo/.test(rt));
+  check('receta: macros calculados por la app', /kcal/.test(rt) && (await p.locator('.ai-recipe .stat strong').first().textContent()).trim() !== '0');
+  check('receta: HTML de la IA no se interpreta', (await p.locator('.ai-recipe i').count()) === 0 && /Guárdala/.test(rt));
+  await p.screenshot({ path: path.join(tmp, 'recipe.png') });
+  await p.click('[data-testid=ai-recipe-save]'); await sleep(200);
+  await p.click('[data-testid=ai-recipe-log]'); await p.waitForSelector('#modal-root label:has-text("Porciones")');
+  await p.locator('#modal-root button:has-text("Agregar a comida")').last().click(); await sleep(600);
+  if (await p.locator('#modal-root .modal').count()) { await p.keyboard.press('Escape'); await sleep(300); }
+  await p.evaluate(() => { location.hash = '#/comida'; }); await sleep(300); await p.evaluate(() => { location.hash = '#/recetas'; }); await p.waitForSelector('[data-testid=ai-mine]');
+  check('guardada en Mis recetas con IA', /Arroz con pollo al ajo/.test(await p.locator('[data-testid=ai-mine]').innerText()));
+  await p.evaluate(() => { location.hash = '#/comida'; }); await sleep(500);
+  check('registrada en Comida', /Arroz con pollo al ajo/.test(await p.locator('main').innerText()));
   check('sin errores de consola ni CSP', bad.length === 0, bad.join(' | ').slice(0, 300));
   console.log('capturas en', tmp);
   await b.close(); srv.kill(); process.exit(ok ? 0 : 1);

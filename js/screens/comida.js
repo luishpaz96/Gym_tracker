@@ -1,5 +1,6 @@
 // Alimentación: metas diarias, plan de comidas y registro por comida; proteínas populares.
 import { el, clear, icon, toast, fmtNum, openModal, confirmDialog, openSheet, pageHead, emptyState } from '../ui.js';
+import { listSaved } from '../airecipe.js';
 import { loadFoods, loadRecipes, loadDishes } from '../data.js';
 import { scanButton, textButton, containsTags } from './scan.js';
 import { allPowders, renderPowders, openPowder, matchPowder, quickAddScoop, favoritePowder, powderTitle } from './powders.js';
@@ -100,12 +101,13 @@ export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alime
   let dcat = null;
   let tab = initialTab, query = '';
   // Recientes: lo último que registraste (sin repetir), resuelto contra los catálogos
+  const aiSaved = listSaved(ctx.api.user?.id || ctx.api.mode || 'anon');
   const recents = (() => {
     const seen = new Set(), out = [];
     for (const e of [...(ctx.foodLogs || [])].sort((a, b) => b.logged_on.localeCompare(a.logged_on))) {
       const k = `${e.source}:${e.ref_id}`; if (seen.has(k)) continue; seen.add(k);
       let item = null, kind = e.source;
-      if (e.source === 'recipe') item = rd.recipeById?.[e.ref_id];
+      if (e.source === 'recipe') item = rd.recipeById?.[e.ref_id] || (e.ref_id.startsWith('ai_') ? aiSaved.find((r) => r.id === e.ref_id) : null);
       else if (e.source === 'powder') { item = powders.find((x) => x.id === e.ref_id); }
       else if (e.source === 'dish') item = dd.dishById?.[e.ref_id];
       else if (e.source === 'user_food') item = ufoods.find((u) => u.id === e.ref_id);
