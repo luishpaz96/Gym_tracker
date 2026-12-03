@@ -13,7 +13,7 @@ export function createBell(ctx) {
   const list = () => {
     let targets = null; try { targets = targetsOf(ctx); } catch { /* sin perfil */ }
     const hidden = hiddenSet(uid);
-    return buildNotifications({ now: nowOf(), plan: ctx.plan, profile: ctx.profile, foodLogs: ctx.foodLogs || [], workouts: ctx.workouts || [], weights: ctx.weights || [], targets }).filter((x) => !hidden.has(x.id));
+    return buildNotifications({ now: nowOf(), plan: ctx.plan, profile: ctx.profile, foodLogs: ctx.foodLogs || [], workouts: ctx.workouts || [], weights: ctx.weights || [], targets, exercises: ctx.data?.exercises || null }).filter((x) => !hidden.has(x.id));
   };
   const refresh = () => {
     let n = 0; try { const read = readSet(uid); n = list().filter((x) => !read.has(x.id)).length; } catch { n = 0; }

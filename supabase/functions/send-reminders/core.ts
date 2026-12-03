@@ -15,7 +15,7 @@ export const PURGE_DAYS = 30;
 
 export type Env = Record<string, string | undefined>;
 export interface SubRow { id: string; user_id: string; endpoint: string; p256dh: string; auth: string; tz: string }
-export interface UserData { profile: any; plan: any; foodLogs: any[]; workouts: any[]; weights: any[] }
+export interface UserData { profile: any; plan: any; foodLogs: any[]; workouts: any[]; weights: any[]; exercises?: any[] | null }
 export interface Store {
   listSubscriptions(): Promise<SubRow[]>;
   listUserSubscriptions(userId: string): Promise<SubRow[]>;
@@ -92,7 +92,7 @@ export async function runReminders(d: Deps): Promise<{ skipped?: boolean; subs: 
         if (inQuietHours(ln.minutes)) continue;
         let data = dataCache.get(ln.date); if (!data) { data = await d.store.loadUserData(uid, ln.date); dataCache.set(ln.date, data); }
         let targets = null; try { targets = targetsOf({ profile: data.profile, weights: data.weights }); } catch { /* sin perfil completo */ }
-        const items = buildNotifications({ now: ln, plan: data.plan, profile: data.profile || {}, foodLogs: data.foodLogs, workouts: data.workouts, weights: data.weights, targets });
+        const items = buildNotifications({ now: ln, plan: data.plan, profile: data.profile || {}, foodLogs: data.foodLogs, workouts: data.workouts, weights: data.weights, targets, exercises: data.exercises || null });
         const due = dueNow(items, ln.minutes); if (!due.length) continue;
         const already = await d.store.sentIds(uid, due.map((n) => n.id));
         for (const n of due) {

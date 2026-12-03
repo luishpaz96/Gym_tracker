@@ -32,10 +32,62 @@ export function sessionFor(plan, date) {
   const session = phase?.sessions?.[wd] || null;
   return session ? { date, weekday: +wd, dayLabel: plan.days[wd], phase, session } : null;
 }
-// Próxima sesión del plan. Si ya se entrenó hoy (doneToday) arranca mañana.
-export function nextSession(plan, today, doneToday = false, horizon = 60) {
+// ---- Semana real: qué sesiones del plan ya hiciste (aunque fuera otro día) y cuáles faltan ----
+export const MATCH_MIN = 0.5; // fracción de las series del entrenamiento que caen en los músculos de la sesión
+const setsDone = (e) => (e?.sets || []).filter((s) => +s.reps > 0).length;
+// Qué parte (0-1) de las series de un entrenamiento corresponde a una sesión del plan: mismo ejercicio o mismo músculo principal.
+export function sessionMatch(w, session, byId) {
+  const xs = (w?.exercises || []).map((e) => ({ id: e.exercise_id, n: setsDone(e) })).filter((x) => x.n);
+  const total = xs.reduce((a, x) => a + x.n, 0);
+  if (!total || !session) return 0;
+  const ids = new Set((session.exercises || []).map((e) => e.id));
+  const mus = new Set((session.exercises || []).flatMap((e) => byId?.[e.id]?.primary || []));
+  return xs.filter((x) => ids.has(x.id) || (byId?.[x.id]?.primary || []).some((m) => mus.has(m))).reduce((a, x) => a + x.n, 0) / total;
+}
+/**
+ * Plan de la semana de `today` (lunes a domingo) según lo que ya entrenaste:
+ * cada entrenamiento se asigna a la sesión del plan que más se le parece (por músculos), aunque la hayas hecho otro día.
+ * Los días que quedan reciben su propia sesión si sigue pendiente; si ya la hiciste antes, la que quedó pendiente.
+ * Si ya no falta nada, ese día queda libre (null).
+ */
+export function weekPlan(plan, today, workouts = [], byId = null) {
+  const ws = weekStart(today), slots = [];
+  for (let i = 0; i < 7; i++) { const s = sessionFor(plan, addDays(ws, i)); if (s) slots.push(s); }
+  const done = slots.map(() => null);
+  const wk = (workouts || []).filter((w) => w.performed_on >= ws && w.performed_on <= today)
+    .sort((a, b) => a.performed_on.localeCompare(b.performed_on) || String(a.created_at || '').localeCompare(String(b.created_at || '')));
+  for (const w of wk) {
+    let best = -1, bs = -Infinity;
+    slots.forEach((sl, i) => {
+      if (done[i]) return;
+      const base = sessionMatch(w, sl.session, byId), named = !!w.plan_day && w.plan_day === sl.session.name;
+      if (base < MATCH_MIN && !(named && base >= 0.25)) return;
+      const sc = base + (named ? 0.2 : 0) + (sl.date === w.performed_on ? 0.1 : 0) - i * 0.001;
+      if (sc > bs) { bs = sc; best = i; }
+    });
+    if (best >= 0) done[best] = w;
+  }
+  const trainedToday = wk.some((w) => w.performed_on === today);
+  const days = slots.map((_, i) => i).filter((i) => slots[i].date > today || (slots[i].date === today && !trainedToday));
+  const assign = {}, free = slots.map((_, i) => i).filter((i) => !done[i]);
+  for (const i of days) if (!done[i]) { assign[slots[i].date] = i; free.splice(free.indexOf(i), 1); }
+  for (const i of days) if (done[i]) assign[slots[i].date] = free.length ? free.shift() : null;
+  return { today, week: ws, slots, done, assign, pending: slots.filter((_, i) => !done[i]), complete: slots.length > 0 && done.every(Boolean) };
+}
+// Sesión que toca en `date` tomando en cuenta la semana real (wp = weekPlan). Sin wp, la del día de la semana.
+// Si se movió, trae movedFrom (fecha original de esa sesión) y planned (la sesión que el plan tenía para ese día).
+export function effectiveSession(plan, date, wp) {
+  const own = sessionFor(plan, date);
+  if (!own || !wp || weekStart(date) !== wp.week || !(date in wp.assign)) return own;
+  const i = wp.assign[date];
+  if (i == null) return null;
+  const sl = wp.slots[i];
+  return sl.date === date ? own : { ...own, session: sl.session, phase: sl.phase, movedFrom: sl.date, planned: own.session };
+}
+// Próxima sesión del plan. Si ya se entrenó hoy (doneToday) arranca mañana. Con wp respeta los cambios de día de la semana.
+export function nextSession(plan, today, doneToday = false, horizon = 60, wp = null) {
   for (let i = doneToday ? 1 : 0; i <= horizon; i++) {
-    const s = sessionFor(plan, addDays(today, i));
+    const s = effectiveSession(plan, addDays(today, i), wp);
     if (s) return s;
   }
   return null;
@@ -124,7 +176,8 @@ function altFor(ex, exercises, taken, usedEquip) {
 
 export function recommendFromHistory({ plan, exercises, status, today, doneToday = false, workouts, maxTotal = 8, maxExtras = 2, removed = [] }) {
   const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
-  const next = nextSession(plan, today, doneToday);
+  const wp = weekPlan(plan, today, workouts, byId);
+  const next = nextSession(plan, today, doneToday, 60, wp);
   const target = next?.date || today;
   const base = pickBaseSession(workouts, byId, target, next?.session);
   if (!base) return null;
@@ -178,7 +231,7 @@ export function recommendFromHistory({ plan, exercises, status, today, doneToday
   const postponed = new Set();
   if (weekStart(target) === weekStart(today)) {
     for (let d = addDays(target, 1); d <= addDays(weekStart(today), 6); d = addDays(d, 1)) {
-      for (const pe of sessionFor(plan, d)?.session?.exercises || []) (byId[pe.id]?.primary || []).forEach((m) => postponed.add(m));
+      for (const pe of effectiveSession(plan, d, wp)?.session?.exercises || []) (byId[pe.id]?.primary || []).forEach((m) => postponed.add(m));
     }
   }
   const groups = new Set(T.groups.size ? [...T.groups].map(famOf) : items.map((i) => famOf((i.swapFor || i.exercise).group)));
@@ -212,7 +265,7 @@ export function recommendFromHistory({ plan, exercises, status, today, doneToday
   }
   const needy = needyAll.filter((m) => !postponed.has(m.id));
   const needs = needy.map((m) => ({ id: m.id, name: m.name, sets: m.sets, target: m.target, status: m.status, text: `Te falta: ${m.name.toLowerCase()} ${m.sets}/${m.target} series` }));
-  return { next, items, needy, needs, basis: { type: base.how, date: bw.performed_on, label: base.how === 'week' ? `Basada en tu sesión del ${dateLabel(bw.performed_on)}` : `Basada en tu sesión parecida del ${dateLabel(bw.performed_on)}` } };
+  return { next, week: wp, items, needy, needs, basis: { type: base.how, date: bw.performed_on, label: base.how === 'week' ? `Basada en tu sesión del ${dateLabel(bw.performed_on)}` : `Basada en tu sesión parecida del ${dateLabel(bw.performed_on)}` } };
 }
 
 // Rutina recomendada: primero lo que hiciste (historial); si no hay, la sesión del plan ajustada con el semáforo.
@@ -222,9 +275,10 @@ export function recommend(args) {
 }
 
 // Sesión del plan (hoy, o la siguiente) ajustada con el semáforo de la semana.
-export function recommendFromPlan({ plan, exercises, status, today, doneToday = false, maxExtras = 4 }) {
+export function recommendFromPlan({ plan, exercises, status, today, doneToday = false, maxExtras = 4, workouts = [] }) {
   const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
-  const next = nextSession(plan, today, doneToday);
+  const wp = weekPlan(plan, today, workouts, byId);
+  const next = nextSession(plan, today, doneToday, 60, wp);
   const nameOf = Object.fromEntries(status.map((m) => [m.id, m.name]));
   const needyAll = status.filter((m) => m.status === 'red' || m.status === 'yellow')
     .map((m) => ({ ...m, deficit: round(m.target - m.sets, 1) })).sort((a, b) => b.deficit - a.deficit);
@@ -232,7 +286,7 @@ export function recommendFromPlan({ plan, exercises, status, today, doneToday = 
   const postponed = new Set();
   if (next && weekStart(next.date) === weekStart(today)) {
     for (let d = addDays(next.date, 1); d <= addDays(weekStart(today), 6); d = addDays(d, 1)) {
-      for (const pe of sessionFor(plan, d)?.session?.exercises || []) (byId[pe.id]?.primary || []).forEach((m) => postponed.add(m));
+      for (const pe of effectiveSession(plan, d, wp)?.session?.exercises || []) (byId[pe.id]?.primary || []).forEach((m) => postponed.add(m));
     }
   }
   const needy = needyAll.filter((m) => !postponed.has(m.id));
@@ -260,5 +314,5 @@ export function recommendFromPlan({ plan, exercises, status, today, doneToday = 
   }
   const needs = needy.map((m) => ({ id: m.id, name: m.name, sets: m.sets, target: m.target, status: m.status,
     text: `Te falta: ${m.name.toLowerCase()} ${m.sets}/${m.target} series` }));
-  return { next, items, needy, needs };
+  return { next, week: wp, items, needy, needs };
 }

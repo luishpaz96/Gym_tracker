@@ -1,7 +1,7 @@
 // Notificaciones dentro de la app (campanita). Lógica pura: se recalculan con los datos locales,
 // así funcionan sin internet. Cada aviso tiene un id estable por día para recordar si ya se leyó.
 import { addDays, round } from './calc.js';
-import { sessionFor } from './recommend.js';
+import { weekPlan, effectiveSession } from './recommend.js';
 import { mealPlanOf, dayTotals, mealEntries, splitMeals } from './nutrition.js';
 
 const toMin = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };
@@ -16,14 +16,18 @@ export const WEIGH_EVERY_DAYS = 7;  // recordar pesarse cada semana
  * @param {{ date: string, minutes: number }} now  fecha local AAAA-MM-DD y minutos desde medianoche
  * @returns {{ id, kind, title, text, href, at }[]} más importantes primero
  */
-export function buildNotifications({ now, plan, profile, foodLogs = [], workouts = [], weights = [], targets = null }) {
+export function buildNotifications({ now, plan, profile, foodLogs = [], workouts = [], weights = [], targets = null, exercises = null }) {
   const { date, minutes } = now; const out = [];
   const trainedToday = workouts.some((w) => w.performed_on === date && (w.exercises || []).some((e) => (e.sets || []).some((s) => +s.reps > 0)));
-  const ses = sessionFor(plan, date);
+  // Sesión según la semana real: si ya hiciste la de hoy otro día, toca la que quedó pendiente (o nada si ya completaste la semana).
+  const byId = exercises ? Object.fromEntries(exercises.map((e) => [e.id, e])) : null;
+  const wp = weekPlan(plan, date, workouts, byId);
+  const ses = effectiveSession(plan, date, wp);
+  const pend = (x) => (x?.movedFrom ? ' (quedó pendiente de esta semana)' : '');
 
   // 1. Entrenamiento del día (desde las 5:00)
   if (ses && !trainedToday && minutes >= 5 * 60) {
-    out.push({ id: `train:${date}`, kind: 'train', title: `Hoy toca: ${ses.session.name.toLowerCase()}`, text: 'Abre Track para ver tu rutina recomendada y lo que hiciste la última vez.', href: '#/track', at: '05:00' });
+    out.push({ id: `train:${date}`, kind: 'train', title: `Hoy toca: ${ses.session.name.toLowerCase()}${pend(ses)}`, text: 'Abre Track para ver tu rutina recomendada y lo que hiciste la última vez.', href: '#/track', at: '05:00' });
   }
   // 1b. Hora de ir al gym (a la hora registrada, si hoy toca y aún no entrenas)
   if (ses && !trainedToday && /^\d{2}:\d{2}$/.test(profile?.train_time || '') && minutes >= toMin(profile.train_time)) {
@@ -66,9 +70,9 @@ export function buildNotifications({ now, plan, profile, foodLogs = [], workouts
     out.push({ id: `weigh:${date}`, kind: 'weigh', title: 'No olvides pesarte', text: last ? `Tu último registro fue el ${last}. Pésate en ayunas y anótalo en Summary.` : 'Registra tu peso para calcular tus metas y ver tu progreso.', href: '#/summary', at: '06:00' });
   }
   // 5. Lo que toca mañana (en la noche, para preparar comida y ropa)
-  const tom = sessionFor(plan, addDays(date, 1));
+  const tom = effectiveSession(plan, addDays(date, 1), wp);
   if (tom && minutes >= 19 * 60) {
-    out.push({ id: `tomorrow:${date}`, kind: 'plan', title: `Mañana toca: ${tom.session.name.toLowerCase()}`, text: 'Deja lista tu comida y tu ropa del gym.', href: '#/track', at: '19:00' });
+    out.push({ id: `tomorrow:${date}`, kind: 'plan', title: `Mañana toca: ${tom.session.name.toLowerCase()}${pend(tom)}`, text: 'Deja lista tu comida y tu ropa del gym.', href: '#/track', at: '19:00' });
   }
   // 6. Racha sin entrenar: 4+ días sin registro cuando hay plan
   const lastW = workouts.map((w) => w.performed_on).filter((d) => d <= date).sort().pop();

@@ -14,6 +14,7 @@ var toUTC = (str) => {
 var fromUTC = (ms) => new Date(ms).toISOString().slice(0, 10);
 var addDays = (str, n) => fromUTC(toUTC(str) + n * 86400000);
 var weekdayOf = (str) => new Date(toUTC(str)).getUTCDay();
+var weekStart = (str) => addDays(str, -((weekdayOf(str) + 6) % 7));
 
 // js/recommend.js
 function phaseFor(plan, date) {
@@ -26,6 +27,66 @@ function sessionFor(plan, date) {
   const phase = phaseFor(plan, date);
   const session = phase?.sessions?.[wd] || null;
   return session ? { date, weekday: +wd, dayLabel: plan.days[wd], phase, session } : null;
+}
+var MATCH_MIN = 0.5;
+var setsDone = (e) => (e?.sets || []).filter((s) => +s.reps > 0).length;
+function sessionMatch(w, session, byId) {
+  const xs = (w?.exercises || []).map((e) => ({ id: e.exercise_id, n: setsDone(e) })).filter((x) => x.n);
+  const total = xs.reduce((a, x) => a + x.n, 0);
+  if (!total || !session)
+    return 0;
+  const ids = new Set((session.exercises || []).map((e) => e.id));
+  const mus = new Set((session.exercises || []).flatMap((e) => byId?.[e.id]?.primary || []));
+  return xs.filter((x) => ids.has(x.id) || (byId?.[x.id]?.primary || []).some((m) => mus.has(m))).reduce((a, x) => a + x.n, 0) / total;
+}
+function weekPlan(plan, today, workouts = [], byId = null) {
+  const ws = weekStart(today), slots = [];
+  for (let i = 0;i < 7; i++) {
+    const s = sessionFor(plan, addDays(ws, i));
+    if (s)
+      slots.push(s);
+  }
+  const done = slots.map(() => null);
+  const wk = (workouts || []).filter((w) => w.performed_on >= ws && w.performed_on <= today).sort((a, b) => a.performed_on.localeCompare(b.performed_on) || String(a.created_at || "").localeCompare(String(b.created_at || "")));
+  for (const w of wk) {
+    let best = -1, bs = -Infinity;
+    slots.forEach((sl, i) => {
+      if (done[i])
+        return;
+      const base = sessionMatch(w, sl.session, byId), named = !!w.plan_day && w.plan_day === sl.session.name;
+      if (base < MATCH_MIN && !(named && base >= 0.25))
+        return;
+      const sc = base + (named ? 0.2 : 0) + (sl.date === w.performed_on ? 0.1 : 0) - i * 0.001;
+      if (sc > bs) {
+        bs = sc;
+        best = i;
+      }
+    });
+    if (best >= 0)
+      done[best] = w;
+  }
+  const trainedToday = wk.some((w) => w.performed_on === today);
+  const days = slots.map((_, i) => i).filter((i) => slots[i].date > today || slots[i].date === today && !trainedToday);
+  const assign = {}, free = slots.map((_, i) => i).filter((i) => !done[i]);
+  for (const i of days)
+    if (!done[i]) {
+      assign[slots[i].date] = i;
+      free.splice(free.indexOf(i), 1);
+    }
+  for (const i of days)
+    if (done[i])
+      assign[slots[i].date] = free.length ? free.shift() : null;
+  return { today, week: ws, slots, done, assign, pending: slots.filter((_, i) => !done[i]), complete: slots.length > 0 && done.every(Boolean) };
+}
+function effectiveSession(plan, date, wp) {
+  const own = sessionFor(plan, date);
+  if (!own || !wp || weekStart(date) !== wp.week || !(date in wp.assign))
+    return own;
+  const i = wp.assign[date];
+  if (i == null)
+    return null;
+  const sl = wp.slots[i];
+  return sl.date === date ? own : { ...own, session: sl.session, phase: sl.phase, movedFrom: sl.date, planned: own.session };
 }
 
 // js/nutrition.js
@@ -102,13 +163,16 @@ var FEM = /^(comida|cena|colaci[oó]n|merienda|botana|colaci)/i;
 var articleFor = (name) => FEM.test(String(name).trim()) ? "de la" : "del";
 var MEAL_DELAY_MIN = 30;
 var WEIGH_EVERY_DAYS = 7;
-function buildNotifications({ now, plan, profile, foodLogs = [], workouts = [], weights = [], targets = null }) {
+function buildNotifications({ now, plan, profile, foodLogs = [], workouts = [], weights = [], targets = null, exercises = null }) {
   const { date, minutes } = now;
   const out = [];
   const trainedToday = workouts.some((w) => w.performed_on === date && (w.exercises || []).some((e) => (e.sets || []).some((s) => +s.reps > 0)));
-  const ses = sessionFor(plan, date);
+  const byId = exercises ? Object.fromEntries(exercises.map((e) => [e.id, e])) : null;
+  const wp = weekPlan(plan, date, workouts, byId);
+  const ses = effectiveSession(plan, date, wp);
+  const pend = (x) => x?.movedFrom ? " (quedó pendiente de esta semana)" : "";
   if (ses && !trainedToday && minutes >= 5 * 60) {
-    out.push({ id: `train:${date}`, kind: "train", title: `Hoy toca: ${ses.session.name.toLowerCase()}`, text: "Abre Track para ver tu rutina recomendada y lo que hiciste la última vez.", href: "#/track", at: "05:00" });
+    out.push({ id: `train:${date}`, kind: "train", title: `Hoy toca: ${ses.session.name.toLowerCase()}${pend(ses)}`, text: "Abre Track para ver tu rutina recomendada y lo que hiciste la última vez.", href: "#/track", at: "05:00" });
   }
   if (ses && !trainedToday && /^\d{2}:\d{2}$/.test(profile?.train_time || "") && minutes >= toMin(profile.train_time)) {
     out.push({ id: `gym:${date}`, kind: "gym", title: "¡Es hora de ir al gym!", text: `Hoy toca ${ses.session.name.toLowerCase()}. Tu rutina recomendada ya está en Track.`, href: "#/track", at: profile.train_time });
@@ -147,9 +211,9 @@ function buildNotifications({ now, plan, profile, foodLogs = [], workouts = [], 
   if (dueWeigh && minutes >= 6 * 60) {
     out.push({ id: `weigh:${date}`, kind: "weigh", title: "No olvides pesarte", text: last ? `Tu último registro fue el ${last}. Pésate en ayunas y anótalo en Summary.` : "Registra tu peso para calcular tus metas y ver tu progreso.", href: "#/summary", at: "06:00" });
   }
-  const tom = sessionFor(plan, addDays(date, 1));
+  const tom = effectiveSession(plan, addDays(date, 1), wp);
   if (tom && minutes >= 19 * 60) {
-    out.push({ id: `tomorrow:${date}`, kind: "plan", title: `Mañana toca: ${tom.session.name.toLowerCase()}`, text: "Deja lista tu comida y tu ropa del gym.", href: "#/track", at: "19:00" });
+    out.push({ id: `tomorrow:${date}`, kind: "plan", title: `Mañana toca: ${tom.session.name.toLowerCase()}${pend(tom)}`, text: "Deja lista tu comida y tu ropa del gym.", href: "#/track", at: "19:00" });
   }
   const lastW = workouts.map((w) => w.performed_on).filter((d) => d <= date).sort().pop();
   if (plan && lastW && lastW <= addDays(date, -4) && !ses) {
@@ -339,7 +403,7 @@ async function runReminders(d) {
         try {
           targets = targetsOf({ profile: data.profile, weights: data.weights });
         } catch {}
-        const items = buildNotifications({ now: ln, plan: data.plan, profile: data.profile || {}, foodLogs: data.foodLogs, workouts: data.workouts, weights: data.weights, targets });
+        const items = buildNotifications({ now: ln, plan: data.plan, profile: data.profile || {}, foodLogs: data.foodLogs, workouts: data.workouts, weights: data.weights, targets, exercises: data.exercises || null });
         const due = dueNow(items, ln.minutes);
         if (!due.length)
           continue;
@@ -426,6 +490,20 @@ async function handle(req, d) {
 
 // supabase/functions/send-reminders/index.ts
 var dayAdd = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+var SITE = (Deno.env.get("SITE_URL") || "https://luishpaz96.github.io/Gym_tracker").replace(/\/+$/, "");
+var exCache = { at: 0, data: null };
+async function getExercises() {
+  if (exCache.data && Date.now() - exCache.at < 6 * 3600000)
+    return exCache.data;
+  try {
+    const r = await fetch(`${SITE}/data/exercises.json`);
+    if (!r.ok)
+      return exCache.data;
+    const d = await r.json();
+    exCache = { at: Date.now(), data: (Array.isArray(d) ? d : []).filter((e) => e && typeof e.id === "string").map((e) => ({ id: e.id, group: e.group, primary: Array.isArray(e.primary) ? e.primary : [] })) };
+  } catch {}
+  return exCache.data;
+}
 function makeStore(admin) {
   const one = async (q) => {
     const { data, error } = await q;
@@ -441,10 +519,10 @@ function makeStore(admin) {
         one(admin.from("profiles").select("*").eq("user_id", uid).maybeSingle()),
         one(admin.from("user_plans").select("plan").eq("user_id", uid).maybeSingle()),
         one(admin.from("food_logs").select("*").eq("user_id", uid).gte("logged_on", dayAdd(date, -1)).is("deleted_at", null).limit(500)),
-        one(admin.from("workouts").select("performed_on,workout_exercises(sets(reps))").eq("user_id", uid).gte("performed_on", dayAdd(date, -10)).is("deleted_at", null).limit(100)),
+        one(admin.from("workouts").select("performed_on,plan_day,created_at,workout_exercises(exercise_id,sets(reps))").eq("user_id", uid).gte("performed_on", dayAdd(date, -10)).is("deleted_at", null).limit(100)),
         one(admin.from("body_weights").select("measured_on,weight_kg").eq("user_id", uid).order("measured_on", { ascending: false }).limit(1))
       ]);
-      return { profile, plan: plan?.plan ?? null, foodLogs: food || [], workouts: (wk || []).map((x) => ({ performed_on: x.performed_on, exercises: (x.workout_exercises || []).map((e) => ({ sets: e.sets || [] })) })), weights: (w || []).reverse() };
+      return { profile, plan: plan?.plan ?? null, foodLogs: food || [], workouts: (wk || []).map((x) => ({ performed_on: x.performed_on, plan_day: x.plan_day, created_at: x.created_at, exercises: (x.workout_exercises || []).map((e) => ({ exercise_id: e.exercise_id, sets: e.sets || [] })) })), weights: (w || []).reverse(), exercises: await getExercises() };
     },
     async sentIds(uid, ids) {
       const d = await one(admin.from("push_sent").select("notif_id").eq("user_id", uid).in("notif_id", ids));

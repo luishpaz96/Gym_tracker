@@ -822,3 +822,70 @@ test('coachdata: tendencias, privacidad y límite de tamaño', () => {
   assert.equal(rv.alimentacion.por_semana.at(-1).dias_registrados, 1); assert.equal(rv.alimentacion.por_semana.at(-1).dias_en_meta, 1);
   assert.equal(rv.entrenamiento.por_semana.length, 8);
 });
+
+// ---- Semana real: cambiar un grupo de día ----
+import { weekPlan, effectiveSession, nextSession, recommend as recommendW } from '../js/recommend.js';
+import { buildNotifications as buildN } from '../js/notify.js';
+{
+  const EX = [
+    { id: 'banca', group: 'Pecho', primary: ['pecho'], secondary: ['triceps'], equipment: 'Barra' },
+    { id: 'sentadilla', group: 'Pierna', primary: ['cuadriceps', 'gluteo'], secondary: [], equipment: 'Barra' },
+    { id: 'prensa', group: 'Pierna', primary: ['cuadriceps'], secondary: [], equipment: 'Máquina' },
+    { id: 'remo', group: 'Espalda', primary: ['espalda'], secondary: ['biceps'], equipment: 'Barra' },
+    { id: 'jalon', group: 'Espalda', primary: ['espalda'], secondary: ['biceps'], equipment: 'Polea' },
+    { id: 'polea_tri', group: 'Brazo', primary: ['triceps'], secondary: [], equipment: 'Polea' },
+  ];
+  const byId = Object.fromEntries(EX.map((e) => [e.id, e]));
+  const ses = (name, ids) => ({ name, exercises: ids.map((id) => ({ id, sets: 3, reps: '8-10' })) });
+  // Lun pecho, Mié pierna, Vie espalda y tríceps. Semana del lunes 30 nov 2026.
+  const PLAN = { days: { 1: 'Lunes', 3: 'Miércoles', 5: 'Viernes' }, phases: [{ name: 'Base', from: '2026-01-01', to: '2027-12-31',
+    sessions: { 1: ses('Pecho', ['banca']), 3: ses('Pierna', ['sentadilla']), 5: ses('Espalda y tríceps', ['remo', 'polea_tri']) } }] };
+  const W = (d, ids, plan_day = null) => ({ performed_on: d, plan_day, exercises: ids.map((id) => ({ exercise_id: id, sets: [{ reps: 10, weight_kg: 50 }, { reps: 10, weight_kg: 50 }] })) });
+  const MON = '2026-11-30', WED = '2026-12-02', THU = '2026-12-03', FRI = '2026-12-04', NEXT_MON = '2026-12-07';
+
+  test('semana: hiciste espalda el miércoles → el viernes toca pierna', () => {
+    // Usó la rutina recomendada (plan_day "Pierna") pero hizo espalda con otros ejercicios del mismo músculo.
+    const ws = [W(MON, ['banca'], 'Pecho'), W(WED, ['jalon', 'polea_tri'], 'Pierna')];
+    const wp = weekPlan(PLAN, THU, ws, byId);
+    assert.equal(effectiveSession(PLAN, FRI, wp).session.name, 'Pierna');
+    assert.equal(effectiveSession(PLAN, FRI, wp).movedFrom, WED);
+    assert.equal(effectiveSession(PLAN, FRI, wp).planned.name, 'Espalda y tríceps');
+    assert.equal(nextSession(PLAN, THU, false, 60, wp).session.name, 'Pierna');
+    // El mismo miércoles, ya entrenado: lo próximo es pierna el viernes.
+    const wpW = weekPlan(PLAN, WED, ws, byId);
+    assert.equal(nextSession(PLAN, WED, true, 60, wpW).session.name, 'Pierna');
+    assert.equal(nextSession(PLAN, WED, true, 60, wpW).date, FRI);
+  });
+  test('semana: sin cambios sigue el plan; día saltado no se arrastra', () => {
+    const wp0 = weekPlan(PLAN, WED, [W(MON, ['banca'])], byId);
+    assert.equal(nextSession(PLAN, WED, false, 60, wp0).session.name, 'Pierna');
+    assert.equal(effectiveSession(PLAN, FRI, wp0).session.name, 'Espalda y tríceps');
+    assert.ok(!effectiveSession(PLAN, FRI, wp0).movedFrom);
+    // No entrenó el miércoles: el viernes conserva su sesión.
+    const wp1 = weekPlan(PLAN, THU, [W(MON, ['banca'])], byId);
+    assert.equal(effectiveSession(PLAN, FRI, wp1).session.name, 'Espalda y tríceps');
+  });
+  test('semana: si ya solo faltaba pierna y la hiciste el jueves, el viernes queda libre', () => {
+    const ws = [W(MON, ['banca']), W(WED, ['remo', 'polea_tri']), W(THU, ['sentadilla', 'prensa'])];
+    const wp = weekPlan(PLAN, THU, ws, byId);
+    assert.ok(wp.complete);
+    assert.equal(effectiveSession(PLAN, FRI, wp), null);
+    const n = nextSession(PLAN, THU, true, 60, wp);
+    assert.equal(n.date, NEXT_MON); assert.equal(n.session.name, 'Pecho');
+  });
+  test('semana: sin catálogo (notificaciones del servidor) compara por ejercicio', () => {
+    const wp = weekPlan(PLAN, THU, [W(MON, ['banca']), W(WED, ['remo', 'polea_tri'])], null);
+    assert.equal(effectiveSession(PLAN, FRI, wp).session.name, 'Pierna');
+  });
+  test('recomendación y notificaciones usan la semana real', () => {
+    const ws = [W(MON, ['banca'], 'Pecho'), W(WED, ['jalon', 'polea_tri'])];
+    const status = [];
+    const r = recommendW({ plan: PLAN, exercises: EX, status, today: THU, doneToday: false, workouts: ws });
+    assert.equal(r.next.session.name, 'Pierna'); assert.equal(r.next.date, FRI);
+    assert.ok(r.items.every((i) => i.exercise.group === 'Pierna'), r.items.map((i) => i.exercise.id).join());
+    const n = buildN({ now: { date: THU, minutes: 20 * 60 }, plan: PLAN, profile: {}, workouts: ws, exercises: EX });
+    assert.ok(n.some((x) => x.id === `tomorrow:${THU}` && /pierna/.test(x.title)), JSON.stringify(n.map((x) => x.title)));
+    const nf = buildN({ now: { date: FRI, minutes: 10 * 60 }, plan: PLAN, profile: {}, workouts: ws, exercises: EX });
+    assert.ok(nf.some((x) => x.id === `train:${FRI}` && /pierna/.test(x.title)));
+  });
+}

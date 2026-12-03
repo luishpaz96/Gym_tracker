@@ -5,6 +5,19 @@ import { handle, resolveKeys, cors, sendPush } from './core.ts';
 
 const dayAdd = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
+// Catálogo de ejercicios del sitio (músculos de cada ejercicio) para saber qué sesión del plan ya hiciste esta semana.
+const SITE = (Deno.env.get('SITE_URL') || 'https://luishpaz96.github.io/Gym_tracker').replace(/\/+$/, '');
+let exCache = { at: 0, data: null };
+async function getExercises() {
+  if (exCache.data && Date.now() - exCache.at < 6 * 3600_000) return exCache.data;
+  try {
+    const r = await fetch(`${SITE}/data/exercises.json`); if (!r.ok) return exCache.data;
+    const d = await r.json();
+    exCache = { at: Date.now(), data: (Array.isArray(d) ? d : []).filter((e) => e && typeof e.id === 'string').map((e) => ({ id: e.id, group: e.group, primary: Array.isArray(e.primary) ? e.primary : [] })) };
+  } catch { /* sin catálogo: se compara por ejercicio */ }
+  return exCache.data;
+}
+
 function makeStore(admin) {
   const one = async (q) => { const { data, error } = await q; if (error) throw error; return data; };
   return {
@@ -15,10 +28,10 @@ function makeStore(admin) {
         one(admin.from('profiles').select('*').eq('user_id', uid).maybeSingle()),
         one(admin.from('user_plans').select('plan').eq('user_id', uid).maybeSingle()),
         one(admin.from('food_logs').select('*').eq('user_id', uid).gte('logged_on', dayAdd(date, -1)).is('deleted_at', null).limit(500)),
-        one(admin.from('workouts').select('performed_on,workout_exercises(sets(reps))').eq('user_id', uid).gte('performed_on', dayAdd(date, -10)).is('deleted_at', null).limit(100)),
+        one(admin.from('workouts').select('performed_on,plan_day,created_at,workout_exercises(exercise_id,sets(reps))').eq('user_id', uid).gte('performed_on', dayAdd(date, -10)).is('deleted_at', null).limit(100)),
         one(admin.from('body_weights').select('measured_on,weight_kg').eq('user_id', uid).order('measured_on', { ascending: false }).limit(1)),
       ]);
-      return { profile, plan: plan?.plan ?? null, foodLogs: food || [], workouts: (wk || []).map((x) => ({ performed_on: x.performed_on, exercises: (x.workout_exercises || []).map((e) => ({ sets: e.sets || [] })) })), weights: (w || []).reverse() };
+      return { profile, plan: plan?.plan ?? null, foodLogs: food || [], workouts: (wk || []).map((x) => ({ performed_on: x.performed_on, plan_day: x.plan_day, created_at: x.created_at, exercises: (x.workout_exercises || []).map((e) => ({ exercise_id: e.exercise_id, sets: e.sets || [] })) })), weights: (w || []).reverse(), exercises: await getExercises() };
     },
     async sentIds(uid, ids) { const d = await one(admin.from('push_sent').select('notif_id').eq('user_id', uid).in('notif_id', ids)); return new Set((d || []).map((r) => r.notif_id)); },
     async markSent(uid, id) { await one(admin.from('push_sent').upsert({ user_id: uid, notif_id: id }, { onConflict: 'user_id,notif_id', ignoreDuplicates: true })); },

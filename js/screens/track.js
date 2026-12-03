@@ -2,7 +2,7 @@
 import { el, clear, icon, toast, fmtDate, confirmDialog, unitToggle, pageHead, emptyState } from '../ui.js';
 import { convertTyped, normUnit, resolveExerciseUnit } from '../units.js';
 import { searchExercises } from '../search.js';
-import { fromDisplay, toDisplay, validateSet, validateDrops, describeSet, suggestDrop, MAX_DROPS } from '../calc.js';
+import { fromDisplay, toDisplay, validateSet, validateDrops, describeSet, suggestDrop, MAX_DROPS, addDays } from '../calc.js';
 import { buildWorkout, lsGet, lsSet, lsDel } from '../api.js';
 import { today, routine } from '../stats.js';
 import { recordRemoval } from '../recommend.js';
@@ -202,13 +202,17 @@ export async function render(ctx, root) {
     persist(); draw(); return true;
   }
 
+  const dayName = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-MX', { weekday: 'long' });
   function routineCard() {
     const card = el('section', { class: 'card routine' }, el('p', { class: 'eyebrow', text: 'Rutina recomendada' }));
     if (!rt.next && !rt.items.length) { card.append(el('p', { class: 'muted', text: 'No hay sesión del plan próxima. Empieza un entrenamiento libre y elige tus ejercicios.' })); return card; }
     if (rt.next) {
       const isToday = rt.next.date === today();
       card.append(el('h2', { text: rt.next.session.name }), el('p', { class: 'muted', text: `${isToday ? 'Hoy' : 'Próxima'} · ${fmtDate(rt.next.date)} · ${rt.next.phase.name}` }));
+      if (rt.next.movedFrom) card.append(el('p', { class: 'tip-line', 'data-testid': 'moved-note', text: `Pendiente del ${dayName(rt.next.movedFrom)}: ${rt.next.planned.name} ya la hiciste esta semana` }));
     }
+    const wk = rt.week;
+    if (wk?.complete && rt.next && rt.next.date > addDays(wk.week, 6)) card.append(el('p', { class: 'tip-line', 'data-testid': 'week-done', text: `¡Ya hiciste las ${wk.slots.length} sesiones de esta semana!` }));
     if (rt.needs.length) card.append(el('div', { class: 'needs' }, rt.needs.slice(0, 4).map((n) => el('span', { class: `badge st-${n.status}`, text: n.text }))));
     if (rt.basis) card.append(el('p', { class: 'basis small', text: rt.basis.label }));
     const CHIP = { last: 'Semana pasada', swap: 'Cambio sugerido', deficit: 'Para el semáforo', plan: 'Del plan' };
