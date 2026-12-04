@@ -367,9 +367,11 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .ai-actions li::before { content: '✓'; position: absolute; left: 2px; color: var(--good); font-weight: 800; }
 /* Me gusta / No me gusta */
 .like-box { display: inline-flex; gap: 6px; flex: none; }
-.like-btn { min-width: 40px; min-height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); font-size: 1.05rem; cursor: pointer; filter: grayscale(1); opacity: .7; }
-.like-btn[aria-pressed="true"] { filter: none; opacity: 1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface2)); }
-.like-btn[data-pref="dislike"][aria-pressed="true"] { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface2)); }
+.like-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); color: var(--muted); cursor: pointer; }
+.like-btn .icon { width: 18px; height: 18px; }
+.like-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface2)); }
+.like-btn[aria-pressed="true"] .icon { fill: color-mix(in srgb, currentColor 25%, transparent); }
+.like-btn[data-pref="dislike"][aria-pressed="true"] { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface2)); }
 .ai-list .list-item { gap: 10px; }
 .ai-list .list-item .off-note { display: none; margin: 4px 0 0; color: var(--bad); }
 .ai-list .list-item.off .grow > :not(.off-note) { opacity: .45; text-decoration: line-through; }

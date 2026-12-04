@@ -88,7 +88,7 @@ export function openAiRoutine(ctx, onUse) {
         likeButtons(ctx, ex, (pref) => li.classList.toggle('off', pref === 'dislike'))); return li; })),
       (res.tips || []).length ? el('div', {}, el('h3', { class: 'sub', text: 'Para esta sesión' }), el('ul', { class: 'tips' }, res.tips.map((t) => el('li', { class: 'tip', text: T(t, 180) })))) : null,
       el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'ai-use', on: { click: async () => {
-        const keep = items.filter((i) => exPref(ctx, i.exercise_id) !== 'dislike'); // sin los que marcaste 👎
+        const keep = items.filter((i) => exPref(ctx, i.exercise_id) !== 'dislike'); // sin los que marcaste "No me gusta"
         if (!keep.length) return toast('Quitaste todos los ejercicios. Genera otra rutina.', 'bad');
         if (await onUse({ ...res, items: keep })) m.close();
       } } }, 'Usar esta rutina'),

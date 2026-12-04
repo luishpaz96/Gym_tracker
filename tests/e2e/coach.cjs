@@ -65,16 +65,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('muestra solo ejercicios válidos', (await p.locator('.ai-list .list-item').count()) === 2 && /Prensa/i.test(txt) && !/no_existe/.test(txt));
   check('HTML de la IA como texto', (await p.locator('.ai-box b').count()) === 0 && txt.includes('<b>Estancado</b>'));
   check('Powered by Gemini', txt.includes('Powered by Gemini'));
-  // ▶ y 👍/👎 en cada ejercicio
-  check('cada ejercicio con ▶ y 👍/👎', (await p.locator('.ai-list .play-btn').count()) === 2 && (await p.locator('.ai-list .like-btn').count()) === 4);
+  // ▶ y Me gusta/No me gusta en cada ejercicio
+  check('cada ejercicio con ▶ y Me gusta/No me gusta (íconos, sin emoji)', (await p.locator('.ai-list .play-btn').count()) === 2 && (await p.locator('.ai-list .like-btn svg').count()) === 4 && !/\p{Extended_Pictographic}/u.test(await p.locator('.ai-list .like-box').first().innerText()));
   await p.locator('.ai-list .list-item').nth(1).locator('[data-pref=dislike]').click(); await sleep(400);
-  check('👎 lo tacha y avisa que no se incluirá', await p.locator('.ai-list .list-item').nth(1).evaluate((e) => e.classList.contains('off')) && /no se incluirá/.test(await p.locator('.ai-list').innerText()));
+  check('No me gusta lo tacha y avisa que no se incluirá', await p.locator('.ai-list .list-item').nth(1).evaluate((e) => e.classList.contains('off')) && /no se incluirá/.test(await p.locator('.ai-list').innerText()));
   await p.screenshot({ path: path.join(tmp, 'likes.png') });
   await p.locator('.ai-list .list-item').nth(1).locator('[data-pref=like]').click(); await sleep(400);
-  check('👍 lo vuelve a incluir', !(await p.locator('.ai-list .list-item').nth(1).evaluate((e) => e.classList.contains('off'))) && (await p.locator('.ai-list .list-item').nth(1).locator('[data-pref=like]').getAttribute('aria-pressed')) === 'true');
+  check('Me gusta lo vuelve a incluir', !(await p.locator('.ai-list .list-item').nth(1).evaluate((e) => e.classList.contains('off'))) && (await p.locator('.ai-list .list-item').nth(1).locator('[data-pref=like]').getAttribute('aria-pressed')) === 'true');
   const callsBefore = calls;
   await p.locator('.ai-list .play-btn').first().click(); await p.waitForSelector('[data-testid=nogym-toggle]');
-  check('▶ abre la ficha con 👍/👎', (await p.locator('#modal-root .like-btn').count()) === 2);
+  check('▶ abre la ficha con Me gusta/No me gusta', (await p.locator('#modal-root .like-btn').count()) === 2);
   await p.locator('#modal-root .modal-head button').click(); await p.waitForSelector('[data-testid=ai-use]');
   check('al cerrar la ficha regresa a la rutina sin gastar consulta', calls === callsBefore);
   await p.click('[data-testid=ai-use]'); await p.waitForSelector('.ex-head');
