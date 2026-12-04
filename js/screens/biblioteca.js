@@ -5,7 +5,7 @@ import { exTags } from '../unavailable.js';
 
 export async function render(ctx, root) {
   let group = null, query = '', limit = 60;
-  root.append(pageHead('Biblioteca', 'Busca un ejercicio y toca ▶ para ver cómo se hace.'));
+  root.append(pageHead('Biblioteca', 'Busca un ejercicio y toca el botón de reproducir para ver cómo se hace.'));
   const search = el('input', { class: 'input', type: 'search', placeholder: 'Buscar ejercicio…', 'aria-label': 'Buscar ejercicio', autocomplete: 'off', maxlength: 60 });
   const chips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Grupo muscular' });
   const list = el('ul', { class: 'list' });

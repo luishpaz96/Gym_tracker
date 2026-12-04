@@ -328,3 +328,9 @@ test('recipe: sin pasos o ingredientes → 502 y devuelve la cuota; sin catálog
   const n = mk(); expect((await handle(req({ mode: 'recipe', context: recCtx }), n.deps)).status).toBe(503);
   expect(validateRecipe({ name: 'x', ingredients: [], steps: ['a'] }, new Set())).toBe(null);
 });
+test('sin emoji en lo que devuelve la IA', async () => {
+  const { cleanText } = await import('../../supabase/functions/scan-food/core.ts');
+  expect(cleanText('¡Bien! 💪🏽 Sigue así 🇲🇽 👨‍👩‍👧 ✅ ⚖️', 80)).toBe('¡Bien! Sigue así');
+  const r = validateReview({ praise: '¡Felicidades! 🎉', wins: ['🏋️ Banca +8 %'], improve: [], goals: [], weight: '' });
+  expect(r!.praise).toBe('¡Felicidades!'); expect(r!.wins[0]).toBe('Banca +8 %');
+});

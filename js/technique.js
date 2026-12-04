@@ -27,7 +27,7 @@ export async function getTechnique(exerciseId) {
   };
 }
 
-// Botón ▶ (≥44 px) que abre la animación; no propaga el clic a la fila que lo contiene.
+// Botón de reproducir (mín. 44 px) que abre la animación; no propaga el clic a la fila que lo contiene.
 export function playButton(exerciseId, name) {
   return el('button', { class: 'play-btn', type: 'button', 'aria-label': `Ver animación de ${name}`, on: { click: (e) => { e.stopPropagation(); e.preventDefault(); openTechnique(exerciseId); } } }, icon('video'));
 }

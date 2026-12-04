@@ -4,7 +4,8 @@ import { buildNotifications, readSet, markRead, hiddenSet, hideNotifications } f
 import { targetsOf, today } from './stats.js';
 
 const nowOf = () => { const d = new Date(); return { date: today(), minutes: d.getHours() * 60 + d.getMinutes() }; };
-const ICON_OF = { gym: '💪', train: '🏋️', meal: '🍽️', mealtime: '🥣', macros: '📊', ok: '✅', weigh: '⚖️', plan: '📅', idle: '⏰' };
+// Íconos de línea de la app (sin emoji).
+const ICON_OF = { gym: 'track', train: 'track', meal: 'comida', mealtime: 'comida', macros: 'progreso', ok: 'check', weigh: 'cuerpo', plan: 'track', idle: 'timer' };
 
 export function createBell(ctx) {
   const uid = ctx.api.user?.id || ctx.api.mode || 'anon';
@@ -36,7 +37,7 @@ export function createBell(ctx) {
         const isNew = !read.has(x.id);
         sh.body.append(el('div', { class: `notif ${isNew ? 'new' : ''}` },
           el('a', { class: 'notif-link', href: x.href, on: { click: () => { markRead(uid, [x.id], 14, today()); sh.close(); } } },
-            el('span', { class: 'notif-ico', 'aria-hidden': 'true', text: ICON_OF[x.kind] || '🔔' }),
+            el('span', { class: `notif-ico k-${x.kind}`, 'aria-hidden': 'true' }, icon(ICON_OF[x.kind] || 'campana')),
             el('span', { class: 'notif-txt' }, el('strong', { text: x.title }), el('span', { class: 'muted small', text: x.text })),
             el('span', { class: 'muted small notif-at', text: x.at })),
           isNew ? null : el('button', { class: 'icon-btn notif-del', type: 'button', 'aria-label': `Eliminar aviso: ${x.title}`, on: { click: () => hide([x.id]) } }, icon('borrar'))));

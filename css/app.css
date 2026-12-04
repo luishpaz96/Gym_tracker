@@ -287,7 +287,9 @@ body.scroll-lock { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 .bell-badge { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .notif { display: flex; gap: 12px; align-items: flex-start; padding: 12px; margin: 8px 0; border-radius: 12px; background: var(--surface2); color: inherit; text-decoration: none; border: 1px solid transparent; }
 .notif.new { border-color: var(--accent); }
-.notif-ico { font-size: 20px; line-height: 1.2; }
+.notif-ico { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; flex: none; background: var(--surface2); color: var(--accent); }
+.notif-ico .icon { width: 18px; height: 18px; }
+.notif-ico.k-ok { color: var(--good); } .notif-ico.k-macros, .notif-ico.k-weigh { color: var(--warn); }
 .notif-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .notif-at { white-space: nowrap; }
 .notif { align-items: center; }
@@ -359,7 +361,8 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .ai-praise h3 { color: var(--good); }
 .ai-improve { list-style: none; margin: 0; padding: 0; } .ai-improve li { padding: 8px 0; border-top: 1px solid var(--line); } .ai-improve li:first-child { border-top: 0; padding-top: 0; }
 .ai-improve strong { display: block; margin-top: 2px; } .ai-improve p { margin: 2px 0 0; }
-.ai-area-tag { font-size: .75rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.ai-area-tag { display: inline-flex; align-items: center; gap: 4px; font-size: .75rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.ai-area-tag .icon { width: 14px; height: 14px; }
 .ai-goals-h { margin: 18px 0 8px; }
 .ai-goal-n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ai-tint); color: var(--ai-ink); font-weight: 800; font-size: .8rem; border: 1px solid color-mix(in srgb, var(--ai-a) 45%, transparent); flex: none; }
 .ai-goal-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 2px; font-size: .9rem; }

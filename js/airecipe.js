@@ -13,7 +13,7 @@ const ALL_STAPLES = new Set(STAPLES.flatMap(([, xs]) => xs));
 export const MAX_HAVE = 300;
 export const GOALS = { proteina: 'alta en proteína', ligera: 'ligera (pocas calorías)', balanceada: 'balanceada' };
 
-const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>`{}\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const clean = (s, n) => String(s ?? '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200d\ufe0f]/gu, ' ').replace(/[\u0000-\u001f\u007f<>`{}\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 /** "pollo, arroz y brócoli" → ['pollo', 'arroz', 'brócoli'] (máx. 25 de 60 caracteres). */
 export function splitIngredients(text) {
   return [...new Set(String(text ?? '').slice(0, MAX_HAVE).split(/[,;\n\r]|\sy\s|\se\s/i).map((x) => clean(x, 60)).filter((x) => x.length >= 2))].slice(0, 25);

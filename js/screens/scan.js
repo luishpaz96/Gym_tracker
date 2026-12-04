@@ -20,7 +20,7 @@ import { openPicker } from './comida.js';
 export const PRIVACY = 'Powered by Gemini';
 // append que ignora null/undefined/false (el append nativo del DOM los convierte en el texto "null")
 const put = (n, ...c) => n.append(...c.flat(Infinity).filter((x) => x != null && x !== false));
-const T = (s, n = 80) => String(s ?? '').slice(0, n);
+const T = (s, n = 80) => String(s ?? '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200d\ufe0f]/gu, '').slice(0, n); // sin emoji
 const num = (v) => Number(String(v).replace(',', '.'));
 const PEND_KEY = 'gt_pending_barcodes';
 const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };

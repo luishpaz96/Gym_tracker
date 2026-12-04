@@ -955,3 +955,15 @@ test('me gusta / no me gusta: guardar, quitar y aplicar en recomendaciones', () 
   const r = recPlan({ plan: PLAN, exercises: EX, status: [], today: '2026-12-03', disliked: ['banca'], liked: ['aperturas'] });
   assert.deepEqual(r.items.map((i) => i.exercise.id), ['aperturas']); assert.match(r.items[0].reason, /no te gusta/);
 });
+
+// ---- Sin emoji en la app ----
+import { readdirSync, readFileSync as readF, statSync } from 'node:fs';
+test('la app no usa emoji (código, estilos y páginas)', () => {
+  const EMO = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}]/u, bad = [];
+  const walk = (d) => readdirSync(d).forEach((f) => { const p = `${d}/${f}`; if (statSync(p).isDirectory()) walk(p); else if (/\.(js|css|html)$/.test(f)) readF(p, 'utf8').split('\n').forEach((l, i) => {
+    // se permiten los símbolos de texto ✓ ★ ☆ ▲ ▼ ✕ (no son emoji) y las expresiones que QUITAN emoji
+    if (EMO.test(l.replace(/[✓★☆▲▼✕©®™↔]/g, '')) && !/Extended_Pictographic/.test(l)) bad.push(`${p}:${i + 1}`);
+  }); });
+  ['js', 'css'].forEach(walk); ['index.html'].forEach((f) => readF(f, 'utf8').split('\n').forEach((l, i) => { if (EMO.test(l.replace(/[✓★☆▲▼✕©®™↔]/g, ''))) bad.push(`${f}:${i + 1}`); }));
+  assert.deepEqual(bad, []);
+});

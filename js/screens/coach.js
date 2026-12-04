@@ -12,7 +12,7 @@ import { aiButton, noteAiResponse } from '../aiquota.js';
 
 const FN_URL = CFG.SCAN_FUNCTION_URL || (CFG.SUPABASE_URL ? `${CFG.SUPABASE_URL}/functions/v1/scan-food` : '');
 export const POWERED = 'Powered by Gemini';
-const T = (s, n = 280) => String(s ?? '').slice(0, n);
+const T = (s, n = 280) => String(s ?? '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200d\ufe0f]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n); // sin emoji
 const put = (n, ...c) => n.append(...c.flat(Infinity).filter((x) => x != null && x !== false));
 const MSG = { inactive: 'La IA aún no está activada en el servidor.', notconfigured: 'La IA aún no está configurada en esta app.', offline: 'Sin conexión: la IA necesita internet.', noauth: 'Inicia sesión para usar la IA.' };
 
@@ -78,7 +78,7 @@ export function openAiRoutine(ctx, onUse) {
       res.title ? el('h3', { class: 'sub', text: T(res.title, 60) }) : null,
       res.summary ? el('p', { text: T(res.summary) }) : null,
       el('ul', { class: 'list ai-list' }, items.map((i) => { const ex = ctx.data.exById[i.exercise_id]; const li = el('li', { class: `list-item${exPref(ctx, ex.id) === 'dislike' ? ' off' : ''}`, 'data-ex': ex.id },
-        // ▶ abre la ficha y al cerrarla regresa a esta rutina (queda guardada del día)
+        // El botón de reproducir abre la ficha y al cerrarla regresa a esta rutina (queda guardada del día)
         el('button', { class: 'play-btn', type: 'button', 'aria-label': `Ver animación de ${ex.name}`, on: { click: () => openTechnique(ex.id, { onClose: () => openAiRoutine(ctx, onUse) }) } }, icon('video')),
         el('div', { class: 'grow' },
         el('strong', { text: ex.name }),
@@ -128,8 +128,8 @@ export function openAiReview(ctx) {
   const area = (title, up, down) => (up.length || down.length) ? el('section', { class: 'card ai-area' }, el('h3', { class: 'sub', text: title }),
     up.length ? el('p', { class: 'ai-lab good', text: 'Mejoraste' }) : null, up.length ? list(up, 'good') : null,
     down.length ? el('p', { class: 'ai-lab bad', text: 'Vas mal' }) : null, down.length ? list(down, 'bad') : null) : null;
-  const AREA = { entrenamiento: ['🏋️', 'Entrenamiento'], alimentacion: ['🍽️', 'Alimentación'], peso: ['⚖️', 'Peso'] };
-  const areaTag = (a) => el('span', { class: 'ai-area-tag' }, el('span', { 'aria-hidden': 'true', text: (AREA[a] || AREA.entrenamiento)[0] }), ` ${(AREA[a] || AREA.entrenamiento)[1]}`);
+  const AREA = { entrenamiento: ['track', 'Entrenamiento'], alimentacion: ['comida', 'Alimentación'], peso: ['cuerpo', 'Peso'] };
+  const areaTag = (a) => el('span', { class: 'ai-area-tag' }, icon((AREA[a] || AREA.entrenamiento)[0]), (AREA[a] || AREA.entrenamiento)[1]);
   function show(r, at) {
     clear(sh.body);
     if (!r.praise && !r.goals && r.headline) return showOld(r, at); // análisis guardado con el formato anterior
