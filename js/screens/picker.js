@@ -1,6 +1,6 @@
 // Selector de ejercicios a pantalla completa: búsqueda, grupos con icono, Recomendados, Recientes y selección múltiple.
 import { el, clear, icon, openSheet } from '../ui.js';
-import { isNoGym } from '../unavailable.js';
+import { exTags } from '../unavailable.js';
 import { searchExercises } from '../search.js';
 import { normalize } from '../search.js';
 import { playButton } from '../technique.js';
@@ -53,7 +53,7 @@ export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd }) 
     const on = sel.has(e.id);
     return el('li', { class: `list-item tight${on ? ' sel' : ''}` }, playButton(e.id, e.name),
       el('button', { class: 'pick nb', type: 'button', 'aria-pressed': String(on), 'aria-label': `${on ? 'Quitar de la selección' : 'Seleccionar'} ${e.name}`, on: { click: () => toggle(item) } },
-        el('span', { class: 'grow' }, el('strong', { text: e.name }), el('span', { class: 'muted small block', text: isNoGym(ctx, e.id) ? `${sub} · No está en tu gym` : sub })),
+        el('span', { class: 'grow' }, el('strong', { text: e.name }), el('span', { class: 'muted small block', text: `${sub}${exTags(ctx, e.id)}` })),
         el('span', { class: `plus${on ? ' on' : ''}`, 'aria-hidden': 'true' }, on ? icon('check') : '+')));
   };
   const muscles = (e) => [e.group, (e.primary || []).map((m) => ctx.data.muscleById[m]?.name || m).filter((n) => n !== e.group).join(', '), e.equipment].filter(Boolean).join(' · ');

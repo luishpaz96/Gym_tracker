@@ -48,7 +48,7 @@ export function fit(obj, lists, max = MAX_CONTEXT_CHARS) {
 }
 
 /** Contexto para "Rutina con IA". rt = routine(ctx), status = weekStatus(ctx). */
-export function routineContext({ profile, weights, workouts, plan, byId, rt, status, removed = [], unavailable = [], goal, today, note = '' }) {
+export function routineContext({ profile, weights, workouts, plan, byId, rt, status, removed = [], unavailable = [], liked = [], disliked = [], goal, today, note = '' }) {
   const next = rt?.next, phase = next ? phaseFor(plan, next.date) : null;
   const groups = (se) => [...new Set((se?.exercises || []).map((e) => byId[e.id]?.group).filter(Boolean))];
   const recent = [...(workouts || [])].filter((w) => w.performed_on <= today).sort((a, b) => b.performed_on.localeCompare(a.performed_on)).slice(0, 12);
@@ -62,6 +62,8 @@ export function routineContext({ profile, weights, workouts, plan, byId, rt, sta
     tendencias: exerciseTrends(workouts, byId, today),
     quitados_por_el_usuario: removed.filter((id) => byId[id]),
     no_disponibles_en_su_gym: unavailable.filter((id) => byId[id]).map((id) => ({ id, nombre: byId[id].name })),
+    no_le_gustan: disliked.filter((id) => byId[id]).map((id) => ({ id, nombre: byId[id].name })),
+    le_gustan: liked.filter((id) => byId[id]).map((id) => ({ id, nombre: byId[id].name })),
     indicaciones_del_usuario: String(note || '').slice(0, 160) || null,
     historial: recent.map((w) => ({ fecha: w.performed_on, sesion: w.plan_day || null,
       ejercicios: (w.exercises || []).filter((e) => byId[e.exercise_id] && done(e).length).map((e) => ({ id: e.exercise_id, series: done(e).slice(0, 6).map(setTxt) })) })),

@@ -113,12 +113,16 @@ export function toast(msg, kind = 'info') {
 }
 
 // ---- Modal accesible (foco, Esc, clic fuera) ----
+// Solo hay un modal a la vez: si se abre otro, el anterior se cierra bien (libera el scroll, el historial y avisa 'closed').
+let activeModal = null;
 export function openModal(title, bodyNode, { wide = false } = {}) {
   const prev = document.activeElement;
+  if (activeModal) activeModal();
   const root = $('#modal-root');
   let closed = false, layer = null;
   const close = (fromPop) => {
     if (closed) return; closed = true;
+    if (activeModal === close) activeModal = null;
     clear(root); document.removeEventListener('keydown', onKey); unlockScroll();
     if (fromPop !== true && layer) dropLayer(layer);
     if (prev?.focus) prev.focus(); modal.dispatchEvent(new Event('closed'));
@@ -138,7 +142,7 @@ export function openModal(title, bodyNode, { wide = false } = {}) {
     el('div', { class: 'modal-head' }, el('h2', { text: title }), closeBtn), el('div', { class: 'modal-body' }, bodyNode));
   const backdrop = el('div', { class: 'backdrop', on: { click: (e) => { if (e.target === backdrop) close(); } } }, modal);
   clear(root).append(backdrop);
-  lockScroll(); layer = pushLayer(close);
+  lockScroll(); layer = pushLayer(close); activeModal = close;
   document.addEventListener('keydown', onKey);
   closeBtn.focus();
   return { close: () => close(), modal };

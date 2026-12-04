@@ -97,9 +97,9 @@ const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const planSets = (sets) => (Array.isArray(sets) ? sets.length : +sets || 3);
 
 // Ejercicios de la base cuyo músculo principal es muscleId (los más "aislados" primero).
-export function pickForMuscle(exercises, muscleId, n = 1, used = new Set()) {
+export function pickForMuscle(exercises, muscleId, n = 1, used = new Set(), liked = new Set()) {
   return exercises.filter((e) => !used.has(e.id) && (e.primary || []).includes(muscleId))
-    .sort((a, b) => (a.primary.length + a.secondary.length) - (b.primary.length + b.secondary.length) || a.id.localeCompare(b.id))
+    .sort((a, b) => (liked.has(b.id) ? 1 : 0) - (liked.has(a.id) ? 1 : 0) || (a.primary.length + a.secondary.length) - (b.primary.length + b.secondary.length) || a.id.localeCompare(b.id))
     .slice(0, n);
 }
 
@@ -113,6 +113,16 @@ export function recordRemoval(fb, id, date) {
 // "No disponible en mi gym": permanente hasta que lo vuelvas a marcar como disponible. Se guarda en rec_feedback.
 export const isUnavailable = (fb, id) => !!fb?.[id]?.unavailable;
 export const unavailableIds = (fb) => Object.entries(fb || {}).filter(([, v]) => v?.unavailable).map(([id]) => id);
+// Me gusta / No me gusta (Rutina con IA y ficha del ejercicio). "No me gusta" deja de recomendarlo; "Me gusta" lo prioriza.
+export const prefOf = (fb, id) => (fb?.[id]?.pref === 'like' || fb?.[id]?.pref === 'dislike' ? fb[id].pref : null);
+export const likedIds = (fb) => Object.entries(fb || {}).filter(([, v]) => v?.pref === 'like').map(([id]) => id);
+export const dislikedIds = (fb) => Object.entries(fb || {}).filter(([, v]) => v?.pref === 'dislike').map(([id]) => id);
+export function setPref(fb, id, pref, date) {
+  const next = { ...(fb || {}) }, cur = next[id] || {};
+  if (pref === 'like' || pref === 'dislike') next[id] = { ...cur, pref, pref_at: date };
+  else { const { pref: _p, pref_at, ...rest } = cur; if (Object.keys(rest).length) next[id] = rest; else delete next[id]; }
+  return next;
+}
 export function setUnavailable(fb, id, on, date) {
   const next = { ...(fb || {}) }, cur = next[id] || {};
   if (on) next[id] = { ...cur, unavailable: true, unavailable_at: date };
@@ -173,25 +183,26 @@ export function exerciseTrend(workouts, id, upTo) {
   return { sessions: sess.length, last: cmp[0] || 'new', stalled: stalled && !dropped2, dropped2, cmp };
 }
 
-function altFor(ex, exercises, taken, usedEquip) {
+function altFor(ex, exercises, taken, usedEquip, liked = new Set()) {
   const same = (c) => c.id !== ex.id && !taken.has(c.id) && (c.primary || []).some((m) => (ex.primary || []).includes(m));
   const named = ex.alt && exercises.find((c) => c.name.toLowerCase() === ex.alt.toLowerCase() && same(c));
   if (named) return named;
   const pool = exercises.filter((c) => same(c) && c.group === ex.group);
-  pool.sort((a, b) => (usedEquip.has(b.equipment) ? 1 : 0) - (usedEquip.has(a.equipment) ? 1 : 0) || (a.primary[0] === ex.primary[0] ? 0 : 1) - (b.primary[0] === ex.primary[0] ? 0 : 1)
+  pool.sort((a, b) => (liked.has(b.id) ? 1 : 0) - (liked.has(a.id) ? 1 : 0) || (usedEquip.has(b.equipment) ? 1 : 0) - (usedEquip.has(a.equipment) ? 1 : 0) || (a.primary[0] === ex.primary[0] ? 0 : 1) - (b.primary[0] === ex.primary[0] ? 0 : 1)
     || (a.primary.length + a.secondary.length) - (b.primary.length + b.secondary.length) || a.id.localeCompare(b.id));
   return pool[0] || null;
 }
 
-export function recommendFromHistory({ plan, exercises: allEx, status, today, doneToday = false, workouts, maxTotal = 8, maxExtras = 2, removed = [], unavailable = [] }) {
+export function recommendFromHistory({ plan, exercises: allEx, status, today, doneToday = false, workouts, maxTotal = 8, maxExtras = 2, removed = [], unavailable = [], disliked = [], liked = [] }) {
   const byId = Object.fromEntries(allEx.map((e) => [e.id, e]));
-  const noGym = new Set(unavailable), exercises = allEx.filter((e) => !noGym.has(e.id));
+  const noLike = new Set(disliked), love = new Set(liked), noGym = new Set([...unavailable, ...disliked]), exercises = allEx.filter((e) => !noGym.has(e.id));
+  const whyNot = (id) => (noLike.has(id) ? 'no te gusta' : 'no está en tu gym');
   const wp = weekPlan(plan, today, workouts, byId);
   const next = nextSession(plan, today, doneToday, 60, wp);
   const target = next?.date || today;
   const base = pickBaseSession(workouts, byId, target, next?.session);
   if (!base) return null;
-  const bw = base.workout, gone = new Set([...removed, ...unavailable]);
+  const bw = base.workout, gone = new Set([...removed, ...noGym]);
   const T = sessionTarget(next?.session, byId);
   const planEx = Object.fromEntries((next?.session?.exercises || []).map((e) => [e.id, e]));
   const usedEquip = new Set((workouts || []).flatMap((w) => (w.exercises || []).map((e) => byId[e.exercise_id]?.equipment)).filter(Boolean));
@@ -202,8 +213,8 @@ export function recommendFromHistory({ plan, exercises: allEx, status, today, do
     let ex = byId[be.exercise_id];
     if (!ex || !doneSets(be).length || !T.on(ex)) continue;
     if (noGym.has(ex.id)) { // no está en tu gym: otro del mismo músculo
-      const alt = altFor(ex, exercises, taken, usedEquip);
-      if (alt) { taken.add(alt.id); items.push({ exercise: alt, sets: clamp(doneSets(be).length, 1, 6), reps: planEx[ex.id]?.reps || null, rest: planEx[ex.id]?.rest || null, source: 'swap', reason: `En lugar de ${ex.name} (no está en tu gym)`, swapFor: ex, muscles: ex.primary || [], good: true }); }
+      const alt = altFor(ex, exercises, taken, usedEquip, love);
+      if (alt) { taken.add(alt.id); items.push({ exercise: alt, sets: clamp(doneSets(be).length, 1, 6), reps: planEx[ex.id]?.reps || null, rest: planEx[ex.id]?.rest || null, source: 'swap', reason: `En lugar de ${ex.name} (${whyNot(ex.id)})`, swapFor: ex, muscles: ex.primary || [], good: true }); }
       continue;
     }
     if (gone.has(ex.id)) continue;
@@ -236,7 +247,7 @@ export function recommendFromHistory({ plan, exercises: allEx, status, today, do
     if (!prim.length || prim.some((m) => covered().has(m))) continue;
     // Preferir un ejercicio que ya hayas hecho para ese mismo músculo.
     const mine = exercises.find((e) => histIds.has(e.id) && !taken.has(e.id) && !gone.has(e.id) && (e.primary || [])[0] === prim[0] && exerciseTrend(workouts, e.id, today).last !== 'down');
-    const ex = mine || (noGym.has(px.id) ? altFor(px, exercises, taken, usedEquip) : taken.has(px.id) ? null : px);
+    const ex = mine || (noGym.has(px.id) ? altFor(px, exercises, taken, usedEquip, love) : taken.has(px.id) ? null : px);
     if (!ex) continue;
     taken.add(ex.id);
     items.push({ exercise: ex, sets: planSets(pe.sets) || 3, reps: pe.reps || null, rest: pe.rest || null, source: 'plan', reason: 'Del plan · toca hoy', muscles: prim, good: true });
@@ -257,7 +268,7 @@ export function recommendFromHistory({ plan, exercises: allEx, status, today, do
   for (const w of workouts || []) for (const e of w.exercises || []) if (doneSets(e).length && !taken.has(e.exercise_id)) goodIds.add(e.exercise_id);
   const planIds = new Set(Object.keys(planEx));
   for (const ph of plan?.phases || []) for (const se of Object.values(ph.sessions || {})) for (const pe of se.exercises || []) planIds.add(pe.id);
-  const rank = (e) => (goodIds.has(e.id) && exerciseTrend(workouts, e.id, today).last !== 'down' ? 0 : planIds.has(e.id) ? 1 : 2);
+  const rank = (e) => (love.has(e.id) ? -1 : goodIds.has(e.id) && exerciseTrend(workouts, e.id, today).last !== 'down' ? 0 : planIds.has(e.id) ? 1 : 2);
   // Grupos que tienen su propio día en el plan: no se meten como extra en otro día (p. ej. espalda el día de pecho).
   const ownDay = new Set();
   for (const se of Object.values(phaseFor(plan, target)?.sessions || {})) if (se !== next?.session) for (const pe of se.exercises || []) { const g = byId[pe.id]?.group; if (g && !T.groups.has(g)) ownDay.add(g); }
@@ -291,9 +302,10 @@ export function recommend(args) {
 }
 
 // Sesión del plan (hoy, o la siguiente) ajustada con el semáforo de la semana.
-export function recommendFromPlan({ plan, exercises: allEx, status, today, doneToday = false, maxExtras = 4, workouts = [], unavailable = [] }) {
+export function recommendFromPlan({ plan, exercises: allEx, status, today, doneToday = false, maxExtras = 4, workouts = [], unavailable = [], disliked = [], liked = [] }) {
   const byId = Object.fromEntries(allEx.map((e) => [e.id, e]));
-  const noGym = new Set(unavailable), exercises = allEx.filter((e) => !noGym.has(e.id));
+  const noLike = new Set(disliked), love = new Set(liked), noGym = new Set([...unavailable, ...disliked]), exercises = allEx.filter((e) => !noGym.has(e.id));
+  const whyNot = (id) => (noLike.has(id) ? 'no te gusta' : 'no está en tu gym');
   const wp = weekPlan(plan, today, workouts, byId);
   const next = nextSession(plan, today, doneToday, 60, wp);
   const nameOf = Object.fromEntries(status.map((m) => [m.id, m.name]));
@@ -315,21 +327,21 @@ export function recommendFromPlan({ plan, exercises: allEx, status, today, doneT
     if (!ex) continue;
     let swapFor = null;
     if (noGym.has(ex.id)) { // no está en tu gym: otro del mismo músculo
-      swapFor = ex; ex = altFor(ex, exercises, new Set([...planIdsHere, ...taken]), new Set());
+      swapFor = ex; ex = altFor(ex, exercises, new Set([...planIdsHere, ...taken]), new Set(), love);
       if (!ex) continue;
     }
     taken.add(ex.id);
     const hits = (ex.primary || []).filter((m) => needIds.has(m));
     (ex.primary || []).forEach((m) => covered.add(m));
     items.push({ exercise: ex, sets: planSets(pe.sets), reps: pe.reps || null, rest: pe.rest || null, source: swapFor ? 'swap' : 'plan', ...(swapFor ? { swapFor } : {}),
-      reason: swapFor ? `En lugar de ${swapFor.name} (no está en tu gym)` : hits.length ? `Del plan · refuerza ${hits.map((m) => nameOf[m]).join(', ')}` : 'Del plan', muscles: hits });
+      reason: swapFor ? `En lugar de ${swapFor.name} (${whyNot(swapFor.id)})` : hits.length ? `Del plan · refuerza ${hits.map((m) => nameOf[m]).join(', ')}` : 'Del plan', muscles: hits });
   }
   const used = new Set(items.map((i) => i.exercise.id));
   let extras = 0;
   for (const m of needy) {
     if (extras >= maxExtras) break;
     if (covered.has(m.id)) continue;
-    const cands = pickForMuscle(exercises, m.id, m.deficit >= 4 ? 2 : 1, used).slice(0, maxExtras - extras);
+    const cands = pickForMuscle(exercises, m.id, m.deficit >= 4 ? 2 : 1, used, love).slice(0, maxExtras - extras);
     for (const ex of cands) {
       used.add(ex.id); extras++;
       items.push({ exercise: ex, sets: clamp(Math.ceil(m.deficit / cands.length), 2, 4), reps: null, rest: null, source: 'deficit',

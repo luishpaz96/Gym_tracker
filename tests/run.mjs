@@ -938,3 +938,20 @@ test('no está en mi gym: plan e historial lo sustituyen por otro del mismo mús
   assert.ok(h && !h.items.some((i) => i.exercise.id === 'banca') && h.items.some((i) => i.exercise.id === 'pecho_maq'), JSON.stringify(h?.items?.map((i) => i.exercise.id)));
   assert.deepEqual(remIds({ banca: { unavailable: true } }, '2026-12-03'), []); // "quitado" y "no disponible" son cosas distintas
 });
+
+// ---- Me gusta / No me gusta ----
+import { setPref, prefOf, likedIds as likedI, dislikedIds as dislikedI } from '../js/recommend.js';
+test('me gusta / no me gusta: guardar, quitar y aplicar en recomendaciones', () => {
+  let fb = setPref({ banca: { unavailable: true } }, 'banca', 'dislike', 'd');
+  assert.equal(prefOf(fb, 'banca'), 'dislike'); assert.ok(fb.banca.unavailable); assert.deepEqual(dislikedI(fb), ['banca']);
+  fb = setPref(fb, 'banca', null, 'd'); assert.equal(prefOf(fb, 'banca'), null); assert.ok(fb.banca.unavailable);
+  assert.deepEqual(setPref(setPref({}, 'x', 'like', 'd'), 'x', null, 'd'), {}); assert.deepEqual(likedI(setPref({}, 'x', 'like', 'd')), ['x']);
+  const EX = [
+    { id: 'banca', name: 'Press banca', group: 'Pecho', primary: ['pecho'], secondary: [], equipment: 'Barra' },
+    { id: 'aperturas', name: 'Aperturas', group: 'Pecho', primary: ['pecho'], secondary: ['hombro'], equipment: 'Mancuernas' },
+    { id: 'pecho_maq', name: 'Press en máquina', group: 'Pecho', primary: ['pecho'], secondary: [], equipment: 'Máquina' },
+  ];
+  const PLAN = { days: { 4: 'Jueves' }, phases: [{ name: 'Base', from: '2026-01-01', to: '2027-12-31', sessions: { 4: { name: 'Pecho', exercises: [{ id: 'banca', sets: 3, reps: '8-10' }] } } }] };
+  const r = recPlan({ plan: PLAN, exercises: EX, status: [], today: '2026-12-03', disliked: ['banca'], liked: ['aperturas'] });
+  assert.deepEqual(r.items.map((i) => i.exercise.id), ['aperturas']); assert.match(r.items[0].reason, /no te gusta/);
+});

@@ -205,7 +205,7 @@ Reglas:
 const ROUTINE_TASK = `Arma la rutina de HOY usando SOLO ejercicios del catálogo (usa su id exacto en "exercise_id").
 - Respeta los grupos musculares de la sesión de hoy del plan si existe; no metas grupos que tienen su propio día en otra sesión de la semana.
 - Combina: ejercicios donde va bien (tendencia up o same) para seguir progresando, y atiende lo que flaquea (estancado, bajó, músculos en rojo o amarillo del semáforo). Si un ejercicio lleva 3+ sesiones estancado, cámbialo por una variante del mismo músculo.
-- Nunca uses ejercicios de "no_disponibles_en_su_gym" ni de "quitados_por_el_usuario".
+- Nunca uses ejercicios de "no_disponibles_en_su_gym", "no_le_gustan" ni "quitados_por_el_usuario". Prefiere los de "le_gustan" cuando encajen con la sesión.
 - Prefiere ejercicios que ya ha hecho (más fácil medir progreso); máximo 2 nuevos. Considera la rutina que sugiere la app como punto de partida.
 - 5 a 8 ejercicios; compuestos primero. "sets" 2-5, "reps" como rango ("8-10"), "rest_s" en segundos.
 - "focus": "progresar" (va bien, súbele), "corregir" (flaquea o cambió), "semaforo" (le faltan series a ese músculo esta semana) o "nuevo".

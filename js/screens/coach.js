@@ -1,9 +1,11 @@
 // IA de entrenador: "Rutina con IA" (Track) y "Análisis con IA" (Summary). Usa la misma función scan-food (modos routine/review).
 // Todo lo que devuelve la IA es DATO: se pinta con textContent y ya viene validado por la función.
-import { el, clear, openModal, openSheet } from '../ui.js';
+import { el, clear, openModal, openSheet, toast, icon } from '../ui.js';
 import * as CFG from '../config.js';
 import { routine, weekStatus, today, targetsOf } from '../stats.js';
-import { removedIds, unavailableIds } from '../recommend.js';
+import { removedIds, unavailableIds, likedIds, dislikedIds } from '../recommend.js';
+import { openTechnique } from '../technique.js';
+import { likeButtons, exPref } from '../unavailable.js';
 import { goalOf } from '../planctl.js';
 import { routineContext, reviewContext } from '../coachdata.js';
 import { aiButton, noteAiResponse } from '../aiquota.js';
@@ -33,7 +35,7 @@ const cacheKey = (ctx, kind) => `gt-ai-${kind}:${ctx.api.user?.id || ctx.api.mod
 const cacheGet = (ctx, kind) => { try { const v = JSON.parse(localStorage.getItem(cacheKey(ctx, kind)) || 'null'); return v && v.date === today() && v.result ? v : null; } catch { return null; } };
 const cacheSet = (ctx, kind, result) => { try { localStorage.setItem(cacheKey(ctx, kind), JSON.stringify({ date: today(), at: Date.now(), result })); } catch { /* sin almacenamiento */ } };
 const hhmm = (ms) => new Date(ms).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-const common = (ctx) => ({ unavailable: unavailableIds(ctx.profile?.rec_feedback), profile: ctx.profile, weights: ctx.weights || [], workouts: ctx.workouts || [], byId: ctx.data.exById, status: weekStatus(ctx), goal: goalOf(ctx.profile, ctx.weights || []), today: today() });
+const common = (ctx) => ({ unavailable: unavailableIds(ctx.profile?.rec_feedback), liked: likedIds(ctx.profile?.rec_feedback), disliked: dislikedIds(ctx.profile?.rec_feedback), profile: ctx.profile, weights: ctx.weights || [], workouts: ctx.workouts || [], byId: ctx.data.exById, status: weekStatus(ctx), goal: goalOf(ctx.profile, ctx.weights || []), today: today() });
 
 // ---------- Rutina con IA ----------
 const FOCUS = { progresar: 'Para progresar', corregir: 'Para corregir', semaforo: 'Para el semáforo', nuevo: 'Nuevo' };
@@ -75,12 +77,21 @@ export function openAiRoutine(ctx, onUse) {
     put(body,
       res.title ? el('h3', { class: 'sub', text: T(res.title, 60) }) : null,
       res.summary ? el('p', { text: T(res.summary) }) : null,
-      el('ul', { class: 'list ai-list' }, items.map((i) => el('li', { class: 'list-item' }, el('div', { class: 'grow' },
-        el('strong', { text: ctx.data.exById[i.exercise_id].name }),
+      el('ul', { class: 'list ai-list' }, items.map((i) => { const ex = ctx.data.exById[i.exercise_id]; const li = el('li', { class: `list-item${exPref(ctx, ex.id) === 'dislike' ? ' off' : ''}`, 'data-ex': ex.id },
+        // ▶ abre la ficha y al cerrarla regresa a esta rutina (queda guardada del día)
+        el('button', { class: 'play-btn', type: 'button', 'aria-label': `Ver animación de ${ex.name}`, on: { click: () => openTechnique(ex.id, { onClose: () => openAiRoutine(ctx, onUse) }) } }, icon('video')),
+        el('div', { class: 'grow' },
+        el('strong', { text: ex.name }),
         el('div', { class: 'muted small', text: `${i.sets} series${i.reps ? ` · ${T(i.reps, 12)} reps` : ''}${i.rest_s ? ` · descanso ${restTxt(i.rest_s)}` : ''}` }),
-        el('div', { class: 'row gap wrap' }, el('span', { class: `chip-tag ${FOCUS_CLS[i.focus] || 'last'}`, text: FOCUS[i.focus] || 'Para progresar' }), i.reason ? el('span', { class: 'chip-src', text: T(i.reason, 140) }) : null))))),
+        el('div', { class: 'row gap wrap' }, el('span', { class: `chip-tag ${FOCUS_CLS[i.focus] || 'last'}`, text: FOCUS[i.focus] || 'Para progresar' }), i.reason ? el('span', { class: 'chip-src', text: T(i.reason, 140) }) : null),
+        el('p', { class: 'muted tiny off-note', text: 'No te gusta: no se incluirá ni te lo recomendaremos' })),
+        likeButtons(ctx, ex, (pref) => li.classList.toggle('off', pref === 'dislike'))); return li; })),
       (res.tips || []).length ? el('div', {}, el('h3', { class: 'sub', text: 'Para esta sesión' }), el('ul', { class: 'tips' }, res.tips.map((t) => el('li', { class: 'tip', text: T(t, 180) })))) : null,
-      el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'ai-use', on: { click: async () => { if (await onUse({ ...res, items })) m.close(); } } }, 'Usar esta rutina'),
+      el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'ai-use', on: { click: async () => {
+        const keep = items.filter((i) => exPref(ctx, i.exercise_id) !== 'dislike'); // sin los que marcaste 👎
+        if (!keep.length) return toast('Quitaste todos los ejercicios. Genera otra rutina.', 'bad');
+        if (await onUse({ ...res, items: keep })) m.close();
+      } } }, 'Usar esta rutina'),
       el('button', { class: 'btn block', type: 'button', 'data-testid': 'ai-again', on: { click: () => form() } }, 'Generar otra'),
       el('p', { class: 'muted small privacy', text: `${POWERED}${at ? ` · ${hhmm(at)}` : ''}` }));
   }

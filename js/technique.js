@@ -52,7 +52,7 @@ export function buildAnimation(frames, alt) {
 let extra = null;
 export const setTechniqueExtra = (fn) => { extra = fn; };
 
-export async function openTechnique(exerciseId) {
+export async function openTechnique(exerciseId, { onClose } = {}) {
   const { exById, muscleById } = await loadData();
   const ex = exById[exerciseId];
   if (!ex) return;
@@ -69,6 +69,7 @@ export async function openTechnique(exerciseId) {
     t.fitwillUrl ? el('a', { class: 'btn primary block', href: t.fitwillUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Ver video en Fitwill') : null,
     el('p', { class: 'muted tiny' }, 'Animación: free-exercise-db (dominio público).'));
   const m = openModal(ex.name, body);
+  if (onClose) m.modal.addEventListener('closed', () => setTimeout(onClose, 0), { once: true }); // volver a la pantalla de origen
   const more = extra?.(ex, m); if (more) body.append(more);
   body.append(el('button', { class: 'btn block', type: 'button', on: { click: () => m.close() } }, 'Cerrar'));
 }
