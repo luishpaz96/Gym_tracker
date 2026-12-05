@@ -48,6 +48,12 @@ export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd }) 
     addBtn.textContent = sel.size === 1 ? 'Agregar 1 ejercicio' : `Agregar ${sel.size} ejercicios`;
   }
   addBtn.addEventListener('click', () => { const items = [...sel.values()]; sheet.close(); onAdd(items); });
+  // "Agregar a mi entrenamiento" desde la ficha (botón de reproducir): agrega ese ejercicio junto con lo ya seleccionado.
+  sheet.root.addEventListener('gt:pick-add', (ev) => {
+    const id = ev.detail?.id, r = recs.find((x) => x.exercise.id === id);
+    if (id && !sel.has(id)) sel.set(id, r ? { id, sets: r.sets, reps: r.reps } : { id });
+    ev.preventDefault(); const items = [...sel.values()]; sheet.close(); onAdd(items);
+  });
 
   const row = (e, sub, item) => {
     const on = sel.has(e.id);

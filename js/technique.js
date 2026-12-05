@@ -49,8 +49,10 @@ export function buildAnimation(frames, alt) {
 }
 
 // Contenido extra al final de la ficha (p. ej. "No está en mi gym"); lo registra main.js con el contexto de la app.
-let extra = null;
+let extra = null, top = null;
 export const setTechniqueExtra = (fn) => { extra = fn; };
+// Acción principal bajo la animación (p. ej. "Agregar a mi entrenamiento" en Track).
+export const setTechniqueTop = (fn) => { top = fn; };
 
 export async function openTechnique(exerciseId, { onClose } = {}) {
   const { exById, muscleById } = await loadData();
@@ -69,6 +71,7 @@ export async function openTechnique(exerciseId, { onClose } = {}) {
     t.fitwillUrl ? el('a', { class: 'btn primary block', href: t.fitwillUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Ver video en Fitwill') : null,
     el('p', { class: 'muted tiny' }, 'Animación: free-exercise-db (dominio público).'));
   const m = openModal(ex.name, body);
+  const lead = top?.(ex, m); if (lead) body.insertBefore(lead, body.children[1] || null);
   if (onClose) m.modal.addEventListener('closed', () => setTimeout(onClose, 0), { once: true }); // volver a la pantalla de origen
   const more = extra?.(ex, m); if (more) body.append(more);
   body.append(el('button', { class: 'btn block', type: 'button', on: { click: () => m.close() } }, 'Cerrar'));

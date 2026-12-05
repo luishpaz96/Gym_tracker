@@ -1,0 +1,57 @@
+// E2E: "Agregar a mi entrenamiento" desde la ficha del ejercicio (botón de reproducir) en Track, sin cerrarla antes.
+// Uso: NODE_PATH=$(npm root -g) node tests/e2e/techadd.cjs
+const pw = require('playwright'); const { execSync, spawn } = require('child_process'); const fs = require('fs'); const path = require('path'); const os = require('os');
+const repo = path.resolve(__dirname, '../..'); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-tadd-')); const app = path.join(tmp, 'app');
+execSync(`mkdir -p ${app} && cd ${repo} && tar cf - --exclude=.git --exclude=data/src --exclude=tests . | tar xf - -C ${app}`);
+fs.mkdirSync(`${app}/tools`, { recursive: true }); fs.copyFileSync(`${repo}/tools/build_sw_manifest.py`, `${app}/tools/build_sw_manifest.py`);
+fs.copyFileSync(`${repo}/tests/e2e/fake-sb.js`, `${app}/js/fake-sb.js`);
+let html = fs.readFileSync(`${app}/index.html`, 'utf8'); html = html.replace(/<script src="https:\/\/cdn[^>]*><\/script>/g, '<script src="js/fake-sb.js"></script>'); fs.writeFileSync(`${app}/index.html`, html);
+fs.writeFileSync(`${app}/js/config.js`, "export const SUPABASE_URL='https://x.supabase.co';export const SUPABASE_ANON_KEY='k';export const PHONE_AUTH_ENABLED=false;export const MIN_PASSWORD=10;export const APP_URL='http://localhost:8794/';export const isConfigured=()=>true;");
+execSync(`cd ${app} && python3 tools/build_sw_manifest.py`);
+const srv = spawn('python3', ['-m', 'http.server', '8794'], { cwd: app, stdio: 'ignore' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  await sleep(800);
+  const b = await pw.chromium.launch(); const errs = []; let ok = true;
+  const check = (name, cond, extra = '') => { console.log(cond ? 'OK  ' : 'FAIL', name, extra); if (!cond) ok = false; };
+  const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage(); p.setDefaultTimeout(10000);
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto('http://localhost:8794/index.html#/track'); await p.waitForSelector('[name=age], .nav-item');
+  if (await p.locator('[name=age]').count()) { await p.fill('[name=age]', '30'); await p.selectOption('[name=sex]', 'F'); await p.fill('[name=height_cm]', '165'); await p.fill('[name=weight_kg]', '60'); await p.fill('[name=goal_weight_kg]', '58'); await p.selectOption('[name=days_per_week]', '4'); await p.click('button[type=submit]'); await p.waitForSelector('.intro'); await p.click('text=Entendido'); }
+  await p.waitForSelector('.nav-item'); await p.evaluate(() => { location.hash = '#/track'; }); await p.waitForTimeout(600);
+  const openEx = async (i) => { await p.locator('.ex-head').nth(i).click(); await p.waitForTimeout(200); };
+  const names = async () => (await p.locator('.ex-head strong').allInnerTexts()).map((t) => t.trim());
+  // 1) Antes de empezar: desde la rutina recomendada
+  await p.waitForSelector('.routine .play-btn, .list-item .play-btn');
+  const recName = (await p.locator('.list-item').filter({ has: p.locator('.play-btn') }).first().locator('strong').first().innerText()).trim();
+  await p.locator('.list-item .play-btn').first().click(); await p.waitForSelector('[data-testid=tech-add]');
+  const order = await p.locator('#modal-root .tech > *').evaluateAll((xs) => xs.map((x) => x.getAttribute('data-testid') || x.tagName));
+  check('botón arriba, justo bajo la animación', order[1] === 'tech-add', order.slice(0, 3).join(','));
+  await p.screenshot({ path: path.join(tmp, 'ficha.png') });
+  await p.click('[data-testid=tech-add]'); await p.waitForSelector('.ex-head');
+  check('se agrega y empieza la sesión', JSON.stringify(await names()) === JSON.stringify([recName]), JSON.stringify(await names()));
+  check('la ficha se cerró', (await p.locator('#modal-root .modal').count()) === 0);
+  // 2) Ya en la sesión: la ficha lo indica
+  await p.locator('.ex-head').first().locator('.play-btn').click().catch(async () => { await p.locator('.play-btn').first().click(); });
+  await p.waitForSelector('[data-testid=tech-added], [data-testid=tech-add]');
+  check('si ya está, dice "Ya está en tu entrenamiento"', (await p.locator('[data-testid=tech-added]').count()) === 1);
+  await p.keyboard.press('Escape'); await sleep(300);
+  // 3) Desde el buscador: agrega ese ejercicio junto con lo ya seleccionado y cierra el buscador
+  await p.click('text=Agregar ejercicio'); await p.waitForSelector('.sheet');
+  await p.fill('.sheet input[type=search]', 'curl'); await sleep(300);
+  const rows = p.locator('.picker-list .list-item');
+  const selName = (await rows.nth(0).locator('strong').innerText()).trim(), viewName = (await rows.nth(1).locator('strong').innerText()).trim();
+  await rows.nth(0).locator('.pick').click();
+  await rows.nth(1).locator('.play-btn').click(); await p.waitForSelector('[data-testid=tech-add]');
+  await p.click('[data-testid=tech-add]'); await sleep(500);
+  const n3 = await names();
+  check('desde el buscador: agrega el de la ficha y el seleccionado', n3.includes(selName) && n3.includes(viewName) && n3.length === 3, JSON.stringify(n3));
+  check('el buscador se cerró', (await p.locator('.sheet-root').count()) === 0);
+  // 4) Fuera de Track (Biblioteca) no aparece
+  await p.evaluate(() => { location.hash = '#/biblioteca'; }); await p.waitForSelector('.list-item .play-btn');
+  await p.locator('.list-item .play-btn').first().click(); await p.waitForSelector('#modal-root .tech');
+  check('en Biblioteca no aparece', (await p.locator('[data-testid=tech-add], [data-testid=tech-added]').count()) === 0);
+  check('sin errores', errs.length === 0, errs.join(' | '));
+  console.log('capturas en', tmp);
+  await b.close(); srv.kill(); process.exit(ok ? 0 : 1);
+})().catch(async (e) => { console.error(e); srv.kill(); process.exit(1); });

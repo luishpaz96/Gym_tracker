@@ -379,3 +379,8 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .ai-list .list-item .off-note { display: none; margin: 4px 0 0; color: var(--bad); }
 .ai-list .list-item.off .grow > :not(.off-note) { opacity: .45; text-decoration: line-through; }
 .ai-list .list-item.off .off-note { display: block; }
+/* Ficha del ejercicio en Track: agregar a la sesión */
+.tech > [data-testid=tech-add] { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+.tech > [data-testid=tech-add] .icon { width: 18px; height: 18px; }
+.tech-added { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; color: var(--good); font-weight: 600; }
+.tech-added .icon { width: 18px; height: 18px; }

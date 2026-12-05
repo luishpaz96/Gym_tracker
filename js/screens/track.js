@@ -9,6 +9,7 @@ import { recordRemoval } from '../recommend.js';
 import { fmtWeight } from '../units.js';
 import { aiRoutineButton } from './coach.js';
 import { setNoGym } from '../unavailable.js';
+import { setWorkoutAdder } from '../workoutadder.js';
 import { lastTime, overloadSuggestion } from '../overload.js';
 import { playButton } from '../technique.js';
 import { renderGrade } from './grade.js';
@@ -189,6 +190,13 @@ export async function render(ctx, root) {
     if (!draft.exercises.some((e) => e.open)) { const c = currentExercise(draft.exercises); if (c >= 0) draft.exercises[c].open = true; }
     persist(); toast(items.length === 1 ? `Agregado: ${ctx.data.exById[items[0].id].name}` : `Se agregaron ${items.length} ejercicios`); draw(); window.scrollTo({ top: 0 });
   }
+  // La ficha del ejercicio (botón de reproducir) puede agregarlo a esta sesión mientras Track está en pantalla.
+  setWorkoutAdder({ active: () => root.isConnected && /^(#\/?(track)?)?$/.test(location.hash.split('?')[0]), has: (id) => draft.exercises.some((e) => e.exercise_id === id),
+    add: (id) => { // si el buscador está abierto, él agrega este ejercicio junto con su selección
+      const ev = new CustomEvent('gt:pick-add', { detail: { id }, cancelable: true });
+      const sh = document.querySelector('.sheet-root'); if (sh && !sh.dispatchEvent(ev)) return;
+      addMany([{ id }]);
+    } });
   function openPicker() {
     const recs = rt.items.map((i) => ({ exercise: i.exercise, sets: i.sets, reps: i.reps, sub: i.source === 'plan' ? `Del plan${i.muscles.length ? ' · ' + i.reason.replace('Del plan · ', '') : ''}` : i.reason }));
     openExercisePicker(ctx, { have: new Set(draft.exercises.map((e) => e.exercise_id)), recs, onAdd: addMany });
