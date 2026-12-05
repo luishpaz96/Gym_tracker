@@ -95,7 +95,7 @@ async function startApp(api, data) {
   // En Track: agregar el ejercicio a la sesión desde su ficha, sin cerrarla primero.
   setTechniqueTop((ex, m) => {
     const a = workoutAdder(); if (!a) return null;
-    if (a.has(ex.id)) return el('p', { class: 'tech-added', 'data-testid': 'tech-added' }, icon('check'), 'Ya está en tu entrenamiento');
+    if (a.has(ex.id)) return el('button', { class: 'btn block tech-added', type: 'button', 'data-testid': 'tech-added', on: { click: () => { m.close(); a.show(ex.id); } } }, icon('check'), 'Ya está en tu entrenamiento · Ver');
     return el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'tech-add', on: { click: () => { m.close(); a.add(ex.id); } } }, icon('mas'), 'Agregar a mi entrenamiento');
   });
   window.addEventListener('gt:unavailable', () => { if (/^#\/(track|biblioteca)?$/.test(location.hash || '#/')) route(ctx); });

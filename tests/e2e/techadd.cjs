@@ -35,7 +35,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.locator('.ex-head').first().locator('.play-btn').click().catch(async () => { await p.locator('.play-btn').first().click(); });
   await p.waitForSelector('[data-testid=tech-added], [data-testid=tech-add]');
   check('si ya está, dice "Ya está en tu entrenamiento"', (await p.locator('[data-testid=tech-added]').count()) === 1);
-  await p.keyboard.press('Escape'); await sleep(300);
+  await p.click('[data-testid=tech-added]'); await sleep(400);
+  check('"Ver" cierra la ficha y abre su tarjeta', (await p.locator('#modal-root .modal').count()) === 0 && (await p.locator(`.card.ex.open[data-ex]`).count()) === 1);
   // 3) Desde el buscador: agrega ese ejercicio junto con lo ya seleccionado y cierra el buscador
   await p.click('text=Agregar ejercicio'); await p.waitForSelector('.sheet');
   await p.fill('.sheet input[type=search]', 'curl'); await sleep(300);
@@ -47,7 +48,36 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const n3 = await names();
   check('desde el buscador: agrega el de la ficha y el seleccionado', n3.includes(selName) && n3.includes(viewName) && n3.length === 3, JSON.stringify(n3));
   check('el buscador se cerró', (await p.locator('.sheet-root').count()) === 0);
-  // 4) Fuera de Track (Biblioteca) no aparece
+  // 4) Regresión: Track se vuelve a dibujar (p. ej. al sincronizar), quitas un ejercicio y la ficha NO debe decir "Ya está"
+  await p.evaluate(() => window.dispatchEvent(new CustomEvent('gt:unavailable'))); await sleep(800);
+  await p.evaluate(() => window.dispatchEvent(new CustomEvent('gt:unavailable'))); await sleep(800);
+  await p.locator('.ex-head').filter({ hasText: viewName }).first().click(); await sleep(200);
+  await p.locator('button:has-text("Quitar ejercicio")').first().click(); await sleep(300);
+  if (await p.locator('#modal-root .modal').count()) { await p.locator('#modal-root button:has-text("Quitar")').last().click(); await sleep(300); }
+  check('se quitó de la sesión', !(await names()).includes(viewName), JSON.stringify(await names()));
+  await p.click('text=Agregar ejercicio'); await p.waitForSelector('.sheet'); await p.fill('.sheet input[type=search]', viewName); await sleep(300);
+  await p.locator('.picker-list .list-item').filter({ hasText: viewName }).first().locator('.play-btn').click();
+  await p.waitForSelector('[data-testid=tech-add], [data-testid=tech-added]');
+  check('tras volver a dibujar y quitarlo, la ficha ofrece agregarlo (no dice "Ya está")', (await p.locator('[data-testid=tech-add]').count()) === 1);
+  await p.click('[data-testid=tech-add]'); await sleep(500);
+  check('y lo agrega de nuevo', (await names()).includes(viewName));
+  // 5) También en la ruta #/hoy (alias de Track)
+  await p.evaluate(() => { location.hash = '#/hoy'; }); await p.waitForSelector('.ex-head');
+  await p.locator('main .play-btn').first().click(); await p.waitForSelector('#modal-root .tech');
+  check('en #/hoy también aparece', (await p.locator('[data-testid=tech-add], [data-testid=tech-added]').count()) === 1);
+  await p.keyboard.press('Escape'); await sleep(300);
+  // 6) Regresión (lo que reportó el usuario): al TERMINAR la sesión, sus ejercicios ya no cuentan como "en tu entrenamiento"
+  await p.locator('.ex-head').first().click(); await sleep(200);
+  const inputs = p.locator('.set').first().locator('input');
+  await inputs.nth(0).fill('40'); await inputs.nth(1).fill('10'); await sleep(200);
+  const doneBtn = p.locator('.set').first().locator('button[aria-label*="Marcar"], .set-done, .done-btn').first(); if (await doneBtn.count()) await doneBtn.click().catch(() => {});
+  await p.click('button:has-text("Terminar")'); await p.waitForSelector('text=Sesión guardada');
+  await p.locator('main .play-btn').first().click().catch(() => {});
+  if (!(await p.locator('#modal-root .tech').count())) { await p.evaluate(() => { location.hash = '#/track'; }); await sleep(600); await p.locator('main .play-btn').first().click(); }
+  await p.waitForSelector('#modal-root .tech');
+  check('tras terminar, la ficha NO dice "Ya está en tu entrenamiento"', (await p.locator('[data-testid=tech-added]').count()) === 0 && (await p.locator('[data-testid=tech-add]').count()) === 1);
+  await p.keyboard.press('Escape'); await sleep(300);
+  // 7) Fuera de Track (Biblioteca) no aparece
   await p.evaluate(() => { location.hash = '#/biblioteca'; }); await p.waitForSelector('.list-item .play-btn');
   await p.locator('.list-item .play-btn').first().click(); await p.waitForSelector('#modal-root .tech');
   check('en Biblioteca no aparece', (await p.locator('[data-testid=tech-add], [data-testid=tech-added]').count()) === 0);

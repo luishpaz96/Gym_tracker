@@ -130,7 +130,7 @@ export async function render(ctx, root) {
     const l = lastTime(ctx.workouts, def.id, draft.performed_on);
     const open = !!ex.open;
     const doneN = ex.sets.filter((x) => x.done).length;
-    const card = el('section', { class: `card ex${open ? ' open' : ''}${doneN === ex.sets.length && doneN ? ' complete' : ''}` });
+    const card = el('section', { class: `card ex${open ? ' open' : ''}${doneN === ex.sets.length && doneN ? ' complete' : ''}`, 'data-ex': ex.exercise_id });
     card.append(el('div', { class: 'ex-top' },
       el('button', { class: 'ex-head', type: 'button', 'aria-expanded': String(open), 'aria-label': `${def.name}, ${doneN} de ${ex.sets.length} series. ${open ? 'Contraer' : 'Expandir'}`,
         on: { click: () => { const was = open; draft.exercises.forEach((e) => { e.open = false; }); ex.open = !was; persist(); draw(); } } },
@@ -191,7 +191,15 @@ export async function render(ctx, root) {
     persist(); toast(items.length === 1 ? `Agregado: ${ctx.data.exById[items[0].id].name}` : `Se agregaron ${items.length} ejercicios`); draw(); window.scrollTo({ top: 0 });
   }
   // La ficha del ejercicio (botón de reproducir) puede agregarlo a esta sesión mientras Track está en pantalla.
-  setWorkoutAdder({ active: () => root.isConnected && /^(#\/?(track)?)?$/.test(location.hash.split('?')[0]), has: (id) => draft.exercises.some((e) => e.exercise_id === id),
+  // active: solo este dibujo de Track (su vista sigue en pantalla). has: la sesión guardada, que siempre está al día.
+  setWorkoutAdder({ active: () => view.isConnected, has: (id) => ((loadDraft(ctx)?.exercises) || []).some((e) => e.exercise_id === id),
+    // "Ya está en tu entrenamiento": cierra el buscador si está abierto, abre su tarjeta y la muestra.
+    show: (id) => {
+      document.querySelector('.sheet-root .sheet-head button')?.click();
+      const i = draft.exercises.findIndex((e) => e.exercise_id === id); if (i < 0) return;
+      draft.exercises.forEach((e, k) => { e.open = k === i; }); persist(); draw();
+      setTimeout(() => view.querySelector(`[data-ex="${CSS.escape(id)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    },
     add: (id) => { // si el buscador está abierto, él agrega este ejercicio junto con su selección
       const ev = new CustomEvent('gt:pick-add', { detail: { id }, cancelable: true });
       const sh = document.querySelector('.sheet-root'); if (sh && !sh.dispatchEvent(ev)) return;
@@ -274,6 +282,7 @@ export async function render(ctx, root) {
       const w = buildWorkout({ performed_on: draft.performed_on, plan_day: draft.plan_day, notes: draft.notes, exercises });
       const res = await ctx.api.saveWorkout(w);
       clearDraft(); rest = null; clear(restHost);
+      draft = { performed_on: today(), plan_day: null, notes: '', unit: du, exercises: [] }; // la sesión terminada ya no está en curso
       const before = ctx.workouts;
       await ctx.refresh();
       ctx.workouts = ctx.workouts.some((x) => x.id === w.id) ? ctx.workouts : [w, ...before];
