@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Solo la carpeta temporal de fotos de la cámara (no se comparte nada más). -->
+    <cache-path name="photos" path="photos/" />
+</paths>

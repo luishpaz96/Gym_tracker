@@ -1,0 +1,84 @@
+# Compila la app de Android (android/) y sube el APK firmado al repo: apk/GymTracker.apk
+# Firma: si existen los secretos ANDROID_KEYSTORE_B64 y ANDROID_KEYSTORE_PASS se usa esa llave (permite actualizar
+# sin desinstalar). Si no, se crea una llave temporal en cada compilación que nunca sale de este servidor
+# (seguro, pero para instalar una versión nueva hay que desinstalar la anterior).
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Llave de firma
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS_SECRET: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/release.jks"
+          if [ -n "${KS_B64:-}" ] && [ -n "${KS_PASS_SECRET:-}" ]; then
+            printf '%s' "$KS_B64" | base64 -d > "$KS"
+            echo "KS_PASS=$KS_PASS_SECRET" >> "$GITHUB_ENV"
+            echo "KS_SOURCE=llave del repo (actualiza sin desinstalar)" >> "$GITHUB_ENV"
+          else
+            PASS="$(openssl rand -hex 24)"
+            echo "::add-mask::$PASS"
+            keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias gymtracker -keyalg RSA -keysize 4096 \
+              -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Gym Tracker" >/dev/null
+            echo "KS_PASS=$PASS" >> "$GITHUB_ENV"
+            echo "KS_SOURCE=temporal (desinstala la version anterior antes de instalar)" >> "$GITHUB_ENV"
+          fi
+          echo "KS_PATH=$KS" >> "$GITHUB_ENV"
+
+      - name: Compilar APK
+        run: gradle -p android --no-daemon --stacktrace assembleRelease
+
+      - name: Verificar firma
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/apksigner" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Subir el APK al repo
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/release.jks"
+          mkdir -p apk
+          cp android/app/build/outputs/apk/release/app-release.apk apk/GymTracker.apk
+          (cd apk && sha256sum GymTracker.apk > GymTracker.apk.sha256)
+          printf 'Gym Tracker para Android 1.0.%s\nCompilado: %s UTC\nFirma: %s\n' "$GITHUB_RUN_NUMBER" "$(date -u '+%F %H:%M')" "$KS_SOURCE" > apk/VERSION.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk/
+          git commit -m "APK de Android 1.0.${GITHUB_RUN_NUMBER} [skip ci]" || { echo "Sin cambios"; exit 0; }
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GymTracker-apk
+          path: apk/GymTracker.apk
+          retention-days: 30

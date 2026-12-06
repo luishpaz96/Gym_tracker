@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Versión: la pone GitHub Actions (número de compilación); en local, 1.
+def ciBuild = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+def ksPath = System.getenv('KS_PATH')
+
+android {
+    namespace 'io.github.luishpaz96.gymtracker'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.luishpaz96.gymtracker'
+        minSdk 24
+        targetSdk 35
+        versionCode ciBuild
+        versionName "1.0.${ciBuild}"
+    }
+
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv('KS_PASS')
+                keyAlias System.getenv('KS_ALIAS') ?: 'gymtracker'
+                keyPassword System.getenv('KS_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksPath) signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures { buildConfig true }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1' // FileProvider (fotos de la cámara)
+}
