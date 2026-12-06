@@ -27,10 +27,11 @@ export function recentExercises(workouts, limit = 8) {
 }
 
 // recs: [{exercise, sets, reps, sub}]; onAdd(items) recibe [{id, sets, reps}] en el orden elegido.
-export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd }) {
+export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd, onCancel, title = 'Agregar ejercicios' }) {
   let query = '', group = null, home = false, limit = PAGE;
   const sel = new Map();
-  const sheet = openSheet('Agregar ejercicios');
+  let added = false;
+  const sheet = openSheet(title, { onClose: () => { if (!added) onCancel?.(); } });
   const search = el('input', { class: 'input', type: 'search', placeholder: 'Buscar (ej. bíceps, press, sentadilla)', 'aria-label': 'Buscar ejercicio', autocomplete: 'off', maxlength: 60 });
   const chips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Grupo muscular' });
   const groups = [null, ...ctx.data.groups];
@@ -47,12 +48,12 @@ export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd }) 
     bar.classList.toggle('hidden', !sel.size);
     addBtn.textContent = sel.size === 1 ? 'Agregar 1 ejercicio' : `Agregar ${sel.size} ejercicios`;
   }
-  addBtn.addEventListener('click', () => { const items = [...sel.values()]; sheet.close(); onAdd(items); });
+  addBtn.addEventListener('click', () => { const items = [...sel.values()]; added = true; sheet.close(); onAdd(items); });
   // "Agregar a mi entrenamiento" desde la ficha (botón de reproducir): agrega ese ejercicio junto con lo ya seleccionado.
   sheet.root.addEventListener('gt:pick-add', (ev) => {
     const id = ev.detail?.id, r = recs.find((x) => x.exercise.id === id);
     if (id && !sel.has(id)) sel.set(id, r ? { id, sets: r.sets, reps: r.reps } : { id });
-    ev.preventDefault(); const items = [...sel.values()]; sheet.close(); onAdd(items);
+    ev.preventDefault(); const items = [...sel.values()]; added = true; sheet.close(); onAdd(items);
   });
 
   const row = (e, sub, item) => {

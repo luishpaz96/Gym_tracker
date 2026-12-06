@@ -9,6 +9,7 @@ import { likeButtons, exPref } from '../unavailable.js';
 import { goalOf } from '../planctl.js';
 import { routineContext, reviewContext } from '../coachdata.js';
 import { aiButton, noteAiResponse } from '../aiquota.js';
+import { saveRoutineFlow } from './rutinas.js';
 
 const FN_URL = CFG.SCAN_FUNCTION_URL || (CFG.SUPABASE_URL ? `${CFG.SUPABASE_URL}/functions/v1/scan-food` : '');
 export const POWERED = 'Powered by Gemini';
@@ -92,6 +93,12 @@ export function openAiRoutine(ctx, onUse) {
         if (!keep.length) return toast('Quitaste todos los ejercicios. Genera otra rutina.', 'bad');
         if (await onUse({ ...res, items: keep })) m.close();
       } } }, 'Usar esta rutina'),
+      el('button', { class: 'btn block', type: 'button', 'data-testid': 'ai-save-routine', on: { click: () => {
+        const keep = items.filter((i) => exPref(ctx, i.exercise_id) !== 'dislike');
+        if (!keep.length) return toast('Quitaste todos los ejercicios.', 'bad');
+        // al guardar (o cancelar) regresa a esta rutina; queda guardada del día
+        saveRoutineFlow(ctx, keep.map((i) => ({ id: i.exercise_id, sets: i.sets, reps: i.reps, rest: i.rest_s })), { name: T(res.title, 60), source: 'ia', onSaved: () => openAiRoutine(ctx, onUse) });
+      } } }, 'Guardar en Mis rutinas'),
       el('button', { class: 'btn block', type: 'button', 'data-testid': 'ai-again', on: { click: () => form() } }, 'Generar otra'),
       el('p', { class: 'muted small privacy', text: `${POWERED}${at ? ` · ${hhmm(at)}` : ''}` }));
   }

@@ -59,6 +59,12 @@ function dia(ctx, host, targets, redraw, favP) {
     el('div', { class: 'grow center' }, el('strong', { text: dayLabel(date) }), el('input', { class: 'input date-small', type: 'date', value: date, max: '2100-01-01', 'aria-label': 'Fecha', on: { change: (e) => { if (e.target.value) { st.date = e.target.value; redraw(); } } } })),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Día siguiente', on: { click: () => { st.date = addDays(date, 1); redraw(); } } }, '›'));
   host.append(nav);
+  // Time Machine: registrar comidas de un día pasado que se te olvidó.
+  if (date < today()) host.append(el('section', { class: 'card tm-banner', 'data-testid': 'tm-banner' },
+    el('div', { class: 'row gap' }, icon('tiempo'), el('div', { class: 'grow' }, el('p', { class: 'eyebrow', text: 'Time Machine' }), el('strong', { text: `Registrando comidas del ${longDay(date)}` }))),
+    el('div', { class: 'row gap' }, el('button', { class: 'btn small grow', type: 'button', on: { click: () => openTimeMachine(redraw) } }, 'Cambiar fecha'),
+      el('button', { class: 'btn small grow', type: 'button', 'data-testid': 'tm-exit', on: { click: () => { st.date = today(); redraw(); } } }, 'Volver a hoy'))));
+  else host.append(el('button', { class: 'btn block tm-btn', type: 'button', 'data-testid': 'tm-open', on: { click: () => openTimeMachine(redraw) } }, icon('tiempo'), 'Time Machine'));
   const tot = dayTotals(logs, date);
   if (targets) {
     host.append(el('section', { class: 'card' }, el('h2', { text: 'Metas del día' }),
@@ -95,6 +101,23 @@ function dia(ctx, host, targets, redraw, favP) {
 }
 
 // ---- Selector para agregar: recetas / alimentos / proteínas ----
+const TM_DAYS = 45; // la app tiene a la mano tus comidas de los últimos 45 días
+const longDay = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+function openTimeMachine(redraw) {
+  const min = addDays(today(), -TM_DAYS), max = addDays(today(), -1);
+  const input = el('input', { class: 'input', type: 'date', min, max, value: st.date < today() ? st.date : max, 'data-testid': 'tm-date', 'aria-label': 'Día a registrar' });
+  const err = el('p', { class: 'field-err', role: 'alert' });
+  const quick = (n, t) => el('button', { class: 'chip', type: 'button', on: { click: () => { input.value = addDays(today(), -n); } } }, t);
+  const body = el('div', {}, el('p', { class: 'muted', text: '¿Se te olvidó registrar lo que comiste? Elige el día y agrégalo como siempre.' }),
+    el('div', { class: 'chips' }, quick(1, 'Ayer'), quick(2, 'Antier')), el('label', { class: 'field' }, el('span', { text: 'Día' }), input), err);
+  const m = openModal('Time Machine', body);
+  body.append(el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'tm-go', on: { click: () => {
+    const v = input.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < min || v > max) { err.textContent = `Elige un día entre los últimos ${TM_DAYS} días (no hoy).`; return; }
+    st.date = v; m.close(); redraw(); window.scrollTo({ top: 0 });
+  } } }, 'Ir a ese día'));
+}
+
 export async function openPicker(ctx, { date, slot, onSaved, initialTab = 'alimentos' }) {
   const [{ foods }, rd, powders, dd, ufAll] = await Promise.all([loadFoods(), loadRecipes(), allPowders(ctx), loadDishes(), ctx.api.listUserFoods().catch(() => [])]);
   const ufoods = ufAll.filter((u) => !u.deleted_at);

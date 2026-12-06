@@ -1,11 +1,13 @@
 // Track: único lugar para registrar. Rutina recomendada + buscador + series con "última vez" y sobrecarga.
-import { el, clear, icon, toast, fmtDate, confirmDialog, unitToggle, pageHead, emptyState } from '../ui.js';
+import { el, clear, icon, toast, fmtDate, confirmDialog, unitToggle, pageHead, emptyState, openModal } from '../ui.js';
 import { convertTyped, normUnit, resolveExerciseUnit } from '../units.js';
 import { searchExercises } from '../search.js';
 import { fromDisplay, toDisplay, validateSet, validateDrops, describeSet, suggestDrop, MAX_DROPS, addDays } from '../calc.js';
 import { buildWorkout, lsGet, lsSet, lsDel } from '../api.js';
 import { today, routine } from '../stats.js';
-import { recordRemoval } from '../recommend.js';
+import { recordRemoval, sessionFor } from '../recommend.js';
+import { matchRoutine, routineGroups } from '../routines.js';
+import { openMyRoutines, saveRoutineFlow, myRoutines } from './rutinas.js';
 import { fmtWeight } from '../units.js';
 import { aiRoutineButton } from './coach.js';
 import { setNoGym } from '../unavailable.js';
@@ -27,6 +29,7 @@ const loadDraft = (ctx) => {
   return null;
 };
 
+let routinesHandler = null; // un solo oyente: el del Track que está en pantalla
 export async function render(ctx, root) {
   const unit = ctx.profile?.unit === 'lb' ? 'lb' : 'kg';
   let draft = loadDraft(ctx) || { performed_on: today(), plan_day: null, notes: '', unit, exercises: [] };
@@ -41,6 +44,10 @@ export async function render(ctx, root) {
   const planRest = Object.fromEntries(rt.items.filter((i) => i.rest).map((i) => [i.exercise.id, i.rest]));
   let rest = null, restDoneAt = 0, timerEl = null, progEl = null;
   const started = () => !!draft.startedAt || draft.exercises.length > 0;
+  // Time Machine: la sesión puede ser de un día pasado (draft.timeMachine). dayOf() es el día de la sesión.
+  const dayOf = () => (draft.timeMachine && draft.performed_on < today() ? draft.performed_on : today());
+  const longDay = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+  const TM_DAYS = 60;
 
   // La última unidad que elegiste en esta sesión manda sobre el historial: si cambias un ejercicio a lb,
   // los siguientes (aún sin pesos escritos) y los que agregues también quedan en lb.
@@ -212,19 +219,78 @@ export async function render(ctx, root) {
 
   async function useRoutine() {
     if (draft.exercises.length && !(await confirmDialog('Usar esta rutina', 'Se reemplazarán los ejercicios de tu sesión actual.', 'Reemplazar'))) return;
-    draft = { performed_on: today(), plan_day: rt.next?.session?.name || null, notes: '', unit: du, startedAt: Date.now(),
+    draft = { performed_on: dayOf(), timeMachine: dayOf() !== today(), plan_day: rt.next?.session?.name || null, notes: '', unit: du, startedAt: Date.now(),
       exercises: rt.items.map((i, k) => ({ exercise_id: i.exercise.id, unit: newUnit(i.exercise.id), reps: i.reps, open: k === 0, sets: Array.from({ length: i.sets }, emptySet) })) };
     persist(); draw();
   }
 
   // Rutina con IA: reemplaza la sesión (solo se ofrece antes de empezar) con los ejercicios que propuso la IA.
   function useAiRoutine(res) {
-    draft = { performed_on: today(), plan_day: rt.next?.date === today() ? rt.next.session.name : (res.title || null), notes: '', unit: du, startedAt: Date.now(),
+    draft = { performed_on: dayOf(), timeMachine: dayOf() !== today(), plan_day: rt.next?.date === today() ? rt.next.session.name : (res.title || null), notes: '', unit: du, startedAt: Date.now(),
       exercises: res.items.map((i, k) => ({ exercise_id: i.exercise_id, unit: newUnit(i.exercise_id), reps: i.reps || planReps[i.exercise_id] || null, ...(i.rest_s ? { restSec: i.rest_s } : {}), open: k === 0, sets: Array.from({ length: i.sets }, emptySet) })) };
     persist(); draw(); return true;
   }
 
   const dayName = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-MX', { weekday: 'long' });
+
+  // ---- Mis rutinas ----
+  if (routinesHandler) window.removeEventListener('gt:routines', routinesHandler);
+  routinesHandler = () => { if (view.isConnected && !started()) draw(); }; // al guardar/editar/eliminar: contador y rutina sugerida al día
+  window.addEventListener('gt:routines', routinesHandler);
+  async function useSaved(r) {
+    if (draft.exercises.length && !(await confirmDialog('Usar esta rutina', 'Se reemplazarán los ejercicios de tu sesión actual.', 'Reemplazar'))) return false;
+    const exs = r.exercises.filter((e) => ctx.data.exById[e.id]);
+    draft = { performed_on: dayOf(), timeMachine: !!draft.timeMachine && dayOf() !== today(), plan_day: r.name, notes: '', unit: du, startedAt: Date.now(),
+      exercises: exs.map((e, k) => ({ exercise_id: e.id, unit: newUnit(e.id), reps: e.reps || null, ...(e.rest ? { restSec: e.rest } : {}), open: k === 0, sets: Array.from({ length: e.sets }, emptySet) })) };
+    persist(); draw(); return true;
+  }
+  const restSecOf = (txt) => { if (!txt) return null; const n = parseRest(txt, null); return Number.isFinite(n) && n > 0 ? n : null; };
+  const saveRecommended = () => saveRoutineFlow(ctx, rt.items.map((i) => ({ id: i.exercise.id, sets: i.sets, reps: i.reps, rest: restSecOf(i.rest) })), { name: rt.next?.session?.name || 'Rutina recomendada', source: 'recomendada' });
+  const saveSession = () => saveRoutineFlow(ctx, draft.exercises.map((e) => ({ id: e.exercise_id, sets: Math.max(1, e.sets.length), reps: e.reps || null, rest: e.restSec || null })), { name: draft.plan_day || '', source: 'sesion' });
+  // Rutina guardada que coincide con la sesión que toca (mismo nombre o mismos músculos).
+  function savedForCard(session, when) {
+    const r = matchRoutine(myRoutines(ctx), session, ctx.data.exById); if (!r) return null;
+    return el('section', { class: 'card routine saved-match', 'data-testid': 'saved-match' }, el('p', { class: 'eyebrow', text: 'De Mis rutinas' }),
+      el('h2', { text: r.name }), el('p', { class: 'muted', text: `${when} toca ${session.name.toLowerCase()} · ${routineGroups(r, ctx.data.exById).join(', ')}` }),
+      el('ul', { class: 'list' }, r.exercises.map((e) => { const ex = ctx.data.exById[e.id]; return el('li', { class: 'list-item' }, playButton(ex.id, ex.name),
+        el('span', { class: 'grow' }, el('strong', { text: ex.name }), el('span', { class: 'muted small block', text: `${e.sets} series${e.reps ? ` · ${e.reps} reps` : ''}` }))); })),
+      el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'saved-use', on: { click: () => useSaved(r) } }, 'Usar mi rutina'));
+  }
+
+  // ---- Time Machine: registrar un entrenamiento de un día pasado ----
+  function openTimeMachine() {
+    const min = addDays(today(), -TM_DAYS), max = addDays(today(), -1);
+    const input = el('input', { class: 'input', type: 'date', min, max, value: draft.timeMachine ? draft.performed_on : max, 'data-testid': 'tm-date', 'aria-label': 'Día a registrar' });
+    const err = el('p', { class: 'field-err', role: 'alert' });
+    const quick = (n, t) => el('button', { class: 'chip', type: 'button', on: { click: () => { input.value = addDays(today(), -n); } } }, t);
+    const body = el('div', {}, el('p', { class: 'muted', text: '¿Se te olvidó registrar un entrenamiento? Elige el día y regístralo como si fuera hoy.' }),
+      el('div', { class: 'chips' }, quick(1, 'Ayer'), quick(2, 'Antier')), el('label', { class: 'field' }, el('span', { text: 'Día' }), input), err);
+    const m = openModal('Time Machine', body);
+    body.append(el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'tm-go', on: { click: () => {
+      const v = input.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < min || v > max) { err.textContent = `Elige un día entre los últimos ${TM_DAYS} días (no hoy).`; return; }
+      draft.performed_on = v; draft.timeMachine = true; persist(); m.close(); draw(); window.scrollTo({ top: 0 });
+    } } }, 'Ir a ese día'));
+  }
+  function exitTimeMachine() { draft.performed_on = today(); draft.timeMachine = false; persist(); draw(); }
+  const tmBanner = () => el('section', { class: 'card tm-banner', 'data-testid': 'tm-banner' },
+    el('div', { class: 'row gap' }, icon('tiempo'), el('div', { class: 'grow' }, el('p', { class: 'eyebrow', text: 'Time Machine' }), el('strong', { text: `Registrando el ${longDay(draft.performed_on)}` }))),
+    el('div', { class: 'row gap' }, el('button', { class: 'btn small grow', type: 'button', on: { click: openTimeMachine } }, 'Cambiar fecha'),
+      el('button', { class: 'btn small grow', type: 'button', 'data-testid': 'tm-exit', on: { click: exitTimeMachine } }, 'Volver a hoy')));
+  // Lo que tocaba ese día según el plan (y tu rutina guardada para ese grupo, si hay).
+  function tmDayCards() {
+    const d = draft.performed_on, s = sessionFor(ctx.plan, d), had = (ctx.workouts || []).some((w) => w.performed_on === d);
+    const out = [];
+    if (had) out.push(el('p', { class: 'banner warn', text: 'Ya tienes un entrenamiento registrado ese día. Si registras otro, se guardarán los dos.' }));
+    if (s) {
+      out.push(savedForCard(s.session, 'Ese día'));
+      out.push(el('section', { class: 'card routine' }, el('p', { class: 'eyebrow', text: 'Según tu plan' }), el('h2', { text: s.session.name }),
+        el('p', { class: 'muted', text: `Esto tocaba el ${longDay(d)}` }),
+        el('button', { class: 'btn block', type: 'button', 'data-testid': 'tm-plan', on: { click: () => useSaved({ name: s.session.name, exercises: (s.session.exercises || []).filter((e) => ctx.data.exById[e.id]).map((e) => ({ id: e.id, sets: Array.isArray(e.sets) ? e.sets.length : Math.max(1, Math.min(10, +e.sets || 3)), reps: e.reps || null })) }) } }, 'Usar la rutina de ese día')));
+    }
+    return out;
+  }
+
   function routineCard() {
     const card = el('section', { class: 'card routine' }, el('p', { class: 'eyebrow', text: 'Rutina recomendada' }));
     if (!rt.next && !rt.items.length) { card.append(el('p', { class: 'muted', text: 'No hay sesión del plan próxima. Empieza un entrenamiento libre y elige tus ejercicios.' })); return card; }
@@ -249,6 +315,7 @@ export async function render(ctx, root) {
         lastTxt ? el('div', { class: 'muted small', text: `${lastTxt}${hint ? ' · ' + hint : ''}` }) : null,
         el('div', { class: 'row gap wrap' }, el('span', { class: `chip-tag ${it.source}`, text: CHIP[it.source] || 'Del plan' }), el('span', { class: `chip-src ${it.source}`, text: why }))));
     })));
+    if (rt.items.length) card.append(el('button', { class: 'btn block', type: 'button', 'data-testid': 'rec-save', on: { click: saveRecommended } }, 'Guardar en Mis rutinas'));
     return card;
   }
 
@@ -346,32 +413,46 @@ export async function render(ctx, root) {
   function draw() {
     clear(view); timerEl = null;
     if (!started()) {
+      const myBtn = el('button', { class: 'btn block', type: 'button', 'data-testid': 'my-routines', on: { click: () => openMyRoutines(ctx, { onUse: useSaved }) } }, `Mis rutinas${myRoutines(ctx).length ? ` (${myRoutines(ctx).length})` : ''}`);
+      if (draft.timeMachine && draft.performed_on < today()) {
+        view.append(pageHead('Track', 'Registra un entrenamiento que olvidaste.'), tmBanner(),
+          el('div', { class: 'start-box' },
+            el('button', { class: 'btn primary big block', type: 'button', 'data-testid': 'tm-start', on: { click: () => { begin(); draw(); openPicker(); } } }, 'Elegir ejercicios'), myBtn),
+          ...tmDayCards().filter(Boolean));
+        return;
+      }
       view.append(pageHead('Track', 'Registra tu entrenamiento: pesos, repeticiones y descansos.'),
         el('div', { class: 'start-box' },
           el('button', { class: 'btn primary big block', type: 'button', on: { click: () => { begin(); draw(); openPicker(); } } }, 'Empezar entrenamiento'),
           rt.items.length ? el('button', { class: 'btn big block', type: 'button', on: { click: useRoutine } }, 'Usar rutina recomendada') : null,
           aiRoutineButton(ctx, useAiRoutine),
+          el('div', { class: 'row gap' }, el('div', { class: 'grow' }, myBtn),
+            el('button', { class: 'btn grow tm-btn', type: 'button', 'data-testid': 'tm-open', on: { click: openTimeMachine } }, icon('tiempo'), 'Time Machine')),
           el('p', { class: 'muted center small', text: 'Elige tus ejercicios, marca cada serie como hecha y te avisamos cuando termine el descanso.' })),
+        rt.next ? savedForCard(rt.next.session, rt.next.date === today() ? 'Hoy' : 'En tu próxima sesión') : null,
         routineCard());
       return;
     }
     const prog = setProgress(draft.exercises);
     timerEl = el('strong', { class: 'train-time', text: clock((Date.now() - (draft.startedAt || Date.now())) / 1000) });
     const finishBtn = el('button', { class: 'btn primary', type: 'button', on: { click: () => save(finishBtn) } }, 'Terminar');
+    const tm = draft.timeMachine && draft.performed_on < today();
+    if (tm) { timerEl = null; view.append(tmBanner()); }
     view.append(el('div', { class: 'train-bar' },
-      el('div', {}, el('span', { class: 'muted tiny block', text: 'Tiempo' }), timerEl),
+      tm ? el('div', {}, el('span', { class: 'muted tiny block', text: 'Día' }), el('strong', { text: fmtDate(draft.performed_on) })) : el('div', {}, el('span', { class: 'muted tiny block', text: 'Tiempo' }), timerEl),
       el('div', {}, el('span', { class: 'muted tiny block', text: 'Series' }), el('strong', { text: `${prog.done}/${prog.total}` })),
       finishBtn));
     if (!draft.exercises.some((e) => e.open)) { const c = currentExercise(draft.exercises); if (c >= 0) draft.exercises[c].open = true; }
     if (!draft.exercises.length) view.append(emptyState('Aún no hay ejercicios', 'Agrega ejercicios para empezar a registrar tus series.'));
     draft.exercises.forEach((ex, i) => view.append(exerciseCard(ex, i)));
     view.append(el('button', { class: 'btn block', type: 'button', on: { click: openPicker } }, '+ Agregar ejercicio'));
+    if (draft.exercises.length) view.append(el('button', { class: 'btn block', type: 'button', 'data-testid': 'session-save-routine', on: { click: saveSession } }, 'Guardar en Mis rutinas'));
     const notes = el('textarea', { class: 'input', rows: '2', maxlength: '1000', placeholder: 'Notas (opcional)', 'aria-label': 'Notas de la sesión' });
     notes.value = draft.notes || '';
     notes.addEventListener('input', () => { draft.notes = notes.value; persist(); });
     view.append(el('details', { class: 'card details' }, el('summary', { text: 'Detalles de la sesión' }),
       el('label', { class: 'field' }, el('span', { text: 'Fecha' }),
-        el('input', { class: 'input', type: 'date', value: draft.performed_on, max: today(), min: '2000-01-01', on: { change: (e) => { if (e.target.value) { draft.performed_on = e.target.value; persist(); draw(); } } } })),
+        el('input', { class: 'input', type: 'date', value: draft.performed_on, max: today(), min: '2000-01-01', on: { change: (e) => { if (e.target.value) { draft.performed_on = e.target.value; draft.timeMachine = e.target.value < today(); persist(); draw(); } } } })),
       draft.plan_day ? el('p', {}, el('span', { class: 'badge', text: draft.plan_day })) : null,
       el('div', { class: 'row between gap' }, el('span', { class: 'muted small', text: 'Unidad: aplicar a todos' }), unitToggle(du, setUnit)), notes));
     view.append(el('button', { class: 'link center danger-t', type: 'button', on: { click: async () => {

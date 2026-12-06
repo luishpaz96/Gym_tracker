@@ -384,3 +384,17 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .tech > [data-testid=tech-add] .icon { width: 18px; height: 18px; }
 .btn.tech-added { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 4px; color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); font-weight: 700; }
 .tech-added .icon { width: 18px; height: 18px; }
+/* Time Machine */
+.tm-banner { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); }
+.tm-banner .icon { width: 22px; height: 22px; color: var(--warn); flex: none; }
+.tm-banner .eyebrow { color: var(--warn); margin: 0; }
+.tm-banner strong { text-transform: none; }
+.tm-banner > .row + .row { margin-top: 10px; }
+.btn.tm-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.tm-btn .icon { width: 18px; height: 18px; }
+.date-nav + .btn.tm-btn { margin: 4px 0 12px; }
+/* Mis rutinas */
+.saved-match { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.routine-row .mini { display: inline-flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.routine-row .mini-in { width: 72px; padding: 6px 8px; min-height: 36px; }
+.routine-edit > .btn, .routine-edit > .list { margin-top: 10px; }

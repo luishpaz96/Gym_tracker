@@ -967,3 +967,24 @@ test('la app no usa emoji (código, estilos y páginas)', () => {
   ['js', 'css'].forEach(walk); ['index.html'].forEach((f) => readF(f, 'utf8').split('\n').forEach((l, i) => { if (EMO.test(l.replace(/[✓★☆▲▼✕©®™↔]/g, ''))) bad.push(`${f}:${i + 1}`); }));
   assert.deepEqual(bad, []);
 });
+
+// ---- Mis rutinas ----
+import * as rtn from '../js/routines.js';
+test('mis rutinas: validar, guardar y elegir la que corresponde al grupo de hoy', () => {
+  const byId = { banca: { id: 'banca', group: 'Pecho', primary: ['pecho'] }, curl: { id: 'curl', group: 'Brazo', primary: ['biceps'] },
+    sentadilla: { id: 'sentadilla', group: 'Pierna', primary: ['cuadriceps'] }, remo: { id: 'remo', group: 'Espalda', primary: ['espalda'] } };
+  const r = rtn.makeRoutine('  Pecho y <b>bíceps</b> ', [{ id: 'banca', sets: 99, reps: '8-10' }, { id: 'curl', sets: 3, reps: '<12>' }, { id: 'banca' }, { id: '../x' }, { id: 'no_existe' }], 'ia');
+  assert.equal(r.name, 'Pecho y b bíceps /b'); assert.equal(r.exercises.length, 3); assert.equal(r.exercises[0].sets, 3); assert.equal(r.source, 'ia');
+  assert.deepEqual(rtn.normRoutine(r, byId).exercises.map((e) => e.id), ['banca', 'curl']);
+  assert.equal(rtn.makeRoutine('', [{ id: 'banca' }]), null); assert.equal(rtn.makeRoutine('X', []), null); assert.equal(rtn.normRoutine({ id: 'malo', name: 'x', exercises: [{ id: 'banca' }] }), null);
+  let list = []; for (let i = 0; i < 35; i++) list = rtn.upsertRoutine(list, rtn.makeRoutine(`R${i}`, [{ id: 'banca' }], 'manual', `r_test${i}`));
+  assert.equal(list.length, 30); assert.equal(list[0].name, 'R34'); assert.equal(rtn.removeRoutine(list, 'r_test34')[0].name, 'R33');
+  const pechoBi = rtn.makeRoutine('Pecho y bíceps', [{ id: 'banca' }, { id: 'curl' }], 'manual', 'r_pb01');
+  const pierna = rtn.makeRoutine('Mi pierna', [{ id: 'sentadilla' }], 'manual', 'r_pi01');
+  const saved = [pierna, pechoBi];
+  assert.equal(rtn.matchRoutine(saved, { name: 'Pecho y bíceps', exercises: [{ id: 'banca' }, { id: 'curl' }] }, byId).id, 'r_pb01');
+  assert.equal(rtn.matchRoutine(saved, { name: 'Pierna', exercises: [{ id: 'sentadilla' }] }, byId).id, 'r_pi01');
+  assert.equal(rtn.matchRoutine(saved, { name: 'Espalda', exercises: [{ id: 'remo' }] }, byId), null);
+  assert.equal(rtn.matchRoutine(saved, { name: 'PECHO Y BICEPS', exercises: [{ id: 'remo' }] }, byId).id, 'r_pb01'); // mismo nombre
+  assert.deepEqual(rtn.routinesOf({ routines: [pechoBi, { id: 'r_bad', name: '' }, null] }, byId).map((x) => x.id), ['r_pb01']);
+});

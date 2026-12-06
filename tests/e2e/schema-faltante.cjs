@@ -42,5 +42,13 @@ window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{u
     console.log(kind, r, bad.length ? 'FALLA ' + bad.join('|') + ' ' + (await page.locator('#view .muted.small').first().textContent().catch(()=>'')) : 'ok', warn.length ? 'warn:' + warn[0].slice(0,60) : '');
   }
   await page.evaluate(() => { location.hash = '#/comida'; }); await page.waitForTimeout(500); await page.screenshot({ path: SP + '/f_' + kind + '.png' });
+  // Mis rutinas con la base sin la columna "routines": se guardan en el teléfono y NO se pierden al sincronizar/recargar.
+  await page.evaluate(() => { location.hash = '#/track'; }); await page.waitForSelector('[data-testid=rec-save]', { timeout: 8000 }).catch(() => {});
+  if (await page.locator('[data-testid=rec-save]').count()) {
+    await page.click('[data-testid=rec-save]'); await page.click('[data-testid=routine-save]'); await page.waitForTimeout(2500);
+    await page.reload(); await page.waitForTimeout(3000);
+    const t = await page.locator('[data-testid=my-routines]').innerText().catch(() => '');
+    console.log(/Mis rutinas \(1\)/.test(t) ? 'OK   rutinas se conservan con esquema viejo' : 'FAIL rutinas se perdieron con esquema viejo: ' + t);
+  }
   console.log('pageerrors', errs); await b.close();
 })();
