@@ -399,3 +399,18 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .routine-row .mini-in { width: 72px; padding: 6px 8px; min-height: 36px; }
 .routine-edit > .btn, .routine-edit > .list { margin-top: 10px; }
 .session-date { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* Análisis con IA: tu comida */
+.ai-food-list { list-style: none; margin: 4px 0 6px; padding: 0; }
+.ai-food-list li { position: relative; padding: 6px 0 6px 18px; border-top: 1px solid var(--line); }
+.ai-food-list li:first-child { border-top: 0; }
+.ai-food-list li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.ai-food-list.weekend li::before { background: var(--warn); }
+.ai-lab.weekend { color: var(--warn); }
+/* Summary: promedios de macros */
+.macro-avgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0 4px; }
+.macro-avg { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface2); }
+.macro-avg strong { font-size: 1.1rem; }
+.macro-avg .ok { color: var(--good); } .macro-avg .low { color: var(--warn); } .macro-avg .high { color: var(--bad); }
+.macro-bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.macro-bar > span { display: block; height: 100%; background: var(--accent); }
+[data-testid=nutrition-card] .seg { margin: 4px 0 10px; }

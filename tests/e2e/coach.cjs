@@ -39,7 +39,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       : { praise: '¡Felicidades! Entrenaste 4 de 4 días esta semana.', wins: ['Subiste 8 % tu fuerza en press de banca'], weight: 'Bajas 0.4 kg por semana, buen ritmo',
           improve: [{ area: 'alimentacion', title: 'Más proteína en el desayuno', detail: 'Tu desayuno promedia 12 g; para tu meta conviene llegar a 30 g.' }],
           goals: [{ area: 'alimentacion', title: 'Llegar a 140 g de proteína al día', now: '98 g en promedio', target: '140 g', actions: ['Agrega 2 huevos al desayuno: +12 g', 'Un licuado de proteína después de entrenar: +25 g'] },
-                  { area: 'entrenamiento', title: 'Más series de pierna', now: '4 de 10 series', target: '10 series/semana', actions: ['Prensa 3 series el miércoles'] }] };
+                  { area: 'entrenamiento', title: 'Más series de pierna', now: '4 de 10 series', target: '10 series/semana', actions: ['Prensa 3 series el miércoles'] }],
+          eat_more: [{ item: 'Yogur griego en la colación', why: '+15 g de proteína' }], save_for_weekend: [{ item: 'Refresco', why: 'Lo tomaste 5 de 7 días; entre semana, agua mineral.' }] };
     r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: last.mode, result, quota: { limit: 25, used: 25 - left, remaining: left } }) });
   });
   await p.goto('http://localhost:8793/index.html#/track'); await p.waitForSelector('[name=age], .nav-item');
@@ -107,6 +108,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('análisis: modo review con datos de comida y peso', last.mode === 'review' && Array.isArray(last.context?.alimentacion?.por_semana) && last.context?.metas_diarias?.kcal > 0);
   const order = ['Vas bien', 'Dónde puedes mejorar', 'Tus objetivos', 'Cómo lograrlo', 'Peso'].map((t) => st.toLowerCase().indexOf(t.toLowerCase()));
   check('análisis: empieza felicitando, luego mejoras y objetivos con consejos', order.every((i, k) => i >= 0 && (k === 0 || i > order[k - 1])) && /Felicidades/.test(st) && /2 huevos/.test(st), JSON.stringify(order));
+  check('análisis: Tu comida (qué sí comer / fin de semana)', /Qué sí comer/i.test(st) && /Yogur griego/.test(st) && /Mejor para el fin de semana/i.test(st) && /Refresco/.test(st));
+  check('análisis: manda lo que comió día por día', Array.isArray(last.context?.alimentacion?.dias_recientes));
   check('análisis: manda opciones por músculo y hábitos de comida', Array.isArray(last.context?.alimentacion?.por_comida_ultimas_2_semanas) && Array.isArray(last.context?.entrenamiento?.musculos_con_pocas_series));
   await p.keyboard.press('Escape'); await p.click('.sheet-head button').catch(() => {}); await sleep(300);
   if (await p.locator('.sheet-body').count()) await p.locator('.sheet-head button').first().click();
@@ -142,6 +145,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('guardada en Mis recetas con IA', /Arroz con pollo al ajo/.test(await p.locator('[data-testid=ai-mine]').innerText()));
   await p.evaluate(() => { location.hash = '#/comida'; }); await sleep(500);
   check('registrada en Comida', /Arroz con pollo al ajo/.test(await p.locator('main').innerText()));
+  // Summary: gráficas de los 4 macros y periodo elegible
+  await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForSelector('[data-testid=nutrition-card] .macro-avg');
+  check('Summary: promedios de los 4 macros', (await p.locator('[data-testid=nutrition-card] .macro-avg').count()) === 4 && (await p.locator('[data-testid=nutrition-card] canvas').count()) === 4);
+  await p.click('[data-testid=nutrition-card] .seg-btn:has-text("90 días")'); await sleep(600);
+  check('Summary: cambia a 90 días', (await p.locator('[data-testid=nutrition-card] .seg-btn.on').innerText()).includes('90') && (await p.locator('[data-testid=nutrition-card] canvas').count()) === 4);
+  await p.locator('[data-testid=nutrition-card]').screenshot({ path: path.join(tmp, 'macros.png') });
   check('sin errores de consola ni CSP', bad.length === 0, bad.join(' | ').slice(0, 300));
   console.log('capturas en', tmp);
   await b.close(); srv.kill(); process.exit(ok ? 0 : 1);

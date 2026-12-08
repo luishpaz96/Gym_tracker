@@ -988,3 +988,15 @@ test('mis rutinas: validar, guardar y elegir la que corresponde al grupo de hoy'
   assert.equal(rtn.matchRoutine(saved, { name: 'PECHO Y BICEPS', exercises: [{ id: 'remo' }] }, byId).id, 'r_pb01'); // mismo nombre
   assert.deepEqual(rtn.routinesOf({ routines: [pechoBi, { id: 'r_bad', name: '' }, null] }, byId).map((x) => x.id), ['r_pb01']);
 });
+
+// ---- Comidas para la IA ----
+import { recentDays } from '../js/coachdata.js';
+test('recentDays: lo que comió cada día, más reciente primero y acotado', () => {
+  const L = (d, slot, label, kcal, p) => ({ logged_on: d, meal_slot: slot, label, kcal, p, c: 10, f: 5 });
+  const logs = [L('2026-12-06', 1, 'Huevo revuelto', 150, 12), L('2026-12-06', 3, 'Refresco de cola', 140, 0), L('2026-12-07', 2, 'x'.repeat(90), 300, 20), L('2026-11-01', 1, 'Viejo', 100, 5)];
+  const r = recentDays(logs, { meals_per_day: 3 }, '2026-12-07');
+  assert.deepEqual(r.map((d) => d.fecha), ['2026-12-07', '2026-12-06']);
+  assert.equal(r[1].kcal, 290); assert.equal(r[1].alimentos.length, 2);
+  assert.match(r[1].alimentos[1], /Refresco de cola · 140 kcal · P 0/);
+  assert.ok(r[0].alimentos[0].length < 120);
+});

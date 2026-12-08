@@ -149,7 +149,14 @@ export function openAiReview(ctx) {
       // 2) Áreas de mejora, en palabras simples
       (r.improve || []).length ? el('section', { class: 'card ai-area' }, el('h3', { class: 'sub', text: 'Dónde puedes mejorar' }),
         el('ul', { class: 'ai-improve' }, r.improve.map((x) => el('li', {}, areaTag(x.area), el('strong', { text: T(x.title, 70) }), x.detail ? el('p', { class: 'muted', text: T(x.detail, 240) }) : null)))) : null,
-      // 3) Objetivos con consejos concretos
+      // 3) Tu comida: qué sí comer y qué dejar para el fin de semana (según lo que registraste)
+      (r.eat_more || []).length || (r.save_for_weekend || []).length ? el('section', { class: 'card ai-area ai-food', 'data-testid': 'ai-food' },
+        el('h3', { class: 'sub', text: 'Tu comida' }),
+        (r.eat_more || []).length ? el('p', { class: 'ai-lab good', text: 'Qué sí comer' }) : null,
+        (r.eat_more || []).length ? el('ul', { class: 'ai-food-list good' }, r.eat_more.map((x) => el('li', {}, el('strong', { text: T(x.item, 60) }), x.why ? el('span', { class: 'muted block', text: T(x.why, 200) }) : null))) : null,
+        (r.save_for_weekend || []).length ? el('p', { class: 'ai-lab weekend', text: 'Mejor para el fin de semana' }) : null,
+        (r.save_for_weekend || []).length ? el('ul', { class: 'ai-food-list weekend' }, r.save_for_weekend.map((x) => el('li', {}, el('strong', { text: T(x.item, 60) }), x.why ? el('span', { class: 'muted block', text: T(x.why, 200) }) : null))) : null) : null,
+      // 4) Objetivos con consejos concretos
       (r.goals || []).length ? el('h3', { class: 'sub ai-goals-h', text: 'Tus objetivos para las próximas 2 semanas' }) : null,
       (r.goals || []).map((g, i) => el('section', { class: 'card ai-area ai-goal' },
         el('div', { class: 'row gap wrap' }, el('span', { class: 'ai-goal-n', text: String(i + 1) }), el('strong', { class: 'grow', text: T(g.title, 90) }), areaTag(g.area)),

@@ -125,14 +125,17 @@ export function validateRoutine(raw: any, exIds: Set<string>) {
 }
 const AREAS = ['entrenamiento', 'alimentacion', 'peso'];
 const areaOf = (v: unknown) => (AREAS.includes(v as string) ? v as string : 'entrenamiento');
+const foodTips = (v: unknown, n: number) => (Array.isArray(v) ? v : []).filter((x: any) => x && typeof x === 'object' && !Array.isArray(x)).slice(0, n)
+  .map((x: any) => ({ item: cleanText(x.item, 60), why: cleanText(x.why, 200) })).filter((x) => x.item);
 export function validateReview(raw: any) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const objs = (v: unknown, n: number) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && !Array.isArray(x)).slice(0, n) : []);
   const improve = objs(raw.improve, 4).map((x: any) => ({ area: areaOf(x.area), title: cleanText(x.title, 70), detail: cleanText(x.detail, 240) })).filter((x) => x.title);
   const goals = objs(raw.goals, 3).map((x: any) => ({ area: areaOf(x.area), title: cleanText(x.title, 90), now: cleanText(x.now, 140), target: cleanText(x.target, 60), actions: strList(x.actions, 4, 180) }))
     .filter((x) => x.title && x.actions.length);
-  const r = { praise: cleanText(raw.praise, 240), wins: strList(raw.wins, 4, 200), improve, goals, weight: cleanText(raw.weight, 220) };
-  return r.praise || r.wins.length || r.improve.length || r.goals.length ? r : null;
+  const r = { praise: cleanText(raw.praise, 240), wins: strList(raw.wins, 4, 200), improve, goals, weight: cleanText(raw.weight, 220),
+    eat_more: foodTips(raw.eat_more, 4), save_for_weekend: foodTips(raw.save_for_weekend, 4) };
+  return r.praise || r.wins.length || r.improve.length || r.goals.length || r.eat_more.length ? r : null;
 }
 // Receta con IA: ingredientes del catálogo de alimentos (food_id) o, si no existe, macros estimados por 100 g.
 export const RECIPE_TAGS = ['alta en proteína', 'rápida', 'vegetariana', 'sin gluten', 'sin lácteos', 'económica', 'meal prep'];
@@ -223,14 +226,16 @@ Orden y tono: empieza SIEMPRE por lo positivo y felicítalo de forma cálida y e
 - "improve": 2-4 áreas de mejora. "area": entrenamiento, alimentacion o peso. "title": qué mejorar en pocas palabras ("Más proteína en el desayuno"). "detail": qué está pasando, con su dato, y por qué importa para su objetivo (1-2 frases sencillas).
 - "goals": 2-3 objetivos para las próximas 2 semanas, ligados a esas áreas. "title": la meta. "now": dónde está hoy con su dato. "target": la cifra meta, corta. "actions": 2-4 consejos prácticos y específicos, con cantidades: un ejercicio concreto de "opciones_de_ejercicio" con cuántas series por semana; más series para un músculo; un alimento concreto y cuánto aporta (p. ej. "Agrega 2 huevos al desayuno: +12 g de proteína"); en qué comida del día. Usa sus alimentos frecuentes y la comida del día con menos proteína cuando sirva.
 - Nunca sugieras ejercicios de "no_disponibles_en_su_gym".
-- "weight": una frase sobre su peso frente a su meta y su ritmo por semana (vacío si no hay datos).`;
+- "weight": una frase sobre su peso frente a su meta y su ritmo por semana (vacío si no hay datos).
+- Comida: revisa "dias_recientes" (lo que de verdad comió, comida por comida). "eat_more": 2-4 alimentos o hábitos que le conviene seguir comiendo o agregar para su objetivo (con cuándo y cuánto, p. ej. "Yogur griego en la colación: +15 g de proteína"); usa sus alimentos cuando sea posible. "save_for_weekend": 1-4 cosas que SÍ aparecen en sus registros y que le conviene dejar como gusto ocasional del fin de semana (refrescos, pan dulce, frituras, alcohol, postres, comida muy calórica…), con el porqué y una alternativa entre semana. Si no come nada así, deja la lista vacía y felicítalo en "praise". Sin culpas ni prohibiciones: equilibrio.`;
 const ROUTINE_SCHEMA = { type: 'object', additionalProperties: false, required: ['title', 'summary', 'items', 'tips'],
   properties: { title: { type: 'string' }, summary: { type: 'string' }, tips: { type: 'array', maxItems: 3, items: { type: 'string' } },
     items: { type: 'array', maxItems: 10, items: { type: 'object', additionalProperties: false, required: ['exercise_id', 'sets', 'reps', 'rest_s', 'focus', 'reason'],
       properties: { exercise_id: { type: 'string' }, sets: { type: 'integer' }, reps: { type: 'string' }, rest_s: { type: 'integer' }, focus: { type: 'string', enum: FOCUS }, reason: { type: 'string' } } } } } };
 const LIST = { type: 'array', maxItems: 5, items: { type: 'string' } };
-const REVIEW_SCHEMA = { type: 'object', additionalProperties: false, required: ['praise', 'wins', 'improve', 'goals', 'weight'],
-  properties: { praise: { type: 'string' }, wins: { ...LIST, maxItems: 4 }, weight: { type: 'string' },
+const FOOD_TIP = { type: 'array', maxItems: 4, items: { type: 'object', additionalProperties: false, required: ['item', 'why'], properties: { item: { type: 'string' }, why: { type: 'string' } } } };
+const REVIEW_SCHEMA = { type: 'object', additionalProperties: false, required: ['praise', 'wins', 'improve', 'goals', 'weight', 'eat_more', 'save_for_weekend'],
+  properties: { praise: { type: 'string' }, wins: { ...LIST, maxItems: 4 }, weight: { type: 'string' }, eat_more: FOOD_TIP, save_for_weekend: FOOD_TIP,
     improve: { type: 'array', maxItems: 4, items: { type: 'object', additionalProperties: false, required: ['area', 'title', 'detail'], properties: { area: { type: 'string', enum: AREAS }, title: { type: 'string' }, detail: { type: 'string' } } } },
     goals: { type: 'array', maxItems: 3, items: { type: 'object', additionalProperties: false, required: ['area', 'title', 'now', 'target', 'actions'],
       properties: { area: { type: 'string', enum: AREAS }, title: { type: 'string' }, now: { type: 'string' }, target: { type: 'string' }, actions: { type: 'array', maxItems: 4, items: { type: 'string' } } } } } } };

@@ -258,7 +258,7 @@ test('review: felicitación, áreas de mejora y objetivos con consejos', async (
   const res = (r.body as any).result;
   expect(res.praise).toContain('Felicidades'); expect(res.improve.length).toBe(2); expect(res.improve[1].area).toBe('entrenamiento');
   expect(res.goals.length).toBe(1); expect(res.goals[0].actions[1]).not.toContain('`');
-  const schema = calls[0].body.generationConfig.responseJsonSchema; expect(schema.required).toEqual(['praise', 'wins', 'improve', 'goals', 'weight']);
+  const schema = calls[0].body.generationConfig.responseJsonSchema; expect(schema.required).toEqual(['praise', 'wins', 'improve', 'goals', 'weight', 'eat_more', 'save_for_weekend']);
   expect(calls[0].body.contents[0].parts[0].text).toContain('empieza SIEMPRE por lo positivo');
   expect(validateReview({})).toBe(null); expect(validateReview([])).toBe(null);
 });
@@ -333,4 +333,15 @@ test('sin emoji en lo que devuelve la IA', async () => {
   expect(cleanText('¡Bien! 💪🏽 Sigue así 🇲🇽 👨‍👩‍👧 ✅ ⚖️', 80)).toBe('¡Bien! Sigue así');
   const r = validateReview({ praise: '¡Felicidades! 🎉', wins: ['🏋️ Banca +8 %'], improve: [], goals: [], weight: '' });
   expect(r!.praise).toBe('¡Felicidades!'); expect(r!.wins[0]).toBe('Banca +8 %');
+});
+test('review: qué sí comer y qué dejar para el fin de semana', async () => {
+  const rv = { praise: 'Bien', wins: [], improve: [], goals: [], weight: '',
+    eat_more: [{ item: 'Huevo en el desayuno', why: '+12 g de proteína' }, { item: '', why: 'sin nombre' }, 'texto suelto'],
+    save_for_weekend: [{ item: 'Refresco', why: 'Lo tomaste 5 de 7 días: 140 kcal cada uno. Entre semana, agua mineral.' }] };
+  const { deps, calls } = mk({ replies: [gem(rv)] });
+  const r = await handle(req({ mode: 'review', context: ctxOk }), deps); expect(r.status).toBe(200);
+  const res = (r.body as any).result;
+  expect(res.eat_more).toEqual([{ item: 'Huevo en el desayuno', why: '+12 g de proteína' }]);
+  expect(res.save_for_weekend[0].item).toBe('Refresco');
+  expect(calls[0].body.contents[0].parts[0].text).toContain('save_for_weekend');
 });
