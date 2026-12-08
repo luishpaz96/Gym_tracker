@@ -407,7 +407,7 @@ export function createDemoApi(seed) {
     async savePlan(plan, source) { lsSet(K.l, { plan, source }); },
     pendingCount: () => 0, pendingList: () => [],
     async listWorkouts() { return lsGet(K.w, []).sort((a, b) => b.performed_on.localeCompare(a.performed_on)); },
-    async saveWorkout(w) { const l = lsGet(K.w, []); l.push(w); lsSet(K.w, l); return { queued: false }; },
+    async saveWorkout(w) { const l = lsGet(K.w, []).filter((x) => x.id !== w.id); l.push(w); lsSet(K.w, l); return { queued: false }; },
     async flush() { return 0; },
     async exportAll() { return { exported_at: new Date().toISOString(), app: 'gym_tracker', demo: true, profile: await api.getProfile(), body_weights: await api.listBodyWeights(), food_logs: await api.listFoodLogs('2000-01-01'), user_foods: await api.listUserFoods(), workouts: await api.listWorkouts() }; },
     async signOut() { Object.values(K).forEach(lsDel); lsDel('gt_draft'); },

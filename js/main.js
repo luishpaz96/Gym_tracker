@@ -99,6 +99,7 @@ async function startApp(api, data) {
     return el('button', { class: 'btn primary block', type: 'button', 'data-testid': 'tech-add', on: { click: () => { m.close(); a.add(ex.id); } } }, icon('mas'), 'Agregar a mi entrenamiento');
   });
   window.addEventListener('gt:unavailable', () => { if (/^#\/(track|biblioteca)?$/.test(location.hash || '#/')) route(ctx); });
+  window.addEventListener('gt:workouts', () => { if (/^#\/summary/.test(location.hash)) route(ctx); }); // p. ej. al cambiar la fecha de una sesión
   if (api.startSync) { // sincronización en segundo plano (no bloquea la interfaz)
     api.onDataChange(async () => {
       try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; ctx.weights = await api.listBodyWeights(); await ctx.refresh(); await ctx.refreshFood(); const r = await api.getPlan(); if (r?.plan) { ctx.plan = r.plan; ctx.planSource = r.source; } } catch { /* se verá en la próxima visita */ }

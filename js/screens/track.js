@@ -33,6 +33,8 @@ let routinesHandler = null; // un solo oyente: el del Track que está en pantall
 export async function render(ctx, root) {
   const unit = ctx.profile?.unit === 'lb' ? 'lb' : 'kg';
   let draft = loadDraft(ctx) || { performed_on: today(), plan_day: null, notes: '', unit, exercises: [] };
+  // Una sesión vacía guardada otro día (p. ej. al cambiar lb/kg) no debe heredar esa fecha: es de hoy (salvo Time Machine).
+  if (!draft.timeMachine && !draft.exercises.length && draft.performed_on !== today()) { draft.performed_on = today(); delete draft.startedAt; }
   let du = normUnit(ctx.profile?.unit || draft.unit);
   draft.exercises.forEach((e) => { e.unit = normUnit(e.unit || draft.unit || du); }); // cada ejercicio tiene su propia unidad
   const persist = () => lsSet(KEY, draft);
@@ -187,7 +189,7 @@ export async function render(ctx, root) {
     return panel;
   }
 
-  function begin() { if (!draft.startedAt) { draft.startedAt = Date.now(); persist(); } }
+  function begin() { if (!draft.startedAt) { draft.startedAt = Date.now(); if (!draft.timeMachine) draft.performed_on = today(); persist(); } }
   function addMany(items) {
     begin();
     items.forEach((it) => {
@@ -360,7 +362,7 @@ export async function render(ctx, root) {
 
   function showResult(w, queued) {
     clear(view);
-    view.append(...[pageHead('Sesión guardada', 'Así te fue: calificación por ejercicio y volumen total.'),
+    view.append(...[pageHead('Sesión guardada', `Del ${longDay(w.performed_on)}. Así te fue: calificación por ejercicio y volumen total.`),
       queued ? el('p', { class: 'banner warn', text: 'Sin conexión: se guardó en este dispositivo y se subirá al reconectar.' }) : null,
       el('section', { class: 'card' }, el('h2', { text: 'Tu calificación' }), renderGrade(ctx, w)),
       el('div', { class: 'row gap' },
@@ -438,6 +440,9 @@ export async function render(ctx, root) {
     const finishBtn = el('button', { class: 'btn primary', type: 'button', on: { click: () => save(finishBtn) } }, 'Terminar');
     const tm = draft.timeMachine && draft.performed_on < today();
     if (tm) { timerEl = null; view.append(tmBanner()); }
+    else if (draft.performed_on !== today()) view.append(el('section', { class: 'card tm-banner', 'data-testid': 'date-warn' },
+      el('div', { class: 'row gap' }, icon('tiempo'), el('div', { class: 'grow' }, el('p', { class: 'eyebrow', text: 'Revisa la fecha' }), el('strong', { text: `Esta sesión se guardará el ${longDay(draft.performed_on)}` }))),
+      el('div', { class: 'row gap' }, el('button', { class: 'btn small grow', type: 'button', 'data-testid': 'date-today', on: { click: () => { draft.performed_on = today(); persist(); draw(); } } }, 'Cambiar a hoy'))));
     view.append(el('div', { class: 'train-bar' },
       tm ? el('div', {}, el('span', { class: 'muted tiny block', text: 'Día' }), el('strong', { text: fmtDate(draft.performed_on) })) : el('div', {}, el('span', { class: 'muted tiny block', text: 'Tiempo' }), timerEl),
       el('div', {}, el('span', { class: 'muted tiny block', text: 'Series' }), el('strong', { text: `${prog.done}/${prog.total}` })),

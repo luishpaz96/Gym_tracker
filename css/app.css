@@ -398,3 +398,4 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .routine-row .mini { display: inline-flex; flex-direction: column; gap: 2px; margin-top: 6px; }
 .routine-row .mini-in { width: 72px; padding: 6px 8px; min-height: 36px; }
 .routine-edit > .btn, .routine-edit > .list { margin-top: 10px; }
+.session-date { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }

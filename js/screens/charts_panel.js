@@ -1,4 +1,4 @@
-import { el, fmtDate, fmtNum, openModal } from '../ui.js';
+import { el, fmtDate, fmtNum, openModal, toast } from '../ui.js';
 import { drawChart } from '../charts.js';
 import { workoutVolume, bestE1RM, toDisplay, weeklySeries, exerciseVolume } from '../calc.js';
 import { sessionsByDateAsc, today } from '../stats.js';
@@ -67,5 +67,20 @@ function openSession(ctx, w, unit) {
     w.exercises.map((e) => el('div', { class: 'detail-ex' }, el('strong', { text: ctx.data.exById[e.exercise_id]?.name || e.exercise_id }),
       el('div', { class: 'muted small', text: e.sets.map((s) => `${toDisplay(s.weight_kg, unit)}×${s.reps}${s.rir !== null ? ` (RIR ${s.rir})` : ''}`).join('  ·  ') + `  —  vol. ${fmtNum(toDisplay(exerciseVolume(e), unit))} ${unit}`}))),
     w.notes ? el('p', { class: 'muted', text: `Notas: ${w.notes}` }) : null);
-  openModal(`Sesión del ${fmtDate(w.performed_on)}`, body);
+  // Cambiar la fecha de una sesión guardada (p. ej. si se registró en el día equivocado).
+  const date = el('input', { class: 'input', type: 'date', value: w.performed_on, max: today(), min: '2000-01-01', 'data-testid': 'session-date', 'aria-label': 'Fecha de la sesión' });
+  const save = el('button', { class: 'btn block', type: 'button', 'data-testid': 'session-date-save', on: { click: async () => {
+    const v = date.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v > today()) return toast('Elige una fecha válida (no futura).', 'bad');
+    if (v === w.performed_on) return m.close();
+    save.disabled = true;
+    try {
+      const { pending, ...clean } = w; void pending;
+      await ctx.api.saveWorkout({ ...clean, performed_on: v });
+      await ctx.refresh(); m.close(); toast(`Sesión movida al ${fmtDate(v)}`);
+      window.dispatchEvent(new CustomEvent('gt:workouts')); // Summary se vuelve a dibujar
+    } catch { save.disabled = false; toast('No se pudo cambiar la fecha. Intenta de nuevo.', 'bad'); }
+  } } }, 'Cambiar fecha');
+  body.append(el('div', { class: 'session-date' }, el('label', { class: 'field' }, el('span', { text: 'Fecha de la sesión' }), date), save));
+  const m = openModal(`Sesión del ${fmtDate(w.performed_on)}`, body);
 }

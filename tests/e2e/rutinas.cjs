@@ -93,6 +93,26 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.screenshot({ path: path.join(tmp, 'tm-comida.png') });
   await p.click('[data-testid=tm-exit]'); await sleep(300);
   check('Comida: "Volver a hoy"', (await p.locator('[data-testid=tm-banner]').count()) === 0);
+  // 9) Regresión: una sesión VACÍA guardada otro día no debe heredar esa fecha al empezar a entrenar
+  await p.evaluate((d) => { localStorage.setItem('gt_draft', JSON.stringify({ performed_on: d, plan_day: null, notes: '', unit: 'kg', exercises: [] })); }, ymd(new Date(Date.now() - 3 * 864e5)));
+  await p.evaluate(() => { location.hash = '#/biblioteca'; }); await sleep(300); await p.evaluate(() => { location.hash = '#/track'; }); await p.waitForSelector('text=Empezar entrenamiento');
+  await p.click('text=Empezar entrenamiento'); await p.waitForSelector('.sheet .picker-list'); await p.locator('.picker-list .list-item .pick').first().click(); await p.click('.sheet-bar .btn'); await p.waitForSelector('.ex-head');
+  check('sin aviso de fecha: la sesión es de hoy', (await p.locator('[data-testid=date-warn]').count()) === 0);
+  const s2 = p.locator('.set').first(); for (const k of [1, 1, 3, 3]) await s2.locator('.step-btn').nth(k).click();
+  await p.click('text=Terminar'); await p.waitForSelector('.grade-letter');
+  const today = ymd(new Date());
+  const ds = await p.evaluate(async () => { const out = []; for (const d of await indexedDB.databases()) { if (!/^gt_/.test(d.name)) continue; const db = await new Promise((r) => { const q = indexedDB.open(d.name); q.onsuccess = () => r(q.result); });
+    if (!db.objectStoreNames.contains('workouts')) continue; const all = await new Promise((r) => { const q = db.transaction('workouts').objectStore('workouts').getAll(); q.onsuccess = () => r(q.result); }); all.forEach((w) => out.push(w.performed_on)); } return out; });
+  check('se guardó con la fecha de HOY', ds.filter((d) => d === today).length === 1, JSON.stringify(ds));
+  // 10) Cambiar la fecha de una sesión guardada desde Summary → Historial
+  await p.click('button:has-text("Listo")'); await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForSelector('text=Historial');
+  await p.locator('section:has(h2:has-text("Historial")) button.pick').filter({ hasText: /hoy|Hoy/ }).first().click().catch(async () => { await p.locator('section:has(h2:has-text("Historial")) button.pick').first().click(); });
+  await p.waitForSelector('[data-testid=session-date]');
+  const target = ymd(new Date(Date.now() - 5 * 864e5));
+  await p.fill('[data-testid=session-date]', target); await p.click('[data-testid=session-date-save]'); await sleep(800);
+  const ds2 = await p.evaluate(async () => { const out = []; for (const d of await indexedDB.databases()) { if (!/^gt_/.test(d.name)) continue; const db = await new Promise((r) => { const q = indexedDB.open(d.name); q.onsuccess = () => r(q.result); });
+    if (!db.objectStoreNames.contains('workouts')) continue; const all = await new Promise((r) => { const q = db.transaction('workouts').objectStore('workouts').getAll(); q.onsuccess = () => r(q.result); }); all.forEach((w) => out.push(w.performed_on)); } return out; });
+  check('Historial: "Cambiar fecha" mueve la sesión sin duplicarla', ds2.length === ds.length && ds2.includes(target), JSON.stringify(ds2));
   check('sin errores', errs.length === 0, errs.join(' | '));
   console.log('capturas en', tmp);
   await b.close(); srv.kill(); process.exit(ok ? 0 : 1);
