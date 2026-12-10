@@ -47,7 +47,18 @@ export function gradeWorkout(results) {
   const down = comparable.filter((r) => r.status === 'down').length;
   const score = (up + 0.5 * same) / comparable.length;
   const letter = letterFor(score);
-  return { letter, score: round(score, 2), up, same, down, text: `${EXPLAIN[letter]} (${up} mejoraron, ${same} igual, ${down} bajaron).` };
+  const fresh = results.length - comparable.length;
+  // Si hubo ejercicios nuevos, la calificación habla solo de los que ya habías hecho (no "casi todos").
+  const which = comparable.length === 1 ? 'el ejercicio que ya habías hecho' : 'los ejercicios que ya habías hecho';
+  const head = !fresh ? EXPLAIN[letter] : {
+    A: `Excelente: superaste tu marca en ${which}.`,
+    B: `Buena sesión: mejoraste en ${which} o te mantuviste.`,
+    C: `Sesión regular: en ${which} te mantuviste, con pocas mejoras.`,
+    D: `Sesión floja en ${which}. Revisa descanso, sueño y comida.`,
+  }[letter];
+  const parts = [up && `${up} ${up === 1 ? 'mejoró' : 'mejoraron'}`, same && `${same} igual`, down && `${down} ${down === 1 ? 'bajó' : 'bajaron'}`,
+    fresh && `${fresh} ${fresh === 1 ? 'es tu primera marca' : 'son tu primera marca'}`].filter(Boolean);
+  return { letter, score: round(score, 2), up, same, down, fresh, text: `${head} (${parts.join(', ')}).` };
 }
 
 // Última sesión anterior que contiene el ejercicio (antes de la fecha dada, o misma fecha con otro id).

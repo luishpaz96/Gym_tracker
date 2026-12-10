@@ -318,7 +318,8 @@
    "gluteo"
   ],
   "secondary": [
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -370,7 +371,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -397,7 +399,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Máquina",
   "where": [
@@ -423,7 +426,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Máquina",
   "where": [
@@ -480,7 +484,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -506,7 +511,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -761,7 +767,8 @@
   "secondary": [
    "dorsales",
    "biceps",
-   "lumbar"
+   "lumbar",
+   "hombro_posterior"
   ],
   "equipment": "Barra",
   "where": [
@@ -788,7 +795,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Máquina",
   "where": [
@@ -842,7 +850,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Polea",
   "where": [
@@ -1910,7 +1919,8 @@
    "pecho"
   ],
   "secondary": [
-   "triceps"
+   "triceps",
+   "hombro_frontal"
   ],
   "equipment": "Barra",
   "where": [
@@ -1963,7 +1973,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -2019,7 +2030,8 @@
   ],
   "secondary": [
    "lumbar",
-   "trapecio"
+   "trapecio",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -2661,7 +2673,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Smith",
   "where": [
@@ -2687,7 +2700,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -3475,7 +3489,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Polea",
   "where": [
@@ -3532,7 +3547,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Máquina",
   "where": [
@@ -3560,7 +3576,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Máquina",
   "where": [
@@ -3648,7 +3665,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Polea",
   "where": [
@@ -3676,7 +3694,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Peso corporal",
   "where": [
@@ -3706,7 +3725,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Otro",
   "where": [
@@ -3736,7 +3756,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Polea",
   "where": [
@@ -3765,7 +3786,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Otro",
   "where": [
@@ -3796,7 +3818,8 @@
   "secondary": [
    "dorsales",
    "biceps",
-   "trapecio"
+   "trapecio",
+   "hombro_posterior"
   ],
   "equipment": "Barra",
   "where": [
@@ -5955,7 +5978,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -5984,7 +6008,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6012,7 +6037,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6039,7 +6065,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6067,7 +6094,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6148,7 +6176,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Máquina",
   "where": [
@@ -6176,7 +6205,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Máquina",
   "where": [
@@ -6203,7 +6233,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Peso corporal",
   "where": [
@@ -6232,7 +6263,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Peso corporal",
   "where": [
@@ -6261,7 +6293,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -6290,7 +6323,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Mancuernas",
   "where": [
@@ -6319,7 +6353,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Smith",
   "where": [
@@ -6347,7 +6382,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Otro",
   "where": [
@@ -6376,7 +6412,8 @@
   ],
   "secondary": [
    "gluteo",
-   "lumbar"
+   "lumbar",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6433,7 +6470,8 @@
    "cuadriceps"
   ],
   "secondary": [
-   "gluteo"
+   "gluteo",
+   "aductores"
   ],
   "equipment": "Otro",
   "where": [
@@ -6463,7 +6501,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Otro",
   "where": [
@@ -6492,7 +6531,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Peso corporal",
   "where": [
@@ -6521,7 +6561,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6549,7 +6590,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6605,7 +6647,8 @@
   ],
   "secondary": [
    "gluteo",
-   "femoral"
+   "femoral",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6859,7 +6902,8 @@
    "gluteo"
   ],
   "secondary": [
-   "lumbar"
+   "lumbar",
+   "aductores"
   ],
   "equipment": "Barra",
   "where": [
@@ -6946,7 +6990,8 @@
   ],
   "secondary": [
    "cuadriceps",
-   "lumbar"
+   "lumbar",
+   "aductores"
   ],
   "equipment": "Máquina",
   "where": [
@@ -6975,7 +7020,8 @@
   ],
   "secondary": [
    "femoral",
-   "lumbar"
+   "lumbar",
+   "aductores"
   ],
   "equipment": "Otro",
   "where": [
@@ -7701,7 +7747,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Polea",
   "where": [
@@ -7737,7 +7784,8 @@
   ],
   "secondary": [
    "dorsales",
-   "biceps"
+   "biceps",
+   "hombro_posterior"
   ],
   "equipment": "Polea",
   "where": [

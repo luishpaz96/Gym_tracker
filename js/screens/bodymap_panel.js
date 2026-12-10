@@ -31,9 +31,10 @@ export async function render(ctx, root) {
     const s = byId[selected];
     const pct = s.target ? Math.round((s.sets / s.target) * 100) : 0;
     detail.append(el('div', { class: 'row between' }, el('h2', { text: s.name }), el('span', { class: `badge st-${s.status}`, text: STATUS_LABEL[s.status] })),
-      el('p', { text: `${fmtNum(s.sets, 1)} de ${s.target} series (${pct} %)` }));
-    const exs = Object.entries(s.exercises);
-    detail.append(exs.length ? el('ul', { class: 'list' }, exs.map(([id, n]) => el('li', { class: 'list-item' }, ctx.data.exById[id] ? playButton(id, ctx.data.exById[id].name) : null, el('span', { class: 'grow', text: ctx.data.exById[id]?.name || id }), el('span', { class: 'muted', text: `${fmtNum(n, 1)} series` }))))
+      el('p', { text: `${fmtNum(s.sets, 1)} de ${s.target} series esta semana (${pct} %)${s.sets < s.target ? ` · te faltan ${fmtNum(s.target - s.sets, 1)}` : ''}` }),
+      el('p', { class: 'muted small', text: 'La meta es semanal (lunes a domingo): suma las series de todos tus entrenamientos. Cada serie cuenta 1 si el músculo es el principal del ejercicio y 0.5 si es secundario.' }));
+    const exs = Object.entries(s.exercises).sort((a, b) => b[1] - a[1]);
+    detail.append(exs.length ? el('ul', { class: 'list' }, exs.map(([id, n]) => { const def = ctx.data.exById[id], main = def?.primary?.includes(s.id); return el('li', { class: 'list-item' }, def ? playButton(id, def.name) : null, el('span', { class: 'grow' }, el('span', { text: def?.name || id }), el('span', { class: 'muted small block', text: main ? 'Músculo principal' : `Secundario: ${fmtNum(n / 0.5)} series × 0.5` })), el('strong', { text: `${fmtNum(n, 1)}` })); }))
       : el('p', { class: 'muted', text: 'Sin series esta semana.' }));
   }
 
@@ -44,8 +45,10 @@ export async function render(ctx, root) {
   root.append(detail);
 
   // Lista accesible de todos los músculos
-  root.append(el('section', { class: 'card' }, el('h2', { text: 'Todos los músculos' }), el('ul', { class: 'list' }, status.map((s) =>
+  // Desglose corto: de qué ejercicios salen las series de cada músculo (p. ej. "Sentadilla en Smith 3 · Prensa 3")
+  const breakdown = (st) => Object.entries(st.exercises).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => `${ctx.data.exById[id]?.name || id} ${fmtNum(n, 1)}`).join(' · ');
+  root.append(el('section', { class: 'card' }, el('h2', { text: 'Todos los músculos' }), el('p', { class: 'muted small', text: 'Series de esta semana contra tu meta semanal. Toca un músculo para ver el detalle.' }), el('ul', { class: 'list', 'data-testid': 'muscle-list' }, status.map((s) =>
     el('li', {}, el('button', { class: 'pick', type: 'button', on: { click: () => { select(s.id); const v = ctx.data.muscleById[s.id].view; if (v !== 'both' && v !== view) { view = v; showMap(); } detail.scrollIntoView({ block: 'nearest' }); } } },
-      el('span', { class: `dot st-${s.status}`, 'aria-hidden': 'true' }), el('span', { class: 'grow', text: s.name }),
+      el('span', { class: `dot st-${s.status}`, 'aria-hidden': 'true' }), el('span', { class: 'grow' }, el('span', { text: s.name }), breakdown(s) ? el('span', { class: 'muted tiny block muscle-from', text: breakdown(s) }) : null),
       el('span', { class: 'muted small', text: `${fmtNum(s.sets, 1)}/${s.target} · ${STATUS_LABEL[s.status]}` })))))));
 }

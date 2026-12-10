@@ -106,6 +106,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('se guardó con la fecha de HOY', ds.filter((d) => d === today).length === 1, JSON.stringify(ds));
   // 10) Cambiar la fecha de una sesión guardada desde Summary → Historial
   await p.click('button:has-text("Listo")'); await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForSelector('text=Historial');
+  // Semáforo: cada músculo dice de qué ejercicios salen sus series
+  check('Summary: desglose por ejercicio en la lista de músculos', (await p.locator('[data-testid=muscle-list] .muscle-from').count()) >= 1);
+  await p.locator('[data-testid=muscle-list] li').filter({ has: p.locator('.muscle-from') }).first().locator('button').click(); await sleep(300);
+  check('Summary: el detalle explica la meta semanal y el 0.5', /meta es semanal/.test(await p.locator('main').innerText()));
+  await p.locator('[data-testid=muscle-list]').screenshot({ path: path.join(tmp, 'musculos.png') });
   await p.locator('section:has(h2:has-text("Historial")) button.pick').filter({ hasText: /hoy|Hoy/ }).first().click().catch(async () => { await p.locator('section:has(h2:has-text("Historial")) button.pick').first().click(); });
   await p.waitForSelector('[data-testid=session-date]');
   const target = ymd(new Date(Date.now() - 5 * 864e5));

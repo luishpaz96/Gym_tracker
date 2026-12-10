@@ -1000,3 +1000,19 @@ test('recentDays: lo que comió cada día, más reciente primero y acotado', () 
   assert.match(r[1].alimentos[1], /Refresco de cola · 140 kcal · P 0/);
   assert.ok(r[0].alimentos[0].length < 120);
 });
+
+// ---- Calificación con ejercicios nuevos y conteo de músculos ----
+test('calificación: con ejercicios nuevos no dice "casi todos"', () => {
+  const g = grading.gradeWorkout([{ status: 'up' }, { status: 'new' }, { status: 'new' }, { status: 'new' }, { status: 'new' }]);
+  assert.equal(g.letter, 'A'); assert.match(g.text, /el ejercicio que ya habías hecho/); assert.match(g.text, /1 mejoró, 4 son tu primera marca/); assert.doesNotMatch(g.text, /casi todos|0 igual|0 bajaron/);
+  const h = grading.gradeWorkout([{ status: 'up' }, { status: 'up' }, { status: 'same' }]);
+  assert.match(h.text, /casi todos/); assert.match(h.text, /2 mejoraron, 1 igual\)/);
+});
+test('catálogo: sentadillas/prensa/zancadas/peso muerto cuentan aductores; remos, hombro posterior', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ex = JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8')), by = Object.fromEntries(ex.map((e) => [e.id, e]));
+  for (const id of ['sentadilla_smith', 'prensa', 'sentadilla', 'goblet', 'zancadas', 'bulgara', 'peso_muerto']) assert.ok([...by[id].primary, ...by[id].secondary].includes('aductores'), id);
+  for (const id of ['remo_barra', 'remo_polea', 'remo_maq']) assert.ok(by[id].secondary.includes('hombro_posterior'), id);
+  for (const id of ['extension', 'curl_femoral_acostado', 'hip_thrust']) assert.ok(!by[id].secondary.includes('aductores'), id);
+  for (const e of ex) assert.ok(!e.primary.some((m) => e.secondary.includes(m)), `${e.id}: músculo principal repetido como secundario`);
+});
