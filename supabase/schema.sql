@@ -146,6 +146,10 @@ alter table public.profiles add column if not exists rec_feedback jsonb;
 -- Mis rutinas (Track): lista de rutinas guardadas por el usuario.
 alter table public.profiles add column if not exists routines jsonb;
 alter table public.profiles drop constraint if exists profiles_routines_chk;
+-- Home gym: equipo que el usuario tiene en casa (lista de ids; [] = solo peso corporal; null = sin configurar).
+alter table public.profiles add column if not exists home_equipment jsonb;
+alter table public.profiles drop constraint if exists profiles_home_equipment_chk;
+alter table public.profiles add constraint profiles_home_equipment_chk check (home_equipment is null or (jsonb_typeof(home_equipment) = 'array' and jsonb_array_length(home_equipment) <= 30));
 alter table public.profiles add constraint profiles_routines_chk check (routines is null or (jsonb_typeof(routines) = 'array' and jsonb_array_length(routines) <= 30 and pg_column_size(routines) < 65000));
 alter table public.profiles drop constraint if exists profiles_rec_feedback_chk;
 alter table public.profiles add constraint profiles_rec_feedback_chk check (rec_feedback is null or (jsonb_typeof(rec_feedback) = 'object' and pg_column_size(rec_feedback) < 16000));

@@ -3660,7 +3660,8 @@
   ],
   "equipment": "Otro",
   "where": [
-   "gym"
+   "gym",
+   "casa"
   ],
   "cues": [
    "Disco o mancuerna sujeta al cinturón.",

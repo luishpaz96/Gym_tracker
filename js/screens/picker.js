@@ -77,7 +77,7 @@ export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd, on
       const rec = recentExercises(ctx.workouts).filter((id) => ctx.data.exById[id] && fitsWhere(ctx.data.exById[id], w) && !have.has(id) && !recRows.some((r) => r.exercise.id === id));
       list.append(...section('Recientes', rec.map((id) => row(ctx.data.exById[id], muscles(ctx.data.exById[id]), { id }))));
     }
-    const all = searchExercises(ctx.data.exercises, { query, group, where: w });
+    const all = searchExercises(ctx.data.exercises, { query, group }).filter((e) => fitsWhere(e, w));
     list.append(el('h3', { class: 'sub', text: plain ? `Ejercicios ${w === 'casa' ? 'para casa' : 'de gym'} (${all.length})` : `${all.length} resultado${all.length === 1 ? '' : 's'} ${w === 'casa' ? 'para casa' : 'de gym'}` }));
     if (!all.length) list.append(el('p', { class: 'muted pad', text: `Sin resultados ${w === 'casa' ? 'para casa' : 'de gym'}. Prueba otra palabra, quita el filtro de grupo o cambia a ${w === 'casa' ? 'En el gym' : 'En casa'}.` }));
     list.append(el('ul', { class: 'list' }, all.slice(0, limit).map((e) => row(e, muscles(e), { id: e.id }))));

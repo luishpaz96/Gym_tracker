@@ -4,6 +4,8 @@ import { toDisplay, fromDisplay, convertTyped, normUnit } from '../units.js';
 import { validateProfileInput, ageOf } from '../profile.js';
 import { today } from '../stats.js';
 import { regenerate, latestWeight } from '../planctl.js';
+import { onboardingHomeGym } from './homegym_ui.js';
+import { setHomeEquipment } from '../where.js';
 
 function field(label, input, hint) {
   const err = el('span', { class: 'field-err', role: 'alert' });
@@ -39,7 +41,8 @@ export function renderProfileForm(ctx, host, { mode, onDone }) {
     u = nu; ctx.profile = { ...ctx.profile, unit: nu }; relabel(); mountToggle();
   }
   const btn = el('button', { class: 'btn primary block big', type: 'submit' }, mode === 'edit' ? 'Guardar perfil' : 'Guardar y crear mi plan');
-  const form = el('form', { novalidate: true }, toggleHost, Object.values(rows).map((r) => r.node), btn);
+  const hg = mode === 'onboarding' && ctx.data?.exercises ? onboardingHomeGym(ctx) : null; // home gym opcional al crear la cuenta
+  const form = el('form', { novalidate: true }, toggleHost, Object.values(rows).map((r) => r.node), hg?.node, btn);
   relabel(); mountToggle();
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -56,6 +59,7 @@ export function renderProfileForm(ctx, host, { mode, onDone }) {
         v.keepPlan = true;
       }
       ctx.profile = { ...p, unit: u, birth_year: v.values.birth_year, sex: v.values.sex, height_cm: v.values.height_cm, goal_weight_kg: v.values.goal_weight_kg, days_per_week: v.values.days_per_week };
+      const eq = hg?.value(); if (eq) { ctx.profile.home_equipment = eq; setHomeEquipment(eq); }
       await ctx.api.saveProfile(ctx.profile);
       if (v.values.weight_kg) { await ctx.api.addBodyWeight(today(), v.values.weight_kg); ctx.weights = await ctx.api.listBodyWeights(); }
       if (mode === 'onboarding' || (changedPlanInputs && !v.keepPlan)) await regenerate(ctx);

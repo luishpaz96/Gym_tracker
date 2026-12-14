@@ -2,6 +2,7 @@ import { pushControls } from '../pushui.js';
 import { openPrivacy } from '../privacy.js';
 import { el, toast, confirmWord, confirmDialog , pageHead } from '../ui.js';
 import { renderProfileForm } from './onboarding.js';
+import { homeGymCard } from './homegym_ui.js';
 import * as CFG from '../config.js';
 import { regenerate, PRESET_NAME, goalOf } from '../planctl.js';
 import { GOAL_LABEL, goalNotes } from '../plan-generator.js';
@@ -37,6 +38,7 @@ export async function render(ctx, root) {
   } } }, 'Guardar');
   root.append(el('section', { class: 'card', id: 'notificaciones' }, el('h2', { text: 'Notificaciones' }), pushControls(ctx)));
   root.append(el('section', { class: 'card', id: 'horario' }, el('h2', { text: 'Horario de entrenamiento' }), el('div', { class: 'row gap' }, tt, ttSave)));
+  root.append(homeGymCard(ctx));
 
   // Perfil y plan
   const prof = el('section', { class: 'card' }, el('h2', { text: 'Mi perfil' }));

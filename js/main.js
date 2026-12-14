@@ -15,6 +15,7 @@ import { createBell } from './notifyui.js';
 import { installViewportFix } from './viewport.js';
 import { setTechniqueExtra, setTechniqueTop } from './technique.js';
 import { workoutAdder } from './workoutadder.js';
+import { setHomeEquipment } from './where.js';
 import { noGymButton } from './unavailable.js';
 
 const demo = new URLSearchParams(location.search).get('demo') === '1';
@@ -59,6 +60,7 @@ async function route(ctx) {
   const name = ROUTES[id] ? id : (ALIAS[id] || 'track');
   document.querySelectorAll('.nav-item').forEach((a) => { const on = a.dataset.route === name; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const root = clear(viewEl());
+  setHomeEquipment(ctx.profile?.home_equipment); // "En casa" con el equipo de tu home gym
   try {
     const mod = await ROUTES[name]();
     await mod.render(ctx, root);

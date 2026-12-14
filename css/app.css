@@ -417,3 +417,9 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 /* Switch Gym / Casa */
 .seg.where-switch { margin: 0 0 10px; }
 .sheet-top .seg.where-switch { margin: 4px 0 8px; }
+/* Home gym */
+.chips.eq-chips { margin: 8px 0; flex-wrap: wrap; overflow: visible; }
+.buy-list { margin: 6px 0 0; padding-left: 22px; }
+.buy-list li { margin-bottom: 12px; }
+.buy-gain { color: var(--good); margin-top: 2px; }
+.onb-homegym > div:not(.hidden) { margin-top: 8px; }

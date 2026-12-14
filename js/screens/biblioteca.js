@@ -2,7 +2,7 @@ import { el, clear, icon, pageHead } from '../ui.js';
 import { searchExercises } from '../search.js';
 import { openTechnique, playButton } from '../technique.js';
 import { exTags } from '../unavailable.js';
-import { whereSwitch, getWhere } from '../where.js';
+import { whereSwitch, getWhere, fitsWhere, homeConfigured } from '../where.js';
 
 export async function render(ctx, root) {
   let group = null, query = '', limit = 60;
@@ -16,8 +16,8 @@ export async function render(ctx, root) {
   function fill() {
     [...chips.children].forEach((c, i) => { c.classList.toggle('on', groups[i] === group); c.setAttribute('aria-pressed', String(groups[i] === group)); });
     clear(list);
-    const w = getWhere(), res = searchExercises(ctx.data.exercises, { query, group, where: w });
-    count.textContent = `${res.length} ejercicio${res.length === 1 ? '' : 's'} ${w === 'casa' ? 'para casa (mancuernas, banco inclinable y declinable, dominadas, fondos, ligas o peso corporal)' : 'de gym'}`;
+    const w = getWhere(), res = searchExercises(ctx.data.exercises, { query, group }).filter((e) => fitsWhere(e, w));
+    count.textContent = `${res.length} ejercicio${res.length === 1 ? '' : 's'} ${w === 'casa' ? (homeConfigured() ? 'con el equipo de tu home gym' : 'para casa (mancuernas, banco, dominadas, fondos, ligas o peso corporal). Configura tu equipo en Cuenta → Home gym') : 'de gym'}`;
     res.slice(0, limit).forEach((e) => list.append(el('li', { class: 'list-item tight' }, playButton(e.id, e.name), el('button', { class: 'pick nb', type: 'button', 'aria-label': `Ficha de ${e.name}`, on: { click: () => openTechnique(e.id) } },
       el('span', { class: 'grow' }, el('strong', { text: e.name }), el('span', { class: 'muted small block', text: `${e.group} · ${e.equipment}${exTags(ctx, e.id)}` }))))));
     if (res.length > limit) list.append(el('li', {}, el('button', { class: 'btn block', type: 'button', on: { click: () => { limit += 60; fill(); } } }, `Mostrar más (${res.length - limit} restantes)`)));

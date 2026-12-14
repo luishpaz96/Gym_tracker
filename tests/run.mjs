@@ -1029,3 +1029,28 @@ test('catálogo: en casa solo mancuernas, banco inclinable, dominadas, fondos, l
   const muscles = new Set(ex.filter((e) => e.where.includes('casa')).flatMap((e) => e.primary));
   for (const m of ['pecho', 'dorsales', 'cuadriceps', 'femoral', 'gluteo', 'hombro_lateral', 'biceps', 'triceps', 'pantorrilla', 'abdomen']) assert.ok(muscles.has(m), `sin ejercicios de casa para ${m}`);
 });
+
+// ---- Home gym ----
+import * as hg from '../js/homegym.js';
+test('home gym: qué necesita cada ejercicio, lo típico = etiqueta casa, y qué comprar', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ex = JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8')), by = Object.fromEntries(ex.map((e) => [e.id, e]));
+  const req = (id) => hg.requirementsOf(by[id]);
+  assert.deepEqual(req('m_banca'), ['mancuernas', 'banco']); assert.deepEqual(req('curl'), ['mancuernas']); assert.deepEqual(req('dom'), ['barra_dominadas']);
+  assert.deepEqual(req('fondos_p'), ['barras_fondos']); assert.deepEqual(req('press_declinado_mancuernas'), ['mancuernas', 'banco_declinable']);
+  assert.deepEqual(req('sentadilla'), ['barra_olimpica', 'rack']); assert.deepEqual(req('banca'), ['barra_olimpica', 'rack', 'banco']);
+  assert.deepEqual(req('flexiones'), []); assert.equal(req('prensa'), null); assert.equal(req('sentadilla_smith'), null);
+  assert.deepEqual(req('sentadilla_banda'), ['ligas']); assert.deepEqual(req('swing_kettlebell_una_mano'), ['kettlebell']);
+  // lo típico (sin configurar) coincide exactamente con la etiqueta "casa" del catálogo
+  const typical = new Set(hg.DEFAULT_HOME);
+  assert.deepEqual(ex.filter((e) => hg.canDoAtHome(e, typical)).map((e) => e.id), ex.filter((e) => e.where.includes('casa')).map((e) => e.id));
+  // el banco declinable también sirve como banco plano
+  assert.ok(hg.canDoAtHome(by.m_banca, new Set(['mancuernas', 'banco_declinable'])));
+  assert.ok(!hg.canDoAtHome(by.m_banca, new Set(['mancuernas'])));
+  // qué comprar: sin nada → mancuernas primero; con mancuernas → banco; con mancuernas y banco → barra de dominadas
+  assert.equal(hg.shoppingAdvice(ex, [])[0].id, 'mancuernas');
+  assert.equal(hg.shoppingAdvice(ex, ['mancuernas'])[0].id, 'banco');
+  assert.equal(hg.shoppingAdvice(ex, ['mancuernas', 'banco'])[0].id, 'barra_dominadas');
+  assert.ok(hg.shoppingAdvice(ex, []).every((t) => t.unlocked >= 2));
+  assert.deepEqual(hg.cleanEquipment(['mancuernas', 'x', 'mancuernas']), ['mancuernas']); assert.equal(hg.cleanEquipment('no'), null);
+});
