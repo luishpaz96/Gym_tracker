@@ -1,5 +1,6 @@
 // Selector de ejercicios a pantalla completa: búsqueda, grupos con icono, Recomendados, Recientes y selección múltiple.
 import { el, clear, icon, openSheet } from '../ui.js';
+import { whereSwitch, getWhere, fitsWhere } from '../where.js';
 import { exTags } from '../unavailable.js';
 import { searchExercises } from '../search.js';
 import { normalize } from '../search.js';
@@ -28,7 +29,7 @@ export function recentExercises(workouts, limit = 8) {
 
 // recs: [{exercise, sets, reps, sub}]; onAdd(items) recibe [{id, sets, reps}] en el orden elegido.
 export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd, onCancel, title = 'Agregar ejercicios' }) {
-  let query = '', group = null, home = false, limit = PAGE;
+  let query = '', group = null, limit = PAGE;
   const sel = new Map();
   let added = false;
   const sheet = openSheet(title, { onClose: () => { if (!added) onCancel?.(); } });
@@ -36,12 +37,11 @@ export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd, on
   const chips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Grupo muscular' });
   const groups = [null, ...ctx.data.groups];
   groups.forEach((g) => chips.append(el('button', { class: 'chip', type: 'button', on: { click: () => { group = g; limit = PAGE; fill(); } } }, g ? icon(groupIcon(g)) : null, g || 'Todos')));
-  const homeBox = el('input', { type: 'checkbox', 'aria-label': 'Solo ejercicios para casa', on: { change: (e) => { home = e.target.checked; limit = PAGE; fill(); } } });
   const list = el('div', { class: 'picker-list' });
   const bar = el('div', { class: 'sheet-bar hidden' });
   const addBtn = el('button', { class: 'btn primary big block', type: 'button' });
   bar.append(addBtn);
-  sheet.body.append(el('div', { class: 'sheet-top' }, el('div', { class: 'search' }, icon('buscar'), search), chips, el('label', { class: 'check' }, homeBox, ' Solo ejercicios para casa')), list, bar);
+  sheet.body.append(el('div', { class: 'sheet-top' }, whereSwitch(() => { limit = PAGE; fill(); }), el('div', { class: 'search' }, icon('buscar'), search), chips), list, bar);
 
   const toggle = (item) => { if (sel.has(item.id)) sel.delete(item.id); else sel.set(item.id, item); refreshBar(); fill(true); };
   function refreshBar() {
@@ -70,16 +70,16 @@ export function openExercisePicker(ctx, { have = new Set(), recs = [], onAdd, on
     [...chips.children].forEach((c, i) => { c.classList.toggle('on', groups[i] === group); c.setAttribute('aria-pressed', String(groups[i] === group)); });
     const y = sheet.body.scrollTop;
     clear(list);
-    const plain = !query && !group && !home;
+    const plain = !query && !group, w = getWhere();
     if (plain) {
-      const recRows = recs.filter((r) => !have.has(r.exercise.id));
+      const recRows = recs.filter((r) => !have.has(r.exercise.id) && fitsWhere(r.exercise, w));
       list.append(...section('Recomendados', recRows.map((r) => row(r.exercise, r.sub || muscles(r.exercise), { id: r.exercise.id, sets: r.sets, reps: r.reps }))));
-      const rec = recentExercises(ctx.workouts).filter((id) => ctx.data.exById[id] && !have.has(id) && !recRows.some((r) => r.exercise.id === id));
+      const rec = recentExercises(ctx.workouts).filter((id) => ctx.data.exById[id] && fitsWhere(ctx.data.exById[id], w) && !have.has(id) && !recRows.some((r) => r.exercise.id === id));
       list.append(...section('Recientes', rec.map((id) => row(ctx.data.exById[id], muscles(ctx.data.exById[id]), { id }))));
     }
-    const all = searchExercises(ctx.data.exercises, { query, group, where: home ? 'casa' : null });
-    list.append(el('h3', { class: 'sub', text: plain ? `Todos los ejercicios (${all.length})` : `${all.length} resultado${all.length === 1 ? '' : 's'}` }));
-    if (!all.length) list.append(el('p', { class: 'muted pad', text: 'Sin resultados. Prueba otra palabra o quita el filtro de grupo.' }));
+    const all = searchExercises(ctx.data.exercises, { query, group, where: w });
+    list.append(el('h3', { class: 'sub', text: plain ? `Ejercicios ${w === 'casa' ? 'para casa' : 'de gym'} (${all.length})` : `${all.length} resultado${all.length === 1 ? '' : 's'} ${w === 'casa' ? 'para casa' : 'de gym'}` }));
+    if (!all.length) list.append(el('p', { class: 'muted pad', text: `Sin resultados ${w === 'casa' ? 'para casa' : 'de gym'}. Prueba otra palabra, quita el filtro de grupo o cambia a ${w === 'casa' ? 'En el gym' : 'En casa'}.` }));
     list.append(el('ul', { class: 'list' }, all.slice(0, limit).map((e) => row(e, muscles(e), { id: e.id }))));
     if (all.length > limit) list.append(el('button', { class: 'btn block', type: 'button', on: { click: () => { limit += PAGE; fill(true); } } }, `Mostrar más (${all.length - limit} restantes)`));
     if (keepScroll) sheet.body.scrollTop = y;

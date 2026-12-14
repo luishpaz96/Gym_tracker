@@ -1016,3 +1016,16 @@ test('catálogo: sentadillas/prensa/zancadas/peso muerto cuentan aductores; remo
   for (const id of ['extension', 'curl_femoral_acostado', 'hip_thrust']) assert.ok(!by[id].secondary.includes('aductores'), id);
   for (const e of ex) assert.ok(!e.primary.some((m) => e.secondary.includes(m)), `${e.id}: músculo principal repetido como secundario`);
 });
+
+// ---- Gym / Casa ----
+test('catálogo: en casa solo mancuernas, banco inclinable, dominadas, fondos, ligas y peso corporal; gym = todo', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ex = JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8')), by = Object.fromEntries(ex.map((e) => [e.id, e]));
+  assert.ok(ex.every((e) => e.where.includes('gym')), 'todo se puede en el gym');
+  for (const e of ex.filter((x) => x.where.includes('casa'))) assert.ok(['Mancuernas', 'Peso corporal', 'Ligas', 'Otro'].includes(e.equipment), `${e.id}: ${e.equipment} no es de casa`);
+  for (const id of ['dom', 'fondos_p', 'flexiones', 'goblet', 'bulgara', 'elevacion_lateral_banda', 'femoral_desl', 'plancha']) assert.ok(by[id].where.includes('casa'), `${id} debería ser de casa`);
+  for (const id of ['sentadilla', 'banca', 'prensa', 'remo_suspendido', 'swing_kettlebell_una_mano', 'curl_predicador_mancuernas', 'rueda_abdominal']) assert.ok(!by[id].where.includes('casa'), `${id} no es de casa`);
+  for (const id of ['press_declinado_mancuernas', 'aperturas_declinadas_mancuernas', 'triceps_declinado_mancuerna', 'crunch_declinado']) assert.ok(by[id].where.includes('casa'), `${id}: el banco también se declina`);
+  const muscles = new Set(ex.filter((e) => e.where.includes('casa')).flatMap((e) => e.primary));
+  for (const m of ['pecho', 'dorsales', 'cuadriceps', 'femoral', 'gluteo', 'hombro_lateral', 'biceps', 'triceps', 'pantorrilla', 'abdomen']) assert.ok(muscles.has(m), `sin ejercicios de casa para ${m}`);
+});

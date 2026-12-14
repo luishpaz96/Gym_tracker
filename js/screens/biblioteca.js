@@ -2,6 +2,7 @@ import { el, clear, icon, pageHead } from '../ui.js';
 import { searchExercises } from '../search.js';
 import { openTechnique, playButton } from '../technique.js';
 import { exTags } from '../unavailable.js';
+import { whereSwitch, getWhere } from '../where.js';
 
 export async function render(ctx, root) {
   let group = null, query = '', limit = 60;
@@ -15,14 +16,14 @@ export async function render(ctx, root) {
   function fill() {
     [...chips.children].forEach((c, i) => { c.classList.toggle('on', groups[i] === group); c.setAttribute('aria-pressed', String(groups[i] === group)); });
     clear(list);
-    const res = searchExercises(ctx.data.exercises, { query, group });
-    count.textContent = `${res.length} ejercicio${res.length === 1 ? '' : 's'}`;
+    const w = getWhere(), res = searchExercises(ctx.data.exercises, { query, group, where: w });
+    count.textContent = `${res.length} ejercicio${res.length === 1 ? '' : 's'} ${w === 'casa' ? 'para casa (mancuernas, banco inclinable y declinable, dominadas, fondos, ligas o peso corporal)' : 'de gym'}`;
     res.slice(0, limit).forEach((e) => list.append(el('li', { class: 'list-item tight' }, playButton(e.id, e.name), el('button', { class: 'pick nb', type: 'button', 'aria-label': `Ficha de ${e.name}`, on: { click: () => openTechnique(e.id) } },
       el('span', { class: 'grow' }, el('strong', { text: e.name }), el('span', { class: 'muted small block', text: `${e.group} · ${e.equipment}${exTags(ctx, e.id)}` }))))));
     if (res.length > limit) list.append(el('li', {}, el('button', { class: 'btn block', type: 'button', on: { click: () => { limit += 60; fill(); } } }, `Mostrar más (${res.length - limit} restantes)`)));
-    if (!res.length) list.append(el('li', { class: 'muted pad', text: 'Sin resultados.' }));
+    if (!res.length) list.append(el('li', { class: 'muted pad', text: w === 'casa' ? 'Sin resultados para casa. Prueba otra palabra o cambia a En el gym.' : 'Sin resultados.' }));
   }
   search.addEventListener('input', () => { query = search.value; limit = 60; fill(); });
-  root.append(el('div', { class: 'search' }, icon('buscar'), search), chips, count, list);
+  root.append(whereSwitch(() => { limit = 60; fill(); }), el('div', { class: 'search' }, icon('buscar'), search), chips, count, list);
   fill();
 }

@@ -1,0 +1,25 @@
+// Dónde entrenas (Gym / Casa): filtra los ejercicios que se ven o se pueden elegir (Biblioteca y "Agregar ejercicio").
+// Se recuerda en este teléfono; al cambiarlo en un lado, cambia en todos.
+import { el } from './ui.js';
+
+const KEY = 'gt-where';
+export const WHERE_LABEL = { gym: 'Gym', casa: 'Casa' };
+export const getWhere = () => { try { return localStorage.getItem(KEY) === 'casa' ? 'casa' : 'gym'; } catch { return 'gym'; } };
+export function setWhere(w) {
+  const v = w === 'casa' ? 'casa' : 'gym';
+  try { localStorage.setItem(KEY, v); } catch { /* sin almacenamiento: dura mientras la app esté abierta */ }
+  window.dispatchEvent(new CustomEvent('gt:where', { detail: v }));
+}
+/** ¿El ejercicio se puede hacer ahí? (el catálogo marca cada uno como gym, casa o ambos) */
+export const fitsWhere = (e, w = getWhere()) => (e?.where || []).includes(w);
+
+/** Switch Gym / Casa. onChange(w) se llama al cambiarlo. */
+export function whereSwitch(onChange) {
+  const box = el('div', { class: 'seg where-switch', role: 'group', 'aria-label': 'Dónde entrenas', 'data-testid': 'where-switch' });
+  const paint = () => [...box.children].forEach((b) => { const on = b.dataset.where === getWhere(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  for (const w of ['gym', 'casa']) {
+    box.append(el('button', { class: 'seg-btn', type: 'button', 'data-where': w, on: { click: () => { if (w === getWhere()) return; setWhere(w); paint(); onChange?.(w); } } }, w === 'gym' ? 'En el gym' : 'En casa'));
+  }
+  paint();
+  return box;
+}
