@@ -63,16 +63,55 @@ export async function loadVideo(video, file) {
     try { video.currentTime = 1e7; await once(video, 'seeked', 8000); d = video.duration || video.currentTime; video.currentTime = 0; await once(video, 'seeked', 8000); } catch { d = 0; }
   }
   if (!(d > 0.4)) { URL.revokeObjectURL(url); throw new Error('El video es demasiado corto.'); }
+  primeVideo(video).then(() => { try { if (video.currentTime < 0.05) video.currentTime = 0.05; } catch { /* vista previa */ } }); // muestra el primer cuadro
   return { url, duration: r2(d) };
 }
 
+// Espera a que algo sea cierto (revisando cada 40 ms) o se acabe el tiempo.
+function until(cond, ms) {
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const tick = () => { if (cond()) return resolve(true); if (Date.now() - t0 > ms) return resolve(false); setTimeout(tick, 40); };
+    tick();
+  });
+}
+// iPhone (Safari) no carga los cuadros de un video hasta que se reproduce: se reproduce un instante, sin sonido.
+export async function primeVideo(video) {
+  if (video.readyState >= 2) return true;
+  video.muted = true;
+  try { const p = video.play(); if (p) await Promise.race([p, wait(2500)]); } catch { /* sin reproducción automática */ }
+  try { video.pause(); } catch { /* nada */ }
+  return until(() => video.readyState >= 2, 6000);
+}
+// Ir a un segundo: listo cuando ya no está buscando y hay imagen (no solo cuando llega "seeked").
 async function seek(video, t) {
-  if (Math.abs(video.currentTime - t) < 0.001) return;
-  const p = once(video, 'seeked', 6000);
-  video.currentTime = t;
-  await p;
-  // espera a que el cuadro esté pintado (si el navegador lo permite), sin colgarse
-  if (video.requestVideoFrameCallback) await Promise.race([new Promise((r) => video.requestVideoFrameCallback(() => r())), wait(120)]);
+  if (Math.abs(video.currentTime - t) < 0.001 && video.readyState >= 2) return true;
+  try { video.currentTime = t; } catch { return false; }
+  const ok = await until(() => !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - t) < 0.5, 4000);
+  if (ok && video.requestVideoFrameCallback) await Promise.race([new Promise((r) => video.requestVideoFrameCallback(() => r())), wait(120)]);
+  return ok;
+}
+// Plan B (cuando buscar no funciona): reproducir el tramo y tomar cada cuadro al pasar por su segundo.
+async function captureByPlaying(video, times, grab, onProgress) {
+  const out = [];
+  video.muted = true; video.playbackRate = 1;
+  try { await video.play(); } catch { return out; }
+  // Ya reproduciendo, regresa al inicio del tramo (en iPhone buscar funciona mejor así que en pausa).
+  try { video.currentTime = Math.max(0, times[0] - 0.3); } catch { /* desde donde esté */ }
+  await until(() => !video.seeking && video.currentTime <= times[0] + 0.3, 4000);
+  const last = times[times.length - 1];
+  const limit = Date.now() + (last - Math.min(times[0], video.currentTime) + 4) * 1000 + 5000;
+  let k = 0;
+  await until(() => {
+    const now = video.currentTime;
+    while (k < times.length && now >= times[k] - 0.04) {
+      if (now - times[k] < 0.6) { out.push(grab(now)); onProgress?.(out.length, times.length); }
+      k++;
+    }
+    return k >= times.length || video.ended || video.paused || Date.now() > limit;
+  }, (last - times[0] + 12) * 1000);
+  try { video.pause(); } catch { /* nada */ }
+  return out;
 }
 
 const sizeOf = (dataUrl) => Math.floor((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
@@ -86,26 +125,37 @@ function brightness(canvas) {
 }
 
 // Toma los cuadros en los segundos indicados. Devuelve [{ t, data (base64 JPEG sin prefijo), url (data: para miniaturas) }].
+export const READ_ERROR = 'No se pudo leer este video en tu teléfono. Dale play una vez al video y vuelve a intentar, o grábalo de nuevo desde la app.';
 export async function extractFrames(video, times, { onProgress, maxSide = MAX_SIDE } = {}) {
+  await primeVideo(video);
   const w0 = video.videoWidth, h0 = video.videoHeight;
-  if (!w0 || !h0) throw new Error('No se pudo leer la imagen de este video. Prueba grabarlo en formato MP4.');
+  if (!w0 || !h0) throw new Error(READ_ERROR);
   const k = Math.min(1, maxSide / Math.max(w0, h0));
   const canvas = document.createElement('canvas'); canvas.width = Math.round(w0 * k); canvas.height = Math.round(h0 * k);
   const g = canvas.getContext('2d');
-  const wasPaused = video.paused; video.pause();
-  const out = []; let dark = 0;
-  for (let i = 0; i < times.length; i++) {
-    const t = Math.min(times[i], Math.max(0, (video.duration || times[i]) - 0.05));
-    await seek(video, t);
+  let dark = 0;
+  const grab = (t) => {
     g.drawImage(video, 0, 0, canvas.width, canvas.height);
     if (brightness(canvas) < 6) dark++;
     let q = 0.72, url = canvas.toDataURL('image/jpeg', q);
     while (sizeOf(url) > MAX_FRAME_BYTES && q > 0.35) { q -= 0.12; url = canvas.toDataURL('image/jpeg', q); }
     if (!url.startsWith('data:image/jpeg')) throw new Error('Tu navegador no pudo preparar el video.');
-    out.push({ t: r2(times[i]), data: url.slice(url.indexOf(',') + 1), url });
-    onProgress?.(i + 1, times.length);
+    return { t: r2(t), data: url.slice(url.indexOf(',') + 1), url };
+  };
+  video.pause();
+  let out = [], fails = 0;
+  for (let i = 0; i < times.length; i++) {
+    const t = Math.min(times[i], Math.max(0, (video.duration || times[i]) - 0.05));
+    if (!(await seek(video, t))) { fails++; if (!out.length && fails >= 2) break; continue; } // buscar no sirve aquí: plan B
+    out.push(grab(times[i]));
+    onProgress?.(out.length, times.length);
   }
-  if (!wasPaused) video.play().catch(() => {});
-  if (dark === out.length) throw new Error('Los cuadros salieron negros: tu navegador no pudo leer este video. Prueba con otro o grábalo desde la app.');
+  if (out.length < Math.ceil(times.length * 0.6)) {
+    dark = 0;
+    const played = await captureByPlaying(video, times, grab, onProgress);
+    if (played.length > out.length) out = played;
+  }
+  if (out.length < 2) throw new Error(READ_ERROR);
+  if (dark >= out.length) throw new Error('Los cuadros salieron negros: tu navegador no pudo leer este video. Prueba con otro o grábalo desde la app.');
   return out;
 }

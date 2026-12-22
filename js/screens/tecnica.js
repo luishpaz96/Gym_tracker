@@ -127,7 +127,7 @@ export function openTechEval(ctx, { def, ex = null, date = today() }) {
         if (closed) return;
         videos.push({ angle: c.angle, frames, url: c.url });
       }
-    } catch (e) { busy = false; return form(e?.message || 'No se pudo preparar el video.'); }
+    } catch (e) { busy = false; const m = String(e?.message || ''); return form(/[áéíóúñ ]/i.test(m) && m.length > 12 ? m : VF.READ_ERROR); } // nunca un error suelto en inglés
     go.setLabel('Analizando tu técnica…');
     const t0 = Date.now();
     const tick = () => { progress.textContent = `La IA está revisando cada cuadro (${Math.round((Date.now() - t0) / 1000)} s). Suele tardar menos de un minuto.`; };

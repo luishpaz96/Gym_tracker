@@ -125,7 +125,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('manda la evaluación anterior', last.context.evaluacion_anterior?.puntuacion === 6 && last.context.evaluacion_anterior.correcciones[0] === 'Rodillas hacia adentro');
   check('si no es el ejercicio: lo dice y no lo guarda', /No vimos/.test(await p.locator('[data-testid=tech-nomatch]').innerText()) && (await p.evaluate(() => JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith('gt-tech:'))[1]).sentadilla.length)) === 1);
   await p.click('text=Intentar con otro video'); await sleep(200);
-  await p.locator('.tech-sheet .sheet-head .icon-btn').click(); await sleep(300);
+  // Como en iPhone: buscar un segundo con el video en pausa no hace nada -> los cuadros se toman reproduciéndolo
+  reply = 'ok';
+  await p.evaluate(() => { const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime'); Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { configurable: true, get: d.get, set(v) { if (!this.paused) d.set.call(this, v); } }); });
+  const t0 = Date.now();
+  await p.click('[data-testid=tech-go]'); await p.waitForSelector('[data-testid=tech-result]', { timeout: 90000 });
+  const fp = last.videos[0].frames;
+  check('plan B (como iPhone): cuadros tomados reproduciendo el video', fp.length >= 8 && new Set(fp.map((f) => f.data.slice(-600))).size >= 6 && fp.every((f, i) => !i || f.t > fp[i - 1].t), `${fp.length} cuadros, ${Math.round((Date.now() - t0) / 1000)} s`);
+  await p.click('[data-testid=tech-done]'); await sleep(300);
   check('al cerrar regresa al entrenamiento', (await p.locator('.tech-sheet').count()) === 0 && (await p.locator('.ex.open').count()) === 1);
   check('sin errores', bad.length === 0, bad.join(' | '));
   await b.close(); srv.kill(); process.exit(ok ? 0 : 1);
