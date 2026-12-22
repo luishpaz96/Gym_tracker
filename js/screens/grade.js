@@ -2,11 +2,13 @@
 import { el, fmtNum } from '../ui.js';
 import { gradeSession } from '../grading.js';
 import { workoutVolume, toDisplay } from '../calc.js';
+import { effectiveWorkouts, effectiveOne } from '../bodyweight.js';
 
 const ICON = { up: '▲', same: '＝', down: '▼', new: '★' };
 
-export function renderGrade(ctx, workout, { compact = false } = {}) {
-  const g = gradeSession(ctx.workouts, workout);
+export function renderGrade(ctx, raw, { compact = false } = {}) {
+  const workout = effectiveOne(ctx, raw); // peso corporal + lastre en ejercicios de peso corporal
+  const g = gradeSession(effectiveWorkouts(ctx), workout);
   const unit = ctx.profile?.unit === 'lb' ? 'lb' : 'kg';
   const head = el('div', { class: 'grade-head' },
     el('div', { class: `grade-letter g-${g.overall.letter || 'none'}`, 'aria-label': g.overall.letter ? `Nota ${g.overall.letter}` : 'Sin nota' }, g.overall.letter || '–'),

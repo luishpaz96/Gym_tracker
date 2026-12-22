@@ -2,6 +2,7 @@
 import { addDays, weekdayOf, weekStart, round } from './calc.js';
 import { compareExercise } from './grading.js';
 import { lastTime, overloadSuggestion } from './overload.js';
+import { loadKind } from './bodyweight.js';
 
 export const SEMAFORO = { green: 1.0, yellow: 0.5 }; // ratio = series efectivas / target_sets
 export function semaforo(sets, target, hasData = true) {
@@ -288,7 +289,7 @@ export function recommendFromHistory({ plan, exercises: allEx, status, today, do
   // Objetivos desde la última vez.
   for (const it of items) {
     const last = lastTime(workouts, it.exercise.id, addDays(target, -1));
-    it.last = last; it.hint = last ? overloadSuggestion(last.sets, it.reps, 'kg') : null;
+    it.last = last; it.hint = last ? overloadSuggestion(last.sets, it.reps, 'kg', loadKind(it.exercise)) : null;
   }
   const needy = needyAll.filter((m) => !postponed.has(m.id));
   const needs = needy.map((m) => ({ id: m.id, name: m.name, sets: m.sets, target: m.target, status: m.status, text: `Te falta: ${m.name.toLowerCase()} ${m.sets}/${m.target} series` }));

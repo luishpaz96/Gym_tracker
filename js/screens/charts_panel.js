@@ -3,6 +3,7 @@ import { drawChart } from '../charts.js';
 import { workoutVolume, bestE1RM, toDisplay, weeklySeries, exerciseVolume } from '../calc.js';
 import { sessionsByDateAsc, today } from '../stats.js';
 import { renderGrade } from './grade.js';
+import { effectiveWorkouts, effectiveOne, setLabel, usesBodyweight } from '../bodyweight.js';
 
 const chartBox = (title, canvasLabel) => {
   const canvas = el('canvas', { role: 'img', 'aria-label': canvasLabel });
@@ -14,7 +15,7 @@ export async function render(ctx, root) {
   const unit = ctx.profile?.unit === 'lb' ? 'lb' : 'kg';
   root.append(el('h2', { text: 'Gráficas' }));
   if (!ctx.workouts.length) { root.append(el('p', { class: 'card muted', text: 'Registra tu primera sesión para ver tus gráficas.' })); return; }
-  const asc = sessionsByDateAsc(ctx.workouts);
+  const asc = sessionsByDateAsc(effectiveWorkouts(ctx)); // carga real (peso corporal + lastre)
 
   // 1. Volumen por sesión
   const c1 = chartBox('Volumen por sesión', 'Gráfica de volumen por sesión');
@@ -56,16 +57,20 @@ export async function render(ctx, root) {
   [...ctx.workouts].slice(0, 30).forEach((w) => {
     hist.append(el('li', {}, el('button', { class: 'pick', type: 'button', on: { click: () => openSession(ctx, w, unit) } },
       el('span', { class: 'grow' }, el('strong', { text: `${fmtDate(w.performed_on)}${w.pending ? ' · pendiente de subir' : ''}` }),
-        el('span', { class: 'muted small block', text: `${w.plan_day || 'Sesión libre'} · ${w.exercises.length} ejercicios · ${fmtNum(toDisplay(workoutVolume(w), unit))} ${unit}` })),
+        el('span', { class: 'muted small block', text: `${w.plan_day || 'Sesión libre'} · ${w.exercises.length} ejercicios · ${fmtNum(toDisplay(workoutVolume(effectiveOne(ctx, w)), unit))} ${unit}` })),
       el('span', { class: 'plus', 'aria-hidden': 'true', text: '›' }))));
   });
   root.append(el('section', { class: 'card' }, el('h2', { text: 'Historial' }), hist));
 }
 
 function openSession(ctx, w, unit) {
+  const eff = effectiveOne(ctx, w);
+  const anyBw = w.exercises.some((e) => usesBodyweight(ctx.data.exById[e.exercise_id]));
   const body = el('div', {}, renderGrade(ctx, w), el('h3', { text: 'Series' }),
-    w.exercises.map((e) => el('div', { class: 'detail-ex' }, el('strong', { text: ctx.data.exById[e.exercise_id]?.name || e.exercise_id }),
-      el('div', { class: 'muted small', text: e.sets.map((s) => `${toDisplay(s.weight_kg, unit)}×${s.reps}${s.rir !== null ? ` (RIR ${s.rir})` : ''}`).join('  ·  ') + `  —  vol. ${fmtNum(toDisplay(exerciseVolume(e), unit))} ${unit}`}))),
+    w.exercises.map((e, i) => { const def = ctx.data.exById[e.exercise_id];
+      return el('div', { class: 'detail-ex' }, el('strong', { text: def?.name || e.exercise_id }),
+        el('div', { class: 'muted small', text: e.sets.map((s) => `${setLabel(def, s, unit)}${s.rir !== null ? ` (RIR ${s.rir})` : ''}`).join('  ·  ') + `  —  vol. ${fmtNum(toDisplay(exerciseVolume(eff.exercises[i]), unit))} ${unit}` })); }),
+    anyBw ? el('p', { class: 'muted small', text: `PC = tu peso corporal${eff.exercises.find((e) => e.bodyweight_kg) ? ` (${fmtNum(toDisplay(eff.exercises.find((e) => e.bodyweight_kg).bodyweight_kg, unit, 0.1), 1)} ${unit} ese día)` : ''}. Lo que capturas es el lastre (o la asistencia en máquinas asistidas).` }) : null,
     w.notes ? el('p', { class: 'muted', text: `Notas: ${w.notes}` }) : null);
   // Cambiar la fecha de una sesión guardada (p. ej. si se registró en el día equivocado).
   const date = el('input', { class: 'input', type: 'date', value: w.performed_on, max: today(), min: '2000-01-01', 'data-testid': 'session-date', 'aria-label': 'Fecha de la sesión' });

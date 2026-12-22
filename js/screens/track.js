@@ -14,6 +14,7 @@ import { setNoGym } from '../unavailable.js';
 import { setWorkoutAdder } from '../workoutadder.js';
 import { lastTime, overloadSuggestion } from '../overload.js';
 import { playButton } from '../technique.js';
+import { loadKind, setLabel, isBodyweight, isAssisted, usesBodyweight, currentBodyweight } from '../bodyweight.js';
 import { renderGrade } from './grade.js';
 import { openExercisePicker } from './picker.js';
 import { stepValue, weightStep, parseRest, startRest, restLeft, restAdd, restDone, clock, setProgress, currentExercise } from '../session.js';
@@ -84,17 +85,27 @@ export async function render(ctx, root) {
     const eu = ex.unit, reps = ex.reps || planReps[def.id] || null;
     const l = lastTime(ctx.workouts, def.id, draft.performed_on);
     const box = el('div', { class: 'last' });
-    if (!l) { box.append(el('p', { class: 'tip-line', text: `Primera vez · ${overloadSuggestion([], reps, eu).replace(/\.$/, '')}` })); return box; }
-    const tip = overloadSuggestion(l.sets, reps, eu).replace(/\.$/, '');
-    const line = `Última vez: ${l.sets.map((x) => `${toDisplay(x.weight_kg, eu)}×${x.reps}${x.drops?.length ? '↓' : ''}`).join(', ')} · ${tip}`;
+    const kind = loadKind(def);
+    if (!l) { box.append(el('p', { class: 'tip-line', text: `Primera vez · ${overloadSuggestion([], reps, eu, kind).replace(/\.$/, '')}` })); return box; }
+    const tip = overloadSuggestion(l.sets, reps, eu, kind).replace(/\.$/, '');
+    const short = (x) => (kind ? setLabel(def, x, eu).replace(' × ', '×') : `${toDisplay(x.weight_kg, eu)}×${x.reps}`);
+    const line = `Última vez: ${l.sets.map((x) => `${short(x)}${x.drops?.length ? '↓' : ''}`).join(', ')} · ${tip}`;
     box.append(el('button', { class: 'last-line', type: 'button', 'aria-expanded': String(!!ex.lastOpen), on: { click: () => { ex.lastOpen = !ex.lastOpen; draw(); } } }, el('span', { text: line }), icon('abajo')));
     if (ex.lastOpen) {
-      box.append(el('p', { class: 'muted small', text: fmtDate(l.date) }), el('ul', { class: 'last-sets' }, l.sets.map((x, j) => el('li', { text: `Serie ${j + 1}: ${describeSet(x, eu, toDisplay)}` }))));
+      box.append(el('p', { class: 'muted small', text: fmtDate(l.date) }), el('ul', { class: 'last-sets' }, l.sets.map((x, j) => el('li', { text: `Serie ${j + 1}: ${kind ? [x, ...(x.drops || []).filter((d) => +d.reps > 0)].map((d) => setLabel(def, d, eu)).join(' → ') : describeSet(x, eu, toDisplay)}` }))));
       if (reps) box.append(el('p', { class: 'muted small', text: `Rango del plan: ${reps} reps` }));
     }
     return box;
   }
 
+  // Peso corporal: la carga es tu peso + lastre (o − asistencia en máquinas asistidas).
+  function bwNote(def, unit) {
+    const bw = currentBodyweight(ctx, draft.performed_on);
+    const what = isAssisted(def) ? 'Captura la asistencia de la máquina; se resta de tu peso' : 'Captura solo el peso extra (lastre); vacío = sin lastre';
+    return el('p', { class: 'muted small bw-note', 'data-testid': 'bw-note', text: bw
+      ? `Tu peso corporal (${fmtWeight(bw, unit, 0.1)}) cuenta como la carga. ${what}.`
+      : `${what}. Registra tu peso en Summary para que cuente tu peso corporal en volumen y 1RM.` });
+  }
   function restSecFor(ex) { return ex.restSec || parseRest(planRest[ex.exercise_id], DEFAULT_REST); }
   function markDone(ex, s, j, base) {
     if (!s.done) {
@@ -112,6 +123,8 @@ export async function render(ctx, root) {
   }
 
   function setBlock(ex, s, j, l) {
+    const def = ctx.data.exById[ex.exercise_id];
+    const wLab = isBodyweight(def) ? `Lastre (${ex.unit})` : isAssisted(def) ? `Asistencia (${ex.unit})` : `Peso (${ex.unit})`;
     const p = l?.sets[j] || l?.sets[l.sets.length - 1];
     const base = p ? { w: toDisplay(p.weight_kg, ex.unit), reps: p.reps } : null;
     s.drops ||= [];
@@ -121,7 +134,7 @@ export async function render(ctx, root) {
       el('strong', { text: `Serie ${j + 1}${s.drop ? ' · drop set' : ''}` }),
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': `Más opciones de la serie ${j + 1}`, 'aria-expanded': String(!!s.menu), on: { click: () => { s.menu = !s.menu; draw(); } } }, icon('mas3'))));
     block.append(el('div', { class: 'set-grid' },
-      el('div', {}, el('span', { class: 'set-lab', text: `Peso (${ex.unit})` }), stepper(`peso serie ${j + 1}`, s.w, { step: weightStep(ex.unit), base: base?.w, placeholder: base ? String(base.w) : '0' }, (v) => { s.w = v; })),
+      el('div', {}, el('span', { class: 'set-lab', text: wLab }), stepper(`${wLab.split(' (')[0].toLowerCase()} serie ${j + 1}`, s.w, { step: weightStep(ex.unit), base: base?.w, placeholder: base ? String(base.w) : '0' }, (v) => { s.w = v; })),
       el('div', {}, el('span', { class: 'set-lab', text: 'Reps' }), stepper(`repeticiones serie ${j + 1}`, s.r, { step: 1, int: true, base: base?.reps, placeholder: base ? String(base.reps) : '0' }, (v) => { s.r = v; }))));
     if (rirOn) block.append(el('label', { class: 'rir-line' }, el('span', { class: 'muted small', text: 'RIR (reps en reserva)' }), numInput(`RIR serie ${j + 1}`, s.rir, { int: true, inputmode: 'numeric', placeholder: '–' }, (v) => { s.rir = v; })));
     if (s.menu) block.append(el('div', { class: 'set-menu' },
@@ -147,6 +160,7 @@ export async function render(ctx, root) {
       playButton(def.id, def.name)));
     if (!open) return card;
     card.append(lastLine(ex, def));
+    if (usesBodyweight(def)) card.append(bwNote(def, ex.unit));
     card.append(el('div', { class: 'row between gap' }, el('span', { class: 'muted small', text: 'Unidad de este ejercicio' }), unitToggle(ex.unit, (u) => setExerciseUnit(ex, u), `Unidad de ${def.name}`)));
     ex.sets.forEach((s, j) => card.append(setBlock(ex, s, j, l)));
     card.append(el('div', { class: 'row gap' },
@@ -308,8 +322,8 @@ export async function render(ctx, root) {
     const CHIP = { last: 'Semana pasada', swap: 'Cambio sugerido', deficit: 'Para el semáforo', plan: 'Del plan' };
     card.append(el('ul', { class: 'list' }, rt.items.map((it) => {
       const eu = resolveExerciseUnit(ctx.workouts, it.exercise.id, du);
-      const lastTxt = it.last ? `Última vez: ${it.last.sets.map((x) => `${fmtWeight(x.weight_kg, eu)} × ${x.reps}`).join(', ')}` : '';
-      const hint = it.last ? overloadSuggestion(it.last.sets, it.reps, eu) : '';
+      const lastTxt = it.last ? `Última vez: ${it.last.sets.map((x) => setLabel(it.exercise, x, eu)).join(', ')}` : '';
+      const hint = it.last ? overloadSuggestion(it.last.sets, it.reps, eu, loadKind(it.exercise)) : '';
       const why = it.source === 'swap' ? `${it.reason.replace('Cambio sugerido: ', '')} · en lugar de ${it.swapFor.name}` : it.source === 'deficit' ? it.reason : it.source === 'last' ? it.reason.replace('Semana pasada · ', '') : it.reason;
       return el('li', { class: 'list-item' }, playButton(it.exercise.id, it.exercise.name), el('div', { class: 'grow' },
         el('strong', { text: it.exercise.name }),

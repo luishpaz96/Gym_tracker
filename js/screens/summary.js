@@ -2,6 +2,7 @@
 import { el, clear, toast, fmtNum, unitToggle, pageHead, emptyState } from '../ui.js';
 import { toDisplay, fromDisplay, normUnit } from '../units.js';
 import { weekStatus, today, targetsOf, totalVolume, foodFrom } from '../stats.js';
+import { effectiveWorkouts } from '../bodyweight.js';
 import { adherence } from '../nutrition.js';
 import { generateTips } from '../tips.js';
 import { drawChart } from '../charts.js';
@@ -94,7 +95,7 @@ function nutritionCard(ctx) {
 export async function render(ctx, root) {
   root.append(pageHead('Summary', 'Tu semana de un vistazo: qué músculos trabajaste, tu peso y qué mejorar.'));
   const unit = normUnit(ctx.profile?.unit), ws = weekStart(today());
-  const weekW = ctx.workouts.filter((w) => w.performed_on >= ws);
+  const weekW = effectiveWorkouts(ctx).filter((w) => w.performed_on >= ws);
   const avgs = weeklyAverages(ctx.weights), lastAvg = avgs.length ? avgs[avgs.length - 1].avg : ctx.weights[ctx.weights.length - 1]?.weight_kg;
   const kpi = (v, l) => el('div', { class: 'kpi' }, el('strong', { text: v }), el('span', { text: l }));
   root.append(el('div', { class: 'kpis', role: 'group', 'aria-label': 'Números clave' },
@@ -106,7 +107,7 @@ export async function render(ctx, root) {
   await body.render(ctx, root);
   root.append(weightCard(ctx));
   const nc = nutritionCard(ctx); if (nc) root.append(nc);
-  const tips = generateTips({ status: weekStatus(ctx), workouts: ctx.workouts, exercises: ctx.data.exercises, plan: ctx.plan, today: today(),
+  const tips = generateTips({ status: weekStatus(ctx), workouts: effectiveWorkouts(ctx), exercises: ctx.data.exercises, plan: ctx.plan, today: today(),
     weights: ctx.weights, weightGoal: ctx.profile?.goal_weight_kg ? goalOf(ctx.profile, ctx.weights) : null,
     nutrition: targetsOf(ctx) ? { logs: ctx.foodLogs, targets: targetsOf(ctx) } : null });
   root.append(el('section', { class: 'card' }, el('h2', { text: 'Consejos' }),

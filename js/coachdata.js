@@ -5,11 +5,14 @@ import { addDays, weekStart, round, bestE1RM, effectiveSetCount, workoutVolume }
 import { exerciseTrend, phaseFor } from './recommend.js';
 import { dayTotals, dayEntries, dayAdheres, mealPlanOf, sumEntries } from './nutrition.js';
 import { weeklyAverages } from './weight.js';
+import { withBodyweight } from './bodyweight.js';
 
 export const MAX_CONTEXT_CHARS = 20_000; // la función acepta hasta 24 000 tras limpiar
 const done = (e) => (e?.sets || []).filter((s) => +s.reps > 0);
 const r1 = (n) => round(+n || 0, 1);
-const setTxt = (s) => `${r1(s.weight_kg)}x${+s.reps}${(s.drops || []).length ? '+drop' : ''}`;
+// En ejercicios de peso corporal: carga real y entre paréntesis PC (peso corporal) + lastre o − asistencia.
+const setTxt = (s) => `${r1(s.weight_kg)}${s.bw_kg ? `(PC${r1(s.weight_kg) >= r1(s.bw_kg) ? '+' : '-'}${r1(Math.abs(s.weight_kg - s.bw_kg))})` : ''}x${+s.reps}${(s.drops || []).length ? '+drop' : ''}`;
+export const NOTA_CARGAS = 'Cargas en kg. Peso corporal: carga = peso corporal (PC) + lastre, o PC - asistencia en maquinas asistidas.';
 
 export function profileOf(profile, weights, goal, today) {
   const p = profile || {}, w = weights?.length ? weights[weights.length - 1] : null;
@@ -48,12 +51,13 @@ export function fit(obj, lists, max = MAX_CONTEXT_CHARS) {
 }
 
 /** Contexto para "Rutina con IA". rt = routine(ctx), status = weekStatus(ctx). */
-export function routineContext({ profile, weights, workouts, plan, byId, rt, status, removed = [], unavailable = [], liked = [], disliked = [], goal, today, note = '' }) {
+export function routineContext({ profile, weights, workouts: raw, plan, byId, rt, status, removed = [], unavailable = [], liked = [], disliked = [], goal, today, note = '' }) {
+  const workouts = withBodyweight(raw, byId, weights, profile);
   const next = rt?.next, phase = next ? phaseFor(plan, next.date) : null;
   const groups = (se) => [...new Set((se?.exercises || []).map((e) => byId[e.id]?.group).filter(Boolean))];
   const recent = [...(workouts || [])].filter((w) => w.performed_on <= today).sort((a, b) => b.performed_on.localeCompare(a.performed_on)).slice(0, 12);
   return fit({
-    hoy: today, perfil: profileOf(profile, weights, goal, today),
+    hoy: today, perfil: profileOf(profile, weights, goal, today), nota_cargas: NOTA_CARGAS,
     sesion_de_hoy: next ? { nombre: next.session.name, fecha: next.date, fase: next.phase?.name || null, nota_fase: phase?.note || null, grupos: groups(next.session),
       ejercicios_plan: (next.session.exercises || []).filter((e) => byId[e.id]).map((e) => ({ id: e.id, series: Array.isArray(e.sets) ? e.sets.length : +e.sets || null, reps: e.reps || null })) } : null,
     otras_sesiones_de_la_semana: Object.values(phase?.sessions || {}).filter((se) => se !== next?.session).map((se) => ({ nombre: se.name, grupos: groups(se) })),
@@ -114,7 +118,8 @@ export function recentDays(foodLogs, profile, today, days = 14, perDay = 18) {
 }
 
 /** Contexto para "Análisis con IA". targets = targetsOf(ctx) o null. */
-export function reviewContext({ profile, weights, workouts, foodLogs, byId, exercises = Object.values(byId || {}), status, targets, goal, today, unavailable = [] }) {
+export function reviewContext({ profile, weights, workouts: raw, foodLogs, byId, exercises = Object.values(byId || {}), status, targets, goal, today, unavailable = [] }) {
+  const workouts = withBodyweight(raw, byId, weights, profile);
   const ws0 = weekStart(today);
   const weeksBack = (n) => Array.from({ length: n }, (_, i) => addDays(ws0, -7 * (n - 1 - i)));
   const training = weeksBack(8).map((wk) => {
@@ -132,7 +137,7 @@ export function reviewContext({ profile, weights, workouts, foodLogs, byId, exer
   });
   const wAvg = weeklyAverages(weights || []).slice(-10);
   return fit({
-    hoy: today, perfil: profileOf(profile, weights, goal, today),
+    hoy: today, perfil: profileOf(profile, weights, goal, today), nota_cargas: NOTA_CARGAS,
     metas_diarias: targets ? { kcal: targets.kcal, proteina_g: targets.p, carbs_g: targets.c, grasa_g: targets.f } : null,
     entrenamiento: { por_semana: training, semaforo_esta_semana: statusOf(status), musculos_con_pocas_series: lowMuscles(status, exercises, workouts, unavailable),
       ejercicios: exerciseTrends(workouts, byId, today, 8, 15), no_disponibles_en_su_gym: unavailable.filter((id) => byId[id]).map((id) => byId[id].name) },

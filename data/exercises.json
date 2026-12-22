@@ -115,6 +115,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -140,6 +141,7 @@
   ],
   "secondary": [],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -547,6 +549,7 @@
    "espalda_media"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -576,6 +579,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -603,6 +607,7 @@
    "biceps"
   ],
   "equipment": "Máquina",
+  "bw": "assisted",
   "where": [
    "gym"
   ],
@@ -920,6 +925,7 @@
    "gluteo"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -1444,6 +1450,7 @@
    "hombro_frontal"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -1472,6 +1479,7 @@
    "hombro_frontal"
   ],
   "equipment": "Máquina",
+  "bw": "assisted",
   "where": [
    "gym"
   ],
@@ -1499,6 +1507,7 @@
    "hombro_frontal"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -2025,6 +2034,7 @@
    "femoral"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -2416,6 +2426,7 @@
    "hombro_frontal"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -2643,6 +2654,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -2670,6 +2682,7 @@
    "abdomen"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -3215,6 +3228,7 @@
    "triceps"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -3245,6 +3259,7 @@
    "triceps"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -3275,6 +3290,7 @@
    "triceps"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -3422,6 +3438,7 @@
    "abdomen"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -3659,6 +3676,7 @@
    "espalda_media"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -3719,6 +3737,7 @@
    "hombro_posterior"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -3750,6 +3769,7 @@
    "hombro_posterior"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -3869,6 +3889,7 @@
    "femoral"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -3930,6 +3951,7 @@
    "espalda_media"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -4944,6 +4966,7 @@
    "pecho"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5186,6 +5209,7 @@
    "hombro_frontal"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5215,6 +5239,7 @@
    "hombro_frontal"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5529,6 +5554,7 @@
    "hombro_frontal"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -5583,6 +5609,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5610,6 +5637,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5663,6 +5691,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5715,6 +5744,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5771,6 +5801,7 @@
    "abdomen"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5882,6 +5913,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -5965,6 +5997,7 @@
   ],
   "secondary": [],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -6250,6 +6283,7 @@
    "aductores"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -6280,6 +6314,7 @@
    "aductores"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -6517,6 +6552,7 @@
    "aductores"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -6546,6 +6582,7 @@
    "aductores"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -6714,6 +6751,7 @@
    "gluteo"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -6769,6 +6807,7 @@
    "gluteo"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -7060,6 +7099,7 @@
    "femoral"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -7088,6 +7128,7 @@
    "femoral"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],
@@ -7115,6 +7156,7 @@
    "femoral"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -7201,6 +7243,7 @@
    "femoral"
   ],
   "equipment": "Peso corporal",
+  "bw": true,
   "where": [
    "gym",
    "casa"
@@ -7360,6 +7403,7 @@
    "gluteo"
   ],
   "equipment": "Otro",
+  "bw": true,
   "where": [
    "gym"
   ],

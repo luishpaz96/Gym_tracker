@@ -1054,3 +1054,58 @@ test('home gym: qué necesita cada ejercicio, lo típico = etiqueta casa, y qué
   assert.ok(hg.shoppingAdvice(ex, []).every((t) => t.unlocked >= 2));
   assert.deepEqual(hg.cleanEquipment(['mancuernas', 'x', 'mancuernas']), ['mancuernas']); assert.equal(hg.cleanEquipment('no'), null);
 });
+
+test('peso corporal: carga = tu peso + lastre (o − asistencia); volumen, 1RM, calificación y sugerencias', async () => {
+  const bwm = await import('../js/bodyweight.js');
+  const { overloadSuggestion } = await import('../js/overload.js');
+  const { routineContext } = await import('../js/coachdata.js');
+  const fs = await import('node:fs');
+  const cat = JSON.parse(fs.readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8'));
+  const byId = Object.fromEntries(cat.map((e) => [e.id, e]));
+  // Catálogo: dominadas, fondos, flexiones y "con peso" usan peso corporal; plancha (isométrico) no; asistidas restan.
+  for (const id of ['dom', 'fondos_p', 'flexiones', 'dominadas_con_peso', 'fondos_banco_con_peso', 'remo_invertido', 'sentadilla_libre']) assert.equal(bwm.isBodyweight(byId[id]), true, id);
+  for (const id of ['plancha', 'plancha_lateral', 'press_banca', 'curl_barra']) if (byId[id]) assert.equal(bwm.usesBodyweight(byId[id]), false, id);
+  assert.equal(bwm.isAssisted(byId.dominadas), true);
+  assert.equal(bwm.isAssisted(byId.fondos), true);
+  // Peso del día: último registro <= fecha; si no hay previo, el primero posterior; si no hay ninguno, el del perfil.
+  const weights = [{ measured_on: '2026-01-05', weight_kg: 80 }, { measured_on: '2026-02-01', weight_kg: 78 }];
+  assert.equal(bwm.bodyweightOn('2026-01-20', weights), 80);
+  assert.equal(bwm.bodyweightOn('2026-02-10', weights), 78);
+  assert.equal(bwm.bodyweightOn('2025-12-01', weights), 80);
+  assert.equal(bwm.bodyweightOn('2026-01-20', [], 75), 75);
+  assert.equal(bwm.bodyweightOn('2026-01-20', []), 0);
+  // Sesión: dominadas sin lastre y con 10 kg; banca no cambia; asistida = 80 − 20.
+  const w = { id: 'w1', performed_on: '2026-01-20', exercises: [
+    { exercise_id: 'dom', sets: [S(0, 8), { ...S(10, 5), drops: [{ weight_kg: 0, reps: 3, unit: 'kg' }] }] },
+    { exercise_id: 'press_banca', sets: [S(60, 8)] },
+    { exercise_id: 'dominadas', sets: [S(20, 10)] }] };
+  const eff = bwm.effectiveWorkout(w, byId, weights);
+  assert.deepEqual(eff.exercises[0].sets.map((s) => s.weight_kg), [80, 90]);
+  assert.deepEqual(eff.exercises[0].sets.map((s) => s.added_kg), [0, 10]);
+  assert.equal(eff.exercises[0].sets[1].drops[0].weight_kg, 80);
+  assert.equal(eff.exercises[1], w.exercises[1]);
+  assert.equal(eff.exercises[2].sets[0].weight_kg, 60);
+  assert.equal(calc.exerciseVolume(eff.exercises[0]), 80 * 8 + 90 * 5 + 80 * 3);
+  assert.equal(calc.round(calc.bestE1RM(eff.exercises[0].sets), 1), 105); // 90 x 5
+  assert.equal(w.exercises[0].sets[0].weight_kg, 0, 'no modifica lo guardado');
+  assert.equal(bwm.effectiveWorkout(w, byId, []), w, 'sin peso registrado se queda igual');
+  // Antes: dominadas sin lastre siempre "Igual" (volumen 0). Ahora más reps = mejoraste.
+  const prev = { exercise_id: 'dom', sets: [S(0, 6), S(0, 6)] }, cur = { exercise_id: 'dom', sets: [S(0, 8), S(0, 7)] };
+  assert.equal(grading.compareExercise(prev, cur).status, 'same');
+  const wA = bwm.effectiveWorkout({ performed_on: '2026-01-10', exercises: [prev] }, byId, weights), wB = bwm.effectiveWorkout({ performed_on: '2026-01-20', exercises: [cur] }, byId, weights);
+  assert.equal(grading.compareExercise(wA.exercises[0], wB.exercises[0]).status, 'up');
+  // Textos
+  assert.equal(bwm.loadLabel(byId.dom, 0, 'kg'), 'PC');
+  assert.equal(bwm.loadLabel(byId.dom, 10, 'kg'), 'PC + 10 kg');
+  assert.equal(bwm.loadLabel(byId.dominadas, 20, 'kg'), 'PC − 20 kg');
+  assert.equal(bwm.setLabel(byId.dom, eff.exercises[0].sets[1], 'kg'), 'PC + 10 kg × 5');
+  assert.match(overloadSuggestion([S(0, 12), S(0, 12)], '8-12', 'kg', 'bw'), /Agrega 2\.5 kg de lastre/);
+  assert.match(overloadSuggestion([S(0, 10), S(0, 8)], '8-12', 'kg', 'bw'), /serie 2 \(sin lastre\)/);
+  assert.match(overloadSuggestion([S(10, 10), S(10, 8)], '8-12', 'kg', 'bw'), /mismo lastre/);
+  assert.match(overloadSuggestion([S(20, 12)], '8-12', 'kg', 'assisted'), /Baja 2\.5 kg de asistencia/);
+  assert.match(overloadSuggestion([S(60, 12)], '8-12', 'kg'), /Sube 2\.5 kg/);
+  // IA: el historial manda la carga real con el desglose
+  const c = routineContext({ profile: {}, weights, workouts: [w], byId, rt: null, status: [], today: '2026-01-21' });
+  assert.deepEqual(c.historial[0].ejercicios[0].series, ['80(PC+0)x8', '90(PC+10)x5+drop']);
+  assert.ok(c.nota_cargas.length <= 160);
+});
