@@ -4,11 +4,16 @@
 //   peso corporal + lastre          (def.bw === true)
 //   peso corporal − asistencia      (def.bw === 'assisted')
 // El peso corporal es el último registro igual o anterior a la fecha de la sesión.
+// Mancuernas: desde DUMBBELL_PER_HAND_SINCE se captura el peso de UNA mancuerna; en ejercicios con dos (def.db === 2)
+// el volumen cuenta las dos (vol_x = 2). El 1RM y lo que ves siguen siendo por mancuerna. Lo anterior no se toca.
 import { fmtWeight, normUnit } from './units.js';
 
 export const isBodyweight = (def) => def?.bw === true;
 export const isAssisted = (def) => def?.bw === 'assisted';
 export const usesBodyweight = (def) => isBodyweight(def) || isAssisted(def);
+export const DUMBBELL_PER_HAND_SINCE = '2026-12-22T19:01:00Z';
+export const dumbbellCount = (def) => (def?.db === 2 ? 2 : def?.db === 1 ? 1 : 0);
+const perHand = (w) => { const t = Date.parse(w?.created_at || ''); return !Number.isFinite(t) || t >= Date.parse(DUMBBELL_PER_HAND_SINCE); }; // sin fecha = sesión nueva
 // Tipo para las sugerencias de sobrecarga: null | 'bw' | 'assisted'
 export const loadKind = (def) => (isBodyweight(def) ? 'bw' : isAssisted(def) ? 'assisted' : null);
 
@@ -38,6 +43,10 @@ export function effectiveWorkout(w, byId, weights, fallback = 0) {
   let bw = null, changed = false;
   const exercises = (w?.exercises || []).map((e) => {
     const def = byId?.[e.exercise_id];
+    if (dumbbellCount(def) === 2 && perHand(w)) {
+      changed = true;
+      return { ...e, sets: (e.sets || []).map((s) => ({ ...s, vol_x: 2 })) };
+    }
     if (!usesBodyweight(def)) return e;
     bw ??= bodyweightOn(w.performed_on, weights, fallback);
     if (!bw) return e;
@@ -76,4 +85,4 @@ export function loadLabel(def, enteredKg, unit) {
 }
 // Lo capturado en una serie (cruda o ya convertida con effectiveWorkout).
 export const enteredKg = (s) => (s?.added_kg !== undefined ? s.added_kg : num(s?.weight_kg));
-export const setLabel = (def, s, unit) => `${loadLabel(def, enteredKg(s), unit)} × ${num(s.reps)}`;
+export const setLabel = (def, s, unit) => `${loadLabel(def, enteredKg(s), unit)}${s?.vol_x === 2 ? ' c/u' : ''} × ${num(s.reps)}`;

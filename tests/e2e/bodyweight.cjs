@@ -54,6 +54,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   if (!(await p.locator('.last-line').count())) await p.locator('.ex-head').first().click();
   const last = await p.locator('.last-line').first().textContent();
   check('última vez en PC + lastre', /PC×8/.test(last) && /PC \+ 10 kg×5/.test(last), last);
+  // Mancuernas: el campo pide el peso de una mancuerna
+  await p.click('text=Agregar ejercicio'); await p.waitForSelector('.sheet'); await addEx('Curl de bíceps con mancuernas'); await p.click('.sheet-bar .btn'); await p.waitForTimeout(400);
+  await p.locator('.ex-head', { hasText: 'Curl de bíceps con mancuernas' }).click(); await p.waitForTimeout(200);
+  const dl = await p.locator('.ex.open .set-lab').first().textContent();
+  check('mancuernas: Por mancuerna (kg)', dl === 'Por mancuerna (kg)', dl);
   check('sin errores', errs.length === 0, errs.join(' | '));
   await b.close(); srv.kill(); process.exit(ok ? 0 : 1);
 })().catch(async (e) => { console.error(e); srv.kill(); process.exit(1); });

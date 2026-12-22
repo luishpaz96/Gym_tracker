@@ -11,8 +11,8 @@ export const MAX_CONTEXT_CHARS = 20_000; // la función acepta hasta 24 000 tras
 const done = (e) => (e?.sets || []).filter((s) => +s.reps > 0);
 const r1 = (n) => round(+n || 0, 1);
 // En ejercicios de peso corporal: carga real y entre paréntesis PC (peso corporal) + lastre o − asistencia.
-const setTxt = (s) => `${r1(s.weight_kg)}${s.bw_kg ? `(PC${r1(s.weight_kg) >= r1(s.bw_kg) ? '+' : '-'}${r1(Math.abs(s.weight_kg - s.bw_kg))})` : ''}x${+s.reps}${(s.drops || []).length ? '+drop' : ''}`;
-export const NOTA_CARGAS = 'Cargas en kg. Peso corporal: carga = peso corporal (PC) + lastre, o PC - asistencia en maquinas asistidas.';
+const setTxt = (s) => `${r1(s.weight_kg)}${s.vol_x === 2 ? 'c/u' : ''}${s.bw_kg ? `(PC${r1(s.weight_kg) >= r1(s.bw_kg) ? '+' : '-'}${r1(Math.abs(s.weight_kg - s.bw_kg))})` : ''}x${+s.reps}${(s.drops || []).length ? '+drop' : ''}`;
+export const NOTA_CARGAS = 'Cargas en kg. Peso corporal: carga = PC + lastre, o PC - asistencia. c/u = peso de cada mancuerna (son dos).';
 
 export function profileOf(profile, weights, goal, today) {
   const p = profile || {}, w = weights?.length ? weights[weights.length - 1] : null;

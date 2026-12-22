@@ -1109,3 +1109,24 @@ test('peso corporal: carga = tu peso + lastre (o − asistencia); volumen, 1RM, 
   assert.deepEqual(c.historial[0].ejercicios[0].series, ['80(PC+0)x8', '90(PC+10)x5+drop']);
   assert.ok(c.nota_cargas.length <= 160);
 });
+
+test('mancuernas: se captura el peso de una; el volumen cuenta las dos solo desde el cambio', async () => {
+  const bwm = await import('../js/bodyweight.js');
+  const fs = await import('node:fs');
+  const cat = JSON.parse(fs.readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8'));
+  const byId = Object.fromEntries(cat.map((e) => [e.id, e]));
+  for (const e of cat) if (e.equipment === 'Mancuernas') assert.ok([1, 2].includes(e.db), e.id); else assert.equal(e.db, undefined, e.id);
+  for (const id of ['curl', 'm_banca', 'inclinado', 'hombro', 'laterales', 'bulgara', 'rumano_m']) assert.equal(bwm.dumbbellCount(byId[id]), 2, id);
+  for (const id of ['goblet', 'remo_1', 'curl_concentrado', 'pullover_mancuerna', 'tri_m']) assert.equal(bwm.dumbbellCount(byId[id]), 1, id);
+  const mk = (created_at) => ({ id: 'x', performed_on: '2026-12-20', created_at, exercises: [
+    { exercise_id: 'curl', sets: [{ ...S(15, 10), drops: [{ weight_kg: 10, reps: 6, unit: 'kg' }] }] }, { exercise_id: 'goblet', sets: [S(20, 10)] }, { exercise_id: 'press_banca', sets: [S(60, 5)] }] });
+  const nuevo = bwm.effectiveWorkout(mk('2026-12-22T20:00:00.000+00:00'), byId, []);
+  assert.equal(calc.exerciseVolume(nuevo.exercises[0]), (15 * 10 + 10 * 6) * 2, 'dos mancuernas: volumen x2 (con drops)');
+  assert.equal(calc.bestE1RM(nuevo.exercises[0].sets), calc.epley(15, 10), '1RM por mancuerna');
+  assert.equal(calc.exerciseVolume(nuevo.exercises[1]), 200, 'una mancuerna: igual');
+  assert.equal(calc.exerciseVolume(nuevo.exercises[2]), 300, 'barra: igual');
+  assert.equal(bwm.setLabel(byId.curl, nuevo.exercises[0].sets[0], 'kg'), '15 kg c/u × 10');
+  const viejo = mk('2026-12-01T10:00:00Z');
+  assert.equal(bwm.effectiveWorkout(viejo, byId, []), viejo, 'lo de antes no se toca');
+  assert.equal(calc.workoutVolume(bwm.effectiveWorkout(mk(null), byId, [])), (15 * 10 + 10 * 6) * 2 + 200 + 300, 'sin fecha = sesión nueva');
+});

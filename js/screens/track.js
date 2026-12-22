@@ -14,7 +14,7 @@ import { setNoGym } from '../unavailable.js';
 import { setWorkoutAdder } from '../workoutadder.js';
 import { lastTime, overloadSuggestion } from '../overload.js';
 import { playButton } from '../technique.js';
-import { loadKind, setLabel, isBodyweight, isAssisted, usesBodyweight, currentBodyweight } from '../bodyweight.js';
+import { loadKind, setLabel, isBodyweight, isAssisted, usesBodyweight, currentBodyweight, dumbbellCount } from '../bodyweight.js';
 import { renderGrade } from './grade.js';
 import { openExercisePicker } from './picker.js';
 import { stepValue, weightStep, parseRest, startRest, restLeft, restAdd, restDone, clock, setProgress, currentExercise } from '../session.js';
@@ -124,7 +124,8 @@ export async function render(ctx, root) {
 
   function setBlock(ex, s, j, l) {
     const def = ctx.data.exById[ex.exercise_id];
-    const wLab = isBodyweight(def) ? `Lastre (${ex.unit})` : isAssisted(def) ? `Asistencia (${ex.unit})` : `Peso (${ex.unit})`;
+    const db = dumbbellCount(def);
+    const wLab = isBodyweight(def) ? `Lastre (${ex.unit})` : isAssisted(def) ? `Asistencia (${ex.unit})` : db === 2 ? `Por mancuerna (${ex.unit})` : db === 1 ? `Mancuerna (${ex.unit})` : `Peso (${ex.unit})`;
     const p = l?.sets[j] || l?.sets[l.sets.length - 1];
     const base = p ? { w: toDisplay(p.weight_kg, ex.unit), reps: p.reps } : null;
     s.drops ||= [];

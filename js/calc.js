@@ -12,8 +12,9 @@ export const lbToKg = (lb) => num(lb) * KG_PER_LB;
 export const MAX_DROPS = 6;
 // Drops de una serie: [{weight_kg, reps, unit}] (solo los que tienen repeticiones)
 export const setDrops = (s) => (Array.isArray(s?.drops) ? s.drops.filter((d) => num(d.reps) > 0) : []);
-// Volumen de la serie: serie principal + cada drop (peso × reps)
-export const setVolume = (s) => num(s.weight_kg) * num(s.reps) + setDrops(s).reduce((a, d) => a + num(d.weight_kg) * num(d.reps), 0);
+// Volumen de la serie: serie principal + cada drop (peso × reps). vol_x = 2 en ejercicios con dos mancuernas (peso capturado por mancuerna).
+const volX = (s) => (num(s.vol_x) > 1 ? num(s.vol_x) : 1);
+export const setVolume = (s) => (num(s.weight_kg) * num(s.reps) + setDrops(s).reduce((a, d) => a + num(d.weight_kg) * num(d.reps), 0)) * volX(s);
 // Serie efectiva: 1 por la serie, +0.5 por cada drop con un máximo de +1
 export const effectiveSetCount = (s) => (num(s.reps) > 0 ? 1 + Math.min(1, 0.5 * setDrops(s).length) : 0);
 // Texto: "60 kg × 8 → drop 45 kg × 8 → 35 kg × 6" (display = función de conversión kg→unidad)

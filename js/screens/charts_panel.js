@@ -69,7 +69,7 @@ function openSession(ctx, w, unit) {
   const body = el('div', {}, renderGrade(ctx, w), el('h3', { text: 'Series' }),
     w.exercises.map((e, i) => { const def = ctx.data.exById[e.exercise_id];
       return el('div', { class: 'detail-ex' }, el('strong', { text: def?.name || e.exercise_id }),
-        el('div', { class: 'muted small', text: e.sets.map((s) => `${setLabel(def, s, unit)}${s.rir !== null ? ` (RIR ${s.rir})` : ''}`).join('  ·  ') + `  —  vol. ${fmtNum(toDisplay(exerciseVolume(eff.exercises[i]), unit))} ${unit}` })); }),
+        el('div', { class: 'muted small', text: eff.exercises[i].sets.map((s) => `${setLabel(def, s, unit)}${s.rir !== null ? ` (RIR ${s.rir})` : ''}`).join('  ·  ') + `  —  vol. ${fmtNum(toDisplay(exerciseVolume(eff.exercises[i]), unit))} ${unit}` })); }),
     anyBw ? el('p', { class: 'muted small', text: `PC = tu peso corporal${eff.exercises.find((e) => e.bodyweight_kg) ? ` (${fmtNum(toDisplay(eff.exercises.find((e) => e.bodyweight_kg).bodyweight_kg, unit, 0.1), 1)} ${unit} ese día)` : ''}. Lo que capturas es el lastre (o la asistencia en máquinas asistidas).` }) : null,
     w.notes ? el('p', { class: 'muted', text: `Notas: ${w.notes}` }) : null);
   // Cambiar la fecha de una sesión guardada (p. ej. si se registró en el día equivocado).
