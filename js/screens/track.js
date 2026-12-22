@@ -16,6 +16,7 @@ import { lastTime, overloadSuggestion } from '../overload.js';
 import { playButton } from '../technique.js';
 import { loadKind, setLabel, isBodyweight, isAssisted, usesBodyweight, currentBodyweight, dumbbellCount } from '../bodyweight.js';
 import { renderGrade } from './grade.js';
+import { techEvalButton } from './tecnica.js';
 import { openExercisePicker } from './picker.js';
 import { stepValue, weightStep, parseRest, startRest, restLeft, restAdd, restDone, clock, setProgress, currentExercise } from '../session.js';
 
@@ -164,6 +165,7 @@ export async function render(ctx, root) {
     if (usesBodyweight(def)) card.append(bwNote(def, ex.unit));
     card.append(el('div', { class: 'row between gap' }, el('span', { class: 'muted small', text: 'Unidad de este ejercicio' }), unitToggle(ex.unit, (u) => setExerciseUnit(ex, u), `Unidad de ${def.name}`)));
     ex.sets.forEach((s, j) => card.append(setBlock(ex, s, j, l)));
+    card.append(techEvalButton(ctx, def, () => ex, draft.performed_on)); // IA: evalúa tu técnica con video
     card.append(el('div', { class: 'row gap' },
       el('button', { class: 'btn grow', type: 'button', on: { click: () => {
         if (ex.sets.length >= MAX_SETS) return toast(`Máximo ${MAX_SETS} series por ejercicio`, 'bad');

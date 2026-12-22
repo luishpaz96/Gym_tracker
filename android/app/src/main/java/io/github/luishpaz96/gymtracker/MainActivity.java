@@ -40,6 +40,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
     private WebChromeClient.FileChooserParams pendingChooser;
+    private File captureFile; // archivo donde la cámara guarda la foto o el video
     private PermissionRequest pendingPermission;
     private Uri photoUri;
 
@@ -129,11 +130,15 @@ public class MainActivity extends Activity {
     private boolean launchChooser(WebChromeClient.FileChooserParams params) {
         try {
             if (params.isCaptureEnabled()) {
+                // Video (evaluar técnica) o foto (platillo), según lo que pida la página en "accept".
+                boolean video = wantsVideo(params);
                 File dir = new File(getCacheDir(), "photos");
                 if (!dir.exists() && !dir.mkdirs()) throw new IllegalStateException("sin carpeta");
-                File f = File.createTempFile("foto_", ".jpg", dir);
+                File f = File.createTempFile(video ? "video_" : "foto_", video ? ".mp4" : ".jpg", dir);
+                captureFile = f;
                 photoUri = FileProvider.getUriForFile(this, getPackageName() + ".files", f);
-                Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                Intent cam = new Intent(video ? MediaStore.ACTION_VIDEO_CAPTURE : MediaStore.ACTION_IMAGE_CAPTURE);
+                if (video) { cam.putExtra(MediaStore.EXTRA_DURATION_LIMIT, 60); cam.putExtra(MediaStore.EXTRA_VIDEO_QUALITY, 1); }
                 cam.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
                 cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 startActivityForResult(cam, REQ_FILE);
@@ -150,18 +155,33 @@ public class MainActivity extends Activity {
         }
     }
 
+    private static boolean wantsVideo(WebChromeClient.FileChooserParams params) {
+        String[] types = params.getAcceptTypes();
+        if (types == null) return false;
+        for (String t : types) if (t != null && t.toLowerCase().startsWith("video")) return true;
+        return false;
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode != REQ_FILE || fileCallback == null) return;
         Uri[] result = null;
         if (resultCode == RESULT_OK) {
-            if (photoUri != null) result = new Uri[]{photoUri};
+            // Algunas apps de cámara ignoran EXTRA_OUTPUT en video y devuelven su propio archivo.
+            if (photoUri != null && captureFile != null && captureFile.length() == 0 && data != null && data.getData() != null) result = new Uri[]{data.getData()};
+            else if (photoUri != null) result = new Uri[]{photoUri};
+            else if (data != null && data.getClipData() != null) { // varios videos de la galería
+                int n = data.getClipData().getItemCount();
+                result = new Uri[n];
+                for (int i = 0; i < n; i++) result[i] = data.getClipData().getItemAt(i).getUri();
+            }
             else result = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
         }
         fileCallback.onReceiveValue(result);
         fileCallback = null;
         photoUri = null;
+        captureFile = null;
     }
 
     @Override

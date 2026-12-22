@@ -1064,7 +1064,7 @@ test('peso corporal: carga = tu peso + lastre (o − asistencia); volumen, 1RM, 
   const byId = Object.fromEntries(cat.map((e) => [e.id, e]));
   // Catálogo: dominadas, fondos, flexiones y "con peso" usan peso corporal; plancha (isométrico) no; asistidas restan.
   for (const id of ['dom', 'fondos_p', 'flexiones', 'dominadas_con_peso', 'fondos_banco_con_peso', 'remo_invertido', 'sentadilla_libre']) assert.equal(bwm.isBodyweight(byId[id]), true, id);
-  for (const id of ['plancha', 'plancha_lateral', 'press_banca', 'curl_barra']) if (byId[id]) assert.equal(bwm.usesBodyweight(byId[id]), false, id);
+  for (const id of ['plancha', 'plancha_lateral', 'banca', 'curl_barra']) if (byId[id]) assert.equal(bwm.usesBodyweight(byId[id]), false, id);
   assert.equal(bwm.isAssisted(byId.dominadas), true);
   assert.equal(bwm.isAssisted(byId.fondos), true);
   // Peso del día: último registro <= fecha; si no hay previo, el primero posterior; si no hay ninguno, el del perfil.
@@ -1077,7 +1077,7 @@ test('peso corporal: carga = tu peso + lastre (o − asistencia); volumen, 1RM, 
   // Sesión: dominadas sin lastre y con 10 kg; banca no cambia; asistida = 80 − 20.
   const w = { id: 'w1', performed_on: '2026-01-20', exercises: [
     { exercise_id: 'dom', sets: [S(0, 8), { ...S(10, 5), drops: [{ weight_kg: 0, reps: 3, unit: 'kg' }] }] },
-    { exercise_id: 'press_banca', sets: [S(60, 8)] },
+    { exercise_id: 'banca', sets: [S(60, 8)] },
     { exercise_id: 'dominadas', sets: [S(20, 10)] }] };
   const eff = bwm.effectiveWorkout(w, byId, weights);
   assert.deepEqual(eff.exercises[0].sets.map((s) => s.weight_kg), [80, 90]);
@@ -1119,7 +1119,7 @@ test('mancuernas: se captura el peso de una; el volumen cuenta las dos solo desd
   for (const id of ['curl', 'm_banca', 'inclinado', 'hombro', 'laterales', 'bulgara', 'rumano_m']) assert.equal(bwm.dumbbellCount(byId[id]), 2, id);
   for (const id of ['goblet', 'remo_1', 'curl_concentrado', 'pullover_mancuerna', 'tri_m']) assert.equal(bwm.dumbbellCount(byId[id]), 1, id);
   const mk = (created_at) => ({ id: 'x', performed_on: '2026-12-20', created_at, exercises: [
-    { exercise_id: 'curl', sets: [{ ...S(15, 10), drops: [{ weight_kg: 10, reps: 6, unit: 'kg' }] }] }, { exercise_id: 'goblet', sets: [S(20, 10)] }, { exercise_id: 'press_banca', sets: [S(60, 5)] }] });
+    { exercise_id: 'curl', sets: [{ ...S(15, 10), drops: [{ weight_kg: 10, reps: 6, unit: 'kg' }] }] }, { exercise_id: 'goblet', sets: [S(20, 10)] }, { exercise_id: 'banca', sets: [S(60, 5)] }] });
   const nuevo = bwm.effectiveWorkout(mk('2026-12-22T20:00:00.000+00:00'), byId, []);
   assert.equal(calc.exerciseVolume(nuevo.exercises[0]), (15 * 10 + 10 * 6) * 2, 'dos mancuernas: volumen x2 (con drops)');
   assert.equal(calc.bestE1RM(nuevo.exercises[0].sets), calc.epley(15, 10), '1RM por mancuerna');
@@ -1129,4 +1129,44 @@ test('mancuernas: se captura el peso de una; el volumen cuenta las dos solo desd
   const viejo = mk('2026-12-01T10:00:00Z');
   assert.equal(bwm.effectiveWorkout(viejo, byId, []), viejo, 'lo de antes no se toca');
   assert.equal(calc.workoutVolume(bwm.effectiveWorkout(mk(null), byId, [])), (15 * 10 + 10 * 6) * 2 + 200 + 300, 'sin fecha = sesión nueva');
+});
+
+test('técnica: tramo, cuadros parejos y el cuadro más cercano a cada corrección', async () => {
+  const VF = await import('../js/videoframes.js');
+  assert.deepEqual(VF.defaultTrim(8.4), { start: 0, end: 8.4 });
+  assert.deepEqual(VF.defaultTrim(40), { start: 0, end: 15 });
+  assert.deepEqual(VF.clampTrim(5, 2, 10), { start: 2, end: 5 });
+  assert.deepEqual(VF.clampTrim(0, 50, 60), { start: 0, end: 30 });
+  assert.deepEqual(VF.clampTrim(9.8, 9.9, 10), { start: 9, end: 10 });
+  const p = VF.framePlan(0, 4); // 4 s -> 12 cuadros a ~3 por segundo
+  assert.equal(p.length, 12); assert.ok(p[0] > 0 && p[11] < 4); assert.ok(p.every((t, i) => !i || t > p[i - 1]));
+  assert.equal(VF.framePlan(0, 1).length, 6); assert.equal(VF.framePlan(0, 30).length, 16); assert.equal(VF.framePlan(3, 3).length, 0);
+  assert.ok(VF.MAX_VIDEOS * VF.MAX_FRAMES_PER_VIDEO <= 48, 'cabe en el máximo del servidor');
+  const fr = [{ t: 0.5 }, { t: 1.5 }, { t: 2.5 }];
+  assert.equal(VF.nearestFrame(fr, 1.9).t, 1.5); assert.equal(VF.nearestFrame(fr, 9).t, 2.5); assert.equal(VF.nearestFrame([], 1), null);
+});
+
+test('técnica: serie para la IA (lastre, mancuerna, carga), ángulos y historial local', async () => {
+  const TE = await import('../js/techeval.js');
+  const fs = await import('node:fs');
+  const cat = JSON.parse(fs.readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8'));
+  const byId = Object.fromEntries(cat.map((e) => [e.id, e]));
+  const ex = (sets, unit = 'kg') => ({ unit, sets });
+  assert.deepEqual(TE.setForContext(ex([{ w: '60', r: '8', done: true }, { w: '65', r: '6', done: true }, { w: '', r: '', done: false }]), byId.banca), { carga_kg: 65, reps: 6 });
+  assert.deepEqual(TE.setForContext(ex([{ w: '', r: '10', done: true }]), byId.dom, 78), { lastre_kg: 0, peso_corporal_kg: 78, reps: 10 });
+  assert.deepEqual(TE.setForContext(ex([{ w: '30', r: '10' }], 'lb'), byId.curl), { kg_por_mancuerna: 13.61, reps: 10 });
+  assert.equal(TE.setForContext(ex([{ w: '', r: '' }]), byId.curl), null);
+  const c = TE.buildTechContext({ ex: ex([{ w: '100', r: '5', done: true }]), def: byId.sentadilla, note: '  me  duele\nla rodilla ', prev: { date: '2026-12-01', score: 6, fixes: [{ title: 'Rodillas adentro' }] } });
+  assert.equal(c.nota_del_usuario, 'me duele la rodilla'); assert.deepEqual(c.evaluacion_anterior.correcciones, ['Rodillas adentro']);
+  assert.deepEqual(TE.recommendedAngles(byId.sentadilla).angles, ['lado', 'frente']);
+  assert.deepEqual(TE.recommendedAngles(byId.banca).angles, ['lado', 'diagonal']);
+  assert.equal(TE.angleName('atras'), 'De atrás'); assert.equal(TE.angleName('xx'), 'Otro');
+  // historial: solo resultados válidos, máx. 8 por ejercicio, el más nuevo primero
+  const store = {}; globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
+  assert.equal(TE.saveTechResult('u1', 'sentadilla', { matches_exercise: false, score: null }), null);
+  for (let i = 1; i <= 10; i++) TE.saveTechResult('u1', 'sentadilla', { matches_exercise: true, score: i, verdict: 'buena', fixes: [] }, { date: '2026-12-22', angles: ['lado'] });
+  const h = TE.techHistory('u1', 'sentadilla');
+  assert.equal(h.length, 8); assert.equal(h[0].result.score, 10); assert.deepEqual(TE.techHistory('u2', 'sentadilla'), []);
+  assert.ok(!JSON.stringify(store).includes('base64'), 'nunca guarda cuadros');
+  delete globalThis.localStorage;
 });

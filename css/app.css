@@ -423,3 +423,46 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .buy-list li { margin-bottom: 12px; }
 .buy-gain { color: var(--good); margin-top: 2px; }
 .onb-homegym > div:not(.hidden) { margin-top: 8px; }
+
+/* ---- Evaluar técnica con IA ---- */
+.btn.ai-premium.tech-eval-btn { margin-top: 10px; }
+.tech-body { padding-bottom: 24px; }
+.tech-reco { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); margin: 8px 0; }
+.tech-tips { margin: 8px 0 12px; } .tech-tips summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 32px; }
+.tech-clip { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin: 10px 0; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+.tech-video { width: 100%; max-height: 46vh; border-radius: 10px; background: #000; display: block; }
+.tech-trim { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.range { width: 100%; accent-color: var(--accent); min-height: 32px; }
+.tech-add { margin: 10px 0; } .tech-add .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.tech-add .icon { width: 18px; height: 18px; }
+.tech-progress { min-height: 1.3em; margin: 6px 0 0; }
+.tech-hist { margin-top: 16px; }
+.tech-mini { min-width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--muted); margin-right: 10px; flex: none; }
+.tech-head { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); margin: 4px 0 10px; }
+.tech-score { width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--muted); display: flex; align-items: baseline; justify-content: center; padding-top: 16px; flex: none; }
+.tech-score strong { font-size: 1.9rem; line-height: 1; } .tech-score span { font-size: .8rem; color: var(--muted); }
+.tech-verdict { font-size: 1.1rem; display: block; }
+.v-excelente .tech-score, .tech-mini.v-excelente { border-color: var(--good); color: var(--good); } .v-excelente .tech-verdict { color: var(--good); }
+.v-buena .tech-score, .tech-mini.v-buena { border-color: var(--st-green); } .v-buena .tech-verdict { color: var(--st-green); }
+.v-mejorable .tech-score, .tech-mini.v-mejorable { border-color: var(--warn); } .v-mejorable .tech-verdict { color: var(--warn); }
+.v-riesgo .tech-score, .tech-mini.v-riesgo { border-color: var(--bad); } .v-riesgo .tech-verdict { color: var(--bad); }
+.tech-summary { font-size: 1rem; }
+.tech-safety { border: 1px solid var(--bad); border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.tech-safety strong { color: var(--bad); } .tech-safety ul { margin: 4px 0 0; padding-left: 18px; }
+.tech-sec { margin: 16px 0; }
+.tech-good { list-style: none; margin: 0; padding: 0; } .tech-good li { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; }
+.tech-good .icon { width: 18px; height: 18px; color: var(--good); flex: none; margin-top: 2px; }
+.tech-fix { border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: var(--surface); }
+.tech-fix.sev-alta { border-left-color: var(--bad); } .tech-fix.sev-baja { border-left-color: var(--accent); }
+.tech-sev { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--warn); color: var(--warn); }
+.tech-sev.sev-alta { border-color: var(--bad); color: var(--bad); } .tech-sev.sev-baja { border-color: var(--accent); color: var(--accent); }
+.tech-frame { display: block; width: 100%; margin: 8px 0; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--accent); }
+.tech-frame img { width: 100%; max-height: 260px; object-fit: contain; background: #000; border-radius: 10px; display: block; }
+.tech-frame-cap { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; margin-top: 4px; }
+.tech-frame-cap .icon { width: 14px; height: 14px; }
+.tech-line { margin: 4px 0; font-size: .92rem; }
+.tech-cue-line { margin: 6px 0 0; }
+.tech-cues { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-cue { display: inline-block; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; font-size: .85rem; }
+.tech-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.tech-nomatch { padding: 12px; border: 1px solid var(--warn); border-radius: 12px; margin-bottom: 12px; }

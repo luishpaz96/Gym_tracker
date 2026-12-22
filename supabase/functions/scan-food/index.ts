@@ -28,7 +28,7 @@ async function getExercises() {
   const r = await fetch(exercisesUrl(Deno.env.toObject()));
   if (!r.ok) throw new Error(`ejercicios ${r.status}`);
   const data = await r.json();
-  exCache = { at: Date.now(), data: (Array.isArray(data) ? data : []).filter((e) => e && typeof e.id === 'string').map((e) => [e.id, String(e.name || ''), String(e.group || ''), String(e.equipment || '')]) };
+  exCache = { at: Date.now(), data: (Array.isArray(data) ? data : []).filter((e) => e && typeof e.id === 'string').map((e) => [e.id, String(e.name || ''), String(e.group || ''), String(e.equipment || ''), (Array.isArray(e.cues) ? e.cues : []).map(String).join(' / ').slice(0, 400)]) };
   return exCache.data;
 }
 

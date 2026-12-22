@@ -2,7 +2,7 @@
 // en una caché con versión. Los archivos propios salen siempre de esa caché (la app abre al instante y sin red);
 // una versión nueva se instala aparte y solo se activa cuando la persona toca "Recargar" (sin mezclar versiones).
 // Nunca intercepta Supabase ni peticiones que no sean GET. La lista y la versión las genera tools/build_sw_manifest.py.
-const VERSION = 'gt-5fba022cbe';
+const VERSION = 'gt-805ac69b3b';
 /*MANIFEST*/
 const PRECACHE = [
   './',
@@ -72,6 +72,7 @@ const PRECACHE = [
   'js/screens/rutinas.js',
   'js/screens/scan.js',
   'js/screens/summary.js',
+  'js/screens/tecnica.js',
   'js/screens/track.js',
   'js/search.js',
   'js/session.js',
@@ -80,11 +81,13 @@ const PRECACHE = [
   'js/sync.js',
   'js/syncmerge.js',
   'js/syncui.js',
+  'js/techeval.js',
   'js/technique.js',
   'js/tips.js',
   'js/ui.js',
   'js/unavailable.js',
   'js/units.js',
+  'js/videoframes.js',
   'js/viewport.js',
   'js/weight.js',
   'js/where.js',

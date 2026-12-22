@@ -345,3 +345,113 @@ test('review: qué sí comer y qué dejar para el fin de semana', async () => {
   expect(res.save_for_weekend[0].item).toBe('Refresco');
   expect(calls[0].body.contents[0].parts[0].text).toContain('save_for_weekend');
 });
+
+// ---- Técnica con video (cuadros) ----
+import { validateTechnique, parseTechVideos, techImages, MAX_TECH_FRAMES } from '../../supabase/functions/scan-food/core.ts';
+const JPG = '/9j/' + Buffer.from('y'.repeat(3000)).toString('base64');
+const frames = (n: number, dt = 0.5) => Array.from({ length: n }, (_, i) => ({ t: i * dt, data: JPG }));
+const EXC: any = [['sentadilla', 'Sentadilla con barra', 'Pierna', 'Barra', 'Rodillas en línea con los pies / Espalda neutra'], ['curl', 'Curl', 'Bíceps', 'Mancuernas']];
+const tech = { mode: 'technique', exercise_id: 'sentadilla', videos: [{ angle: 'lado', frames: frames(6) }, { angle: 'frente', frames: frames(5) }], context: { serie: { carga_kg: 80, reps: 8 }, nota: 'me truena la rodilla' } };
+const techOk = { matches_exercise: true, seen: '', score: 7, verdict: 'buena', summary: 'Buena base, cuida las rodillas.', strengths: ['Profundidad completa', 'Espalda neutra'],
+  fixes: [{ title: 'Talones despegan', what: 'Se levantan al bajar', why: 'Pierdes estabilidad', how: 'Peso en medio pie', cue: 'Pies pegados', severity: 'baja', video: 1, t: 1.5, phase: 'abajo' },
+    { title: 'Rodillas hacia adentro', what: 'Colapsan al subir', why: 'Riesgo de lesión', how: 'Empuja rodillas afuera', cue: 'Rodillas afuera', severity: 'alta', video: 2, t: 2, phase: 'subida' }],
+  next_set: ['Rodillas afuera', 'Pecho arriba'], drills: [{ name: 'Sentadilla con liga en rodillas', why: 'Activa glúteo medio' }], safety: ['Baja el peso si colapsan'],
+  load: 'mantener', load_note: 'La carga está bien', reps_seen: 8, tempo: 'bajada de 2 s', progress: '', view_quality: 'buena', view_tips: [], confidence: 'alta' };
+const techReq = (body: any, extra: Record<string, string> = {}) => req(body, { authorization: 'Bearer tok', origin: ORIGIN, 'x-gt-mode': 'technique', ...extra });
+const mkT = (o: any = {}) => { const m = mk(o); (m.deps as any).getExercises = async () => EXC; return m; };
+
+test('técnica: camino feliz con 2 ángulos, cuadros etiquetados, modelo de video y más razonamiento', async () => {
+  _resetModelMemory();
+  const { deps, calls } = mkT({ replies: [gem(techOk)] });
+  const r: any = await handle(techReq(tech), deps);
+  expect(r.status).toBe(200);
+  const b = calls[0].body;
+  expect(calls[0].url).toContain('gemini-3.8-flash');
+  expect(b.generationConfig.thinkingConfig.thinkingLevel).toBe('medium');
+  const parts = b.contents[0].parts;
+  expect(parts.filter((p: any) => p.inline_data).length).toBe(11);
+  expect(parts[1].text).toBe('Video 1 (de lado) · 0.0 s');
+  expect(parts.some((p: any) => p.text === 'Video 2 (de frente) · 2.0 s')).toBe(true);
+  expect(parts[0].text).toContain('Rodillas en línea con los pies'); // indicaciones del servidor
+  expect(parts[0].text).toContain('me truena la rodilla');
+  expect(r.body.result.fixes[0].severity).toBe('alta'); // la más grave primero
+  expect(r.body.result.fixes[0].video).toBe(2);
+  expect(r.body.result.score).toBe(7);
+});
+test('técnica: si no hay modelo de video disponible usa los de siempre; AI_VIDEO_MODEL lo cambia', async () => {
+  _resetModelMemory();
+  const nf = () => new Response('{"error":{"message":"models/x is not found"}}', { status: 404 });
+  const { deps, calls } = mkT({ replies: [nf(), nf(), nf(), gem(techOk)] });
+  expect((await handle(techReq(tech), deps)).status).toBe(200);
+  expect(calls.map((c) => c.url.match(/models\/([^:]+)/)![1])).toEqual(['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite']);
+  _resetModelMemory();
+  const m2 = mkT({ replies: [gem(techOk)], env: { AI_VIDEO_MODEL: 'mi-modelo' } });
+  await handle(techReq(tech), m2.deps); expect(m2.calls[0].url).toContain('mi-modelo');
+});
+test('técnica: 429 con limit 0 en un modelo pasa al siguiente; 429 normal es límite', async () => {
+  _resetModelMemory();
+  const zero = () => new Response('{"error":{"message":"Quota exceeded ... limit: 0"}}', { status: 429 });
+  const { deps, calls } = mkT({ replies: [zero(), gem(techOk)] });
+  expect((await handle(techReq(tech), deps)).status).toBe(200); expect(calls.length).toBe(2);
+  _resetModelMemory();
+  const m2 = mkT({ replies: [new Response('{"error":{"message":"rate"}}', { status: 429 })] });
+  const r = await handle(techReq(tech), m2.deps); expect(r.status).toBe(429); expect(m2.state.refunds).toBe(1);
+});
+test('técnica: validación de videos sin gastar cuota', async () => {
+  const bad = async (body: any) => { const m = mkT(); const r: any = await handle(techReq(body), m.deps); expect(m.state.quotaCalls).toBe(0); return r; };
+  expect((await bad({ ...tech, videos: [] })).status).toBe(400);
+  expect((await bad({ ...tech, videos: [1, 2, 3, 4].map(() => ({ angle: 'lado', frames: frames(3) })) })).body.message).toContain('Máximo 3');
+  expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: frames(1) }] })).status).toBe(400);
+  expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: frames(21) }] })).status).toBe(400);
+  expect((await bad({ ...tech, videos: [0, 1, 2].map(() => ({ angle: 'lado', frames: frames(17) })) })).body.message).toContain(String(MAX_TECH_FRAMES));
+  expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: [{ t: 0, data: IMG }, { t: 1, data: IMG }] }] })).body.message).toBe('Cuadro no válido'); // no es JPEG
+  expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: [{ t: 0, data: '/9j/<script>' }, { t: 1, data: JPG }] }] })).status).toBe(400);
+  expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: [{ t: 0, data: '/9j/' + 'A'.repeat(300_000) }, { t: 1, data: JPG }] }] })).body.message).toContain('demasiado grande');
+  expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: [{ t: 'x', data: JPG }, { t: 1, data: JPG }] }] })).status).toBe(400);
+  expect((await bad({ ...tech, exercise_id: 'no_existe' })).body.error).toBe('exercise');
+  expect((await bad({ ...tech, exercise_id: '../x' })).body.error).toBe('exercise');
+  expect((await bad({ ...tech, context: [1] })).status).toBe(400);
+});
+test('técnica: tamaño — con encabezado admite más; sin él, límite de foto; enorme → 413 sin leer', async () => {
+  const big = async (len: string, hdr: boolean) => { const m = mkT({ replies: [gem(techOk)] }); let read = false;
+    const r = await handle({ method: 'POST', headers: (k) => ({ authorization: 'Bearer t', origin: ORIGIN, 'content-length': len, ...(hdr ? { 'x-gt-mode': 'technique' } : {}) } as any)[k.toLowerCase()] ?? null, json: async () => { read = true; return tech; } }, m.deps);
+    return { s: r.status, read }; };
+  expect(await big('9000000', true)).toEqual({ s: 413, read: false });
+  expect(await big('5000000', false)).toEqual({ s: 413, read: false });
+  expect((await big('5000000', true)).s).toBe(200);
+  const m = mk(); const r = await handle({ method: 'POST', headers: (k) => ({ authorization: 'Bearer t', origin: ORIGIN, 'content-length': '5000000', 'x-gt-mode': 'technique' } as any)[k.toLowerCase()] ?? null, json: async () => ok }, m.deps);
+  expect(r.status).toBe(413); // el encabezado no sirve para colar una foto enorme
+});
+test('técnica: sin catálogo de ejercicios → 503; respuesta inservible → 502 y reembolso', async () => {
+  const m = mk(); expect((await handle(techReq(tech), m.deps)).status).toBe(503);
+  _resetModelMemory();
+  const m2 = mkT({ replies: [gem({ matches_exercise: true, score: 'diez' })] });
+  const r: any = await handle(techReq(tech), m2.deps); expect(r.status).toBe(502); expect(m2.state.refunds).toBe(1);
+});
+test('validateTechnique: saneado, acotado, sin emoji ni HTML, coherente', () => {
+  const v: any = validateTechnique({ ...techOk, score: 14, verdict: 'excelente', summary: '<b>Muy bien</b> \u{1F4AA}', fixes: [...techOk.fixes, { title: 'x', what: 'y', how: 'z', video: 9, t: 99999, severity: 'grave' }],
+    next_set: Array(9).fill('a'), extra: 'no' }, 2);
+  expect(v).toBeNull(); // score fuera de rango
+  const w: any = validateTechnique({ ...techOk, verdict: 'excelente', summary: '<b>Muy bien</b> \u{1F4AA}', fixes: [...techOk.fixes, { title: 'x', what: 'y', how: 'z', video: 9, t: 99999, severity: 'grave' }], next_set: Array(9).fill('a'), extra: 'no' }, 2);
+  expect(w.summary).not.toMatch(/[<>]|\u{1F4AA}/u);
+  expect(w.verdict).toBe('mejorable'); // no puede ser "excelente" con una corrección grave
+  expect(w.fixes.length).toBe(3); expect(w.fixes.map((f: any) => f.severity)).toEqual(['alta', 'media', 'baja']);
+  const x = w.fixes.find((f: any) => f.title === 'x'); expect(x.video).toBeNull(); expect(x.t).toBeNull(); expect(x.severity).toBe('media');
+  expect(w.next_set.length).toBe(4); expect(w.extra).toBeUndefined();
+  const n: any = validateTechnique({ matches_exercise: false, seen: 'Una pared', view_tips: ['Graba de cuerpo completo'] }, 1);
+  expect(n.matches_exercise).toBe(false); expect(n.score).toBeNull(); expect(n.fixes).toEqual([]);
+  expect(validateTechnique({ matches_exercise: false }, 1)).toBeNull();
+});
+test('técnica con Anthropic: varias imágenes con su etiqueta, en orden', async () => {
+  const reply = new Response(JSON.stringify({ content: [{ type: 'text', text: JSON.stringify(techOk) }] }), { status: 200 });
+  const { deps, calls } = mkT({ provider: 'anthropic', replies: [reply] });
+  expect((await handle(techReq(tech), deps)).status).toBe(200);
+  const c = calls[0].body.messages[0].content;
+  expect(c[0].type).toBe('text'); expect(c.filter((x: any) => x.type === 'image').length).toBe(11);
+  expect(c[1].text).toBe('Video 1 (de lado) · 0.0 s'); expect(c[2].type).toBe('image');
+});
+test('parseTechVideos y techImages: ángulos desconocidos → otro, cuadros ordenados por tiempo', () => {
+  const v: any = parseTechVideos([{ angle: 'hack', frames: [{ t: 2, data: JPG }, { t: 1, data: JPG }] }]);
+  expect(v[0].angle).toBe('otro'); expect(v[0].frames.map((f: any) => f.t)).toEqual([1, 2]);
+  expect(techImages(v)[0].label).toBe('Video 1 (otro ángulo) · 1.0 s');
+});
