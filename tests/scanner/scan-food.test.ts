@@ -482,10 +482,10 @@ test('técnica: un modelo saturado (503) o sin permiso (403) → prueba el sigui
   _resetModelMemory();
   const busy = () => new Response('{"error":{"message":"The model is overloaded. Please try again later."}}', { status: 503 });
   const deny = () => new Response('{"error":{"message":"Permission denied for this model"}}', { status: 403 });
-  const { deps, calls } = mkT({ replies: [busy(), busy(), deny(), gem(techOk)] });
+  const { deps, calls } = mkT({ replies: [busy(), deny(), gem(techOk)] });
   const r: any = await handle(techReq(tech), deps);
-  expect(r.status).toBe(200);
-  expect(calls.map((c) => c.url.match(/models\/([^:]+)/)![1])).toEqual(['gemini-3.8-flash', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']);
+  expect(r.status).toBe(200); // con respaldo no se reintenta el mismo modelo saturado: pasa al siguiente
+  expect(calls.map((c) => c.url.match(/models\/([^:]+)/)![1])).toEqual(['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']);
   _resetModelMemory();
   const key = () => new Response('{"error":{"message":"API key not valid. Please pass a valid API key."}}', { status: 400 });
   const m2 = mkT({ replies: [key(), key()] });
@@ -494,4 +494,25 @@ test('técnica: un modelo saturado (503) o sin permiso (403) → prueba el sigui
   const all = Array.from({ length: 10 }, busy);
   const m3 = mkT({ replies: all });
   const r3: any = await handle(techReq(tech), m3.deps); expect(r3.status).toBe(502); expect(r3.body.detail).toContain('overloaded'); expect(m3.state.refunds).toBe(1);
+});
+
+test('técnica: un modelo de video que no contesta no se come el tiempo; queda tiempo para el de siempre', async () => {
+  _resetModelMemory();
+  const m = mkT({ env: { AI_TIMEOUT_MS: '3000', AI_VIDEO_MODEL_MS: '400', AI_BASE_RESERVE_MS: '1500' } });
+  const seen: string[] = [];
+  (m.deps as any).fetchImpl = (async (u: any, init: any) => {
+    const model = String(u).match(/models\/([^:]+)/)![1]; seen.push(model);
+    if (model === 'gemini-3.5-flash-lite') return gem(techOk);
+    return new Promise((_res, rej) => { init.signal?.addEventListener('abort', () => rej(new DOMException('aborted', 'AbortError'))); }); // cuelga
+  }) as any;
+  const t0 = Date.now(); const r: any = await handle(techReq(tech), m.deps);
+  expect(r.status).toBe(200); expect(seen[seen.length - 1]).toBe('gemini-3.5-flash-lite');
+  expect(seen.length).toBeLessThanOrEqual(4); expect(Date.now() - t0).toBeLessThan(2500);
+});
+test('técnica: si nadie contesta, 504 con el detalle de cada intento', async () => {
+  _resetModelMemory();
+  const m = mkT({ env: { AI_TIMEOUT_MS: '1500' } });
+  (m.deps as any).fetchImpl = (async (_u: any, init: any) => new Promise((_res, rej) => { init.signal?.addEventListener('abort', () => rej(new DOMException('aborted', 'AbortError'))); })) as any;
+  const r: any = await handle(techReq(tech), m.deps);
+  expect(r.status).toBe(504); expect(r.body.detail).toContain('intentos:'); expect(r.body.detail).toContain('sin respuesta'); expect(m.state.refunds).toBe(1);
 });

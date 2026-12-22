@@ -46,7 +46,7 @@ export const cors = (): Record<string, string> => ({
 const out = (status: number, body: unknown): Out => ({ status, headers: cors(), body });
 const err = (status: number, code: string, message: string, detail?: string): Out => out(status, detail ? { error: code, message, detail } : { error: code, message });
 // Diagnóstico seguro: nunca incluye la imagen ni la llave; solo estado y el mensaje de error del proveedor recortado.
-export const safeDetail = (s: unknown) => String(s ?? '').replace(/AIza[0-9A-Za-z_\-]{20,}|sk-[0-9A-Za-z_\-]{10,}|sb_secret_[0-9A-Za-z_\-]+/g, '[llave]').replace(/[\u0000-\u001f<>`{}\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
+export const safeDetail = (s: unknown, max = 180) => String(s ?? '').replace(/AIza[0-9A-Za-z_\-]{20,}|sk-[0-9A-Za-z_\-]{10,}|sb_secret_[0-9A-Za-z_\-]+/g, '[llave]').replace(/[\u0000-\u001f<>`{}\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const providerMsg = (text: string) => { try { const j = JSON.parse(text); return j?.error?.message || j?.error?.status || text; } catch { return text; } };
 
 // ---------- saneado ----------
@@ -381,13 +381,14 @@ export function buildJob(mode: string, o: { catalog?: Catalog; exercises?: ExCat
 export class ProviderError extends Error { constructor(public kind: 'rate' | 'config' | 'upstream' | 'bad' | 'timeout', m: string) { super(m); } }
 // Supabase corta la función a los 150 s sin responder (y entonces no se puede devolver la cuota). Se responde antes, siempre.
 export const AI_TIMEOUT_MS = 110_000;
+export const VIDEO_MODEL_MS = 40_000, BASE_RESERVE_MS = 45_000;
 export type Deadline = { at: number };
 export const deadlineFor = (env: Env): Deadline => ({ at: Date.now() + Math.max(1000, Math.min(AI_TIMEOUT_MS, Number(env.AI_TIMEOUT_MS) || AI_TIMEOUT_MS)) });
 const workingModel = new Map<string, string>(); // por lista de modelos (normal y técnica)
 export const _resetModelMemory = () => { workingModel.clear(); };
 const imagesOf = (job: Job): JobImage[] => job.images || (job.image ? [job.image] : []);
 
-async function post(f: typeof fetch, url: string, headers: Record<string, string>, body: unknown, dl?: Deadline) {
+async function post(f: typeof fetch, url: string, headers: Record<string, string>, body: unknown, dl?: Deadline, retry5xx = true) {
   const once = async () => {
     const left = dl ? dl.at - Date.now() : 0;
     if (dl && left < 1000) throw new ProviderError('timeout', 'sin tiempo');
@@ -398,7 +399,7 @@ async function post(f: typeof fetch, url: string, headers: Record<string, string
     finally { if (tm) clearTimeout(tm); }
   };
   let res = await once();
-  if (res.status >= 500) res = await once(); // reintento único
+  if (res.status >= 500 && retry5xx) res = await once(); // reintento único (con respaldo de modelos se pasa al siguiente)
   return res;
 }
 // Solo es "modelo inválido" si el error habla del modelo en sí (no de una opción como thinking o el esquema).
@@ -408,8 +409,9 @@ const schemaInvalid = (status: number, text: string) => status === 400 && /schem
 export async function callGemini(d: Deps, job: Job, dl: Deadline = deadlineFor(d.env)): Promise<string> {
   const key = d.env.AI_API_KEY; if (!key) throw new ProviderError('config', 'sin llave');
   const base = (d.env.AI_MODEL || GEMINI_MODELS).split(',').map((s) => s.trim()).filter(Boolean);
-  // Técnica: primero los modelos de video y, si ninguno está disponible, los de siempre.
-  const list = job.models ? [...new Set([...job.models.split(',').map((s) => s.trim()).filter(Boolean), ...base])] : base;
+  // Técnica: primero los modelos de video y, si ninguno responde, los de siempre.
+  const video = job.models ? job.models.split(',').map((s) => s.trim()).filter((m) => m && !base.includes(m)) : [];
+  const list = [...video, ...base];
   const memKey = list.join(','), remembered = workingModel.get(memKey);
   const ordered = remembered && list.includes(remembered) ? [remembered, ...list.filter((m) => m !== remembered)] : list;
   const sys = `${job.system}\n${job.cached || ''}`;
@@ -418,10 +420,21 @@ export async function callGemini(d: Deps, job: Job, dl: Deadline = deadlineFor(d
   const reqParts = [{ text: job.text }, ...imgs.flatMap((im) => [...(im.label ? [{ text: im.label }] : []), { inline_data: { mime_type: im.mime, data: im.data } }])];
   // Con lista de respaldo (técnica): si un modelo falla (saturado, sin permiso, opción no soportada) se prueba el siguiente
   // mientras quede tiempo; solo una llave inválida corta de inmediato.
+  // Cada modelo de video tiene máx. 40 s y siempre quedan 45 s para los de siempre (que ya funcionan con la llave).
   const fallback = !!job.models;
   let lastErr: ProviderError | null = null;
+  const tries: string[] = [];
+  const videoMs = Math.min(VIDEO_MODEL_MS, Number(d.env.AI_VIDEO_MODEL_MS) || VIDEO_MODEL_MS), reserveMs = Math.min(BASE_RESERVE_MS, Number(d.env.AI_BASE_RESERVE_MS) || BASE_RESERVE_MS);
   for (const [i, model] of ordered.entries()) {
+    const isVideo = video.includes(model);
+    const mdl: Deadline = isVideo ? { at: Math.min(Date.now() + videoMs, dl.at - reserveMs) } : dl;
+    if (isVideo && mdl.at - Date.now() < Math.min(8_000, videoMs / 2)) { tries.push(`${model}: sin tiempo`); continue; } // los de siempre se intentan aunque quede poco
     const more = fallback && i < ordered.length - 1 && dl.at - Date.now() > 15_000;
+    const t0 = Date.now(), secs = () => `${Math.round((Date.now() - t0) / 1000)} s`;
+    const attempt = async (body: unknown) => {
+      try { return await post(d.fetchImpl, url, headers, body, mdl, !fallback); }
+      catch (e) { if (e instanceof ProviderError && e.kind === 'timeout' && fallback) return null; throw e; }
+    };
     const mk = (withSchema: boolean, withThinking = true) => ({
       systemInstruction: { parts: [{ text: sys }] },
       contents: [{ role: 'user', parts: reqParts }],
@@ -429,11 +442,16 @@ export async function callGemini(d: Deps, job: Job, dl: Deadline = deadlineFor(d
     });
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const headers = { 'x-goog-api-key': key };
-    let res = await post(d.fetchImpl, url, headers, mk(true), dl);
-    let text = res.ok ? '' : await res.text().catch(() => '');
-    if (!res.ok && schemaInvalid(res.status, text) && !modelInvalid(res.status, text)) { res = await post(d.fetchImpl, url, headers, mk(false), dl); text = res.ok ? '' : await res.text().catch(() => ''); }
+    let res = await attempt(mk(true));
+    let text = res && !res.ok ? await res.text().catch(() => '') : '';
+    if (res && !res.ok && schemaInvalid(res.status, text) && !modelInvalid(res.status, text)) { res = await attempt(mk(false)); text = res && !res.ok ? await res.text().catch(() => '') : ''; }
     // Cualquier otro 400 (p. ej. el modelo no acepta thinkingLevel): un intento mínimo sin esquema ni thinking.
-    if (!res.ok && res.status === 400 && !modelInvalid(res.status, text) && !/API[_ ]KEY|api key/i.test(text)) { res = await post(d.fetchImpl, url, headers, mk(false, false), dl); text = res.ok ? '' : await res.text().catch(() => ''); }
+    if (res && !res.ok && res.status === 400 && !modelInvalid(res.status, text) && !/API[_ ]KEY|api key/i.test(text)) { res = await attempt(mk(false, false)); text = res && !res.ok ? await res.text().catch(() => '') : ''; }
+    if (!res) { // este modelo no contestó a tiempo: el siguiente
+      tries.push(`${model}: sin respuesta en ${secs()}`); console.error('scan-food modelo lento:', model, secs());
+      lastErr = new ProviderError('timeout', `intentos: ${tries.join('; ')}`); continue;
+    }
+    if (!res.ok) tries.push(`${model}: ${res.status} en ${secs()}`);
     // Modelo sin cuota en este plan (p. ej. "limit: 0"): con varios modelos, prueba el siguiente.
     if (res.status === 429 && /limit:\s*0\b|not available|free tier/i.test(text) && model !== ordered[ordered.length - 1]) continue;
     if (res.status === 429) { if (more) { lastErr = new ProviderError('rate', 'limite'); continue; } throw lastErr?.kind === 'rate' || !lastErr ? new ProviderError('rate', 'limite') : lastErr; }
@@ -447,8 +465,10 @@ export async function callGemini(d: Deps, job: Job, dl: Deadline = deadlineFor(d
     const parts = j?.candidates?.[0]?.content?.parts;
     const t = Array.isArray(parts) ? parts.map((p: any) => (typeof p?.text === 'string' ? p.text : '')).join('') : '';
     workingModel.set(memKey, model);
+    if (fallback) console.log('scan-food técnica:', model, secs(), tries.length ? `(antes: ${tries.join('; ')})` : '');
     return t;
   }
+  if (lastErr && tries.length) lastErr.message = `${lastErr.message.startsWith('intentos:') ? '' : `${lastErr.message} · `}intentos: ${tries.join('; ')}`.slice(0, 600);
   throw lastErr || new ProviderError('config', 'ningún modelo disponible');
 }
 
@@ -557,9 +577,9 @@ export async function handle(req: { method: string; headers: (k: string) => stri
     if (e instanceof ProviderError && e.kind === 'rate') return err(429, 'provider_rate', 'El servicio gratuito llegó a su límite, intenta en un minuto');
     if (e instanceof ProviderError && e.kind === 'timeout') return err(504, 'timeout', b.mode === 'technique'
       ? 'La IA tardó demasiado. Prueba con un tramo más corto (2 a 4 repeticiones) o con menos videos. No se descontó la consulta.'
-      : 'La IA tardó demasiado en responder. Intenta de nuevo; no se descontó la consulta.');
+      : 'La IA tardó demasiado en responder. Intenta de nuevo; no se descontó la consulta.', e.message.startsWith('intentos:') ? safeDetail(e.message, 400) : undefined);
     if (e instanceof ProviderError && e.kind === 'config') { console.error('scan-food config:', safeDetail(e.message)); return err(503, 'config', 'La función no está configurada'); }
-    const detail = safeDetail(e instanceof Error ? e.message : e);
+    const detail = safeDetail(e instanceof Error ? e.message : e, 400);
     console.error('scan-food error:', detail);
     return err(502, 'upstream', 'El servicio de IA no respondió. Intenta de nuevo.', detail);
   }
