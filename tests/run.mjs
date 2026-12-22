@@ -1134,14 +1134,14 @@ test('mancuernas: se captura el peso de una; el volumen cuenta las dos solo desd
 test('técnica: tramo, cuadros parejos y el cuadro más cercano a cada corrección', async () => {
   const VF = await import('../js/videoframes.js');
   assert.deepEqual(VF.defaultTrim(8.4), { start: 0, end: 8.4 });
-  assert.deepEqual(VF.defaultTrim(40), { start: 0, end: 15 });
+  assert.deepEqual(VF.defaultTrim(40), { start: 0, end: 12 });
   assert.deepEqual(VF.clampTrim(5, 2, 10), { start: 2, end: 5 });
-  assert.deepEqual(VF.clampTrim(0, 50, 60), { start: 0, end: 30 });
+  assert.deepEqual(VF.clampTrim(0, 50, 60), { start: 0, end: 20 });
   assert.deepEqual(VF.clampTrim(9.8, 9.9, 10), { start: 9, end: 10 });
-  const p = VF.framePlan(0, 4); // 4 s -> 12 cuadros a ~3 por segundo
-  assert.equal(p.length, 12); assert.ok(p[0] > 0 && p[11] < 4); assert.ok(p.every((t, i) => !i || t > p[i - 1]));
-  assert.equal(VF.framePlan(0, 1).length, 6); assert.equal(VF.framePlan(0, 30).length, 16); assert.equal(VF.framePlan(3, 3).length, 0);
-  assert.ok(VF.MAX_VIDEOS * VF.MAX_FRAMES_PER_VIDEO <= 48, 'cabe en el máximo del servidor');
+  const p = VF.framePlan(0, 3); // 3 s -> 9 cuadros a ~3 por segundo
+  assert.equal(p.length, 9); assert.ok(p[0] > 0 && p[8] < 3); assert.ok(p.every((t, i) => !i || t > p[i - 1]));
+  assert.equal(VF.framePlan(0, 1).length, 6); assert.equal(VF.framePlan(0, 30).length, 12); assert.equal(VF.framePlan(3, 3).length, 0);
+  assert.ok(VF.MAX_VIDEOS * VF.MAX_FRAMES_PER_VIDEO <= 40, 'cabe en el máximo del servidor');
   const fr = [{ t: 0.5 }, { t: 1.5 }, { t: 2.5 }];
   assert.equal(VF.nearestFrame(fr, 1.9).t, 1.5); assert.equal(VF.nearestFrame(fr, 9).t, 2.5); assert.equal(VF.nearestFrame([], 1), null);
 });
@@ -1169,4 +1169,13 @@ test('técnica: serie para la IA (lastre, mancuerna, carga), ángulos y historia
   assert.equal(h.length, 8); assert.equal(h[0].result.score, 10); assert.deepEqual(TE.techHistory('u2', 'sentadilla'), []);
   assert.ok(!JSON.stringify(store).includes('base64'), 'nunca guarda cuadros');
   delete globalThis.localStorage;
+});
+
+test('técnica: errores de Supabase (tiempo agotado) se muestran en español', async () => {
+  const { gatewayMessage } = await import('../js/techeval.js');
+  assert.match(gatewayMessage(504, { message: 'Request idle timeout limit (150s) reached' }), /tardó demasiado/);
+  assert.match(gatewayMessage(546, null), /tardó demasiado/);
+  assert.match(gatewayMessage(500, { msg: 'Request idle timeout limit (150s) reached' }), /tardó demasiado/);
+  assert.equal(gatewayMessage(429, { error: 'quota', message: 'Llegaste al límite diario' }), 'Llegaste al límite diario');
+  assert.match(gatewayMessage(500, null), /no respondió/);
 });

@@ -165,7 +165,7 @@ export function validateRecipe(raw: any, foodIds: Set<string>) {
 // ---------- técnica con video ----------
 // La app manda cuadros JPEG (no el video): hasta 3 ángulos, con su segundo. Nada de audio; nada se guarda.
 export const TECH_ANGLES = ['frente', 'lado', 'atras', 'diagonal', 'arriba', 'otro'];
-export const MAX_TECH_VIDEOS = 3, MAX_TECH_FRAMES_PER_VIDEO = 20, MAX_TECH_FRAMES = 48;
+export const MAX_TECH_VIDEOS = 3, MAX_TECH_FRAMES_PER_VIDEO = 16, MAX_TECH_FRAMES = 40;
 export const MAX_FRAME_BYTES = 200_000, MAX_TECH_BYTES = 5_000_000, MAX_TECH_BODY = 7_200_000;
 export const TECH_MODELS = 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash';
 const SEVERITY = ['alta', 'media', 'baja'], PHASES = ['inicio', 'bajada', 'abajo', 'subida', 'arriba', 'toda'];
@@ -365,10 +365,10 @@ const exText = (c: ExCatalog) => c.map((x) => `${x[0]}|${x[1]}|${x[2]}|${x[3]}`)
 // Un "trabajo" para el proveedor: instrucciones de sistema (+ bloque cacheable), texto del usuario, imagen(es) opcional(es) y esquema.
 // models/thinking: para técnica (video) se prefiere un modelo más capaz y más razonamiento.
 export type JobImage = { data: string; mime: string; label?: string };
-export interface Job { system: string; cached?: string; text: string; image?: JobImage; images?: JobImage[]; schema: unknown; maxTokens?: number; models?: string; thinking?: string; kind?: string }
+export interface Job { system: string; cached?: string; text: string; image?: JobImage; images?: JobImage[]; schema: unknown; maxTokens?: number; models?: string; thinking?: string; kind?: string; mediaResolution?: string }
 export function buildJob(mode: string, o: { catalog?: Catalog; exercises?: ExCatalog; foods?: FoodCatalog; image?: string; mime?: string; ctxText?: string; videos?: TechVideo[]; env?: Env }): Job {
   if (mode === 'technique') return { kind: 'technique', system: TECH_RULES, text: `${TECH_TASK}\n<datos>${o.ctxText}</datos>\nCuadros:`, images: techImages(o.videos || []), schema: TECH_SCHEMA, maxTokens: 4000,
-    models: o.env?.AI_VIDEO_MODEL || TECH_MODELS, thinking: o.env?.AI_VIDEO_THINKING || 'medium' };
+    models: o.env?.AI_VIDEO_MODEL || TECH_MODELS, thinking: o.env?.AI_VIDEO_THINKING || 'low', mediaResolution: 'MEDIA_RESOLUTION_MEDIUM' };
   if (mode === 'recipe') return { system: COACH_RULES, cached: `Catálogo de alimentos (id|nombre):\n${foodText(o.foods || [])}`, text: `${RECIPE_TASK}\n<datos>${o.ctxText}</datos>`, schema: RECIPE_SCHEMA, maxTokens: 3000 };
   if (mode === 'routine') return { system: COACH_RULES, cached: `Catálogo de ejercicios (id|nombre|grupo|equipo):\n${exText(o.exercises || [])}`, text: `${ROUTINE_TASK}\n<datos>${o.ctxText}</datos>`, schema: ROUTINE_SCHEMA, maxTokens: 2500 };
   if (mode === 'review') return { system: COACH_RULES, text: `${REVIEW_TASK}\n<datos>${o.ctxText}</datos>`, schema: REVIEW_SCHEMA, maxTokens: 2500 };
@@ -378,21 +378,34 @@ export function buildJob(mode: string, o: { catalog?: Catalog; exercises?: ExCat
 }
 
 // ---------- proveedores ----------
-export class ProviderError extends Error { constructor(public kind: 'rate' | 'config' | 'upstream' | 'bad', m: string) { super(m); } }
+export class ProviderError extends Error { constructor(public kind: 'rate' | 'config' | 'upstream' | 'bad' | 'timeout', m: string) { super(m); } }
+// Supabase corta la función a los 150 s sin responder (y entonces no se puede devolver la cuota). Se responde antes, siempre.
+export const AI_TIMEOUT_MS = 110_000;
+export type Deadline = { at: number };
+export const deadlineFor = (env: Env): Deadline => ({ at: Date.now() + Math.max(1000, Math.min(AI_TIMEOUT_MS, Number(env.AI_TIMEOUT_MS) || AI_TIMEOUT_MS)) });
 const workingModel = new Map<string, string>(); // por lista de modelos (normal y técnica)
 export const _resetModelMemory = () => { workingModel.clear(); };
 const imagesOf = (job: Job): JobImage[] => job.images || (job.image ? [job.image] : []);
 
-async function post(f: typeof fetch, url: string, headers: Record<string, string>, body: unknown) {
-  let res = await f(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
-  if (res.status >= 500) res = await f(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) }); // reintento único
+async function post(f: typeof fetch, url: string, headers: Record<string, string>, body: unknown, dl?: Deadline) {
+  const once = async () => {
+    const left = dl ? dl.at - Date.now() : 0;
+    if (dl && left < 1000) throw new ProviderError('timeout', 'sin tiempo');
+    const ctl = dl ? new AbortController() : null;
+    const tm = ctl ? setTimeout(() => ctl.abort(), left) : 0;
+    try { return await f(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body), ...(ctl ? { signal: ctl.signal } : {}) }); }
+    catch (e) { if (ctl?.signal.aborted) throw new ProviderError('timeout', 'la IA tardó demasiado'); throw e; }
+    finally { if (tm) clearTimeout(tm); }
+  };
+  let res = await once();
+  if (res.status >= 500) res = await once(); // reintento único
   return res;
 }
 // Solo es "modelo inválido" si el error habla del modelo en sí (no de una opción como thinking o el esquema).
 const modelInvalid = (status: number, text: string) => status === 404 || (status === 400 && !/thinking|schema|mime/i.test(text) && /NOT_FOUND|model[^.]*not found|not found for API version|not supported for generateContent|invalid model|unknown model|model[^.]*(?:invalid|unknown)/i.test(text));
 const schemaInvalid = (status: number, text: string) => status === 400 && /schema|responseJsonSchema|response_schema|response_mime/i.test(text);
 
-export async function callGemini(d: Deps, job: Job): Promise<string> {
+export async function callGemini(d: Deps, job: Job, dl: Deadline = deadlineFor(d.env)): Promise<string> {
   const key = d.env.AI_API_KEY; if (!key) throw new ProviderError('config', 'sin llave');
   const base = (d.env.AI_MODEL || GEMINI_MODELS).split(',').map((s) => s.trim()).filter(Boolean);
   // Técnica: primero los modelos de video y, si ninguno está disponible, los de siempre.
@@ -407,15 +420,15 @@ export async function callGemini(d: Deps, job: Job): Promise<string> {
     const mk = (withSchema: boolean, withThinking = true) => ({
       systemInstruction: { parts: [{ text: sys }] },
       contents: [{ role: 'user', parts: reqParts }],
-      generationConfig: { responseMimeType: 'application/json', ...(withSchema ? { responseJsonSchema: job.schema } : {}), ...(withThinking ? { thinkingConfig: { thinkingLevel: level } } : {}) },
+      generationConfig: { responseMimeType: 'application/json', ...(withSchema ? { responseJsonSchema: job.schema } : {}), ...(withThinking ? { thinkingConfig: { thinkingLevel: level } } : {}), ...(withThinking && job.mediaResolution ? { mediaResolution: job.mediaResolution } : {}) },
     });
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const headers = { 'x-goog-api-key': key };
-    let res = await post(d.fetchImpl, url, headers, mk(true));
+    let res = await post(d.fetchImpl, url, headers, mk(true), dl);
     let text = res.ok ? '' : await res.text().catch(() => '');
-    if (!res.ok && schemaInvalid(res.status, text) && !modelInvalid(res.status, text)) { res = await post(d.fetchImpl, url, headers, mk(false)); text = res.ok ? '' : await res.text().catch(() => ''); }
+    if (!res.ok && schemaInvalid(res.status, text) && !modelInvalid(res.status, text)) { res = await post(d.fetchImpl, url, headers, mk(false), dl); text = res.ok ? '' : await res.text().catch(() => ''); }
     // Cualquier otro 400 (p. ej. el modelo no acepta thinkingLevel): un intento mínimo sin esquema ni thinking.
-    if (!res.ok && res.status === 400 && !modelInvalid(res.status, text) && !/API[_ ]KEY|api key/i.test(text)) { res = await post(d.fetchImpl, url, headers, mk(false, false)); text = res.ok ? '' : await res.text().catch(() => ''); }
+    if (!res.ok && res.status === 400 && !modelInvalid(res.status, text) && !/API[_ ]KEY|api key/i.test(text)) { res = await post(d.fetchImpl, url, headers, mk(false, false), dl); text = res.ok ? '' : await res.text().catch(() => ''); }
     // Modelo sin cuota en este plan (p. ej. "limit: 0"): con varios modelos, prueba el siguiente.
     if (res.status === 429 && /limit:\s*0\b|not available|free tier/i.test(text) && model !== ordered[ordered.length - 1]) continue;
     if (res.status === 429) throw new ProviderError('rate', 'limite');
@@ -429,7 +442,7 @@ export async function callGemini(d: Deps, job: Job): Promise<string> {
   throw new ProviderError('config', 'ningún modelo disponible');
 }
 
-export async function callAnthropic(d: Deps, job: Job): Promise<string> {
+export async function callAnthropic(d: Deps, job: Job, dl: Deadline = deadlineFor(d.env)): Promise<string> {
   const key = d.env.AI_API_KEY; if (!key) throw new ProviderError('config', 'sin llave');
   const system: any[] = [{ type: 'text', text: job.system }];
   if (job.cached) system.push({ type: 'text', text: job.cached, cache_control: { type: 'ephemeral' } });
@@ -439,7 +452,7 @@ export async function callAnthropic(d: Deps, job: Job): Promise<string> {
     : imgs.length ? [{ type: 'image', source: { type: 'base64', media_type: imgs[0].mime, data: imgs[0].data } }, { type: 'text', text: job.text }] : [{ type: 'text', text: job.text }];
   const model = (job.kind === 'technique' && d.env.AI_VIDEO_MODEL) || d.env.AI_MODEL || ANTHROPIC_MODEL;
   const body = { model, max_tokens: job.maxTokens || 1500, system, messages: [{ role: 'user', content }] };
-  const res = await post(d.fetchImpl, 'https://api.anthropic.com/v1/messages', { 'x-api-key': key, 'anthropic-version': '2023-06-01' }, body);
+  const res = await post(d.fetchImpl, 'https://api.anthropic.com/v1/messages', { 'x-api-key': key, 'anthropic-version': '2023-06-01' }, body, dl);
   if (res.status === 429) throw new ProviderError('rate', 'limite');
   if (!res.ok) throw new ProviderError(res.status >= 500 ? 'upstream' : 'bad', `anthropic ${res.status}: ${safeDetail(providerMsg(await res.text().catch(() => '')))}`);
   const j: any = await res.json().catch(() => null);
@@ -449,6 +462,7 @@ export async function callAnthropic(d: Deps, job: Job): Promise<string> {
 // ---------- manejador ----------
 export async function handle(req: { method: string; headers: (k: string) => string | null; json: () => Promise<any> }, d: Deps): Promise<Out> {
   if (req.method === 'OPTIONS') return { status: 204, headers: cors(), body: null };
+  const dl = deadlineFor(d.env); // cuenta desde que llega la solicitud
   if (req.method !== 'POST') return err(405, 'method', 'Método no permitido');
   const origin = req.headers('origin');
   if (origin && origin !== ORIGIN) return err(403, 'origin', 'Origen no permitido');
@@ -521,7 +535,7 @@ export async function handle(req: { method: string; headers: (k: string) => stri
     const exercises = b.mode === 'routine' && d.getExercises ? await d.getExercises() : [];
     const foods = b.mode === 'recipe' && d.getFoods ? await d.getFoods() : [];
     const job = buildJob(b.mode, { catalog, exercises, foods, image, mime, ctxText, videos, env: d.env });
-    const text = provider === 'gemini' ? await callGemini(d, job) : await callAnthropic(d, job);
+    const text = provider === 'gemini' ? await callGemini(d, job, dl) : await callAnthropic(d, job, dl);
     const parsed = parseModelJson(text);
     const result = b.mode === 'technique' ? validateTechnique(parsed, videos.length) : b.mode === 'routine' ? validateRoutine(parsed, new Set(exercises.map((c) => c[0]))) : b.mode === 'review' ? validateReview(parsed)
       : b.mode === 'recipe' ? validateRecipe(parsed, new Set(foods.map((c) => c[0])))
@@ -531,6 +545,9 @@ export async function handle(req: { method: string; headers: (k: string) => stri
   } catch (e) {
     await d.refundQuota().catch(() => {});
     if (e instanceof ProviderError && e.kind === 'rate') return err(429, 'provider_rate', 'El servicio gratuito llegó a su límite, intenta en un minuto');
+    if (e instanceof ProviderError && e.kind === 'timeout') return err(504, 'timeout', b.mode === 'technique'
+      ? 'La IA tardó demasiado. Prueba con un tramo más corto (2 a 4 repeticiones) o con menos videos. No se descontó la consulta.'
+      : 'La IA tardó demasiado en responder. Intenta de nuevo; no se descontó la consulta.');
     if (e instanceof ProviderError && e.kind === 'config') { console.error('scan-food config:', safeDetail(e.message)); return err(503, 'config', 'La función no está configurada'); }
     const detail = safeDetail(e instanceof Error ? e.message : e);
     console.error('scan-food error:', detail);

@@ -79,6 +79,15 @@ export function saveTechResult(uid, exId, result, { date, angles = [] } = {}) {
 export const prevForContext = (entry) => (entry ? { date: entry.date, score: entry.result.score, fixes: entry.result.fixes || [] } : null);
 
 // ---- Llamada a la función (modo technique) ----
+export const CLIENT_TIMEOUT_MS = 140_000;
+const SLOW = 'La IA tardó demasiado. Prueba con un tramo más corto (2 a 4 repeticiones) o con menos videos.';
+// Los errores de la función vienen en español con "error"; los de Supabase (tiempo agotado, etc.) no: se traducen.
+export function gatewayMessage(status, j) {
+  if (j?.error && j?.message) return String(j.message).slice(0, 200);
+  if (status === 504 || status === 546 || /timeout|time limit|idle/i.test(String(j?.message || j?.msg || ''))) return SLOW;
+  if (status === 413) return 'Los videos son demasiado grandes. Recórtalos o usa menos ángulos.';
+  return 'La IA no respondió. Intenta de nuevo.';
+}
 export async function callTechnique(ctx, exerciseId, videos, context) {
   if (!FN_URL) return { error: 'notconfigured' };
   if (!navigator.onLine) return { error: 'offline' };
@@ -86,10 +95,14 @@ export async function callTechnique(ctx, exerciseId, videos, context) {
   if (!token) return { error: 'noauth' };
   const body = JSON.stringify({ mode: 'technique', exercise_id: exerciseId, videos: videos.map((v) => ({ angle: v.angle, frames: v.frames.map((f) => ({ t: f.t, data: f.data })) })), context });
   if (body.length > 7_000_000) return { error: 'http', message: 'Los videos son demasiado grandes. Recórtalos o usa menos ángulos.' };
-  let r; try { r = await fetch(FN_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}`, 'x-gt-mode': 'technique' }, body }); } catch { return { error: 'offline' }; }
+  // El servidor responde antes de 2 min; si la red se queda colgada, se corta aquí.
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), CLIENT_TIMEOUT_MS);
+  let r; try { r = await fetch(FN_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}`, 'x-gt-mode': 'technique' }, body, signal: ctl.signal }); }
+  catch { clearTimeout(tm); return ctl.signal.aborted ? { error: 'http', message: SLOW } : { error: 'offline' }; }
   let j = null; try { j = await r.json(); } catch { /* sin cuerpo */ }
+  clearTimeout(tm);
   noteAiResponse(ctx, r.status, j);
   if (r.status === 404 || (r.status === 503 && j?.error === 'config')) return { error: 'inactive' };
-  if (!r.ok) return { error: 'http', message: String(j?.message || 'La IA no respondió. Intenta de nuevo.').slice(0, 160) };
+  if (!r.ok) return { error: 'http', message: gatewayMessage(r.status, j) };
   return j?.result ? { result: j.result } : { error: 'http', message: 'La IA no respondió. Intenta de nuevo.' };
 }

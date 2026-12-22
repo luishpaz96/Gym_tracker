@@ -2,8 +2,8 @@
 // Se toman cuadros JPEG parejos del tramo elegido (sin audio) y solo esos cuadros se envían a la IA.
 
 export const MAX_VIDEOS = 3;
-export const MAX_FRAMES_PER_VIDEO = 16;   // 3 videos x 16 = 48 (el máximo del servidor)
-export const MAX_CLIP_S = 30;             // tramo máximo a analizar por video
+export const MAX_FRAMES_PER_VIDEO = 12;   // 3 videos x 12 = 36 (el servidor acepta 40): menos cuadros = respuesta más rápida
+export const MAX_CLIP_S = 20;             // tramo máximo a analizar por video
 export const MIN_CLIP_S = 1;
 export const MAX_SIDE = 640;              // lado mayor del cuadro, en px
 export const MAX_FRAME_BYTES = 150_000;   // el servidor acepta hasta 200 KB por cuadro
@@ -11,10 +11,10 @@ export const MAX_FILE_BYTES = 600 * 1024 * 1024;
 
 const r2 = (n) => Math.round(n * 100) / 100;
 
-// Tramo por defecto: todo el video si dura poco; si no, los primeros 15 s.
+// Tramo por defecto: todo el video si dura poco; si no, los primeros 12 s.
 export function defaultTrim(duration) {
   const d = Number.isFinite(duration) && duration > 0 ? duration : 0;
-  return { start: 0, end: r2(Math.min(d, 15)) };
+  return { start: 0, end: r2(Math.min(d, 12)) };
 }
 // Acota un tramo al video: inicio < fin, mínimo 1 s y máximo 30 s.
 export function clampTrim(start, end, duration) {
@@ -25,7 +25,7 @@ export function clampTrim(start, end, duration) {
   if (e - s < MIN_CLIP_S) { e = Math.min(d, s + MIN_CLIP_S); s = Math.max(0, e - MIN_CLIP_S); }
   return { start: r2(s), end: r2(e) };
 }
-// Cuántos cuadros y en qué segundos: unos 3 por segundo (para ver la bajada y la subida), entre 6 y 16, repartidos parejo.
+// Cuántos cuadros y en qué segundos: unos 3 por segundo (para ver la bajada y la subida), entre 6 y 12, repartidos parejo.
 export function framePlan(start, end, max = MAX_FRAMES_PER_VIDEO) {
   const dur = Math.max(0, end - start);
   if (dur <= 0) return [];

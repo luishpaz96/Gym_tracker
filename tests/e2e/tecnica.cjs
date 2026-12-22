@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const check = (name, cond, extra = '') => { console.log(cond ? 'OK  ' : 'FAIL', name, extra); if (!cond) ok = false; };
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const p = await c.newPage(); p.setDefaultTimeout(15000); globalThis.__page = p;
   p.on('pageerror', (e) => bad.push('pageerror: ' + e.message));
-  p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|violat/i.test(t)) && !/status of 429|ERR_TUNNEL_CONNECTION_FAILED/.test(t)) bad.push(`${m.type()}: ${t}`); });
+  p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|violat/i.test(t)) && !/status of (429|504)|ERR_TUNNEL_CONNECTION_FAILED/.test(t)) bad.push(`${m.type()}: ${t}`); });
   let calls = 0, last = null, hdr = null, left = 25, reply = 'ok';
   const result = { matches_exercise: true, seen: '', score: 6, verdict: 'mejorable', summary: 'Buena profundidad, pero tus rodillas se van hacia adentro al subir.', confidence: 'alta', view_quality: 'buena', view_tips: [],
     strengths: ['Bajas hasta paralelo', '<b>Espalda</b> neutra'], safety: ['Con más peso, las rodillas hacia adentro pueden lastimarte.'],
@@ -35,6 +35,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const bodyIn = JSON.parse(req.postData() || '{}');
     if (bodyIn.mode === 'quota') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: 'quota', quota: { limit: 25, used: 25 - left, remaining: left } }) });
     calls++; last = bodyIn; hdr = req.headers()['x-gt-mode']; left--;
+    if (reply === 'gateway') return r.fulfill({ status: 504, headers: cors, contentType: 'application/json', body: JSON.stringify({ message: 'Request idle timeout limit (150s) reached' }) });
     const res = reply === 'nomatch' ? { matches_exercise: false, seen: 'Un patrón de colores, no una persona', view_tips: ['Graba de cuerpo completo'], score: null, fixes: [] } : result;
     await sleep(300);
     r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ mode: 'technique', result: res, quota: { limit: 25, used: 25 - left, remaining: left } }) });
@@ -65,7 +66,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const angles = await p.locator('[data-testid=tech-angle]').evaluateAll((s) => s.map((x) => x.value));
   check('ángulos sugeridos: lado y frente', angles.join() === 'lado,frente', angles.join());
   const info = await p.locator('[data-testid=tech-clip] .muted.tiny').allTextContents();
-  check('tramo y cuadros por video', /de 0.0 s a 4.0 s · 12 cuadros/.test(info[0]) && /de 0.0 s a 6.0 s · 16 cuadros/.test(info[1]), info.join(' | '));
+  check('tramo y cuadros por video', /de 0.0 s a 4.0 s · 12 cuadros/.test(info[0]) && /de 0.0 s a 6.0 s · 12 cuadros/.test(info[1]), info.join(' | '));
   // recortar el 2.º a 1.0 - 5.0 s
   await p.locator('[data-testid=tech-clip]').nth(1).locator('input[type=range]').first().evaluate((e) => { e.value = '1'; e.dispatchEvent(new Event('input')); });
   await p.locator('[data-testid=tech-clip]').nth(1).locator('input[type=range]').nth(1).evaluate((e) => { e.value = '5'; e.dispatchEvent(new Event('input')); });
@@ -112,6 +113,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('queda en el historial del ejercicio', (await p.locator('[data-testid=tech-hist-item]').count()) === 1 && /6/.test(await p.locator('[data-testid=tech-hist-item]').textContent()));
   const stored = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('gt-tech:')).map((k) => localStorage.getItem(k)).join(''));
   check('el historial no guarda cuadros ni video', stored.length > 0 && stored.length < 5000 && !/\/9j\//.test(stored), String(stored.length));
+  // Supabase corta por tiempo: mensaje en español, sin el texto en inglés
+  reply = 'gateway';
+  await p.click('[data-testid=tech-go]'); await p.waitForSelector('.tech-sheet .field-err:has-text("tardó demasiado")', { timeout: 60000 });
+  check('tiempo agotado: mensaje en español', !/idle timeout/i.test(await p.locator('.tech-sheet .field-err').textContent()));
   // segunda evaluación: no coincide -> manda la evaluación anterior y muestra "No vimos"
   reply = 'nomatch';
   await p.locator('[data-testid=tech-clip]').nth(1).locator('.icon-btn').click(); await sleep(200);

@@ -367,7 +367,8 @@ test('técnica: camino feliz con 2 ángulos, cuadros etiquetados, modelo de vide
   expect(r.status).toBe(200);
   const b = calls[0].body;
   expect(calls[0].url).toContain('gemini-3.8-flash');
-  expect(b.generationConfig.thinkingConfig.thinkingLevel).toBe('medium');
+  expect(b.generationConfig.thinkingConfig.thinkingLevel).toBe('low');
+  expect(b.generationConfig.mediaResolution).toBe('MEDIA_RESOLUTION_MEDIUM');
   const parts = b.contents[0].parts;
   expect(parts.filter((p: any) => p.inline_data).length).toBe(11);
   expect(parts[1].text).toBe('Video 1 (de lado) · 0.0 s');
@@ -403,7 +404,8 @@ test('técnica: validación de videos sin gastar cuota', async () => {
   expect((await bad({ ...tech, videos: [1, 2, 3, 4].map(() => ({ angle: 'lado', frames: frames(3) })) })).body.message).toContain('Máximo 3');
   expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: frames(1) }] })).status).toBe(400);
   expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: frames(21) }] })).status).toBe(400);
-  expect((await bad({ ...tech, videos: [0, 1, 2].map(() => ({ angle: 'lado', frames: frames(17) })) })).body.message).toContain(String(MAX_TECH_FRAMES));
+  expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: frames(17) }] })).status).toBe(400);
+  expect((await bad({ ...tech, videos: [0, 1, 2].map(() => ({ angle: 'lado', frames: frames(14) })) })).body.message).toContain(String(MAX_TECH_FRAMES));
   expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: [{ t: 0, data: IMG }, { t: 1, data: IMG }] }] })).body.message).toBe('Cuadro no válido'); // no es JPEG
   expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: [{ t: 0, data: '/9j/<script>' }, { t: 1, data: JPG }] }] })).status).toBe(400);
   expect((await bad({ ...tech, videos: [{ angle: 'lado', frames: [{ t: 0, data: '/9j/' + 'A'.repeat(300_000) }, { t: 1, data: JPG }] }] })).body.message).toContain('demasiado grande');
@@ -454,4 +456,24 @@ test('parseTechVideos y techImages: ángulos desconocidos → otro, cuadros orde
   const v: any = parseTechVideos([{ angle: 'hack', frames: [{ t: 2, data: JPG }, { t: 1, data: JPG }] }]);
   expect(v[0].angle).toBe('otro'); expect(v[0].frames.map((f: any) => f.t)).toEqual([1, 2]);
   expect(techImages(v)[0].label).toBe('Video 1 (otro ángulo) · 1.0 s');
+});
+
+test('tiempo: si la IA no contesta a tiempo se corta antes que Supabase, 504 en español y se devuelve la cuota', async () => {
+  _resetModelMemory();
+  const m = mkT({ env: { AI_TIMEOUT_MS: '1200' } });
+  let aborted = false;
+  (m.deps as any).fetchImpl = (async (_u: any, init: any) => new Promise((_res, rej) => { init.signal?.addEventListener('abort', () => { aborted = true; rej(new DOMException('aborted', 'AbortError')); }); })) as any;
+  const t0 = Date.now(); const r: any = await handle(techReq(tech), m.deps);
+  expect(r.status).toBe(504); expect(r.body.error).toBe('timeout'); expect(r.body.message).toContain('No se descontó');
+  expect(aborted).toBe(true); expect(m.state.refunds).toBe(1); expect(Date.now() - t0).toBeLessThan(5000);
+});
+test('tiempo: el límite nunca pasa de 110 s aunque el secreto diga más', () => {
+  const { deadlineFor, AI_TIMEOUT_MS } = require('../../supabase/functions/scan-food/core.ts');
+  const dl = deadlineFor({ AI_TIMEOUT_MS: '999999' }); expect(dl.at - Date.now()).toBeLessThanOrEqual(AI_TIMEOUT_MS);
+});
+test('técnica: si el modelo no acepta mediaResolution, el reintento mínimo lo quita', async () => {
+  _resetModelMemory();
+  const { deps, calls } = mkT({ replies: [new Response('{"error":{"message":"Invalid value at generation_config.media_resolution"}}', { status: 400 }), gem(techOk)] });
+  expect((await handle(techReq(tech), deps)).status).toBe(200);
+  expect(calls[1].body.generationConfig.mediaResolution).toBeUndefined();
 });

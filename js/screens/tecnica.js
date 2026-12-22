@@ -128,13 +128,17 @@ export function openTechEval(ctx, { def, ex = null, date = today() }) {
         videos.push({ angle: c.angle, frames, url: c.url });
       }
     } catch (e) { busy = false; return form(e?.message || 'No se pudo preparar el video.'); }
-    go.setLabel('Analizando tu técnica…'); progress.textContent = 'La IA está revisando cada cuadro. Puede tardar hasta un minuto.';
+    go.setLabel('Analizando tu técnica…');
+    const t0 = Date.now();
+    const tick = () => { progress.textContent = `La IA está revisando cada cuadro (${Math.round((Date.now() - t0) / 1000)} s). Suele tardar menos de un minuto.`; };
+    tick(); const timer = setInterval(tick, 1000);
     const prev = techHistory(uid, def.id)[0];
     let out;
     try {
       const context = buildTechContext({ ex, def, bodyweightKg: currentBodyweight(ctx, date), note: note.value, prev: prevForContext(prev), unit: ctx.profile?.unit });
       out = await callTechnique(ctx, def.id, videos, context);
     } catch { out = { error: 'http', message: 'No se pudo enviar el video. Intenta de nuevo.' }; }
+    clearInterval(timer);
     busy = false;
     if (closed) return;
     if (out.error) return form(errText(out));
