@@ -83,7 +83,7 @@ export const CLIENT_TIMEOUT_MS = 140_000;
 const SLOW = 'La IA tardó demasiado. Prueba con un tramo más corto (2 a 4 repeticiones) o con menos videos.';
 // Los errores de la función vienen en español con "error"; los de Supabase (tiempo agotado, etc.) no: se traducen.
 export function gatewayMessage(status, j) {
-  if (j?.error && j?.message) return String(j.message).slice(0, 200);
+  if (j?.error && j?.message) return `${String(j.message).slice(0, 200)}${j.detail ? ` (Detalle: ${String(j.detail).slice(0, 180)})` : ''}`;
   if (status === 504 || status === 546 || /timeout|time limit|idle/i.test(String(j?.message || j?.msg || ''))) return SLOW;
   if (status === 413) return 'Los videos son demasiado grandes. Recórtalos o usa menos ángulos.';
   return 'La IA no respondió. Intenta de nuevo.';

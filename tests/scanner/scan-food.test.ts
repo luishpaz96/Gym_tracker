@@ -395,8 +395,9 @@ test('técnica: 429 con limit 0 en un modelo pasa al siguiente; 429 normal es l�
   const { deps, calls } = mkT({ replies: [zero(), gem(techOk)] });
   expect((await handle(techReq(tech), deps)).status).toBe(200); expect(calls.length).toBe(2);
   _resetModelMemory();
-  const m2 = mkT({ replies: [new Response('{"error":{"message":"rate"}}', { status: 429 })] });
-  const r = await handle(techReq(tech), m2.deps); expect(r.status).toBe(429); expect(m2.state.refunds).toBe(1);
+  const rl = () => new Response('{"error":{"message":"rate"}}', { status: 429 });
+  const m2 = mkT({ replies: [rl(), rl(), rl(), rl(), rl()] }); // los 5 modelos con límite → límite
+  const r = await handle(techReq(tech), m2.deps); expect(r.status).toBe(429); expect(m2.calls.length).toBe(5); expect(m2.state.refunds).toBe(1);
 });
 test('técnica: validación de videos sin gastar cuota', async () => {
   const bad = async (body: any) => { const m = mkT(); const r: any = await handle(techReq(body), m.deps); expect(m.state.quotaCalls).toBe(0); return r; };
@@ -476,4 +477,21 @@ test('técnica: si el modelo no acepta mediaResolution, el reintento mínimo lo 
   const { deps, calls } = mkT({ replies: [new Response('{"error":{"message":"Invalid value at generation_config.media_resolution"}}', { status: 400 }), gem(techOk)] });
   expect((await handle(techReq(tech), deps)).status).toBe(200);
   expect(calls[1].body.generationConfig.mediaResolution).toBeUndefined();
+});
+test('técnica: un modelo saturado (503) o sin permiso (403) → prueba el siguiente; llave inválida corta', async () => {
+  _resetModelMemory();
+  const busy = () => new Response('{"error":{"message":"The model is overloaded. Please try again later."}}', { status: 503 });
+  const deny = () => new Response('{"error":{"message":"Permission denied for this model"}}', { status: 403 });
+  const { deps, calls } = mkT({ replies: [busy(), busy(), deny(), gem(techOk)] });
+  const r: any = await handle(techReq(tech), deps);
+  expect(r.status).toBe(200);
+  expect(calls.map((c) => c.url.match(/models\/([^:]+)/)![1])).toEqual(['gemini-3.8-flash', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']);
+  _resetModelMemory();
+  const key = () => new Response('{"error":{"message":"API key not valid. Please pass a valid API key."}}', { status: 400 });
+  const m2 = mkT({ replies: [key(), key()] });
+  const r2: any = await handle(techReq(tech), m2.deps); expect(r2.status).toBe(502); expect(m2.calls.length).toBe(1); expect(m2.state.refunds).toBe(1);
+  _resetModelMemory();
+  const all = Array.from({ length: 10 }, busy);
+  const m3 = mkT({ replies: all });
+  const r3: any = await handle(techReq(tech), m3.deps); expect(r3.status).toBe(502); expect(r3.body.detail).toContain('overloaded'); expect(m3.state.refunds).toBe(1);
 });

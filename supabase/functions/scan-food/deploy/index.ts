@@ -416,7 +416,12 @@ export async function callGemini(d: Deps, job: Job, dl: Deadline = deadlineFor(d
   const level = job.thinking || d.env.AI_THINKING || 'low';
   const imgs = imagesOf(job);
   const reqParts = [{ text: job.text }, ...imgs.flatMap((im) => [...(im.label ? [{ text: im.label }] : []), { inline_data: { mime_type: im.mime, data: im.data } }])];
-  for (const model of ordered) {
+  // Con lista de respaldo (técnica): si un modelo falla (saturado, sin permiso, opción no soportada) se prueba el siguiente
+  // mientras quede tiempo; solo una llave inválida corta de inmediato.
+  const fallback = !!job.models;
+  let lastErr: ProviderError | null = null;
+  for (const [i, model] of ordered.entries()) {
+    const more = fallback && i < ordered.length - 1 && dl.at - Date.now() > 15_000;
     const mk = (withSchema: boolean, withThinking = true) => ({
       systemInstruction: { parts: [{ text: sys }] },
       contents: [{ role: 'user', parts: reqParts }],
@@ -431,15 +436,20 @@ export async function callGemini(d: Deps, job: Job, dl: Deadline = deadlineFor(d
     if (!res.ok && res.status === 400 && !modelInvalid(res.status, text) && !/API[_ ]KEY|api key/i.test(text)) { res = await post(d.fetchImpl, url, headers, mk(false, false), dl); text = res.ok ? '' : await res.text().catch(() => ''); }
     // Modelo sin cuota en este plan (p. ej. "limit: 0"): con varios modelos, prueba el siguiente.
     if (res.status === 429 && /limit:\s*0\b|not available|free tier/i.test(text) && model !== ordered[ordered.length - 1]) continue;
-    if (res.status === 429) throw new ProviderError('rate', 'limite');
-    if (!res.ok) { if (modelInvalid(res.status, text)) continue; throw new ProviderError(res.status >= 500 ? 'upstream' : 'bad', `gemini ${model} ${res.status}: ${safeDetail(providerMsg(text))}`); }
+    if (res.status === 429) { if (more) { lastErr = new ProviderError('rate', 'limite'); continue; } throw lastErr?.kind === 'rate' || !lastErr ? new ProviderError('rate', 'limite') : lastErr; }
+    if (!res.ok) {
+      if (modelInvalid(res.status, text)) continue;
+      const e = new ProviderError(res.status >= 500 ? 'upstream' : 'bad', `gemini ${model} ${res.status}: ${safeDetail(providerMsg(text))}`);
+      if (more && !/API[_ ]KEY|api key/i.test(text)) { console.error('scan-food modelo falló, pruebo el siguiente:', e.message); lastErr = e; continue; }
+      throw e;
+    }
     const j: any = await res.json().catch(() => null);
     const parts = j?.candidates?.[0]?.content?.parts;
     const t = Array.isArray(parts) ? parts.map((p: any) => (typeof p?.text === 'string' ? p.text : '')).join('') : '';
     workingModel.set(memKey, model);
     return t;
   }
-  throw new ProviderError('config', 'ningún modelo disponible');
+  throw lastErr || new ProviderError('config', 'ningún modelo disponible');
 }
 
 export async function callAnthropic(d: Deps, job: Job, dl: Deadline = deadlineFor(d.env)): Promise<string> {
