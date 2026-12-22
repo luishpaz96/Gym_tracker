@@ -1,3 +1,3 @@
-Gym Tracker para Android 1.0.1
-Compilado: 2026-12-06 17:47 UTC
+Gym Tracker para Android 1.0.2
+Compilado: 2026-12-22 19:13 UTC
 Firma: temporal (desinstala la version anterior antes de instalar)
