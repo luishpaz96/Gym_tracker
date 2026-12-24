@@ -1263,6 +1263,7 @@ test('logros: 14 niveles, Legendario a 2 años y Celestial a 3; multas que crece
 
 test('logros: entrenamiento en XP: grandes 200 al 80 %, extra al 90 % (hasta 50), chicos hasta 50; semana floja resta; primera semana no castiga', async () => {
   const A = await import('../js/achievements.js');
+  const addD = (d, n) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
   const T = { pecho: 8, dorsales: 8, espalda_media: 7, hombro_frontal: 6, hombro_lateral: 4, hombro_posterior: 3, biceps: 6, triceps: 6, abdomen: 6, cuadriceps: 8, femoral: 6, gluteo: 6,
     trapecio: 4, antebrazo: 3, pantorrilla: 3, lumbar: 1, oblicuos: 2, aductores: 2 };
   const muscles = Object.entries(T).map(([id, t]) => ({ id, name: id, target_sets: t }));
@@ -1280,7 +1281,7 @@ test('logros: entrenamiento en XP: grandes 200 al 80 %, extra al 90 % (hasta 50)
   // como la semana real del usuario: abdomen 3/6, femoral 4/6, glúteo 4.3/6, hombro posterior 2/3, sin trapecio ni antebrazo
   r = A.weekMuscles([W('2026-12-15', (m) => ({ abdomen: 3, femoral: 4, gluteo: 4, hombro_posterior: 2, trapecio: 0, antebrazo: 0 }[m.id] ?? m.target_sets))], exById, muscles, '2026-12-14');
   assert.ok(r.xp > 220 && r.xp < 260, String(r.xp)); assert.equal(r.fail, false);
-  // pocos grandes (< 70 %) = semana fallida
+  // pocos grandes (< 80 %) = semana floja
   r = A.weekMuscles([W('2026-12-15', (m) => (['pecho', 'triceps', 'hombro_frontal', 'biceps', 'abdomen'].includes(m.id) ? m.target_sets : 0))], exById, muscles, '2026-12-14');
   assert.equal(r.fail, true);
   // historial: sem 1 (primera, floja: no castiga), sem 2 perfecta, sem 3 sin entrenar (-100), sem 4 perfecta; hoy en sem 5
@@ -1289,6 +1290,14 @@ test('logros: entrenamiento en XP: grandes 200 al 80 %, extra al 90 % (hasta 50)
   assert.deepEqual(m.history.map((h) => h.delta), [m.history[0].delta, 300, -100, 300]);
   assert.ok(m.history[0].delta > 0, 'la primera semana suma lo que hiciste');
   assert.equal(m.xp, m.history[0].delta + 500); assert.equal(m.level, 0);
+  // semanas flojas seguidas: 100, 250, 500, 1000; una semana buena reinicia la cuenta; se baja de nivel
+  assert.deepEqual([1, 2, 3, 4, 5].map(A.failPenalty), [100, 250, 500, 1000, 1000]);
+  const perfect = []; for (let i = 0; i < 17; i++) perfect.push(W(addD('2026-01-06', 7 * i), (x) => x.target_sets)); // 17 semanas perfectas = 5100 XP
+  const m2 = A.trainingMedal({ workouts: perfect, exById, muscles, today: addD('2026-01-05', 7 * 21) }); // + 4 semanas sin entrenar
+  assert.deepEqual(m2.history.slice(-4).map((h) => h.delta), [-100, -250, -500, -1000]);
+  assert.equal(m2.xp, 5100 - 1850); assert.equal(A.LEVELS[m2.level], 'Hierro', 'de Oro (5100) baja a Hierro (3250)'); assert.equal(m2.fails, 4); assert.equal(m2.nextLoss, 1000);
+  const m3 = A.trainingMedal({ workouts: [...perfect, W(addD('2026-01-06', 7 * 19), (x) => x.target_sets)], exById, muscles, today: addD('2026-01-05', 7 * 21) });
+  assert.deepEqual(m3.history.slice(-4).map((h) => h.delta), [-100, -250, 300, -100], 'una semana buena reinicia la cuenta');
 });
 
 test('logros: nutrición diaria (macros al 90 %) y disciplina (racha, falla = 0, entrenamientos por semana)', async () => {

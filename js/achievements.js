@@ -5,8 +5,8 @@
 // más entre más alto el nivel, pero nunca por debajo del inicio de tu nivel actual (no bajas de nivel).
 // - Entrenamiento (semanal, en XP): los 12 músculos grandes dan hasta 200 XP por semana, cada uno en proporción a lo que
 //   llega al 80 % de su meta; cada grande que llega al 90 % da extra (hasta 50); los 6 chicos dan hasta 50 extra y nunca
-//   restan. Semana completa = 300 XP; 1 nivel = 1000 XP (~1 mes). Si en una semana los grandes no llegan al 70 % de lo
-//   esperado, esa semana resta XP (más entre más alto el nivel).
+//   restan. Semana completa = 300 XP; 1 nivel = 1000 XP (~1 mes). Semana floja (grandes por debajo del 80 %): no suma y
+//   resta 100 XP; si se repite seguido resta 250, 500 y 1000. Tu nivel sale de tu XP, así que puedes bajar de nivel.
 //   Da igual qué día entrenes cada músculo.
 //   Una semana fallida resta progreso, más entre más alto el nivel; nunca te baja de nivel.
 // - Nutrición (diaria): un día cuenta si proteína, carbohidratos y grasa llegan cada uno al 90 % de su meta.
@@ -22,7 +22,9 @@ export const LEVELS = ['Madera', 'Piedra', 'Cobre', 'Hierro', 'Plata', 'Oro', 'P
 export const MAX_LEVEL = LEVELS.length - 1;
 // Lo acumulado para llegar a cada nivel: semanas (entrenamiento) o días (nutrición y disciplina).
 export const CUM_XP = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 26000, 39000]; // Legendario ~2 años y Celestial ~3 de buen entrenamiento (~250 XP/semana)
-export const XP = { big: 200, bonus: 50, small: 50, week: 300, failBelow: 0.7 };
+export const XP = { big: 200, bonus: 50, small: 50, week: 300, failBelow: 0.8 };
+export const FAIL_STEPS = [100, 250, 500, 1000]; // semanas flojas seguidas: 1.ª, 2.ª, 3.ª, 4.ª y más
+export const failPenalty = (n) => FAIL_STEPS[Math.min(Math.max(1, n), FAIL_STEPS.length) - 1];
 export const BIG_GOAL = 0.8, BONUS_GOAL = 0.9; // 80 % = puntos completos; 90 % = extra
 export const BIG = ['pecho', 'dorsales', 'espalda_media', 'hombro_frontal', 'hombro_lateral', 'hombro_posterior', 'biceps', 'triceps', 'abdomen', 'cuadriceps', 'femoral', 'gluteo'];
 export const CUM_DAYS = [...Array.from({ length: 12 }, (_, i) => 30 * i), 730, 1095];
@@ -38,10 +40,11 @@ export const nutritionLoss = (level) => Math.round((1 + 0.3 * level) * 100) / 10
 export const levelFor = (cum, credit) => { let l = 0; while (l < cum.length - 1 && credit >= cum[l + 1] - 1e-9) l++; return l; };
 export const progressOf = (cum, level, credit) => (level >= cum.length - 1 ? 1 : Math.max(0, Math.min(1, (credit - cum[level]) / (cum[level + 1] - cum[level]))));
 // Suma o resta progreso. Subes de nivel al alcanzar lo acumulado del siguiente; una resta nunca te baja del inicio de tu nivel.
-export function applyCredit(state, delta, cum) {
+// demote: el nivel sale del XP (puedes bajar). Si no, una resta nunca te baja del inicio de tu nivel.
+export function applyCredit(state, delta, cum, { demote = false } = {}) {
   let credit = Math.max(0, state.credit + delta);
-  const level = Math.max(state.level, levelFor(cum, credit));
-  credit = Math.max(credit, cum[level]);
+  const level = demote ? levelFor(cum, credit) : Math.max(state.level, levelFor(cum, credit));
+  if (!demote) credit = Math.max(credit, cum[level]);
   return { level, credit: Math.round(credit * 1e6) / 1e6 };
 }
 
@@ -71,21 +74,23 @@ export function weekMuscles(workouts, exById, muscles, wk) {
 export function trainingMedal({ workouts = [], exById = {}, muscles = [], today }) {
   const first = firstOf(workouts.map((w) => w.performed_on).filter((d) => d <= today));
   const current = weekMuscles(workouts, exById, muscles, weekStart(today));
-  let state = { level: 0, credit: 0 };
+  let state = { level: 0, credit: 0 }, fails = 0;
   const history = [];
   if (first) {
     const firstWeek = weekStart(clampStart(first, today));
     for (let wk = firstWeek; wk < weekStart(today); wk = addDays(wk, 7)) {
       const r = weekMuscles(workouts, exById, muscles, wk);
       const before = state.credit;
-      // Semana fallida: lo que hiciste menos la multa. La primera semana (empezaste a mitad) solo suma.
-      const delta = r.fail && wk !== firstWeek ? r.xp - trainingLoss(state.level) : r.xp;
-      state = applyCredit(state, delta, CUM_XP);
-      history.push({ week: wk, ok: r.ok, xp: r.xp, inGoal: r.inGoal, bigTotal: r.bigTotal, delta: Math.round(state.credit - before), level: state.level });
+      let delta;
+      if (!r.fail) { delta = r.xp; fails = 0; }
+      else if (wk === firstWeek) delta = r.xp; // primera semana (empezaste a mitad): suma lo que hiciste, no castiga
+      else { fails++; delta = -failPenalty(fails); } // semana floja: no suma y resta, más si se repite
+      state = applyCredit(state, delta, CUM_XP, { demote: true });
+      history.push({ week: wk, ok: !r.fail, xp: r.xp, inGoal: r.inGoal, bigTotal: r.bigTotal, delta: Math.round(state.credit - before), level: state.level });
     }
   }
   return { kind: 'training', unit: 'xp', level: state.level, credit: state.credit, xp: Math.round(state.credit), progress: progressOf(CUM_XP, state.level, state.credit),
-    started: !!first, history, current, nextLoss: trainingLoss(state.level) };
+    started: !!first, history, current, fails, nextLoss: failPenalty(fails + 1) };
 }
 
 // ---- Nutrición ----

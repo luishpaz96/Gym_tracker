@@ -88,14 +88,15 @@ const RULE = {
   discipline: `Registra al menos ${MIN_MEALS} comidas al día y tus entrenamientos de la semana.`,
 };
 const num = (x) => String(Math.round(x * 10) / 10);
-const PENALTY = { training: 'Una semana floja resta XP.', nutrition: 'Un día sin cumplir resta progreso.', discipline: 'Si fallas, la racha vuelve a 0.' };
+const PENALTY = { training: 'Una semana floja resta XP, y más si se repite. Puedes bajar de nivel.', nutrition: 'Un día sin cumplir resta progreso.', discipline: 'Si fallas, la racha vuelve a 0.' };
 
 function current(ctx, k, m) {
   if (k === 'training') {
     const c = m.current;
     const bigMiss = c.rows.filter((r) => r.big && !r.ok).sort((a, b) => a.frac - b.frac);
     return el('div', { class: 'ach-now' }, el('strong', { text: `Esta semana: +${c.xp} XP` }),
-      c.fail ? el('p', { class: 'small ach-bad', text: 'Entrena más músculos grandes antes del domingo para no perder XP.' }) : null,
+      c.fail ? el('p', { class: 'small ach-bad', text: `Si la semana cierra así, pierdes ${m.nextLoss} XP. Entrena más músculos grandes antes del domingo.` }) : null,
+      m.fails > 0 ? el('p', { class: 'small ach-bad', text: `Llevas ${m.fails} ${m.fails === 1 ? 'semana floja' : 'semanas flojas'} seguidas.` }) : null,
       bigMiss.length ? el('p', { class: 'small', text: `Te falta: ${bigMiss.slice(0, 6).map((r) => r.name.toLowerCase()).join(', ')}.` }) : el('p', { class: 'small ach-ok', text: 'Músculos grandes completos.' }));
   }
   if (k === 'nutrition') {
