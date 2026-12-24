@@ -49,6 +49,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('volumen incluye peso corporal (1,310 kg)', /1[,.\s]?310 kg/.test(page), (page.match(/Volumen:[^A-Z]{0,30}/) || [''])[0]);
   // Siguiente sesión: "Última vez" muestra PC y PC + 10 kg
   await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForTimeout(500);
+  check('mapa del cuerpo: figura femenina para usuaria mujer', (await p.locator('.bodymap.fig-f').count()) === 1 && (await p.locator('.bodymap.fig-m').count()) === 0);
   await p.evaluate(() => { location.hash = '#/track'; }); await p.waitForTimeout(600);
   await p.click('text=Empezar entrenamiento'); await p.waitForSelector('.sheet'); await addEx('Dominadas supinas'); await p.click('.sheet-bar .btn'); await p.waitForTimeout(400);
   if (!(await p.locator('.last-line').count())) await p.locator('.ex-head').first().click();

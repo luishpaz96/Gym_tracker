@@ -38,18 +38,65 @@ const BACK = {
   femoral: 'M90 210 L75 208 C73 232 75 256 80 272 L92 272 C94 250 94 230 90 210 Z',
   pantorrilla: 'M80 282 C76 300 80 326 84 340 L92 340 C96 320 96 298 94 282 Z',
 };
-const SHAPES = { front: FRONT, back: BACK };
 
-export function buildBodyMap(view, muscleById, { onSelect, statusOf }) {
-  const root = svg('svg', { viewBox: '20 4 160 380', class: 'bodymap', role: 'group', 'aria-label': view === 'front' ? 'Cuerpo, vista frontal' : 'Cuerpo, vista posterior' });
+// ---- Figura femenina: hombros más angostos, cintura marcada, cadera más ancha que los hombros,
+// muslos y glúteos más llenos, pecho redondeado, brazos y cuello más delgados, y cabello. Mismos músculos (mismos ids).
+const BASE_F = [
+  'M100 54 L82 59 C70 62 64 71 64 86 L66 116 C68 132 73 146 73 158 C72 172 64 184 62 204 C61 232 65 256 72 276 L79 345 L78 372 L95 372 L97 345 L98 280 L99 214 Z', // tronco + pierna
+  'M66 70 C57 74 53 88 51 106 L48 130 L46 172 L45 188 L55 190 L59 172 L63 132 L69 100 Z', // brazo
+];
+const HEAD_F = { cx: 100, cy: 31, rx: 14, ry: 18 };
+// Cabello largo: detrás de la cabeza y el cuello hasta los hombros; al frente, un fleco que deja ver la cara.
+const HAIR_F = {
+  front: { under: 'M100 9.5 C87 9.5 80.5 18 80.5 30 C80.5 42 79.5 52 76.5 62 C76 66 80 70 86 70 C89.5 70 92 68.5 93.5 66.5 L100 66.5 Z', over: 'M100 12 C89 12 84 17.5 84.3 29.5 C87 22 92 18.6 100 19.6 Z' },
+  back: { under: null, over: 'M100 9.5 C87 9.5 80.5 18 80.5 30 C80.5 42 79.5 52 76.5 62 C76 66 80 70.5 86 71.5 C91 72.5 96 72.5 100 72.5 Z' },
+};
+const FRONT_F = {
+  trapecio: 'M98 52 L88 57 L80 61 L86 69 L98 66 Z',
+  hombro_frontal: 'M74 70 C68 68 64 72 64 80 L64 92 L70 92 C74 85 76 77 74 70 Z',
+  hombro_lateral: 'M63 73 C58 77 56 86 58 93 L63 93 C64 86 64 79 63 73 Z',
+  pecho: 'M98 74 C90 70 81 71 76 77 C71 87 73 100 83 105 C91 108 98 103 98 96 Z',
+  biceps: 'M61 98 C57 102 54 112 55 124 L63 124 C65 114 67 106 66 98 Z',
+  antebrazo: 'M51 130 L61 130 L58 170 L48 170 Z',
+  abdomen: 'M98 110 L88 110 C86 126 87 142 90 158 L98 166 Z',
+  oblicuos: 'M86 110 L76 112 C74 126 75 142 79 156 L88 158 C85 142 84 126 86 110 Z',
+  aductores: 'M99 216 L90 211 C91 232 92 250 90 266 L99 254 Z',
+  cuadriceps: 'M89 209 L69 204 C67 228 70 252 77 270 L90 270 C93 248 92 228 89 209 Z',
+  pantorrilla: 'M78 286 L93 286 L91 340 L82 340 Z',
+};
+const BACK_F = {
+  trapecio: 'M98 52 L80 61 L87 79 L98 94 Z',
+  hombro_posterior: 'M72 67 C66 67 63 72 62 80 L64 92 L72 90 Z',
+  hombro_lateral: 'M63 73 C58 77 56 86 58 93 L63 93 C64 86 64 79 63 73 Z',
+  espalda_media: 'M98 98 L88 89 L84 104 L89 120 L98 122 Z',
+  dorsales: 'M84 106 L76 100 C72 114 73 132 78 146 L88 148 L87 126 Z',
+  lumbar: 'M98 124 L89 122 L88 150 L91 162 L98 164 Z',
+  triceps: 'M61 98 C57 102 54 112 55 124 L63 124 C65 114 67 106 66 98 Z',
+  antebrazo: 'M51 130 L61 130 L58 170 L48 170 Z',
+  gluteo: 'M98 168 L77 172 C65 184 66 210 85 217 C93 219 98 213 98 208 Z',
+  femoral: 'M89 221 L69 214 C67 238 70 258 77 274 L91 274 C94 254 93 236 89 221 Z',
+  pantorrilla: 'M78 284 C74 302 78 326 82 340 L91 340 C95 320 95 298 93 284 Z',
+};
+const FIGURES = {
+  M: { base: BASE, head: HEAD, neck: { x: 92, y: 46, width: 16, height: 12 }, hair: null, shapes: { front: FRONT, back: BACK } },
+  F: { base: BASE_F, head: HEAD_F, neck: { x: 94, y: 46, width: 12, height: 12 }, hair: HAIR_F, shapes: { front: FRONT_F, back: BACK_F } },
+};
+
+// sex: 'F' dibuja la figura femenina; cualquier otro valor (o sin dato), la masculina.
+export function buildBodyMap(view, muscleById, { onSelect, statusOf, sex = 'M' }) {
+  const fig = FIGURES[sex === 'F' ? 'F' : 'M'];
+  const root = svg('svg', { viewBox: '20 4 160 380', class: `bodymap fig-${sex === 'F' ? 'f' : 'm'}`, role: 'group', 'aria-label': view === 'front' ? 'Cuerpo, vista frontal' : 'Cuerpo, vista posterior' });
   const g = svg('g', { class: 'base' });
-  g.append(svg('ellipse', { ...HEAD, class: 'silhouette' }));
-  g.append(svg('rect', { x: 92, y: 46, width: 16, height: 12, class: 'silhouette' }));
-  BASE.forEach((d) => g.append(svg('path', { d: both(d), class: 'silhouette' })));
+  const hair = fig.hair?.[view];
+  if (hair?.under) g.append(svg('path', { d: both(hair.under), class: 'silhouette hair' }));
+  g.append(svg('rect', { ...fig.neck, class: 'silhouette' }));
+  g.append(svg('ellipse', { ...fig.head, class: 'silhouette' }));
+  if (hair?.over) g.append(svg('path', { d: both(hair.over), class: 'silhouette hair' }));
+  fig.base.forEach((d) => g.append(svg('path', { d: both(d), class: 'silhouette' })));
   root.append(g);
   const parts = svg('g', { class: 'muscles' });
   const nodes = {};
-  for (const [id, d] of Object.entries(SHAPES[view])) {
+  for (const [id, d] of Object.entries(fig.shapes[view])) {
     const m = muscleById[id];
     if (!m) continue;
     const p = svg('path', { d: both(d), class: 'muscle', 'data-muscle': id, tabindex: '0', role: 'button' });
@@ -74,3 +121,4 @@ export function buildBodyMap(view, muscleById, { onSelect, statusOf }) {
   return api;
 }
 export const MAPPED = { front: Object.keys(FRONT), back: Object.keys(BACK) };
+export const MAPPED_F = { front: Object.keys(FRONT_F), back: Object.keys(BACK_F) };

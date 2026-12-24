@@ -106,6 +106,7 @@ select.input { margin-bottom: 8px; }
 .map-host { display: flex; justify-content: center; }
 .bodymap { width: 100%; max-width: 230px; height: auto; }
 .bodymap .silhouette { fill: var(--surface2); stroke: var(--line); stroke-width: 1; }
+.bodymap .silhouette.hair { fill: var(--line); stroke: var(--line); }
 .bodymap .muscle { stroke: var(--bg); stroke-width: 1; cursor: pointer; fill-opacity: .92; }
 .bodymap .muscle.sel { stroke: var(--text); stroke-width: 2.5; }
 .st-green { fill: var(--st-green); } .st-yellow { fill: var(--st-yellow); } .st-red { fill: var(--st-red); } .st-gray { fill: var(--st-gray); }

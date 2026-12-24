@@ -15,7 +15,7 @@ export async function render(ctx, root) {
   const detail = el('section', { class: 'card', 'aria-live': 'polite' });
   const toggle = el('div', { class: 'seg', role: 'group', 'aria-label': 'Vista' });
   const maps = {};
-  const mkMap = (v) => { maps[v] = buildBodyMap(v, ctx.data.muscleById, { onSelect: select, statusOf: (s) => STATUS_LABEL[s] }); maps[v].paint(byId); return maps[v]; };
+  const mkMap = (v) => { maps[v] = buildBodyMap(v, ctx.data.muscleById, { onSelect: select, statusOf: (s) => STATUS_LABEL[s], sex: ctx.profile?.sex }); maps[v].paint(byId); return maps[v]; };
 
   function showMap() {
     clear(mapHost); mapHost.append((maps[view] || mkMap(view)).root);
