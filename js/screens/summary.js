@@ -13,6 +13,7 @@ import { LIMITS } from '../profile.js';
 import * as body from './bodymap_panel.js';
 import * as charts from './charts_panel.js';
 import { aiReviewButton } from './coach.js';
+import { achievementsCard } from './logros.js';
 
 const short = (s) => s.slice(8) + '/' + s.slice(5, 7);
 
@@ -94,6 +95,7 @@ function nutritionCard(ctx) {
 
 export async function render(ctx, root) {
   root.append(pageHead('Summary', 'Tu semana de un vistazo: qué músculos trabajaste, tu peso y qué mejorar.'));
+  try { root.append(await achievementsCard(ctx)); } catch (e) { console.error('logros', e); } // medallas hasta arriba
   const unit = normUnit(ctx.profile?.unit), ws = weekStart(today());
   const weekW = effectiveWorkouts(ctx).filter((w) => w.performed_on >= ws);
   const avgs = weeklyAverages(ctx.weights), lastAvg = avgs.length ? avgs[avgs.length - 1].avg : ctx.weights[ctx.weights.length - 1]?.weight_kg;

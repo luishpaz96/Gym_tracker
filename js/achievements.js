@@ -1,0 +1,153 @@
+// Logros por constancia (funciones puras). Se calculan desde tu historial, así que son iguales en todos tus dispositivos.
+//
+// 14 niveles: Madera -> Maestro (~1 mes cada uno), Legendario (2 años) y Celestial (3 años) manteniendo el progreso.
+// El progreso se lleva en la unidad de cada medalla (semanas o días cumplidos); una falla resta de esa unidad,
+// más entre más alto el nivel, pero nunca por debajo del inicio de tu nivel actual (no bajas de nivel).
+// - Entrenamiento (semanal): una semana (lun-dom) cuenta si TODOS los músculos llegan al 90 % de su meta semanal
+//   (o están en verde por el margen de 1 serie). Cada semana cumplida suma 1 semana (4 semanas = 1 nivel).
+//   Una semana fallida resta progreso, más entre más alto el nivel; nunca te baja de nivel.
+// - Nutrición (diaria): un día cuenta si proteína, carbohidratos y grasa llegan cada uno al 90 % de su meta.
+//   Cada día cumplido suma 1 día (30 días = 1 nivel). Un día fallido resta, más entre más alto el nivel.
+// - Disciplina (racha): un día cuenta si registras al menos 2 comidas; y cada semana debes registrar tus
+//   entrenamientos del plan (días por semana). Una falla reinicia la racha a 0. Cada 30 días seguidos = 1 nivel;
+//   Legendario a los 730 días y Celestial a los 1095.
+// El día de hoy y la semana actual van "en curso": cuentan cuando terminan (si hoy ya cumples la disciplina, ya suma).
+import { addDays, weekStart, muscleSeries } from './calc.js';
+import { semaforo } from './recommend.js';
+
+export const LEVELS = ['Madera', 'Piedra', 'Cobre', 'Hierro', 'Plata', 'Oro', 'Platino', 'Zafiro', 'Rubí', 'Esmeralda', 'Diamante', 'Maestro', 'Legendario', 'Celestial'];
+export const MAX_LEVEL = LEVELS.length - 1;
+// Lo acumulado para llegar a cada nivel: semanas (entrenamiento) o días (nutrición y disciplina).
+export const CUM_WEEKS = [...Array.from({ length: 12 }, (_, i) => 4 * i), 104, 156];
+export const CUM_DAYS = [...Array.from({ length: 12 }, (_, i) => 30 * i), 730, 1095];
+export const GOAL = 0.9;              // 90 %
+
+export const MIN_MEALS = 2;           // disciplina: comidas (distintas) registradas al día
+const MAX_DAYS = 730;                 // historial que se repasa (2 años)
+
+// Cuánto se pierde por una falla (en semanas o días de progreso): crece con el nivel.
+export const trainingLoss = (level) => Math.round((0.4 + 0.15 * level) * 100) / 100;  // Madera 0.4 sem ... Maestro 2 sem ... Celestial 2.4 sem
+export const nutritionLoss = (level) => Math.round((1 + 0.3 * level) * 100) / 100;    // Madera 1 día ... Maestro 4.3 ... Celestial 4.9
+
+export const levelFor = (cum, credit) => { let l = 0; while (l < cum.length - 1 && credit >= cum[l + 1] - 1e-9) l++; return l; };
+export const progressOf = (cum, level, credit) => (level >= cum.length - 1 ? 1 : Math.max(0, Math.min(1, (credit - cum[level]) / (cum[level + 1] - cum[level]))));
+// Suma o resta progreso. Subes de nivel al alcanzar lo acumulado del siguiente; una resta nunca te baja del inicio de tu nivel.
+export function applyCredit(state, delta, cum) {
+  let credit = Math.max(0, state.credit + delta);
+  const level = Math.max(state.level, levelFor(cum, credit));
+  credit = Math.max(credit, cum[level]);
+  return { level, credit: Math.round(credit * 1e6) / 1e6 };
+}
+
+const r1 = (n) => Math.round(n * 10) / 10;
+const r2 = (n) => Math.round(n * 100) / 100;
+const firstOf = (dates) => dates.reduce((m, d) => (!m || d < m ? d : m), null);
+const clampStart = (d, today) => (d && d > addDays(today, -MAX_DAYS) ? d : addDays(today, -MAX_DAYS));
+
+// ---- Entrenamiento ----
+export function weekMuscles(workouts, exById, muscles, wk) {
+  const series = muscleSeries(workouts, exById, { from: wk, to: addDays(wk, 6) });
+  const rows = muscles.map((m) => {
+    const sets = series[m.id]?.sets || 0;
+    const ok = sets >= GOAL * m.target_sets - 1e-9 || semaforo(sets, m.target_sets) === 'green';
+    return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, ok };
+  });
+  return { rows, inGoal: rows.filter((r) => r.ok).length, total: rows.length, ok: rows.length > 0 && rows.every((r) => r.ok) };
+}
+export function trainingMedal({ workouts = [], exById = {}, muscles = [], today }) {
+  const first = firstOf(workouts.map((w) => w.performed_on).filter((d) => d <= today));
+  const current = weekMuscles(workouts, exById, muscles, weekStart(today));
+  let state = { level: 0, credit: 0 };
+  const history = [];
+  if (first) {
+    const firstWeek = weekStart(clampStart(first, today));
+    for (let wk = firstWeek; wk < weekStart(today); wk = addDays(wk, 7)) {
+      const r = weekMuscles(workouts, exById, muscles, wk);
+      const before = state.credit;
+      // La primera semana (incompleta, empezaste a mitad) solo suma: no castiga.
+      if (r.ok) state = applyCredit(state, 1, CUM_WEEKS);
+      else if (wk !== firstWeek) state = applyCredit(state, -trainingLoss(state.level), CUM_WEEKS);
+      history.push({ week: wk, ok: r.ok, inGoal: r.inGoal, total: r.total, delta: r2(state.credit - before), level: state.level });
+    }
+  }
+  return { kind: 'training', unit: 'weeks', level: state.level, credit: state.credit, progress: progressOf(CUM_WEEKS, state.level, state.credit),
+    toNext: state.level < MAX_LEVEL ? r2(CUM_WEEKS[state.level + 1] - state.credit) : 0, started: !!first, history, current, nextLoss: trainingLoss(state.level) };
+}
+
+// ---- Nutrición ----
+export function dayTotals(foodLogs) {
+  const days = {};
+  for (const e of foodLogs || []) {
+    const d = (days[e.logged_on] ||= { p: 0, c: 0, f: 0, kcal: 0, slots: new Set(), n: 0 });
+    d.p += +e.p || 0; d.c += +e.c || 0; d.f += +e.f || 0; d.kcal += +e.kcal || 0; d.n++;
+    if (e.meal_slot !== null && e.meal_slot !== undefined && e.meal_slot !== '') d.slots.add(String(e.meal_slot)); // el tiempo de comida puede ser 0
+  }
+  return days;
+}
+export function macroCheck(day, targets) {
+  const pct = (k) => (targets?.[k] > 0 ? (day?.[k] || 0) / targets[k] : 0);
+  const p = pct('p'), c = pct('c'), f = pct('f');
+  return { p, c, f, ok: !!targets && p >= GOAL - 1e-9 && c >= GOAL - 1e-9 && f >= GOAL - 1e-9 };
+}
+export function nutritionMedal({ foodLogs = [], targets = null, today }) {
+  const days = dayTotals(foodLogs);
+  const first = firstOf(Object.keys(days).filter((d) => d <= today));
+  const now = macroCheck(days[today], targets);
+  let state = { level: 0, credit: 0 };
+  const history = [];
+  if (first && targets) {
+    for (let d = clampStart(first, today); d < today; d = addDays(d, 1)) {
+      const r = macroCheck(days[d], targets);
+      const before = state.credit;
+      state = applyCredit(state, r.ok ? 1 : -nutritionLoss(state.level), CUM_DAYS);
+      history.push({ date: d, ok: r.ok, p: r.p, c: r.c, f: r.f, delta: r2(state.credit - before) });
+    }
+  }
+  return { kind: 'nutrition', unit: 'days', level: state.level, credit: state.credit, progress: progressOf(CUM_DAYS, state.level, state.credit),
+    toNext: state.level < MAX_LEVEL ? r2(CUM_DAYS[state.level + 1] - state.credit) : 0, started: !!first, hasTargets: !!targets, history: history.slice(-30), today: now, nextLoss: nutritionLoss(state.level) };
+}
+
+// ---- Disciplina (racha) ----
+export function disciplineMedal({ foodLogs = [], workouts = [], daysPerWeek = 3, today }) {
+  const days = dayTotals(foodLogs);
+  const meals = (d) => (days[d] ? days[d].slots.size || (days[d].n ? 1 : 0) : 0); // comidas distintas (desayuno, comida, cena...)
+  const need = Math.max(1, Math.min(7, Math.round(daysPerWeek) || 3));
+  const trainedOn = new Set(workouts.map((w) => w.performed_on));
+  const weekWorkouts = (wk, upTo) => { let n = 0; for (let i = 0; i < 7; i++) { const d = addDays(wk, i); if (d <= upTo && trainedOn.has(d)) n++; } return n; };
+  const first = firstOf([...Object.keys(days), ...trainedOn].filter((d) => d <= today));
+  let streak = 0, best = 0, brokeOn = null, brokeWhy = null;
+  if (first) {
+    const start = clampStart(first, today);
+    for (let d = start; d < today; d = addDays(d, 1)) {
+      if (meals(d) >= MIN_MEALS) streak++;
+      else { if (streak) { brokeOn = d; brokeWhy = 'meals'; } streak = 0; }
+      // Al cerrar la semana (domingo): ¿registraste tus entrenamientos? La primera semana se pide en proporción.
+      if (addDays(d, 1) === addDays(weekStart(d), 7)) {
+        const wk = weekStart(d), daysIn = Math.min(7, Math.round((Date.parse(d) - Date.parse(wk > start ? wk : start)) / 864e5) + 1);
+        const needWk = wk >= start ? need : Math.ceil((need * daysIn) / 7);
+        if (weekWorkouts(wk, d) < needWk) { if (streak) { brokeOn = d; brokeWhy = 'workouts'; } streak = 0; }
+      }
+      best = Math.max(best, streak);
+    }
+  }
+  const todayMeals = meals(today), todayOk = todayMeals >= MIN_MEALS;
+  const total = streak + (todayOk ? 1 : 0);
+  best = Math.max(best, total);
+  const level = levelFor(CUM_DAYS, total);
+  const wkNow = weekStart(today);
+  return { kind: 'discipline', unit: 'days', level, credit: total, progress: progressOf(CUM_DAYS, level, total), toNext: level < MAX_LEVEL ? CUM_DAYS[level + 1] - total : 0,
+    streak: total, best, started: !!first, brokeOn, brokeWhy, today: { meals: todayMeals, need: MIN_MEALS, ok: todayOk }, week: { done: weekWorkouts(wkNow, today), need } };
+}
+
+export function allMedals({ workouts, foodLogs, exById, muscles, targets, daysPerWeek, today }) {
+  return {
+    training: trainingMedal({ workouts, exById, muscles, today }),
+    nutrition: nutritionMedal({ foodLogs, targets, today }),
+    discipline: disciplineMedal({ foodLogs, workouts, daysPerWeek, today }),
+  };
+}
+
+// ¿Subiste de nivel desde la última vez que lo viste? seen = { training: 2, ... }
+export function levelUps(medals, seen = {}) {
+  return Object.entries(medals).filter(([k, m]) => Number.isInteger(seen[k]) && m.level > seen[k]).map(([k, m]) => ({ kind: k, level: m.level, name: LEVELS[m.level] }));
+}

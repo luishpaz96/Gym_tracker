@@ -1241,3 +1241,75 @@ test('si bajaste: se dice sin regañar y se busca algo real que reconocer; const
   assert.match(G.consistencyNote([W('2026-10-01', 'a')], W('2026-12-22', 'hoy')), /eso ya es un logro/);
   assert.match(G.consistencyNote([W('2026-12-20', 'a')], W('2026-12-22', 'hoy')), /número 2 en los últimos 30 días/);
 });
+
+test('logros: 14 niveles, Legendario a 2 años y Celestial a 3; multas que crecen; nunca baja de nivel', async () => {
+  const A = await import('../js/achievements.js');
+  assert.equal(A.LEVELS.length, 14); assert.equal(A.LEVELS[0], 'Madera'); assert.equal(A.LEVELS[11], 'Maestro'); assert.equal(A.LEVELS[12], 'Legendario'); assert.equal(A.LEVELS[13], 'Celestial');
+  assert.equal(A.CUM_WEEKS[1], 4); assert.equal(A.CUM_WEEKS[11], 44); assert.equal(A.CUM_WEEKS[12], 104); assert.equal(A.CUM_WEEKS[13], 156);
+  assert.equal(A.CUM_DAYS[1], 30); assert.equal(A.CUM_DAYS[11], 330); assert.equal(A.CUM_DAYS[12], 730); assert.equal(A.CUM_DAYS[13], 1095);
+  let s = { level: 0, credit: 0 };
+  for (let i = 0; i < 4; i++) s = A.applyCredit(s, 1, A.CUM_WEEKS);
+  assert.deepEqual(s, { level: 1, credit: 4 }, '4 semanas = 1 nivel');
+  s = A.applyCredit({ level: 3, credit: 12.2 }, -A.trainingLoss(3), A.CUM_WEEKS);
+  assert.deepEqual(s, { level: 3, credit: 12 }, 'una falla no baja de nivel');
+  assert.ok(A.trainingLoss(13) > A.trainingLoss(11) && A.trainingLoss(11) > A.trainingLoss(0));
+  assert.ok(A.nutritionLoss(13) > A.nutritionLoss(0));
+  assert.equal(A.trainingLoss(0), 0.4); assert.equal(A.nutritionLoss(0), 1);
+  assert.equal(A.levelFor(A.CUM_WEEKS, 103.9), 11); assert.equal(A.levelFor(A.CUM_WEEKS, 104), 12); assert.equal(A.levelFor(A.CUM_DAYS, 1095), 13);
+  assert.equal(Math.round(A.progressOf(A.CUM_WEEKS, 11, 74) * 100), 50, 'Maestro -> Legendario: 60 semanas');
+  assert.equal(A.progressOf(A.CUM_DAYS, 13, 5000), 1, 'Celestial se queda en 100 %');
+  assert.deepEqual(A.levelUps({ training: { level: 3 }, nutrition: { level: 1 } }, { training: 2, nutrition: 1 }).map((x) => x.name), ['Hierro']);
+});
+
+test('logros: entrenamiento semanal (todos los músculos al 90 %), la primera semana no castiga', async () => {
+  const A = await import('../js/achievements.js');
+  const muscles = [{ id: 'pecho', name: 'Pecho', target_sets: 8 }, { id: 'cuadriceps', name: 'Cuádriceps', target_sets: 8 }];
+  const exById = { banca: { id: 'banca', primary: ['pecho'], secondary: [] }, sent: { id: 'sent', primary: ['cuadriceps'], secondary: [] } };
+  const W = (d, ex, n) => ({ id: d + ex, performed_on: d, exercises: [{ exercise_id: ex, sets: Array.from({ length: n }, () => ({ weight_kg: 50, reps: 8 })) }] });
+  // semanas que empiezan lun 2026-11-02, 09, 16, 23; hoy 2026-12-02 (mié)
+  const ws = [W('2026-11-03', 'banca', 8), W('2026-11-04', 'sent', 8),   // sem 1 ok
+    W('2026-11-10', 'banca', 8), W('2026-11-11', 'sent', 7.2 | 0),           // sem 2: 7 de 8 cuadríceps -> verde por margen = ok
+    W('2026-11-17', 'banca', 8),                                              // sem 3: sin pierna -> falla
+    W('2026-11-24', 'banca', 8), W('2026-11-25', 'sent', 8)];                // sem 4 ok
+  const m = A.trainingMedal({ workouts: ws, exById, muscles, today: '2026-12-02' });
+  assert.deepEqual(m.history.map((h) => h.ok), [true, true, false, true]);
+  // +1 +1 -0.4 +1 = 2.6 semanas = 65 % de Madera
+  assert.equal(m.level, 0); assert.equal(Math.round(m.progress * 100), 65);
+  assert.equal(m.current.total, 2);
+  // primera semana fallida (empezó a mitad): no resta
+  const m2 = A.trainingMedal({ workouts: [W('2026-11-08', 'banca', 2), W('2026-11-10', 'banca', 8), W('2026-11-11', 'sent', 8)], exById, muscles, today: '2026-11-18' });
+  assert.deepEqual(m2.history.map((h) => [h.ok, h.delta]), [[false, 0], [true, 1]]);
+});
+
+test('logros: nutrición diaria (macros al 90 %) y disciplina (racha, falla = 0, entrenamientos por semana)', async () => {
+  const A = await import('../js/achievements.js');
+  const targets = { kcal: 2000, p: 150, c: 200, f: 60 };
+  const F = (d, slot, p, c, f) => ({ logged_on: d, meal_slot: slot, p, c, f, kcal: 0 });
+  const good = (d) => [F(d, 0, 70, 90, 30), F(d, 2, 70, 90, 25)];  // p 140 (93 %), c 180 (90 %), f 55 (92 %)
+  const logs = [...good('2026-12-01'), ...good('2026-12-02'), F('2026-12-03', 1, 150, 200, 20), ...good('2026-12-04')];
+  const n = A.nutritionMedal({ foodLogs: logs, targets, today: '2026-12-05' });
+  assert.deepEqual(n.history.map((h) => h.ok), [true, true, false, true]);
+  assert.equal(Math.round(n.progress * 1000), Math.round((3 / 30 - 1 / 30) * 1000)); // 3 buenos - 1 malo (Madera: 1 día)
+  assert.equal(A.nutritionMedal({ foodLogs: logs, targets: null, today: '2026-12-05' }).hasTargets, false);
+  // Disciplina: 2 comidas al día; dic-2026: lun 7 ... dom 13
+  const d = (day, slots) => slots.map((s) => F(day, s, 1, 1, 1));
+  let food = []; for (let i = 7; i <= 16; i++) food.push(...d(`2026-12-${String(i).padStart(2, '0')}`, [0, 2]));
+  const wk = ['2026-12-07', '2026-12-09', '2026-12-11'].map((x) => ({ performed_on: x }));
+  let m = A.disciplineMedal({ foodLogs: food, workouts: wk, daysPerWeek: 3, today: '2026-12-16' });
+  assert.equal(m.streak, 10); assert.equal(m.today.ok, true); assert.equal(m.level, 0); assert.equal(Math.round(m.progress * 30), 10);
+  // falta un entrenamiento esa semana -> al cerrar el domingo se reinicia
+  m = A.disciplineMedal({ foodLogs: food, workouts: wk.slice(0, 2), daysPerWeek: 3, today: '2026-12-16' });
+  assert.equal(m.streak, 3); assert.equal(m.brokeWhy, 'workouts'); // lun 14, mar 15 y hoy 16
+  // un día con 1 sola comida -> 0
+  food = food.filter((e) => !(e.logged_on === '2026-12-12' && e.meal_slot === 2));
+  m = A.disciplineMedal({ foodLogs: food, workouts: wk, daysPerWeek: 3, today: '2026-12-16' });
+  assert.equal(m.streak, 4); assert.equal(m.brokeWhy, 'meals');
+  // hoy aún sin comidas: la racha de ayer sigue (no se rompe hasta que acabe el día)
+  m = A.disciplineMedal({ foodLogs: food.filter((e) => e.logged_on !== '2026-12-16'), workouts: wk, daysPerWeek: 3, today: '2026-12-16' });
+  assert.equal(m.streak, 3); assert.equal(m.today.ok, false);
+  // 30 días seguidos = Piedra
+  const long = []; for (let i = 0; i < 31; i++) { const day = new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10); long.push(...d(day, [0, 1])); }
+  const wks = []; for (let i = 0; i < 31; i++) { const day = new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10); wks.push({ performed_on: day }); }
+  m = A.disciplineMedal({ foodLogs: long, workouts: wks, daysPerWeek: 3, today: '2026-10-31' });
+  assert.equal(m.streak, 31); assert.equal(m.level, 1); assert.equal(A.LEVELS[m.level], 'Piedra');
+});

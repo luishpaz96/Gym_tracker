@@ -49,6 +49,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('volumen incluye peso corporal (1,310 kg)', /1[,.\s]?310 kg/.test(page), (page.match(/Volumen:[^A-Z]{0,30}/) || [''])[0]);
   // Siguiente sesión: "Última vez" muestra PC y PC + 10 kg
   await p.evaluate(() => { location.hash = '#/summary'; }); await p.waitForTimeout(500);
+  await p.waitForSelector('[data-testid=achievements]');
+  check('logros hasta arriba en Summary', await p.evaluate(() => document.querySelector('[data-testid=achievements]').getBoundingClientRect().top < document.querySelector('.kpis').getBoundingClientRect().top));
+  check('3 medallas', (await p.locator('.ach-tile').count()) === 3);
+  await p.click('[data-testid=ach-discipline]'); await p.waitForSelector('[data-testid=ach-detail]');
+  check('detalle con 14 niveles', (await p.locator('.ach-step').count()) === 14 && /racha/i.test(await p.locator('[data-testid=ach-detail]').innerText()));
+  await p.click('.modal .icon-btn'); await p.waitForTimeout(200);
   check('mapa del cuerpo: figura femenina para usuaria mujer', (await p.locator('.bodymap.fig-f').count()) === 1 && (await p.locator('.bodymap.fig-m').count()) === 0);
   await p.evaluate(() => { location.hash = '#/track'; }); await p.waitForTimeout(600);
   await p.click('text=Empezar entrenamiento'); await p.waitForSelector('.sheet'); await addEx('Dominadas supinas'); await p.click('.sheet-bar .btn'); await p.waitForTimeout(400);
