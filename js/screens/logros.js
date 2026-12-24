@@ -9,7 +9,7 @@ const ORDER = ['training', 'nutrition', 'discipline'];
 // Niveles secretos: no se muestran ni se mencionan hasta que los alcanzas.
 const SECRET_FROM = LEVELS.indexOf('Maestro');
 const isSecret = (i) => i >= SECRET_FROM;
-const pct = (x) => `${Math.round(x * 100)} %`;
+const pct = (x) => `${Math.round(x * 100)}\u00a0%`; // el % no se separa del número
 const weekday = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' });
 
 export async function compute(ctx) {
@@ -24,6 +24,13 @@ function subline(k, m) {
   if (k === 'nutrition' && !m.hasTargets) return 'Completa tu perfil';
   return m.level === MAX_LEVEL && m.progress >= 1 ? 'Nivel máximo' : pct(m.progress);
 }
+// Cómo vas ahorita (va en curso): para que se vea que sí cuenta lo que registras.
+function liveLine(k, m) {
+  if (k === 'training') return `Semana: ${m.current.inGoal}/${m.current.need}\u00a0músculos`;
+  if (k === 'nutrition') return m.hasTargets ? `Hoy: ${pct(Math.min(m.today.p, m.today.c, m.today.f, 9.99))}` : null;
+  return `Hoy: ${Math.min(m.today.meals, MIN_MEALS)}/${MIN_MEALS}\u00a0comidas`;
+}
+const liveOk = (k, m) => (k === 'training' ? m.current.ok : k === 'nutrition' ? m.today.ok : m.today.ok);
 
 export async function achievementsCard(ctx) {
   const medals = await compute(ctx);
@@ -35,7 +42,8 @@ export async function achievementsCard(ctx) {
         medalWithRing(k, m.level, m.progress, { size: 92 }),
         el('strong', { class: 'ach-name', text: NAMES[k] }),
         el('span', { class: `ach-level lvl-${m.level}`, text: LEVELS[m.level] }),
-        el('span', { class: 'muted tiny', text: subline(k, m) }));
+        el('span', { class: 'muted tiny', text: subline(k, m) }),
+        liveLine(k, m) ? el('span', { class: `tiny ach-live${liveOk(k, m) ? ' ach-ok' : ''}`, 'data-testid': `ach-live-${k}`, text: liveLine(k, m) }) : null);
     })));
   celebrate(ctx, medals);
   return card;
@@ -75,7 +83,7 @@ function openDetail(ctx, k, m) {
 }
 
 const RULE = {
-  training: 'Cuenta por semana (lunes a domingo): una semana se cumple si todos tus músculos llegan al 90 % de su meta semanal. Da igual qué día entrenes cada músculo. Subes de nivel manteniendo el progreso.',
+  training: 'Cuenta por semana (lunes a domingo): una semana se cumple si el 90 % de tus grupos musculares llegan, cada uno, al 90 % de su meta semanal. Da igual qué día entrenes cada músculo. Subes de nivel manteniendo el progreso.',
   nutrition: `Cuenta por día: un día se cumple si proteína, carbohidratos y grasa llegan cada uno al ${Math.round(GOAL * 100)} % de tu meta. Subes de nivel manteniendo el progreso.`,
   discipline: `Es una racha: cada día cuenta si registras al menos ${MIN_MEALS} comidas, y cada semana debes registrar los entrenamientos de tu plan (el día que quieras). Subes de nivel manteniendo la racha.`,
 };
@@ -87,9 +95,10 @@ const PENALTY = (k, m) => (k === 'discipline'
 function current(ctx, k, m) {
   if (k === 'training') {
     const c = m.current, miss = c.rows.filter((r) => !r.ok);
-    return el('div', { class: 'ach-now' }, el('strong', { text: `Esta semana: ${c.inGoal} de ${c.total} músculos al 90 %` }),
+    return el('div', { class: 'ach-now' }, el('strong', { text: `Esta semana: ${c.inGoal} de ${c.total} músculos al 90\u00a0%` }),
+      el('p', { class: `small${c.ok ? ' ach-ok' : ''}`, text: c.ok ? 'Ya cumples esta semana.' : `Necesitas ${c.need}: te ${c.need - c.inGoal === 1 ? 'falta 1' : `faltan ${c.need - c.inGoal}`}.` }),
       el('p', { class: 'muted tiny', text: 'Va en curso: tienes hasta el domingo y no resta nada mientras tanto.' }),
-      miss.length ? el('ul', { class: 'ach-miss' }, miss.slice(0, 8).map((r) => el('li', { class: 'small', text: `${r.name}: ${r.sets} de ${r.target} series` }))) : el('p', { class: 'small ach-ok', text: 'Todos tus músculos ya van en meta esta semana.' }));
+      miss.length ? el('ul', { class: 'ach-miss' }, miss.sort((a, b) => (b.target - b.sets) - (a.target - a.sets)).slice(0, 8).map((r) => el('li', { class: 'small', text: `${r.name}: ${r.sets} de ${r.target} series` }))) : el('p', { class: 'small ach-ok', text: 'Todos tus músculos ya van en meta esta semana.' }));
   }
   if (k === 'nutrition') {
     if (!m.hasTargets) return el('p', { class: 'small', text: 'Completa tu perfil (edad, estatura y peso) para calcular tus metas de macros.' });

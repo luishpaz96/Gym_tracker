@@ -3,8 +3,9 @@
 // 14 niveles: Madera -> Maestro (~1 mes cada uno), Legendario (2 años) y Celestial (3 años) manteniendo el progreso.
 // El progreso se lleva en la unidad de cada medalla (semanas o días cumplidos); una falla resta de esa unidad,
 // más entre más alto el nivel, pero nunca por debajo del inicio de tu nivel actual (no bajas de nivel).
-// - Entrenamiento (semanal): una semana (lun-dom) cuenta si TODOS los músculos llegan al 90 % de su meta semanal
-//   (o están en verde por el margen de 1 serie). Cada semana cumplida suma 1 semana (4 semanas = 1 nivel).
+// - Entrenamiento (semanal): una semana (lun-dom) cuenta si al menos el 90 % de los grupos musculares llegan cada uno
+//   al 90 % de su meta semanal (o están en verde por el margen). Con 18 grupos: 17. Da igual qué día entrenes cada uno.
+//   Cada semana cumplida suma 1 semana (4 semanas = 1 nivel).
 //   Una semana fallida resta progreso, más entre más alto el nivel; nunca te baja de nivel.
 // - Nutrición (diaria): un día cuenta si proteína, carbohidratos y grasa llegan cada uno al 90 % de su meta.
 //   Cada día cumplido suma 1 día (30 días = 1 nivel). Un día fallido resta, más entre más alto el nivel.
@@ -52,7 +53,9 @@ export function weekMuscles(workouts, exById, muscles, wk) {
     const ok = sets >= GOAL * m.target_sets - 1e-9 || semaforo(sets, m.target_sets) === 'green';
     return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, ok };
   });
-  return { rows, inGoal: rows.filter((r) => r.ok).length, total: rows.length, ok: rows.length > 0 && rows.every((r) => r.ok) };
+  // El 90 % de los grupos musculares deben llegar al 90 % de su meta (18 grupos -> 17).
+  const inGoal = rows.filter((r) => r.ok).length, need = Math.ceil(GOAL * rows.length - 1e-9);
+  return { rows, inGoal, need, total: rows.length, coverage: rows.length ? Math.round((inGoal / rows.length) * 1000) / 1000 : 0, ok: rows.length > 0 && inGoal >= need };
 }
 export function trainingMedal({ workouts = [], exById = {}, muscles = [], today }) {
   const first = firstOf(workouts.map((w) => w.performed_on).filter((d) => d <= today));
@@ -67,7 +70,7 @@ export function trainingMedal({ workouts = [], exById = {}, muscles = [], today 
       // La primera semana (incompleta, empezaste a mitad) solo suma: no castiga.
       if (r.ok) state = applyCredit(state, 1, CUM_WEEKS);
       else if (wk !== firstWeek) state = applyCredit(state, -trainingLoss(state.level), CUM_WEEKS);
-      history.push({ week: wk, ok: r.ok, inGoal: r.inGoal, total: r.total, delta: r2(state.credit - before), level: state.level });
+      history.push({ week: wk, ok: r.ok, coverage: r.coverage, inGoal: r.inGoal, total: r.total, delta: r2(state.credit - before), level: state.level });
     }
   }
   return { kind: 'training', unit: 'weeks', level: state.level, credit: state.credit, progress: progressOf(CUM_WEEKS, state.level, state.credit),

@@ -1313,3 +1313,22 @@ test('logros: nutrición diaria (macros al 90 %) y disciplina (racha, falla = 0,
   m = A.disciplineMedal({ foodLogs: long, workouts: wks, daysPerWeek: 3, today: '2026-10-31' });
   assert.equal(m.streak, 31); assert.equal(m.level, 1); assert.equal(A.LEVELS[m.level], 'Piedra');
 });
+
+test('logros: entrenamiento = el 90 % de los grupos musculares (17 de 18) llegan cada uno al 90 % de su meta', async () => {
+  const A = await import('../js/achievements.js');
+  const muscles = [8, 8, 7, 1, 4, 6, 4, 3, 6, 6, 3, 6, 2, 8, 6, 6, 2, 3].map((t, i) => ({ id: `m${i}`, name: `M${i}`, target_sets: t }));
+  const exById = Object.fromEntries(muscles.map((m) => [`e${m.id}`, { id: `e${m.id}`, primary: [m.id], secondary: [] }]));
+  const W = (sets) => ({ id: 'w', performed_on: '2026-12-15', exercises: muscles.map((m) => ({ exercise_id: `e${m.id}`, sets: Array.from({ length: sets(m) }, () => ({ weight_kg: 10, reps: 8 })) })).filter((e) => e.sets.length) });
+  // le falta 1 grupo (lumbar): 17 de 18 -> cuenta
+  let r = A.weekMuscles([W((m) => (m.id === 'm3' ? 0 : m.target_sets))], exById, muscles, '2026-12-14');
+  assert.equal(r.need, 17); assert.equal(r.inGoal, 17); assert.equal(r.ok, true);
+  // le faltan 2 (lumbar y oblicuos): 16 de 18 -> no
+  r = A.weekMuscles([W((m) => (m.id === 'm3' || m.id === 'm12' ? 0 : m.target_sets))], exById, muscles, '2026-12-14');
+  assert.equal(r.inGoal, 16); assert.equal(r.ok, false);
+  // al 90 %: pecho 7.2 de 8 cuenta (y 7 de 8 también, por el margen de 1 serie)
+  r = A.weekMuscles([W((m) => (m.id === 'm0' ? 7 : m.target_sets))], exById, muscles, '2026-12-14');
+  assert.equal(r.inGoal, 18);
+  // el doble de pecho no compensa no hacer pierna
+  r = A.weekMuscles([W((m) => (['m13', 'm14', 'm15', 'm16', 'm17'].includes(m.id) ? 0 : m.target_sets * 2))], exById, muscles, '2026-12-14');
+  assert.equal(r.ok, false);
+});
