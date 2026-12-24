@@ -6,6 +6,9 @@ import { today, targetsOf } from '../stats.js';
 
 const NAMES = { training: 'Entrenamiento', nutrition: 'Nutrición', discipline: 'Disciplina' };
 const ORDER = ['training', 'nutrition', 'discipline'];
+// Niveles secretos: no se muestran ni se mencionan hasta que los alcanzas.
+const SECRET_FROM = LEVELS.indexOf('Maestro');
+const isSecret = (i) => i >= SECRET_FROM;
 const pct = (x) => `${Math.round(x * 100)} %`;
 const weekday = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' });
 
@@ -25,7 +28,7 @@ function subline(k, m) {
 export async function achievementsCard(ctx) {
   const medals = await compute(ctx);
   const card = el('section', { class: 'card ach-card', 'aria-label': 'Logros', 'data-testid': 'achievements' },
-    el('div', { class: 'row between' }, el('h2', { text: 'Logros' }), el('span', { class: 'muted tiny', text: '14 niveles, de Madera a Celestial' })),
+    el('div', { class: 'row between' }, el('h2', { text: 'Logros' }), el('span', { class: 'muted tiny', text: 'Sube de nivel manteniendo tu progreso' })),
     el('div', { class: 'ach-grid' }, ORDER.map((k) => {
       const m = medals[k];
       return el('button', { class: 'ach-tile', type: 'button', 'data-testid': `ach-${k}`, 'aria-label': `${NAMES[k]}: ${LEVELS[m.level]}, ${subline(k, m)}. Ver detalle`, on: { click: () => openDetail(ctx, k, m) } },
@@ -51,23 +54,19 @@ function celebrate(ctx, medals) {
   const art = (k) => { const s = svg('svg', { viewBox: '0 0 100 100', width: 140, height: 140, class: 'medal-svg', role: 'img', 'aria-label': `${NAMES[k]} ${LEVELS[medals[k].level]}` }); s.append(medalArt(k, medals[k].level)); return s; };
   setTimeout(() => openModal('Subiste de nivel', el('div', { class: 'ach-levelup', 'data-testid': 'ach-levelup' },
     ups.map((k) => el('div', { class: 'ach-up' }, art(k), el('strong', { text: `${NAMES[k]}: ${LEVELS[medals[k].level]}` }),
-      el('p', { class: 'muted small', text: k === 'discipline' ? `Llevas ${medals[k].streak} días seguidos registrando todo. Sigue así.` : 'Tu constancia de este mes ya se nota. Sigue así.' }))))), 300);
+      el('p', { class: 'muted small', text: isSecret(medals[k].level) ? 'Desbloqueaste un nivel secreto. Pocos llegan hasta aquí.' : k === 'discipline' ? `Llevas ${medals[k].streak} días seguidos registrando todo. Sigue así.` : 'Tu constancia ya se nota. Sigue así.' }))))), 300);
 }
 
 // ---- Detalle de una medalla ----
 function openDetail(ctx, k, m) {
-  const next = m.level < MAX_LEVEL ? LEVELS[m.level + 1] : null;
-  const n = Math.ceil(m.toNext - 1e-9);
-  const toNext = !next ? 'Llegaste al nivel máximo: Celestial.'
-    : k === 'training' ? `Te ${n === 1 ? 'falta 1 semana cumplida' : `faltan ${n} semanas cumplidas`} para ${next}.`
-      : k === 'nutrition' ? `Te ${n === 1 ? 'falta 1 día cumplido' : `faltan ${n} días cumplidos`} para ${next}.`
-        : `Te ${n === 1 ? 'falta 1 día' : `faltan ${n} días`} de racha para ${next}.`;
+  const next = m.level < MAX_LEVEL && !isSecret(m.level + 1) ? LEVELS[m.level + 1] : null;
+  const toNext = next ? `Siguiente nivel: ${next}. Sube manteniendo tu progreso.` : 'Sigue manteniendo tu progreso.';
   const big = medalWithRing(k, m.level, m.progress, { size: 150, label: `${NAMES[k]} ${LEVELS[m.level]}` });
   const body = el('div', { class: 'ach-detail', 'data-testid': 'ach-detail' },
     el('div', { class: 'ach-hero' }, big, el('strong', { class: 'ach-hero-level', text: `${LEVELS[m.level]} · ${k === 'discipline' ? `${m.streak} días` : pct(m.progress)}` }), el('p', { class: 'muted small', text: toNext })),
     el('p', { class: 'small', text: RULE[k] }), current(ctx, k, m), recent(k, m), el('p', { class: 'muted tiny', text: PENALTY(k, m) }),
     el('h3', { class: 'sub', text: 'Niveles' }),
-    el('div', { class: 'ach-ladder' }, LEVELS.map((n, i) => {
+    el('div', { class: 'ach-ladder' }, LEVELS.filter((_, i) => !isSecret(i) || i <= m.level).map((n, i) => {
       const s = svg('svg', { viewBox: '0 0 100 100', width: 46, height: 46, class: 'medal-svg', role: 'img', 'aria-label': `${n}${i > m.level ? ' (bloqueado)' : ''}` });
       s.append(medalArt(k, i, { locked: i > m.level }));
       return el('div', { class: `ach-step${i === m.level ? ' now' : ''}${i > m.level ? ' locked' : ''}` }, s, el('span', { class: 'tiny', text: n }));
@@ -75,11 +74,10 @@ function openDetail(ctx, k, m) {
   openModal(NAMES[k], body);
 }
 
-const TOP = 'Hasta Maestro, cada nivel es como un mes; Legendario llega a los 2 años y Celestial a los 3, manteniendo el progreso.';
 const RULE = {
-  training: `Cuenta por semana (lunes a domingo): una semana se cumple si todos tus músculos llegan al 90 % de su meta semanal. Da igual qué día entrenes cada músculo. 4 semanas cumplidas = 1 nivel. ${TOP}`,
-  nutrition: `Cuenta por día: un día se cumple si proteína, carbohidratos y grasa llegan cada uno al ${Math.round(GOAL * 100)} % de tu meta. 30 días cumplidos = 1 nivel. ${TOP}`,
-  discipline: `Es una racha: cada día cuenta si registras al menos ${MIN_MEALS} comidas, y cada semana debes registrar los entrenamientos de tu plan (el día que quieras). 30 días seguidos = 1 nivel. ${TOP}`,
+  training: 'Cuenta por semana (lunes a domingo): una semana se cumple si todos tus músculos llegan al 90 % de su meta semanal. Da igual qué día entrenes cada músculo. Subes de nivel manteniendo el progreso.',
+  nutrition: `Cuenta por día: un día se cumple si proteína, carbohidratos y grasa llegan cada uno al ${Math.round(GOAL * 100)} % de tu meta. Subes de nivel manteniendo el progreso.`,
+  discipline: `Es una racha: cada día cuenta si registras al menos ${MIN_MEALS} comidas, y cada semana debes registrar los entrenamientos de tu plan (el día que quieras). Subes de nivel manteniendo la racha.`,
 };
 const num = (x) => String(Math.round(x * 10) / 10);
 const PENALTY = (k, m) => (k === 'discipline'
