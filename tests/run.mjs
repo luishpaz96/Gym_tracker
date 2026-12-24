@@ -1245,40 +1245,46 @@ test('si bajaste: se dice sin regañar y se busca algo real que reconocer; const
 test('logros: 14 niveles, Legendario a 2 años y Celestial a 3; multas que crecen; nunca baja de nivel', async () => {
   const A = await import('../js/achievements.js');
   assert.equal(A.LEVELS.length, 14); assert.equal(A.LEVELS[0], 'Madera'); assert.equal(A.LEVELS[11], 'Maestro'); assert.equal(A.LEVELS[12], 'Legendario'); assert.equal(A.LEVELS[13], 'Celestial');
-  assert.equal(A.CUM_WEEKS[1], 4); assert.equal(A.CUM_WEEKS[11], 44); assert.equal(A.CUM_WEEKS[12], 104); assert.equal(A.CUM_WEEKS[13], 156);
+  assert.equal(A.CUM_XP[1], 1000); assert.equal(A.CUM_XP[11], 11000); assert.equal(A.CUM_XP[12], 104 * 250); assert.equal(A.CUM_XP[13], 156 * 250);
   assert.equal(A.CUM_DAYS[1], 30); assert.equal(A.CUM_DAYS[11], 330); assert.equal(A.CUM_DAYS[12], 730); assert.equal(A.CUM_DAYS[13], 1095);
   let s = { level: 0, credit: 0 };
-  for (let i = 0; i < 4; i++) s = A.applyCredit(s, 1, A.CUM_WEEKS);
-  assert.deepEqual(s, { level: 1, credit: 4 }, '4 semanas = 1 nivel');
-  s = A.applyCredit({ level: 3, credit: 12.2 }, -A.trainingLoss(3), A.CUM_WEEKS);
-  assert.deepEqual(s, { level: 3, credit: 12 }, 'una falla no baja de nivel');
+  for (let i = 0; i < 4; i++) s = A.applyCredit(s, A.XP.week, A.CUM_XP);
+  assert.deepEqual(s, { level: 1, credit: 1000 }, '4 semanas perfectas = 1 nivel (~1 mes)');
+  s = A.applyCredit({ level: 3, credit: 3050 }, -A.trainingLoss(3), A.CUM_XP);
+  assert.deepEqual(s, { level: 3, credit: 3000 }, 'una falla no baja de nivel');
   assert.ok(A.trainingLoss(13) > A.trainingLoss(11) && A.trainingLoss(11) > A.trainingLoss(0));
   assert.ok(A.nutritionLoss(13) > A.nutritionLoss(0));
-  assert.equal(A.trainingLoss(0), 0.4); assert.equal(A.nutritionLoss(0), 1);
-  assert.equal(A.levelFor(A.CUM_WEEKS, 103.9), 11); assert.equal(A.levelFor(A.CUM_WEEKS, 104), 12); assert.equal(A.levelFor(A.CUM_DAYS, 1095), 13);
-  assert.equal(Math.round(A.progressOf(A.CUM_WEEKS, 11, 74) * 100), 50, 'Maestro -> Legendario: 60 semanas');
+  assert.equal(A.trainingLoss(0), 100); assert.equal(A.trainingLoss(11), 375); assert.equal(A.nutritionLoss(0), 1);
+  assert.equal(A.levelFor(A.CUM_XP, 25999), 11); assert.equal(A.levelFor(A.CUM_XP, 26000), 12); assert.equal(A.levelFor(A.CUM_DAYS, 1095), 13);
+  assert.equal(Math.round(A.progressOf(A.CUM_XP, 11, 18500) * 100), 50);
   assert.equal(A.progressOf(A.CUM_DAYS, 13, 5000), 1, 'Celestial se queda en 100 %');
   assert.deepEqual(A.levelUps({ training: { level: 3 }, nutrition: { level: 1 } }, { training: 2, nutrition: 1 }).map((x) => x.name), ['Hierro']);
 });
 
-test('logros: entrenamiento semanal (todos los músculos al 90 %), la primera semana no castiga', async () => {
+test('logros: entrenamiento en XP: grandes hasta 200, chicos hasta 50 extra; semana floja resta; primera semana no castiga', async () => {
   const A = await import('../js/achievements.js');
-  const muscles = [{ id: 'pecho', name: 'Pecho', target_sets: 8 }, { id: 'cuadriceps', name: 'Cuádriceps', target_sets: 8 }];
-  const exById = { banca: { id: 'banca', primary: ['pecho'], secondary: [] }, sent: { id: 'sent', primary: ['cuadriceps'], secondary: [] } };
-  const W = (d, ex, n) => ({ id: d + ex, performed_on: d, exercises: [{ exercise_id: ex, sets: Array.from({ length: n }, () => ({ weight_kg: 50, reps: 8 })) }] });
-  // semanas que empiezan lun 2026-11-02, 09, 16, 23; hoy 2026-12-02 (mié)
-  const ws = [W('2026-11-03', 'banca', 8), W('2026-11-04', 'sent', 8),   // sem 1 ok
-    W('2026-11-10', 'banca', 8), W('2026-11-11', 'sent', 7.2 | 0),           // sem 2: 7 de 8 cuadríceps -> verde por margen = ok
-    W('2026-11-17', 'banca', 8),                                              // sem 3: sin pierna -> falla
-    W('2026-11-24', 'banca', 8), W('2026-11-25', 'sent', 8)];                // sem 4 ok
+  const T = { pecho: 8, dorsales: 8, espalda_media: 7, hombro_frontal: 6, hombro_lateral: 4, hombro_posterior: 3, biceps: 6, triceps: 6, abdomen: 6, cuadriceps: 8, femoral: 6, gluteo: 6,
+    trapecio: 4, antebrazo: 3, pantorrilla: 3, lumbar: 1, oblicuos: 2, aductores: 2 };
+  const muscles = Object.entries(T).map(([id, t]) => ({ id, name: id, target_sets: t }));
+  const exById = Object.fromEntries(muscles.map((m) => [`e_${m.id}`, { id: `e_${m.id}`, primary: [m.id], secondary: [] }]));
+  const W = (d, sets) => ({ id: d, performed_on: d, exercises: muscles.map((m) => ({ exercise_id: `e_${m.id}`, sets: Array.from({ length: Math.round(sets(m)) }, () => ({ weight_kg: 10, reps: 8 })) })).filter((e) => e.sets.length) });
+  const small = new Set(['trapecio', 'antebrazo', 'pantorrilla', 'lumbar', 'oblicuos', 'aductores']);
+  // todo completo = 250; sin chicos = 200 (no restan); al 90 % ya da los puntos completos
+  assert.equal(A.weekMuscles([W('2026-12-15', (m) => m.target_sets)], exById, muscles, '2026-12-14').xp, 250);
+  let r = A.weekMuscles([W('2026-12-15', (m) => (small.has(m.id) ? 0 : m.target_sets))], exById, muscles, '2026-12-14');
+  assert.equal(r.xp, 200); assert.equal(r.smallXP, 0); assert.equal(r.fail, false);
+  // como la semana real del usuario: abdomen 3/6, femoral 4/6, glúteo 4.3/6, hombro posterior 2/3, sin trapecio ni antebrazo
+  r = A.weekMuscles([W('2026-12-15', (m) => ({ abdomen: 3, femoral: 4, gluteo: 4, hombro_posterior: 2, trapecio: 0, antebrazo: 0 }[m.id] ?? m.target_sets))], exById, muscles, '2026-12-14');
+  assert.ok(r.xp > 180 && r.xp < 215, String(r.xp)); assert.equal(r.fail, false);
+  // pocos grandes (< 70 %) = semana fallida
+  r = A.weekMuscles([W('2026-12-15', (m) => (['pecho', 'triceps', 'hombro_frontal', 'biceps', 'abdomen'].includes(m.id) ? m.target_sets : 0))], exById, muscles, '2026-12-14');
+  assert.equal(r.fail, true);
+  // historial: sem 1 (primera, floja: no castiga), sem 2 perfecta, sem 3 sin entrenar (-100), sem 4 perfecta; hoy en sem 5
+  const ws = [W('2026-11-05', (m) => (m.id === 'pecho' ? 8 : 0)), W('2026-11-10', (m) => m.target_sets), W('2026-11-24', (m) => m.target_sets)];
   const m = A.trainingMedal({ workouts: ws, exById, muscles, today: '2026-12-02' });
-  assert.deepEqual(m.history.map((h) => h.ok), [true, true, false, true]);
-  // +1 +1 -0.4 +1 = 2.6 semanas = 65 % de Madera
-  assert.equal(m.level, 0); assert.equal(Math.round(m.progress * 100), 65);
-  assert.equal(m.current.total, 2);
-  // primera semana fallida (empezó a mitad): no resta
-  const m2 = A.trainingMedal({ workouts: [W('2026-11-08', 'banca', 2), W('2026-11-10', 'banca', 8), W('2026-11-11', 'sent', 8)], exById, muscles, today: '2026-11-18' });
-  assert.deepEqual(m2.history.map((h) => [h.ok, h.delta]), [[false, 0], [true, 1]]);
+  assert.deepEqual(m.history.map((h) => h.delta), [m.history[0].delta, 250, -100, 250]);
+  assert.ok(m.history[0].delta > 0, 'la primera semana suma lo que hiciste');
+  assert.equal(m.xp, m.history[0].delta + 400); assert.equal(m.level, 0);
 });
 
 test('logros: nutrición diaria (macros al 90 %) y disciplina (racha, falla = 0, entrenamientos por semana)', async () => {
@@ -1314,21 +1320,3 @@ test('logros: nutrición diaria (macros al 90 %) y disciplina (racha, falla = 0,
   assert.equal(m.streak, 31); assert.equal(m.level, 1); assert.equal(A.LEVELS[m.level], 'Piedra');
 });
 
-test('logros: entrenamiento = el 90 % de los grupos musculares (17 de 18) llegan cada uno al 90 % de su meta', async () => {
-  const A = await import('../js/achievements.js');
-  const muscles = [8, 8, 7, 1, 4, 6, 4, 3, 6, 6, 3, 6, 2, 8, 6, 6, 2, 3].map((t, i) => ({ id: `m${i}`, name: `M${i}`, target_sets: t }));
-  const exById = Object.fromEntries(muscles.map((m) => [`e${m.id}`, { id: `e${m.id}`, primary: [m.id], secondary: [] }]));
-  const W = (sets) => ({ id: 'w', performed_on: '2026-12-15', exercises: muscles.map((m) => ({ exercise_id: `e${m.id}`, sets: Array.from({ length: sets(m) }, () => ({ weight_kg: 10, reps: 8 })) })).filter((e) => e.sets.length) });
-  // le falta 1 grupo (lumbar): 17 de 18 -> cuenta
-  let r = A.weekMuscles([W((m) => (m.id === 'm3' ? 0 : m.target_sets))], exById, muscles, '2026-12-14');
-  assert.equal(r.need, 17); assert.equal(r.inGoal, 17); assert.equal(r.ok, true);
-  // le faltan 2 (lumbar y oblicuos): 16 de 18 -> no
-  r = A.weekMuscles([W((m) => (m.id === 'm3' || m.id === 'm12' ? 0 : m.target_sets))], exById, muscles, '2026-12-14');
-  assert.equal(r.inGoal, 16); assert.equal(r.ok, false);
-  // al 90 %: pecho 7.2 de 8 cuenta (y 7 de 8 también, por el margen de 1 serie)
-  r = A.weekMuscles([W((m) => (m.id === 'm0' ? 7 : m.target_sets))], exById, muscles, '2026-12-14');
-  assert.equal(r.inGoal, 18);
-  // el doble de pecho no compensa no hacer pierna
-  r = A.weekMuscles([W((m) => (['m13', 'm14', 'm15', 'm16', 'm17'].includes(m.id) ? 0 : m.target_sets * 2))], exById, muscles, '2026-12-14');
-  assert.equal(r.ok, false);
-});

@@ -3,9 +3,10 @@
 // 14 niveles: Madera -> Maestro (~1 mes cada uno), Legendario (2 años) y Celestial (3 años) manteniendo el progreso.
 // El progreso se lleva en la unidad de cada medalla (semanas o días cumplidos); una falla resta de esa unidad,
 // más entre más alto el nivel, pero nunca por debajo del inicio de tu nivel actual (no bajas de nivel).
-// - Entrenamiento (semanal): una semana (lun-dom) cuenta si al menos el 90 % de los grupos musculares llegan cada uno
-//   al 90 % de su meta semanal (o están en verde por el margen). Con 18 grupos: 17. Da igual qué día entrenes cada uno.
-//   Cada semana cumplida suma 1 semana (4 semanas = 1 nivel).
+// - Entrenamiento (semanal, en XP): los 12 músculos grandes dan hasta 200 XP por semana, cada uno en proporción a lo que
+//   llega al 90 % de su meta; los 6 chicos dan hasta 50 XP extra y nunca restan. Semana perfecta = 250 XP; 1 nivel = 1000 XP
+//   (~1 mes). Si en una semana los grandes no llegan al 70 %, esa semana resta XP (más entre más alto el nivel).
+//   Da igual qué día entrenes cada músculo.
 //   Una semana fallida resta progreso, más entre más alto el nivel; nunca te baja de nivel.
 // - Nutrición (diaria): un día cuenta si proteína, carbohidratos y grasa llegan cada uno al 90 % de su meta.
 //   Cada día cumplido suma 1 día (30 días = 1 nivel). Un día fallido resta, más entre más alto el nivel.
@@ -19,7 +20,9 @@ import { semaforo } from './recommend.js';
 export const LEVELS = ['Madera', 'Piedra', 'Cobre', 'Hierro', 'Plata', 'Oro', 'Platino', 'Zafiro', 'Rubí', 'Esmeralda', 'Diamante', 'Maestro', 'Legendario', 'Celestial'];
 export const MAX_LEVEL = LEVELS.length - 1;
 // Lo acumulado para llegar a cada nivel: semanas (entrenamiento) o días (nutrición y disciplina).
-export const CUM_WEEKS = [...Array.from({ length: 12 }, (_, i) => 4 * i), 104, 156];
+export const CUM_XP = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 26000, 39000]; // Legendario: 104 semanas perfectas; Celestial: 156
+export const XP = { big: 200, small: 50, week: 250, failBelow: 0.7 };
+export const BIG = ['pecho', 'dorsales', 'espalda_media', 'hombro_frontal', 'hombro_lateral', 'hombro_posterior', 'biceps', 'triceps', 'abdomen', 'cuadriceps', 'femoral', 'gluteo'];
 export const CUM_DAYS = [...Array.from({ length: 12 }, (_, i) => 30 * i), 730, 1095];
 export const GOAL = 0.9;              // 90 %
 
@@ -27,7 +30,7 @@ export const MIN_MEALS = 2;           // disciplina: comidas (distintas) registr
 const MAX_DAYS = 730;                 // historial que se repasa (2 años)
 
 // Cuánto se pierde por una falla (en semanas o días de progreso): crece con el nivel.
-export const trainingLoss = (level) => Math.round((0.4 + 0.15 * level) * 100) / 100;  // Madera 0.4 sem ... Maestro 2 sem ... Celestial 2.4 sem
+export const trainingLoss = (level) => 100 + 25 * level;   // XP: Madera 100 ... Maestro 375 ... Celestial 425
 export const nutritionLoss = (level) => Math.round((1 + 0.3 * level) * 100) / 100;    // Madera 1 día ... Maestro 4.3 ... Celestial 4.9
 
 export const levelFor = (cum, credit) => { let l = 0; while (l < cum.length - 1 && credit >= cum[l + 1] - 1e-9) l++; return l; };
@@ -48,14 +51,18 @@ const clampStart = (d, today) => (d && d > addDays(today, -MAX_DAYS) ? d : addDa
 // ---- Entrenamiento ----
 export function weekMuscles(workouts, exById, muscles, wk) {
   const series = muscleSeries(workouts, exById, { from: wk, to: addDays(wk, 6) });
+  const big = new Set(BIG);
   const rows = muscles.map((m) => {
-    const sets = series[m.id]?.sets || 0;
-    const ok = sets >= GOAL * m.target_sets - 1e-9 || semaforo(sets, m.target_sets) === 'green';
-    return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, ok };
+    const sets = series[m.id]?.sets || 0, need = GOAL * m.target_sets;
+    const ok = sets >= need - 1e-9 || semaforo(sets, m.target_sets) === 'green';
+    return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, ok, big: big.has(m.id), frac: ok ? 1 : need > 0 ? Math.min(1, sets / need) : 1 };
   });
-  // El 90 % de los grupos musculares deben llegar al 90 % de su meta (18 grupos -> 17).
-  const inGoal = rows.filter((r) => r.ok).length, need = Math.ceil(GOAL * rows.length - 1e-9);
-  return { rows, inGoal, need, total: rows.length, coverage: rows.length ? Math.round((inGoal / rows.length) * 1000) / 1000 : 0, ok: rows.length > 0 && inGoal >= need };
+  const avg = (xs) => (xs.length ? xs.reduce((a, r) => a + r.frac, 0) / xs.length : 0);
+  const bigRows = rows.filter((r) => r.big), smallRows = rows.filter((r) => !r.big);
+  const bigFrac = avg(bigRows);
+  const bigXP = Math.round(XP.big * bigFrac), smallXP = Math.round(XP.small * avg(smallRows));
+  return { rows, bigXP, smallXP, xp: bigXP + smallXP, bigFrac: Math.round(bigFrac * 1000) / 1000, inGoal: bigRows.filter((r) => r.ok).length, bigTotal: bigRows.length,
+    fail: bigFrac < XP.failBelow - 1e-9, ok: bigFrac >= XP.failBelow - 1e-9 };
 }
 export function trainingMedal({ workouts = [], exById = {}, muscles = [], today }) {
   const first = firstOf(workouts.map((w) => w.performed_on).filter((d) => d <= today));
@@ -67,14 +74,14 @@ export function trainingMedal({ workouts = [], exById = {}, muscles = [], today 
     for (let wk = firstWeek; wk < weekStart(today); wk = addDays(wk, 7)) {
       const r = weekMuscles(workouts, exById, muscles, wk);
       const before = state.credit;
-      // La primera semana (incompleta, empezaste a mitad) solo suma: no castiga.
-      if (r.ok) state = applyCredit(state, 1, CUM_WEEKS);
-      else if (wk !== firstWeek) state = applyCredit(state, -trainingLoss(state.level), CUM_WEEKS);
-      history.push({ week: wk, ok: r.ok, coverage: r.coverage, inGoal: r.inGoal, total: r.total, delta: r2(state.credit - before), level: state.level });
+      // Semana fallida: lo que hiciste menos la multa. La primera semana (empezaste a mitad) solo suma.
+      const delta = r.fail && wk !== firstWeek ? r.xp - trainingLoss(state.level) : r.xp;
+      state = applyCredit(state, delta, CUM_XP);
+      history.push({ week: wk, ok: r.ok, xp: r.xp, inGoal: r.inGoal, bigTotal: r.bigTotal, delta: Math.round(state.credit - before), level: state.level });
     }
   }
-  return { kind: 'training', unit: 'weeks', level: state.level, credit: state.credit, progress: progressOf(CUM_WEEKS, state.level, state.credit),
-    toNext: state.level < MAX_LEVEL ? r2(CUM_WEEKS[state.level + 1] - state.credit) : 0, started: !!first, history, current, nextLoss: trainingLoss(state.level) };
+  return { kind: 'training', unit: 'xp', level: state.level, credit: state.credit, xp: Math.round(state.credit), progress: progressOf(CUM_XP, state.level, state.credit),
+    started: !!first, history, current, nextLoss: trainingLoss(state.level) };
 }
 
 // ---- Nutrición ----

@@ -1,6 +1,6 @@
 // Logros por constancia: 3 medallas hasta arriba en Summary, detalle de cada una y aviso al subir de nivel.
 import { el, svg, openModal, fmtDate } from '../ui.js';
-import { allMedals, LEVELS, MAX_LEVEL, MIN_MEALS, GOAL } from '../achievements.js';
+import { allMedals, LEVELS, MAX_LEVEL, MIN_MEALS, GOAL, XP } from '../achievements.js';
 import { medalWithRing, medalArt } from '../medals.js';
 import { today, targetsOf } from '../stats.js';
 
@@ -26,11 +26,11 @@ function subline(k, m) {
 }
 // Cómo vas ahorita (va en curso): para que se vea que sí cuenta lo que registras.
 function liveLine(k, m) {
-  if (k === 'training') return `Semana: ${m.current.inGoal}/${m.current.need}\u00a0músculos`;
+  if (k === 'training') return `Semana: +${m.current.xp}\u00a0XP`;
   if (k === 'nutrition') return m.hasTargets ? `Hoy: ${pct(Math.min(m.today.p, m.today.c, m.today.f, 9.99))}` : null;
   return `Hoy: ${Math.min(m.today.meals, MIN_MEALS)}/${MIN_MEALS}\u00a0comidas`;
 }
-const liveOk = (k, m) => (k === 'training' ? m.current.ok : k === 'nutrition' ? m.today.ok : m.today.ok);
+const liveOk = (k, m) => (k === 'training' ? m.current.ok : m.today.ok);
 
 export async function achievementsCard(ctx) {
   const medals = await compute(ctx);
@@ -71,7 +71,7 @@ function openDetail(ctx, k, m) {
   const toNext = next ? `Siguiente nivel: ${next}. Sube manteniendo tu progreso.` : 'Sigue manteniendo tu progreso.';
   const big = medalWithRing(k, m.level, m.progress, { size: 150, label: `${NAMES[k]} ${LEVELS[m.level]}` });
   const body = el('div', { class: 'ach-detail', 'data-testid': 'ach-detail' },
-    el('div', { class: 'ach-hero' }, big, el('strong', { class: 'ach-hero-level', text: `${LEVELS[m.level]} · ${k === 'discipline' ? `${m.streak} días` : pct(m.progress)}` }), el('p', { class: 'muted small', text: toNext })),
+    el('div', { class: 'ach-hero' }, big, el('strong', { class: 'ach-hero-level', text: `${LEVELS[m.level]} · ${k === 'discipline' ? `${m.streak} días` : k === 'training' ? `${m.xp.toLocaleString('es-MX')}\u00a0XP` : pct(m.progress)}` }), el('p', { class: 'muted small', text: toNext })),
     el('p', { class: 'small', text: RULE[k] }), current(ctx, k, m), recent(k, m), el('p', { class: 'muted tiny', text: PENALTY(k, m) }),
     el('h3', { class: 'sub', text: 'Niveles' }),
     el('div', { class: 'ach-ladder' }, LEVELS.filter((_, i) => !isSecret(i) || i <= m.level).map((n, i) => {
@@ -83,22 +83,27 @@ function openDetail(ctx, k, m) {
 }
 
 const RULE = {
-  training: 'Cuenta por semana (lunes a domingo): una semana se cumple si el 90 % de tus grupos musculares llegan, cada uno, al 90 % de su meta semanal. Da igual qué día entrenes cada músculo. Subes de nivel manteniendo el progreso.',
+  training: 'Ganas XP cada semana (lunes a domingo) por entrenar tus músculos grandes: pecho, espalda, hombros, bíceps, tríceps, abdomen y pierna; cada uno da sus puntos completos al llegar al 90 % de su meta. Trapecio, antebrazo, pantorrilla, lumbar, oblicuos y aductores dan XP extra y nunca restan. Da igual qué día entrenes cada músculo. Subes de nivel manteniendo el progreso.',
   nutrition: `Cuenta por día: un día se cumple si proteína, carbohidratos y grasa llegan cada uno al ${Math.round(GOAL * 100)} % de tu meta. Subes de nivel manteniendo el progreso.`,
   discipline: `Es una racha: cada día cuenta si registras al menos ${MIN_MEALS} comidas, y cada semana debes registrar los entrenamientos de tu plan (el día que quieras). Subes de nivel manteniendo la racha.`,
 };
 const num = (x) => String(Math.round(x * 10) / 10);
 const PENALTY = (k, m) => (k === 'discipline'
   ? 'Si un día no registras tus comidas, o una semana te faltan entrenamientos, la racha vuelve a 0.'
-  : `Si fallas ${k === 'training' ? 'una semana' : 'un día'}, en tu nivel pierdes ${num(m.nextLoss)} ${k === 'training' ? (m.nextLoss === 1 ? 'semana' : 'semanas') : (m.nextLoss === 1 ? 'día' : 'días')} de progreso. Entre más alto estés, más pierdes; nunca bajas de nivel.`);
+  : k === 'training' ? `Si una semana tus músculos grandes no llegan al 70 %, en tu nivel pierdes ${m.nextLoss} XP. Entre más alto estés, más pierdes; nunca bajas de nivel.`
+    : `Si fallas un día, en tu nivel pierdes ${num(m.nextLoss)} ${m.nextLoss === 1 ? 'día' : 'días'} de progreso. Entre más alto estés, más pierdes; nunca bajas de nivel.`);
 
 function current(ctx, k, m) {
   if (k === 'training') {
-    const c = m.current, miss = c.rows.filter((r) => !r.ok);
-    return el('div', { class: 'ach-now' }, el('strong', { text: `Esta semana: ${c.inGoal} de ${c.total} músculos al 90\u00a0%` }),
-      el('p', { class: `small${c.ok ? ' ach-ok' : ''}`, text: c.ok ? 'Ya cumples esta semana.' : `Necesitas ${c.need}: te ${c.need - c.inGoal === 1 ? 'falta 1' : `faltan ${c.need - c.inGoal}`}.` }),
+    const c = m.current;
+    const bigMiss = c.rows.filter((r) => r.big && !r.ok).sort((a, b) => a.frac - b.frac), small = c.rows.filter((r) => !r.big);
+    return el('div', { class: 'ach-now' }, el('strong', { text: `Esta semana: +${c.xp} XP` }),
+      el('p', { class: 'small', text: `Músculos grandes: +${c.bigXP} de ${XP.big} XP (${c.inGoal} de ${c.bigTotal} al 90\u00a0%). Chicos: +${c.smallXP} de ${XP.small} XP extra.` }),
+      c.fail ? el('p', { class: 'small ach-bad', text: `Si la semana cierra así, restaría XP: lleva tus músculos grandes al menos al 70\u00a0% (vas en ${pct(c.bigFrac)}).` })
+        : el('p', { class: 'small ach-ok', text: 'Esta semana ya suma.' }),
       el('p', { class: 'muted tiny', text: 'Va en curso: tienes hasta el domingo y no resta nada mientras tanto.' }),
-      miss.length ? el('ul', { class: 'ach-miss' }, miss.sort((a, b) => (b.target - b.sets) - (a.target - a.sets)).slice(0, 8).map((r) => el('li', { class: 'small', text: `${r.name}: ${r.sets} de ${r.target} series` }))) : el('p', { class: 'small ach-ok', text: 'Todos tus músculos ya van en meta esta semana.' }));
+      bigMiss.length ? el('ul', { class: 'ach-miss' }, bigMiss.slice(0, 8).map((r) => el('li', { class: 'small', text: `${r.name}: ${r.sets} de ${r.target} series` }))) : el('p', { class: 'small ach-ok', text: 'Todos tus músculos grandes ya van en meta.' }),
+      small.some((r) => !r.ok) ? el('p', { class: 'muted tiny', text: `Extra que puedes sumar: ${small.filter((r) => !r.ok).map((r) => r.name.toLowerCase()).join(', ')}.` }) : null);
   }
   if (k === 'nutrition') {
     if (!m.hasTargets) return el('p', { class: 'small', text: 'Completa tu perfil (edad, estatura y peso) para calcular tus metas de macros.' });
@@ -117,8 +122,8 @@ function current(ctx, k, m) {
 function recent(k, m) {
   if (k === 'training' && m.history.length) {
     return el('div', {}, el('h3', { class: 'sub', text: 'Semanas anteriores' }), el('ul', { class: 'ach-hist' }, m.history.slice(-6).reverse().map((h) =>
-      el('li', { class: 'small' }, el('span', { text: `Semana del ${fmtDate(h.week)}` }), el('span', { class: 'muted', text: `${h.inGoal}/${h.total}` }),
-        el('span', { class: h.ok ? 'ach-ok' : 'ach-bad', text: h.delta > 0 ? `+${num(h.delta)} sem` : h.delta < 0 ? `${num(h.delta)} sem` : 'sin cambio' })))));
+      el('li', { class: 'small' }, el('span', { text: `Semana del ${fmtDate(h.week)}` }), el('span', { class: 'muted', text: `${h.inGoal}/${h.bigTotal} grandes` }),
+        el('span', { class: h.ok ? 'ach-ok' : 'ach-bad', text: h.delta > 0 ? `+${h.delta} XP` : h.delta < 0 ? `${h.delta} XP` : 'sin cambio' })))));
   }
   if (k === 'nutrition' && m.history.length) {
     return el('div', {}, el('h3', { class: 'sub', text: 'Últimos días' }), el('ul', { class: 'ach-hist' }, m.history.slice(-7).reverse().map((h) =>
