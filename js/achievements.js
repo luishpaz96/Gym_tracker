@@ -4,8 +4,9 @@
 // El progreso se lleva en la unidad de cada medalla (semanas o días cumplidos); una falla resta de esa unidad,
 // más entre más alto el nivel, pero nunca por debajo del inicio de tu nivel actual (no bajas de nivel).
 // - Entrenamiento (semanal, en XP): los 12 músculos grandes dan hasta 200 XP por semana, cada uno en proporción a lo que
-//   llega al 90 % de su meta; los 6 chicos dan hasta 50 XP extra y nunca restan. Semana perfecta = 250 XP; 1 nivel = 1000 XP
-//   (~1 mes). Si en una semana los grandes no llegan al 70 %, esa semana resta XP (más entre más alto el nivel).
+//   llega al 80 % de su meta; cada grande que llega al 90 % da extra (hasta 50); los 6 chicos dan hasta 50 extra y nunca
+//   restan. Semana completa = 300 XP; 1 nivel = 1000 XP (~1 mes). Si en una semana los grandes no llegan al 70 % de lo
+//   esperado, esa semana resta XP (más entre más alto el nivel).
 //   Da igual qué día entrenes cada músculo.
 //   Una semana fallida resta progreso, más entre más alto el nivel; nunca te baja de nivel.
 // - Nutrición (diaria): un día cuenta si proteína, carbohidratos y grasa llegan cada uno al 90 % de su meta.
@@ -20,8 +21,9 @@ import { semaforo } from './recommend.js';
 export const LEVELS = ['Madera', 'Piedra', 'Cobre', 'Hierro', 'Plata', 'Oro', 'Platino', 'Zafiro', 'Rubí', 'Esmeralda', 'Diamante', 'Maestro', 'Legendario', 'Celestial'];
 export const MAX_LEVEL = LEVELS.length - 1;
 // Lo acumulado para llegar a cada nivel: semanas (entrenamiento) o días (nutrición y disciplina).
-export const CUM_XP = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 26000, 39000]; // Legendario: 104 semanas perfectas; Celestial: 156
-export const XP = { big: 200, small: 50, week: 250, failBelow: 0.7 };
+export const CUM_XP = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 26000, 39000]; // Legendario ~2 años y Celestial ~3 de buen entrenamiento (~250 XP/semana)
+export const XP = { big: 200, bonus: 50, small: 50, week: 300, failBelow: 0.7 };
+export const BIG_GOAL = 0.8, BONUS_GOAL = 0.9; // 80 % = puntos completos; 90 % = extra
 export const BIG = ['pecho', 'dorsales', 'espalda_media', 'hombro_frontal', 'hombro_lateral', 'hombro_posterior', 'biceps', 'triceps', 'abdomen', 'cuadriceps', 'femoral', 'gluteo'];
 export const CUM_DAYS = [...Array.from({ length: 12 }, (_, i) => 30 * i), 730, 1095];
 export const GOAL = 0.9;              // 90 %
@@ -53,15 +55,17 @@ export function weekMuscles(workouts, exById, muscles, wk) {
   const series = muscleSeries(workouts, exById, { from: wk, to: addDays(wk, 6) });
   const big = new Set(BIG);
   const rows = muscles.map((m) => {
-    const sets = series[m.id]?.sets || 0, need = GOAL * m.target_sets;
+    const sets = series[m.id]?.sets || 0, isBig = big.has(m.id), need = (isBig ? BIG_GOAL : GOAL) * m.target_sets;
     const ok = sets >= need - 1e-9 || semaforo(sets, m.target_sets) === 'green';
-    return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, ok, big: big.has(m.id), frac: ok ? 1 : need > 0 ? Math.min(1, sets / need) : 1 };
+    const great = sets >= BONUS_GOAL * m.target_sets - 1e-9; // 90 % o más: extra
+    return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, ok, great, big: isBig, frac: ok ? 1 : need > 0 ? Math.min(1, sets / need) : 1 };
   });
   const avg = (xs) => (xs.length ? xs.reduce((a, r) => a + r.frac, 0) / xs.length : 0);
   const bigRows = rows.filter((r) => r.big), smallRows = rows.filter((r) => !r.big);
   const bigFrac = avg(bigRows);
-  const bigXP = Math.round(XP.big * bigFrac), smallXP = Math.round(XP.small * avg(smallRows));
-  return { rows, bigXP, smallXP, xp: bigXP + smallXP, bigFrac: Math.round(bigFrac * 1000) / 1000, inGoal: bigRows.filter((r) => r.ok).length, bigTotal: bigRows.length,
+  const great = bigRows.filter((r) => r.great).length;
+  const bigXP = Math.round(XP.big * bigFrac), bonusXP = bigRows.length ? Math.round((XP.bonus * great) / bigRows.length) : 0, smallXP = Math.round(XP.small * avg(smallRows));
+  return { rows, bigXP, bonusXP, smallXP, xp: bigXP + bonusXP + smallXP, great, bigFrac: Math.round(bigFrac * 1000) / 1000, inGoal: bigRows.filter((r) => r.ok).length, bigTotal: bigRows.length,
     fail: bigFrac < XP.failBelow - 1e-9, ok: bigFrac >= XP.failBelow - 1e-9 };
 }
 export function trainingMedal({ workouts = [], exById = {}, muscles = [], today }) {

@@ -492,10 +492,11 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .ach-ok { color: var(--good); } .ach-bad { color: var(--warn); }
 .ach-hist { list-style: none; margin: 0; padding: 0; }
 .ach-hist li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.ach-ladder { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.ach-ladder { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; text-align: center; }
 .ach-step { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border-radius: 10px; }
 .ach-step.now { background: var(--surface2); outline: 1px solid var(--accent); }
 .ach-step.locked span { color: var(--muted); }
 .ach-levelup { display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center; }
 .ach-up { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .ach-live { margin-top: 2px; color: var(--muted); } .ach-live.ach-ok { color: var(--good); }
+.ach-step span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
