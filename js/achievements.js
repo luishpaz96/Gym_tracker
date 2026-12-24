@@ -9,8 +9,9 @@
 //   resta 100 XP; si se repite seguido resta 250, 500 y 1000. Tu nivel sale de tu XP, así que puedes bajar de nivel.
 //   Da igual qué día entrenes cada músculo.
 //   Una semana fallida resta progreso, más entre más alto el nivel; nunca te baja de nivel.
-// - Nutrición (diaria): un día cuenta si proteína, carbohidratos y grasa llegan cada uno al 90 % de su meta.
-//   Cada día cumplido suma 1 día (30 días = 1 nivel). Un día fallido resta, más entre más alto el nivel.
+// - Nutrición (diaria, en XP): cada día da hasta 35 XP según qué tan cerca están proteína, carbohidratos y grasa del 90 %
+//   de su meta (~1 mes de buenos días = 1 nivel). Día flojo (macros por debajo del 70 %): no suma y resta 10/25/50/100 XP
+//   si se repite. No registrar al menos 2 comidas resta más: 25/60/125/250. El nivel sale del XP: se puede bajar.
 // - Disciplina (racha): un día cuenta si registras al menos 2 comidas; y cada semana debes registrar tus
 //   entrenamientos del plan (días por semana). Una falla reinicia la racha a 0. Cada 30 días seguidos = 1 nivel;
 //   Legendario a los 730 días y Celestial a los 1095.
@@ -28,6 +29,9 @@ export const failPenalty = (n) => FAIL_STEPS[Math.min(Math.max(1, n), FAIL_STEPS
 export const BIG_GOAL = 0.8, BONUS_GOAL = 0.9; // 80 % = puntos completos; 90 % = extra
 export const BIG = ['pecho', 'dorsales', 'espalda_media', 'hombro_frontal', 'hombro_lateral', 'hombro_posterior', 'biceps', 'triceps', 'abdomen', 'cuadriceps', 'femoral', 'gluteo'];
 export const CUM_DAYS = [...Array.from({ length: 12 }, (_, i) => 30 * i), 730, 1095];
+export const CUM_XP_NUTRI = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 24000, 36000]; // Legendario ~2 años y Celestial ~3 de buenos días
+export const NUTRI = { day: 35, weakBelow: 0.7, weak: [10, 25, 50, 100], unlogged: [25, 60, 125, 250] };
+export const nutriPenalty = (kind, n) => { const l = NUTRI[kind]; return l[Math.min(Math.max(1, n), l.length) - 1]; };
 export const GOAL = 0.9;              // 90 %
 
 export const MIN_MEALS = 2;           // disciplina: comidas (distintas) registradas al día
@@ -108,22 +112,35 @@ export function macroCheck(day, targets) {
   const p = pct('p'), c = pct('c'), f = pct('f');
   return { p, c, f, ok: !!targets && p >= GOAL - 1e-9 && c >= GOAL - 1e-9 && f >= GOAL - 1e-9 };
 }
+const mealsOf = (day) => (day ? day.slots.size || (day.n ? 1 : 0) : 0); // comidas distintas registradas
+// Un día: XP según los macros (cada uno topado al llegar al 90 %); flojo si el promedio no llega al 70 %; sin registrar si < 2 comidas.
+export function nutritionDay(day, targets) {
+  const c = macroCheck(day, targets), meals = mealsOf(day);
+  const fr = [c.p, c.c, c.f].map((v) => Math.min(1, v / GOAL));
+  const score = (fr[0] + fr[1] + fr[2]) / 3;
+  const kind = meals < MIN_MEALS ? 'unlogged' : score < NUTRI.weakBelow - 1e-9 ? 'weak' : 'ok';
+  return { ...c, meals, score: Math.round(score * 1000) / 1000, kind, xp: kind === 'ok' ? Math.round(NUTRI.day * score) : 0 };
+}
 export function nutritionMedal({ foodLogs = [], targets = null, today }) {
   const days = dayTotals(foodLogs);
   const first = firstOf(Object.keys(days).filter((d) => d <= today));
-  const now = macroCheck(days[today], targets);
-  let state = { level: 0, credit: 0 };
+  const now = nutritionDay(days[today], targets);
+  let state = { level: 0, credit: 0 }, fails = 0, lastKind = 'ok';
   const history = [];
   if (first && targets) {
     for (let d = clampStart(first, today); d < today; d = addDays(d, 1)) {
-      const r = macroCheck(days[d], targets);
+      const r = nutritionDay(days[d], targets);
       const before = state.credit;
-      state = applyCredit(state, r.ok ? 1 : -nutritionLoss(state.level), CUM_DAYS);
-      history.push({ date: d, ok: r.ok, p: r.p, c: r.c, f: r.f, delta: r2(state.credit - before) });
+      let delta;
+      if (r.kind === 'ok') { delta = r.xp; fails = 0; } else { fails++; delta = -nutriPenalty(r.kind, fails); }
+      lastKind = r.kind;
+      state = applyCredit(state, delta, CUM_XP_NUTRI, { demote: true });
+      history.push({ date: d, ok: r.kind === 'ok', kind: r.kind, p: r.p, c: r.c, f: r.f, meals: r.meals, xp: r.xp, delta: Math.round(state.credit - before) });
     }
   }
-  return { kind: 'nutrition', unit: 'days', level: state.level, credit: state.credit, progress: progressOf(CUM_DAYS, state.level, state.credit),
-    toNext: state.level < MAX_LEVEL ? r2(CUM_DAYS[state.level + 1] - state.credit) : 0, started: !!first, hasTargets: !!targets, history: history.slice(-30), today: now, nextLoss: nutritionLoss(state.level) };
+  return { kind: 'nutrition', unit: 'xp', level: state.level, credit: state.credit, xp: Math.round(state.credit), progress: progressOf(CUM_XP_NUTRI, state.level, state.credit),
+    started: !!first, hasTargets: !!targets, history: history.slice(-30), today: { ...now, ok: now.kind === 'ok' && now.score >= 1 - 1e-9 }, fails,
+    nextLoss: { weak: nutriPenalty('weak', fails + 1), unlogged: nutriPenalty('unlogged', fails + 1) } };
 }
 
 // ---- Disciplina (racha) ----

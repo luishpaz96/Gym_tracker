@@ -1307,8 +1307,18 @@ test('logros: nutrición diaria (macros al 90 %) y disciplina (racha, falla = 0,
   const good = (d) => [F(d, 0, 70, 90, 30), F(d, 2, 70, 90, 25)];  // p 140 (93 %), c 180 (90 %), f 55 (92 %)
   const logs = [...good('2026-12-01'), ...good('2026-12-02'), F('2026-12-03', 1, 150, 200, 20), ...good('2026-12-04')];
   const n = A.nutritionMedal({ foodLogs: logs, targets, today: '2026-12-05' });
-  assert.deepEqual(n.history.map((h) => h.ok), [true, true, false, true]);
-  assert.equal(Math.round(n.progress * 1000), Math.round((3 / 30 - 1 / 30) * 1000)); // 3 buenos - 1 malo (Madera: 1 día)
+  assert.deepEqual(n.history.map((h) => h.kind), ['ok', 'ok', 'unlogged', 'ok']); // el 3 tiene 1 sola comida
+  assert.deepEqual(n.history.map((h) => h.delta), [35, 35, -25, 35]);
+  assert.equal(n.xp, 80);
+  // día flojo (macros < 70 %) resta 10, 25, 50, 100; sin registrar 25, 60, 125, 250; se acumulan seguidos y se baja de nivel
+  assert.deepEqual([1, 2, 3, 4, 5].map((i) => A.nutriPenalty('weak', i)), [10, 25, 50, 100, 100]);
+  assert.deepEqual([1, 2, 3, 4].map((i) => A.nutriPenalty('unlogged', i)), [25, 60, 125, 250]);
+  const weak = (d) => [F(d, 0, 40, 50, 15), F(d, 1, 40, 50, 15)]; // ~53 %
+  assert.equal(A.nutritionDay(A.dayTotals(weak('2026-12-01'))['2026-12-01'], targets).kind, 'weak');
+  const many = []; for (let i = 1; i <= 31; i++) many.push(...good(`2026-10-${String(i).padStart(2, '0')}`)); // 31 días = 1085 XP (Piedra)
+  const m3 = A.nutritionMedal({ foodLogs: many, targets, today: '2026-11-05' }); // + 4 días sin registrar
+  assert.deepEqual(m3.history.slice(-4).map((h) => h.delta), [-25, -60, -125, -250]);
+  assert.equal(m3.xp, 1085 - 460); assert.equal(A.LEVELS[m3.level], 'Madera', 'bajó de Piedra a Madera');
   assert.equal(A.nutritionMedal({ foodLogs: logs, targets: null, today: '2026-12-05' }).hasTargets, false);
   // Disciplina: 2 comidas al día; dic-2026: lun 7 ... dom 13
   const d = (day, slots) => slots.map((s) => F(day, s, 1, 1, 1));

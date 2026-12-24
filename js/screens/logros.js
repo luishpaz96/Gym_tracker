@@ -27,7 +27,7 @@ function subline(k, m) {
 // Cómo vas ahorita (va en curso): para que se vea que sí cuenta lo que registras.
 function liveLine(k, m) {
   if (k === 'training') return `Semana: +${m.current.xp}\u00a0XP`;
-  if (k === 'nutrition') return m.hasTargets ? `Hoy: ${pct(Math.min(m.today.p, m.today.c, m.today.f, 9.99))}` : null;
+  if (k === 'nutrition') return m.hasTargets ? `Hoy: +${m.today.xp}\u00a0XP` : null;
   return `Hoy: ${Math.min(m.today.meals, MIN_MEALS)}/${MIN_MEALS}\u00a0comidas`;
 }
 const liveOk = (k, m) => (k === 'training' ? m.current.ok : m.today.ok);
@@ -71,7 +71,7 @@ function openDetail(ctx, k, m) {
   const toNext = next ? 'Siguiente nivel: ???' : 'Sigue así'; // los niveles aún no desbloqueados se mantienen en secreto
   const big = medalWithRing(k, m.level, m.progress, { size: 150, label: `${NAMES[k]} ${LEVELS[m.level]}` });
   const body = el('div', { class: 'ach-detail', 'data-testid': 'ach-detail' },
-    el('div', { class: 'ach-hero' }, big, el('strong', { class: 'ach-hero-level', text: `${LEVELS[m.level]} · ${k === 'discipline' ? `${m.streak} días` : k === 'training' ? `${m.xp.toLocaleString('es-MX')}\u00a0XP` : pct(m.progress)}` }), el('p', { class: 'muted small', text: toNext })),
+    el('div', { class: 'ach-hero' }, big, el('strong', { class: 'ach-hero-level', text: `${LEVELS[m.level]} · ${k === 'discipline' ? `${m.streak} días` : k !== 'discipline' ? `${m.xp.toLocaleString('es-MX')}\u00a0XP` : pct(m.progress)}` }), el('p', { class: 'muted small', text: toNext })),
     el('p', { class: 'small', text: RULE[k] }), current(ctx, k, m), recent(k, m), el('p', { class: 'muted tiny', text: PENALTY[k] }),
     el('h3', { class: 'sub', text: 'Niveles' }),
     el('div', { class: 'ach-ladder' }, LEVELS.filter((_, i) => !isSecret(i) || i <= m.level).map((n, i) => {
@@ -85,11 +85,11 @@ function openDetail(ctx, k, m) {
 
 const RULE = {
   training: 'Gana XP cada semana entrenando tus músculos grandes. Llegar al 90 % da extra. Los chicos suman y no restan.',
-  nutrition: `Llega al ${Math.round(GOAL * 100)} % de tus macros cada día.`,
+  nutrition: 'Gana XP cada día acercándote a tus macros. Registra al menos 2 comidas.',
   discipline: `Registra al menos ${MIN_MEALS} comidas al día y tus entrenamientos de la semana.`,
 };
 const num = (x) => String(Math.round(x * 10) / 10);
-const PENALTY = { training: 'Una semana floja resta XP, y más si se repite. Puedes bajar de nivel.', nutrition: 'Un día sin cumplir resta progreso.', discipline: 'Si fallas, la racha vuelve a 0.' };
+const PENALTY = { training: 'Una semana floja resta XP, y más si se repite. Puedes bajar de nivel.', nutrition: 'Un día flojo resta XP, y no registrar resta más. Puedes bajar de nivel.', discipline: 'Si fallas, la racha vuelve a 0.' };
 
 function current(ctx, k, m) {
   if (k === 'training') {
@@ -104,7 +104,9 @@ function current(ctx, k, m) {
     if (!m.hasTargets) return el('p', { class: 'small', text: 'Completa tu perfil para calcular tus macros.' });
     const t = m.today;
     const bar = (lab, v) => el('div', { class: 'ach-bar' }, el('span', { class: 'small', text: lab }), el('span', { class: `small ${v >= GOAL ? 'ach-ok' : 'muted'}`, text: pct(v) }));
-    return el('div', { class: 'ach-now' }, el('strong', { text: 'Hoy' }), bar('Proteína', t.p), bar('Carbohidratos', t.c), bar('Grasa', t.f));
+    return el('div', { class: 'ach-now' }, el('strong', { text: `Hoy: +${t.xp} XP` }), bar('Proteína', t.p), bar('Carbohidratos', t.c), bar('Grasa', t.f),
+      el('p', { class: `small${t.meals >= MIN_MEALS ? ' ach-ok' : ''}`, text: `Comidas registradas: ${Math.min(t.meals, MIN_MEALS)}/${MIN_MEALS}` }),
+      m.fails > 0 ? el('p', { class: 'small ach-bad', text: `Llevas ${m.fails} ${m.fails === 1 ? 'día flojo' : 'días flojos'} seguidos.` }) : null);
   }
   return el('div', { class: 'ach-now' }, el('strong', { text: `Racha: ${m.streak} ${m.streak === 1 ? 'día' : 'días'}` }),
     el('p', { class: `small${m.today.ok ? ' ach-ok' : ''}`, text: `Hoy: ${Math.min(m.today.meals, MIN_MEALS)}/${MIN_MEALS} comidas` }),
@@ -121,7 +123,7 @@ function recent(k, m) {
   if (k === 'nutrition' && m.history.length) {
     return el('div', {}, el('h3', { class: 'sub', text: 'Últimos días' }), el('ul', { class: 'ach-hist' }, m.history.slice(-7).reverse().map((h) =>
       el('li', { class: 'small' }, el('span', { text: weekday(h.date) }), el('span', {}),
-        el('span', { class: h.delta > 0 ? 'ach-ok' : h.delta < 0 ? 'ach-bad' : 'muted', text: h.delta > 0 ? `+${num(h.delta)} ${h.delta === 1 ? 'día' : 'días'}` : h.delta < 0 ? `${num(h.delta)} ${h.delta === -1 ? 'día' : 'días'}` : 'sin cambio' })))));
+        el('span', { class: h.delta > 0 ? 'ach-ok' : h.delta < 0 ? 'ach-bad' : 'muted', text: h.delta > 0 ? `+${h.delta} XP` : h.delta < 0 ? `${h.delta} XP${h.kind === 'unlogged' ? ' (sin registrar)' : ''}` : 'sin cambio' })))));
   }
   return null;
 }
