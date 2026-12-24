@@ -32,7 +32,7 @@ export async function render(ctx, root) {
     const pct = s.target ? Math.round((s.sets / s.target) * 100) : 0;
     detail.append(el('div', { class: 'row between' }, el('h2', { text: s.name }), el('span', { class: `badge st-${s.status}`, text: STATUS_LABEL[s.status] })),
       el('p', { text: `${fmtNum(s.sets, 1)} de ${s.target} series esta semana (${pct} %)${s.sets < s.target ? ` · te faltan ${fmtNum(s.target - s.sets, 1)}` : ''}` }),
-      el('p', { class: 'muted small', text: 'La meta es semanal (lunes a domingo): suma las series de todos tus entrenamientos. Cada serie cuenta 1 si el músculo es el principal del ejercicio y 0.5 si es secundario.' }));
+      el('p', { class: 'muted small', text: 'La meta es semanal (lunes a domingo): suma las series de todos tus entrenamientos. Cada serie cuenta 1 si el músculo es el principal del ejercicio y 0.5 si es secundario. Si te falta 1 serie o menos (media serie en metas de 3 o menos), ya cuenta como en meta.' }));
     const exs = Object.entries(s.exercises).sort((a, b) => b[1] - a[1]);
     detail.append(exs.length ? el('ul', { class: 'list' }, exs.map(([id, n]) => { const def = ctx.data.exById[id], main = def?.primary?.includes(s.id); return el('li', { class: 'list-item' }, def ? playButton(id, def.name) : null, el('span', { class: 'grow' }, el('span', { text: def?.name || id }), el('span', { class: 'muted small block', text: main ? 'Músculo principal' : `Secundario: ${fmtNum(n / 0.5)} series × 0.5` })), el('strong', { text: `${fmtNum(n, 1)}` })); }))
       : el('p', { class: 'muted', text: 'Sin series esta semana.' }));

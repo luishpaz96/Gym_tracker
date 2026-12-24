@@ -67,7 +67,7 @@ export function generateTips({ status, workouts, exercises, plan, today, weights
       }
     }
   }
-  if (downs.length) tips.push({ kind: 'drop', text: `Bajaste vs la sesión anterior en ${downs.slice(0, 3).join(', ')}. Revisa descanso y sueño, y repite el peso antes de subir.` });
+  if (downs.length) tips.push({ kind: 'drop', text: `Bajaste un poco vs la sesión anterior en ${downs.slice(0, 3).join(', ')}. Pasa a todos: repite el peso con buena técnica antes de subir y cuida descanso y sueño.` });
 
   const streak = weekStreak(workouts, today, goal);
   tips.push({ kind: 'streak', text: streak > 0 ? `Racha: ${streak} semana${streak > 1 ? 's' : ''} seguidas cumpliendo tus ${goal} sesiones.` : `Aún no hay racha: cumple ${goal} sesiones en una semana para empezarla.` });

@@ -104,7 +104,12 @@ test('gradeSession usa la sesión anterior', () => {
 test('semáforo: umbrales 100 % / 50 %', () => {
   assert.equal(rec.semaforo(8, 8), 'green');
   assert.equal(rec.semaforo(10, 8), 'green');
-  assert.equal(rec.semaforo(7.9, 8), 'yellow');
+  assert.equal(rec.semaforo(7.9, 8), 'green'); // a menos de 1 serie: en meta
+  assert.equal(rec.semaforo(7, 8), 'green');   // a 1 serie: en meta
+  assert.equal(rec.semaforo(5.5, 6), 'green'); assert.equal(rec.semaforo(5, 6), 'green');
+  assert.equal(rec.semaforo(6.9, 8), 'yellow'); // a más de 1 serie: abajo
+  assert.equal(rec.semaforo(2.5, 3), 'green'); assert.equal(rec.semaforo(2, 3), 'yellow'); // meta chica: margen de media serie
+  assert.equal(rec.semaforo(0.5, 1), 'green'); assert.equal(rec.semaforo(0, 1), 'red');
   assert.equal(rec.semaforo(4, 8), 'yellow');
   assert.equal(rec.semaforo(3.9, 8), 'red');
   assert.equal(rec.semaforo(0, 8), 'red');
@@ -236,7 +241,7 @@ test('tips: faltantes, bajaste y estancados, entre 3 y 5', () => {
   const txt = tips.map((t) => t.text).join('\n');
   assert.match(txt, /Llevas 1 de 3 sesiones|Llevas 2 de 3 sesiones/);
   assert.match(txt, /Pecho va bajo: 3\/8/);
-  assert.match(txt, /Bajaste vs la sesión anterior en Curl/);
+  assert.match(txt, /Bajaste un poco vs la sesión anterior en Curl/);
   assert.ok(tips.some((t) => t.kind === 'streak'));
   const empty = generateTips({ status: rec.muscleStatus(MUSCLES, {}, false), workouts: [], exercises: EX, plan: PLAN, today: '2026-11-26' });
   assert.ok(empty.length >= 3);
@@ -1178,4 +1183,61 @@ test('técnica: errores de Supabase (tiempo agotado) se muestran en español', a
   assert.match(gatewayMessage(500, { msg: 'Request idle timeout limit (150s) reached' }), /tardó demasiado/);
   assert.equal(gatewayMessage(429, { error: 'quota', message: 'Llegaste al límite diario' }), 'Llegaste al límite diario');
   assert.match(gatewayMessage(500, null), /no respondió/);
+});
+
+test('sobrecarga segura: salto según equipo, grupo y sexo; nunca más de 10 %; no subir tras el fallo', async () => {
+  const O = await import('../js/overload.js');
+  const fs = await import('node:fs');
+  const byId = Object.fromEntries(JSON.parse(fs.readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8')).map((e) => [e.id, e]));
+  const st = (def, sex, kg, unit = 'kg') => O.progressionStep(byId[def], { sex, currentKg: kg, unit });
+  // mujeres: tren superior en máquina/polea 1.25 kg; hombres 2.5; brazos 1.25 para todos; pierna igual
+  const mq = Object.values(byId).find((e) => e.equipment === 'Máquina' && e.group === 'Pecho').id;
+  const pierna = Object.values(byId).find((e) => e.equipment === 'Máquina' && e.group === 'Cuádriceps').id;
+  const polBi = Object.values(byId).find((e) => e.equipment === 'Polea' && e.group === 'Bíceps').id;
+  assert.equal(st(mq, 'F', 30), 1.25); assert.equal(st(mq, 'M', 30), 2.5); assert.equal(st(polBi, 'M', 20), 1.25);
+  assert.equal(st(pierna, 'F', 60), 2.5); assert.equal(st(pierna, 'M', 150), 5);
+  assert.equal(st(mq, 'F', 30, 'lb'), 2.5);
+  // barra: 2.5 (discos de 1.25 por lado); pesado de pierna 5; mancuernas 1 / 2 / 2.5 según el peso
+  assert.equal(st('banca', 'F', 30), 2.5); assert.equal(st('sentadilla', 'M', 120), 5); assert.equal(st('sentadilla', 'F', 60), 2.5);
+  assert.equal(st('curl', 'F', 6), 1); assert.equal(st('curl', 'M', 14), 2); assert.equal(st('m_banca', 'M', 30), 2.5);
+  const sets = (kg, reps, rir = null) => reps.map((r) => ({ weight_kg: kg, reps: r, rir }));
+  const sug = (def, kg, reps, sex, rir) => O.overloadSuggestion(sets(kg, reps, rir), '8-12', 'kg', null, { def: byId[def], sex });
+  assert.match(sug(mq, 30, [12, 12, 12], 'F'), /^Sube 1\.25 kg/);
+  assert.match(sug(mq, 30, [12, 12, 12], 'M'), /^Sube 2\.5 kg/);
+  // press militar de 20 kg: 2.5 kg = 12.5 % -> primero más reps; con 14 ya puede subir
+  assert.match(sug('press_militar', 20, [12, 12, 12], 'F'), /Primero más reps.*Llega a 14 antes de subir 2\.5 kg \(sería un salto de 13 %\)/);
+  assert.match(sug('press_militar', 20, [14, 14, 14], 'F'), /^Sube 2\.5 kg: completaste 14 reps/);
+  assert.match(sug('curl', 6, [12, 12], 'F'), /Primero más reps/); // 1 kg sobre 6 kg = 17 %
+  // al fallo (RIR 0): mantener
+  assert.match(sug(mq, 30, [12, 12, 12], 'M', 0), /^Mantén el peso: llegaste al fallo/);
+  assert.match(sug(mq, 30, [10, 9, 8], 'M'), /\+1 rep en la serie 3/);
+  // lastre: mujeres tren superior 1.25
+  assert.match(O.overloadSuggestion(sets(0, [12, 12]), '8-12', 'kg', 'bw', { def: byId.dom, sex: 'F' }), /Agrega 1\.25 kg de lastre/);
+  assert.match(O.overloadSuggestion(sets(0, [12, 12]), '8-12', 'kg', 'bw', { def: byId.dom, sex: 'M' }), /Agrega 2\.5 kg de lastre/);
+});
+
+test('si bajaste: se dice sin regañar y se busca algo real que reconocer; constancia', async () => {
+  const G = await import('../js/grading.js');
+  const ex = (sets) => ({ exercise_id: 'x', sets: sets.map(([w, r]) => ({ weight_kg: w, reps: r })) });
+  // más peso pero menos reps (bajó el 1RM y el volumen): se reconoce el peso
+  let c = G.compareExercise(ex([[60, 10], [60, 10]]), ex([[62.5, 6], [62.5, 6]]));
+  assert.equal(c.status, 'down'); assert.equal(c.label, 'Bajó un poco'); assert.match(c.bright, /Cargaste más peso/);
+  // menos 1RM pero más reps totales
+  c = G.compareExercise(ex([[60, 8], [60, 8]]), ex([[50, 9], [50, 9]]));
+  assert.equal(c.status, 'down'); assert.match(c.bright, /más repeticiones en total \(18 contra 16\)/);
+  // más series
+  c = G.compareExercise(ex([[60, 10], [60, 10]]), ex([[50, 6], [50, 6], [50, 6]]));
+  assert.match(c.bright, /más series \(3 contra 2\)/);
+  // sin nada mejor: constancia
+  c = G.compareExercise(ex([[60, 10], [60, 10], [60, 10]]), ex([[40, 6]]));
+  assert.match(c.bright, /viniste y lo hiciste/);
+  assert.equal(G.compareExercise(ex([[60, 10]]), ex([[62.5, 10]])).bright, undefined, 'si mejoró no hay consuelo');
+  const g = G.gradeWorkout([{ status: 'down' }, { status: 'down' }]);
+  assert.equal(g.letter, 'D'); assert.doesNotMatch(g.text, /floja/); assert.match(g.text, /bajaron un poco/);
+  // constancia
+  const W = (d, id) => ({ id, performed_on: d, exercises: [] });
+  const hist = ['2026-12-01', '2026-12-03', '2026-12-08', '2026-12-15', '2026-12-17'].map((d, i) => W(d, `w${i}`));
+  assert.match(G.consistencyNote(hist, W('2026-12-22', 'hoy')), /4 semanas seguidas/);
+  assert.match(G.consistencyNote([W('2026-10-01', 'a')], W('2026-12-22', 'hoy')), /eso ya es un logro/);
+  assert.match(G.consistencyNote([W('2026-12-20', 'a')], W('2026-12-22', 'hoy')), /número 2 en los últimos 30 días/);
 });

@@ -86,8 +86,8 @@ export async function render(ctx, root) {
     const l = lastTime(ctx.workouts, def.id, draft.performed_on);
     const box = el('div', { class: 'last' });
     const kind = loadKind(def);
-    if (!l) { box.append(el('p', { class: 'tip-line', text: `Primera vez · ${overloadSuggestion([], reps, eu, kind).replace(/\.$/, '')}` })); return box; }
-    const tip = overloadSuggestion(l.sets, reps, eu, kind).replace(/\.$/, '');
+    if (!l) { box.append(el('p', { class: 'tip-line', text: `Primera vez · ${overloadSuggestion([], reps, eu, kind, { def, sex: ctx.profile?.sex }).replace(/\.$/, '')}` })); return box; }
+    const tip = overloadSuggestion(l.sets, reps, eu, kind, { def, sex: ctx.profile?.sex }).replace(/\.$/, '');
     const short = (x) => (kind ? setLabel(def, x, eu).replace(' × ', '×') : `${toDisplay(x.weight_kg, eu)}×${x.reps}`);
     const line = `Última vez: ${l.sets.map((x) => `${short(x)}${x.drops?.length ? '↓' : ''}`).join(', ')} · ${tip}`;
     box.append(el('button', { class: 'last-line', type: 'button', 'aria-expanded': String(!!ex.lastOpen), on: { click: () => { ex.lastOpen = !ex.lastOpen; draw(); } } }, el('span', { text: line }), icon('abajo')));
@@ -324,7 +324,7 @@ export async function render(ctx, root) {
     card.append(el('ul', { class: 'list' }, rt.items.map((it) => {
       const eu = resolveExerciseUnit(ctx.workouts, it.exercise.id, du);
       const lastTxt = it.last ? `Última vez: ${it.last.sets.map((x) => setLabel(it.exercise, x, eu)).join(', ')}` : '';
-      const hint = it.last ? overloadSuggestion(it.last.sets, it.reps, eu, loadKind(it.exercise)) : '';
+      const hint = it.last ? overloadSuggestion(it.last.sets, it.reps, eu, loadKind(it.exercise), { def: it.exercise, sex: ctx.profile?.sex }) : '';
       const why = it.source === 'swap' ? `${it.reason.replace('Cambio sugerido: ', '')} · en lugar de ${it.swapFor.name}` : it.source === 'deficit' ? it.reason : it.source === 'last' ? it.reason.replace('Semana pasada · ', '') : it.reason;
       return el('li', { class: 'list-item' }, playButton(it.exercise.id, it.exercise.name), el('div', { class: 'grow' },
         el('strong', { text: it.exercise.name }),

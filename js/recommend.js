@@ -5,11 +5,13 @@ import { lastTime, overloadSuggestion } from './overload.js';
 import { loadKind } from './bodyweight.js';
 
 export const SEMAFORO = { green: 1.0, yellow: 0.5 }; // ratio = series efectivas / target_sets
+// Margen: quedarte a 1 serie (o a media serie si la meta es de 3 o menos) ya cuenta como en meta.
+export const metaMargin = (target) => (target >= 4 ? 1 : 0.5);
 export function semaforo(sets, target, hasData = true) {
   if (!hasData) return 'gray';
   if (!(target > 0)) return 'gray';
   const r = sets / target;
-  if (r >= SEMAFORO.green) return 'green';
+  if (r >= SEMAFORO.green || (sets > 0 && sets >= target - metaMargin(target) - 1e-9)) return 'green';
   if (r >= SEMAFORO.yellow) return 'yellow';
   return 'red';
 }
@@ -289,7 +291,7 @@ export function recommendFromHistory({ plan, exercises: allEx, status, today, do
   // Objetivos desde la última vez.
   for (const it of items) {
     const last = lastTime(workouts, it.exercise.id, addDays(target, -1));
-    it.last = last; it.hint = last ? overloadSuggestion(last.sets, it.reps, 'kg', loadKind(it.exercise)) : null;
+    it.last = last; it.hint = last ? overloadSuggestion(last.sets, it.reps, 'kg', loadKind(it.exercise), { def: it.exercise }) : null;
   }
   const needy = needyAll.filter((m) => !postponed.has(m.id));
   const needs = needy.map((m) => ({ id: m.id, name: m.name, sets: m.sets, target: m.target, status: m.status, text: `Te falta: ${m.name.toLowerCase()} ${m.sets}/${m.target} series` }));
