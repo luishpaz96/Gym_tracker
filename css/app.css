@@ -500,3 +500,4 @@ body.kb-open main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 .ach-up { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .ach-live { margin-top: 2px; color: var(--muted); } .ach-live.ach-ok { color: var(--good); }
 .ach-step span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ach-step.locked svg { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 255, 255, .28)); }

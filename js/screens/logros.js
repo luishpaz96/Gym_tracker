@@ -68,16 +68,17 @@ function celebrate(ctx, medals) {
 // ---- Detalle de una medalla ----
 function openDetail(ctx, k, m) {
   const next = m.level < MAX_LEVEL && !isSecret(m.level + 1) ? LEVELS[m.level + 1] : null;
-  const toNext = next ? `Siguiente nivel: ${next}` : 'Sigue así';
+  const toNext = next ? 'Siguiente nivel: ???' : 'Sigue así'; // los niveles aún no desbloqueados se mantienen en secreto
   const big = medalWithRing(k, m.level, m.progress, { size: 150, label: `${NAMES[k]} ${LEVELS[m.level]}` });
   const body = el('div', { class: 'ach-detail', 'data-testid': 'ach-detail' },
     el('div', { class: 'ach-hero' }, big, el('strong', { class: 'ach-hero-level', text: `${LEVELS[m.level]} · ${k === 'discipline' ? `${m.streak} días` : k === 'training' ? `${m.xp.toLocaleString('es-MX')}\u00a0XP` : pct(m.progress)}` }), el('p', { class: 'muted small', text: toNext })),
     el('p', { class: 'small', text: RULE[k] }), current(ctx, k, m), recent(k, m), el('p', { class: 'muted tiny', text: PENALTY[k] }),
     el('h3', { class: 'sub', text: 'Niveles' }),
     el('div', { class: 'ach-ladder' }, LEVELS.filter((_, i) => !isSecret(i) || i <= m.level).map((n, i) => {
-      const s = svg('svg', { viewBox: '0 0 100 100', width: 46, height: 46, class: 'medal-svg', role: 'img', 'aria-label': `${n}${i > m.level ? ' (bloqueado)' : ''}` });
-      s.append(medalArt(k, i, { locked: i > m.level }));
-      return el('div', { class: `ach-step${i === m.level ? ' now' : ''}${i > m.level ? ' locked' : ''}` }, s, el('span', { class: 'tiny', text: n }));
+      const locked = i > m.level; // bloqueado: silueta negra y sin nombre
+      const s = svg('svg', { viewBox: '0 0 100 100', width: 46, height: 46, class: 'medal-svg', role: 'img', 'aria-label': locked ? 'Nivel bloqueado' : n });
+      s.append(medalArt(k, i));
+      return el('div', { class: `ach-step${i === m.level ? ' now' : ''}${locked ? ' locked' : ''}`, 'data-testid': locked ? 'ach-locked' : 'ach-unlocked' }, s, el('span', { class: 'tiny', text: locked ? '???' : n }));
     })));
   openModal(NAMES[k], body);
 }

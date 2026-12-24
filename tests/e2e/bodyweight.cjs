@@ -54,7 +54,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('3 medallas', (await p.locator('.ach-tile').count()) === 3);
   await p.click('[data-testid=ach-discipline]'); await p.waitForSelector('[data-testid=ach-detail]');
   const dt = await p.locator('[data-testid=ach-detail]').innerText();
-  check('detalle: niveles visibles sin los secretos', (await p.locator('.ach-step').count()) === 11 && /racha/i.test(dt) && !/Maestro|Legendario|Celestial|años|mes/.test(dt));
+  check('detalle: niveles bloqueados en negro y sin nombre, sin los secretos', (await p.locator('.ach-step').count()) === 11 && (await p.locator('[data-testid=ach-locked]').count()) === 10 && /racha/i.test(dt) && !/Piedra|Cobre|Diamante|Maestro|Legendario|Celestial|años|mes/.test(dt));
   await p.click('.modal .icon-btn'); await p.waitForTimeout(200);
   check('mapa del cuerpo: figura femenina para usuaria mujer', (await p.locator('.bodymap.fig-f').count()) === 1 && (await p.locator('.bodymap.fig-m').count()) === 0);
   await p.evaluate(() => { location.hash = '#/track'; }); await p.waitForTimeout(600);
