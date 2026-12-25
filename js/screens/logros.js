@@ -1,6 +1,6 @@
 // Logros por constancia: 3 medallas hasta arriba en Summary, detalle de cada una y aviso al subir de nivel.
 import { el, svg, openModal, fmtDate } from '../ui.js';
-import { allMedals, LEVELS, MAX_LEVEL, MIN_MEALS, GOAL, XP } from '../achievements.js';
+import { allMedals, LEVELS, MAX_LEVEL, MIN_MEALS, GOAL } from '../achievements.js';
 import { medalWithRing, medalArt } from '../medals.js';
 import { today, targetsOf } from '../stats.js';
 
@@ -26,11 +26,11 @@ function subline(k, m) {
 }
 // Cómo vas ahorita (va en curso): para que se vea que sí cuenta lo que registras.
 function liveLine(k, m) {
-  if (k === 'training') return `Semana: +${m.current.xp}\u00a0XP`;
+  if (k === 'training') return `Semana: ${m.current.done}/${m.plan}\u00a0entrenos`;
   if (k === 'nutrition') return m.hasTargets ? `Hoy: +${m.today.xp}\u00a0XP` : null;
   return `Hoy: ${Math.min(m.today.meals, MIN_MEALS)}/${MIN_MEALS}\u00a0comidas`;
 }
-const liveOk = (k, m) => (k === 'training' ? m.current.ok : m.today.ok);
+const liveOk = (k, m) => (k === 'training' ? m.current.done >= m.plan : m.today.ok);
 
 export async function achievementsCard(ctx) {
   const medals = await compute(ctx);
@@ -84,21 +84,22 @@ function openDetail(ctx, k, m) {
 }
 
 const RULE = {
-  training: 'Gana XP cada semana entrenando tus músculos grandes. Llegar al 90 % da extra. Los chicos suman y no restan.',
+  training: 'Gana XP por cumplir tus entrenamientos de la semana y por el trabajo que haces: más músculos y más series, más XP.',
   nutrition: 'Gana XP cada día acercándote a tus macros. Registra al menos 2 comidas.',
   discipline: `Registra al menos ${MIN_MEALS} comidas al día y tus entrenamientos de la semana.`,
 };
 const num = (x) => String(Math.round(x * 10) / 10);
-const PENALTY = { training: 'Una semana floja resta XP, y más si se repite. Puedes bajar de nivel.', nutrition: 'Un día flojo resta XP, y no registrar resta más. Puedes bajar de nivel.', discipline: 'Si fallas, la racha vuelve a 0.' };
+const PENALTY = { training: 'Faltar a entrenamientos resta XP, y más si se repite. Puedes bajar de nivel.', nutrition: 'Un día flojo resta XP, y no registrar resta más. Puedes bajar de nivel.', discipline: 'Si fallas, la racha vuelve a 0.' };
 
 function current(ctx, k, m) {
   if (k === 'training') {
-    const c = m.current;
-    const bigMiss = c.rows.filter((r) => r.big && !r.ok).sort((a, b) => a.frac - b.frac);
+    const c = m.current, left = Math.max(0, m.plan - c.done);
+    const low = c.rows.filter((r) => r.big && r.frac < 1).sort((a, b) => a.frac - b.frac).slice(0, 4).map((r) => r.name.toLowerCase());
     return el('div', { class: 'ach-now' }, el('strong', { text: `Esta semana: +${c.xp} XP` }),
-      c.fail ? el('p', { class: 'small ach-bad', text: `Si la semana cierra así, pierdes ${m.nextLoss} XP. Entrena más músculos grandes antes del domingo.` }) : null,
-      m.fails > 0 ? el('p', { class: 'small ach-bad', text: `Llevas ${m.fails} ${m.fails === 1 ? 'semana floja' : 'semanas flojas'} seguidas.` }) : null,
-      bigMiss.length ? el('p', { class: 'small', text: `Te falta: ${bigMiss.slice(0, 6).map((r) => r.name.toLowerCase()).join(', ')}.` }) : el('p', { class: 'small ach-ok', text: 'Músculos grandes completos.' }));
+      el('p', { class: `small${left ? '' : ' ach-ok'}`, text: `Entrenamientos: ${c.done} de ${m.plan}${left ? '' : '. Semana completa.'}` }),
+      left ? el('p', { class: 'small ach-bad', text: `Te ${left === 1 ? 'falta 1' : `faltan ${left}`} antes del domingo para no perder XP.` }) : null,
+      low.length ? el('p', { class: 'muted small', text: `Para más XP: ${low.join(', ')}.` }) : null,
+      m.fails > 0 ? el('p', { class: 'small ach-bad', text: `Llevas ${m.fails} ${m.fails === 1 ? 'semana' : 'semanas'} seguidas con faltas.` }) : null);
   }
   if (k === 'nutrition') {
     if (!m.hasTargets) return el('p', { class: 'small', text: 'Completa tu perfil para calcular tus macros.' });

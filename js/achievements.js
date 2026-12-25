@@ -3,12 +3,13 @@
 // 14 niveles: Madera -> Maestro (~1 mes cada uno), Legendario (2 años) y Celestial (3 años) manteniendo el progreso.
 // El progreso se lleva en la unidad de cada medalla (semanas o días cumplidos); una falla resta de esa unidad,
 // más entre más alto el nivel, pero nunca por debajo del inicio de tu nivel actual (no bajas de nivel).
-// - Entrenamiento (semanal, en XP): los 12 músculos grandes dan hasta 200 XP por semana, cada uno en proporción a lo que
-//   llega al 80 % de su meta; cada grande que llega al 90 % da extra (hasta 50); los 6 chicos dan hasta 50 extra y nunca
-//   restan. Semana completa = 300 XP; 1 nivel = 1000 XP (~1 mes). Semana floja (grandes por debajo del 80 %): no suma y
-//   resta 100 XP; si se repite seguido resta 250, 500 y 1000. Tu nivel sale de tu XP, así que puedes bajar de nivel.
-//   Da igual qué día entrenes cada músculo.
-//   Una semana fallida resta progreso, más entre más alto el nivel; nunca te baja de nivel.
+// - Entrenamiento (semanal, en XP). Premia la constancia y el esfuerzo:
+//   · Constancia: cumplir los entrenamientos de tu plan (días por semana) da hasta 150 XP, igual entrenes 3 o 6 días;
+//     completar la semana da +50 de bono; cada entrenamiento extra +15 (máx. 2).
+//   · Esfuerzo: hasta 100 XP según cuántos músculos trabajas y cuántas series les das contra su meta (grandes pesan doble).
+//   · Faltar a entrenamientos es lo que resta: faltar toda la semana resta 100, 250, 500 y 1000 si se repite seguido;
+//     faltar una parte resta en proporción. Lo que sí hiciste esa semana se suma. Una semana completa reinicia la cuenta.
+//   Semana completa y bien trabajada ≈ 280 XP; 1 nivel = 1000 XP (~1 mes). El nivel sale del XP: se puede bajar.
 // - Nutrición (diaria, en XP): cada día da hasta 35 XP según qué tan cerca están proteína, carbohidratos y grasa del 90 %
 //   de su meta (~1 mes de buenos días = 1 nivel). Día flojo (macros por debajo del 70 %): no suma y resta 10/25/50/100 XP
 //   si se repite. No registrar al menos 2 comidas resta más: 25/60/125/250. El nivel sale del XP: se puede bajar.
@@ -17,16 +18,14 @@
 //   Legendario a los 730 días y Celestial a los 1095.
 // El día de hoy y la semana actual van "en curso": cuentan cuando terminan (si hoy ya cumples la disciplina, ya suma).
 import { addDays, weekStart, muscleSeries } from './calc.js';
-import { semaforo } from './recommend.js';
 
 export const LEVELS = ['Madera', 'Piedra', 'Cobre', 'Hierro', 'Plata', 'Oro', 'Platino', 'Zafiro', 'Rubí', 'Esmeralda', 'Diamante', 'Maestro', 'Legendario', 'Celestial'];
 export const MAX_LEVEL = LEVELS.length - 1;
 // Lo acumulado para llegar a cada nivel: semanas (entrenamiento) o días (nutrición y disciplina).
-export const CUM_XP = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 26000, 39000]; // Legendario ~2 años y Celestial ~3 de buen entrenamiento (~250 XP/semana)
-export const XP = { big: 200, bonus: 50, small: 50, week: 300, failBelow: 0.8 };
+export const CUM_XP = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 26000, 39000]; // Legendario ~2 años y Celestial ~3 de buen entrenamiento (~280 XP/semana)
+export const XP = { sessions: 150, complete: 50, extra: 15, maxExtra: 2, effort: 100 };
 export const FAIL_STEPS = [100, 250, 500, 1000]; // semanas flojas seguidas: 1.ª, 2.ª, 3.ª, 4.ª y más
 export const failPenalty = (n) => FAIL_STEPS[Math.min(Math.max(1, n), FAIL_STEPS.length) - 1];
-export const BIG_GOAL = 0.8, BONUS_GOAL = 0.9; // 80 % = puntos completos; 90 % = extra
 export const BIG = ['pecho', 'dorsales', 'espalda_media', 'hombro_frontal', 'hombro_lateral', 'hombro_posterior', 'biceps', 'triceps', 'abdomen', 'cuadriceps', 'femoral', 'gluteo'];
 export const CUM_DAYS = [...Array.from({ length: 12 }, (_, i) => 30 * i), 730, 1095];
 export const CUM_XP_NUTRI = [...Array.from({ length: 12 }, (_, i) => 1000 * i), 24000, 36000]; // Legendario ~2 años y Celestial ~3 de buenos días
@@ -38,7 +37,6 @@ export const MIN_MEALS = 2;           // disciplina: comidas (distintas) registr
 const MAX_DAYS = 730;                 // historial que se repasa (2 años)
 
 // Cuánto se pierde por una falla (en semanas o días de progreso): crece con el nivel.
-export const trainingLoss = (level) => 100 + 25 * level;   // XP: Madera 100 ... Maestro 375 ... Celestial 425
 export const nutritionLoss = (level) => Math.round((1 + 0.3 * level) * 100) / 100;    // Madera 1 día ... Maestro 4.3 ... Celestial 4.9
 
 export const levelFor = (cum, credit) => { let l = 0; while (l < cum.length - 1 && credit >= cum[l + 1] - 1e-9) l++; return l; };
@@ -58,43 +56,40 @@ const firstOf = (dates) => dates.reduce((m, d) => (!m || d < m ? d : m), null);
 const clampStart = (d, today) => (d && d > addDays(today, -MAX_DAYS) ? d : addDays(today, -MAX_DAYS));
 
 // ---- Entrenamiento ----
-export function weekMuscles(workouts, exById, muscles, wk) {
-  const series = muscleSeries(workouts, exById, { from: wk, to: addDays(wk, 6) });
+const sessionDays = (workouts, from, to) => new Set(workouts.filter((w) => w.performed_on >= from && w.performed_on <= to && (w.exercises || []).some((e) => (e.sets || []).length)).map((w) => w.performed_on));
+export function trainingWeek(workouts, exById, muscles, wk, plan, upTo = addDays(wk, 6)) {
+  const done = sessionDays(workouts, wk, upTo).size;
+  const series = muscleSeries(workouts, exById, { from: wk, to: upTo });
   const big = new Set(BIG);
-  const rows = muscles.map((m) => {
-    const sets = series[m.id]?.sets || 0, isBig = big.has(m.id), need = (isBig ? BIG_GOAL : GOAL) * m.target_sets;
-    const ok = sets >= need - 1e-9 || semaforo(sets, m.target_sets) === 'green';
-    const great = sets >= BONUS_GOAL * m.target_sets - 1e-9; // 90 % o más: extra
-    return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, ok, great, big: isBig, frac: ok ? 1 : need > 0 ? Math.min(1, sets / need) : 1 };
-  });
-  const avg = (xs) => (xs.length ? xs.reduce((a, r) => a + r.frac, 0) / xs.length : 0);
-  const bigRows = rows.filter((r) => r.big), smallRows = rows.filter((r) => !r.big);
-  const bigFrac = avg(bigRows);
-  const great = bigRows.filter((r) => r.great).length;
-  const bigXP = Math.round(XP.big * bigFrac), bonusXP = bigRows.length ? Math.round((XP.bonus * great) / bigRows.length) : 0, smallXP = Math.round(XP.small * avg(smallRows));
-  return { rows, bigXP, bonusXP, smallXP, xp: bigXP + bonusXP + smallXP, great, bigFrac: Math.round(bigFrac * 1000) / 1000, inGoal: bigRows.filter((r) => r.ok).length, bigTotal: bigRows.length,
-    fail: bigFrac < XP.failBelow - 1e-9, ok: bigFrac >= XP.failBelow - 1e-9 };
+  const rows = muscles.map((m) => { const sets = series[m.id]?.sets || 0; return { id: m.id, name: m.name, sets: r1(sets), target: m.target_sets, big: big.has(m.id), frac: m.target_sets > 0 ? Math.min(1, sets / m.target_sets) : 1 }; });
+  const wsum = rows.reduce((a, r) => a + (r.big ? 2 : 1), 0);
+  const effort = wsum ? rows.reduce((a, r) => a + r.frac * (r.big ? 2 : 1), 0) / wsum : 0;
+  const counted = Math.min(done, plan), missed = Math.max(0, plan - done), extra = Math.min(XP.maxExtra, Math.max(0, done - plan));
+  const sessionsXP = Math.round((XP.sessions * counted) / plan), completeXP = missed ? 0 : XP.complete, extraXP = extra * XP.extra, effortXP = Math.round(XP.effort * effort);
+  return { done, plan, missed, extra, sessionsXP, completeXP, extraXP, effortXP, effort: Math.round(effort * 1000) / 1000, rows, xp: sessionsXP + completeXP + extraXP + effortXP };
 }
-export function trainingMedal({ workouts = [], exById = {}, muscles = [], today }) {
+// Multa por faltar: la de la semana completa (100/250/500/1000 según las semanas seguidas con faltas) en proporción a lo que faltó.
+export const missPenalty = (missed, plan, streak) => Math.round((failPenalty(streak) * missed) / plan);
+export function trainingMedal({ workouts = [], exById = {}, muscles = [], daysPerWeek = 3, today }) {
+  const plan = Math.max(1, Math.min(7, Math.round(daysPerWeek) || 3));
   const first = firstOf(workouts.map((w) => w.performed_on).filter((d) => d <= today));
-  const current = weekMuscles(workouts, exById, muscles, weekStart(today));
+  const current = trainingWeek(workouts, exById, muscles, weekStart(today), plan, today);
   let state = { level: 0, credit: 0 }, fails = 0;
   const history = [];
   if (first) {
     const firstWeek = weekStart(clampStart(first, today));
     for (let wk = firstWeek; wk < weekStart(today); wk = addDays(wk, 7)) {
-      const r = weekMuscles(workouts, exById, muscles, wk);
+      const r = trainingWeek(workouts, exById, muscles, wk, plan);
       const before = state.credit;
-      let delta;
-      if (!r.fail) { delta = r.xp; fails = 0; }
-      else if (wk === firstWeek) delta = r.xp; // primera semana (empezaste a mitad): suma lo que hiciste, no castiga
-      else { fails++; delta = -failPenalty(fails); } // semana floja: no suma y resta, más si se repite
-      state = applyCredit(state, delta, CUM_XP, { demote: true });
-      history.push({ week: wk, ok: !r.fail, xp: r.xp, inGoal: r.inGoal, bigTotal: r.bigTotal, delta: Math.round(state.credit - before), level: state.level });
+      let penalty = 0;
+      if (!r.missed) fails = 0;
+      else if (wk !== firstWeek) { fails++; penalty = missPenalty(r.missed, plan, fails); } // la primera semana (empezaste a mitad) no castiga
+      state = applyCredit(state, r.xp - penalty, CUM_XP, { demote: true });
+      history.push({ week: wk, ok: !r.missed, done: r.done, plan, xp: r.xp, penalty, delta: Math.round(state.credit - before), level: state.level });
     }
   }
   return { kind: 'training', unit: 'xp', level: state.level, credit: state.credit, xp: Math.round(state.credit), progress: progressOf(CUM_XP, state.level, state.credit),
-    started: !!first, history, current, fails, nextLoss: failPenalty(fails + 1) };
+    started: !!first, history, current, plan, fails, nextLoss: failPenalty(fails + 1) };
 }
 
 // ---- Nutrición ----
@@ -177,7 +172,7 @@ export function disciplineMedal({ foodLogs = [], workouts = [], daysPerWeek = 3,
 
 export function allMedals({ workouts, foodLogs, exById, muscles, targets, daysPerWeek, today }) {
   return {
-    training: trainingMedal({ workouts, exById, muscles, today }),
+    training: trainingMedal({ workouts, exById, muscles, daysPerWeek, today }),
     nutrition: nutritionMedal({ foodLogs, targets, today }),
     discipline: disciplineMedal({ foodLogs, workouts, daysPerWeek, today }),
   };
