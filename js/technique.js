@@ -61,15 +61,15 @@ export async function openTechnique(exerciseId, { onClose } = {}) {
   const t = await getTechnique(exerciseId);
   const names = (ids) => (ids || []).map((m) => muscleById[m]?.name || m).join(', ') || '—';
   const body = el('div', { class: 'tech' },
-    buildAnimation(t.frames, `Animación de ${ex.name}`),
+    ex.custom ? el('p', { class: 'muted small', text: 'Ejercicio creado por ti.' }) : buildAnimation(t.frames, `Animación de ${ex.name}`),
     el('p', { class: 'muted small' }, `${ex.group} · ${ex.equipment} · ${(ex.where || []).map((w) => (w === 'gym' ? 'Gimnasio' : 'Casa')).join(' / ')}`),
     el('p', {}, el('strong', { text: 'Principal: ' }), names(ex.primary)),
     el('p', {}, el('strong', { text: 'Secundarios: ' }), names(ex.secondary)),
-    el('h3', { text: 'Técnica' }),
-    el('ul', { class: 'cues' }, t.cues.map((c) => el('li', { text: c }))),
+    t.cues.length ? el('h3', { text: 'Técnica' }) : null,
+    t.cues.length ? el('ul', { class: 'cues' }, t.cues.map((c) => el('li', { text: c }))) : null,
     ex.alt ? el('p', {}, el('strong', { text: 'Alternativa: ' }), ex.alt) : null,
     t.fitwillUrl ? el('a', { class: 'btn primary block', href: t.fitwillUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Ver video en Fitwill') : null,
-    el('p', { class: 'muted tiny' }, 'Animación: free-exercise-db (dominio público).'));
+    ex.custom ? null : el('p', { class: 'muted tiny' }, 'Animación: free-exercise-db (dominio público).'));
   const m = openModal(ex.name, body);
   const lead = top?.(ex, m); if (lead) body.insertBefore(lead, body.children[1] || null);
   if (onClose) m.modal.addEventListener('closed', () => setTimeout(onClose, 0), { once: true }); // volver a la pantalla de origen

@@ -16,6 +16,7 @@ import { installViewportFix } from './viewport.js';
 import { setTechniqueExtra, setTechniqueTop } from './technique.js';
 import { workoutAdder } from './workoutadder.js';
 import { setHomeEquipment } from './where.js';
+import { applyCustomExercises } from './customex.js';
 import { noGymButton } from './unavailable.js';
 
 const demo = new URLSearchParams(location.search).get('demo') === '1';
@@ -61,6 +62,7 @@ async function route(ctx) {
   document.querySelectorAll('.nav-item').forEach((a) => { const on = a.dataset.route === name; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const root = clear(viewEl());
   setHomeEquipment(ctx.profile?.home_equipment); // "En casa" con el equipo de tu home gym
+  applyCustomExercises(ctx); // tus ejercicios propios, reconocidos en historial, mapa y logros
   try {
     const mod = await ROUTES[name]();
     await mod.render(ctx, root);
@@ -82,6 +84,7 @@ async function startApp(api, data) {
     async refresh() { ctx.workouts = await api.listWorkouts(); },
     async refreshFood() { ctx.foodLogs = await api.listFoodLogs(foodFrom()); ctx.bell?.refresh?.(); } };
   try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; } catch { /* se queda en kg */ }
+  applyCustomExercises(ctx);
   try { ctx.weights = await api.listBodyWeights(); } catch { /* sin conexión */ }
   if (!profileComplete(ctx.profile)) {
     $('#app-header').classList.add('hidden'); $('#nav').classList.add('hidden');
@@ -93,7 +96,8 @@ async function startApp(api, data) {
   try { await ctx.refresh(); } catch (e) { console.warn(e?.message); toast('No se pudieron cargar tus entrenamientos', 'bad'); }
   shell(ctx);
   // Ficha del ejercicio: "No está en mi gym". Al cambiarlo se vuelve a dibujar la pantalla (recomendaciones al día).
-  setTechniqueExtra((ex, m) => noGymButton(ctx, ex, () => m.close()));
+  // En un ejercicio propio: Editar (en lugar de "No está en mi gym").
+  setTechniqueExtra((ex, m) => (ex.custom ? el('button', { class: 'btn block', type: 'button', 'data-testid': 'cx-edit', on: { click: async () => { m.close(); const { openCustomExerciseForm } = await import('./screens/customex_ui.js'); const redraw = () => { if (/^#\/biblioteca/.test(location.hash)) route(ctx); }; openCustomExerciseForm(ctx, { existing: ex, onSaved: redraw, onDeleted: redraw }); } } }, 'Editar ejercicio') : noGymButton(ctx, ex, () => m.close())));
   // En Track: agregar el ejercicio a la sesión desde su ficha, sin cerrarla primero.
   setTechniqueTop((ex, m) => {
     const a = workoutAdder(); if (!a) return null;
@@ -104,7 +108,7 @@ async function startApp(api, data) {
   window.addEventListener('gt:workouts', () => { if (/^#\/summary/.test(location.hash)) route(ctx); }); // p. ej. al cambiar la fecha de una sesión
   if (api.startSync) { // sincronización en segundo plano (no bloquea la interfaz)
     api.onDataChange(async () => {
-      try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; ctx.weights = await api.listBodyWeights(); await ctx.refresh(); await ctx.refreshFood(); const r = await api.getPlan(); if (r?.plan) { ctx.plan = r.plan; ctx.planSource = r.source; } } catch { /* se verá en la próxima visita */ }
+      try { ctx.profile = { unit: 'kg', ...(await api.getProfile()) }; applyCustomExercises(ctx); ctx.weights = await api.listBodyWeights(); await ctx.refresh(); await ctx.refreshFood(); const r = await api.getPlan(); if (r?.plan) { ctx.plan = r.plan; ctx.planSource = r.source; } } catch { /* se verá en la próxima visita */ }
       ctx.bell?.refresh?.();
       toast('Datos actualizados desde la nube');
     });

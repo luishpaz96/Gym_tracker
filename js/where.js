@@ -16,7 +16,8 @@ let homeEq = null;
 export const setHomeEquipment = (list) => { const c = cleanEquipment(list); homeEq = c ? new Set(c) : null; };
 export const homeConfigured = () => !!homeEq;
 /** ¿El ejercicio se puede hacer ahí? En el gym, todo; en casa, con tu equipo. */
-export const fitsWhere = (e, w = getWhere()) => (w !== 'casa' ? true : homeEq ? canDoAtHome(e, homeEq) : (e?.where || []).includes('casa'));
+// Tus ejercicios propios: tú dijiste si se pueden hacer en casa.
+export const fitsWhere = (e, w = getWhere()) => (w !== 'casa' ? true : e?.custom ? (e.where || []).includes('casa') : homeEq ? canDoAtHome(e, homeEq) : (e?.where || []).includes('casa'));
 
 /** Switch Gym / Casa. onChange(w) se llama al cambiarlo. */
 export function whereSwitch(onChange) {

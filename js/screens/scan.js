@@ -1,6 +1,6 @@
 // Escáner: foto del platillo (IA), etiqueta nutrimental (OCR en el teléfono) y código de barras.
 // Todo texto que viene del OCR, de la IA o de Open Food Facts es DATO: se muestra con textContent, con largo limitado.
-import { el, clear, toast, openModal, openSheet, icon, fmtNum } from '../ui.js';
+import { el, clear, toast, openModal, openSheet, icon, fmtNum, confirmDialog } from '../ui.js';
 import { aiButton, quotaBadge, noteAiResponse } from '../aiquota.js';
 import { newId } from '../api.js';
 import * as CFG from '../config.js';
@@ -69,6 +69,10 @@ export function openScan(ctx, opts) {
 // Botón "Agregar con IA" del menú Agregar a la comida (describes con texto, sin cámara)
 export function textButton(ctx, opts) {
   return aiButton(ctx, { label: 'Agregar con IA', testid: 'text-open', cls: 'text-ai', onClick: () => textFlow(ctx, opts) });
+}
+// Capturar un alimento a mano (queda en Mis alimentos para reusarlo).
+export function manualButton(ctx, opts) {
+  return el('button', { class: 'btn small manual-btn', type: 'button', 'data-testid': 'manual-open', on: { click: () => openProductForm(ctx, { draft: { source: 'manual' }, opts, manual: true }) } }, icon('mas'), el('span', { text: 'Capturar a mano' }));
 }
 export function scanButton(ctx, opts, label = 'Escanear') {
   return el('button', { class: 'btn small scan-btn', type: 'button', 'aria-label': 'Escanear: foto del platillo, etiqueta o código de barras', 'data-testid': 'scan-open', on: { click: () => openScan(ctx, opts) } }, icon('camara'), label ? el('span', { text: label }) : null);
@@ -230,32 +234,58 @@ async function showDishResults(ctx, opts, res, thumb, title = 'Resultados de la 
 // ---------- formulario de producto (etiqueta / código de barras / manual) ----------
 const shown = (k, v) => { if (v == null || v === '') return ''; const n = Number(v); if (!Number.isFinite(n) || ['name', 'brand', 'serving_name', 'barcode'].includes(k)) return String(v); return k === 'kcal' || k === 'sodium_mg' ? String(Math.round(n)) : String(Math.round(n * 10) / 10); }; // kcal entero, g con 1 decimal
 const FORM = [['name', 'Nombre', 'text'], ['brand', 'Marca', 'text'], ['serving_g', 'Porción (g)', 'decimal'], ['serving_name', 'Nombre de la porción', 'text'], ['kcal', 'Calorías por 100 g', 'decimal'], ['p', 'Proteína por 100 g', 'decimal'], ['c', 'Carbohidratos por 100 g', 'decimal'], ['f', 'Grasa por 100 g', 'decimal'], ['fiber', 'Fibra por 100 g', 'decimal'], ['sugar', 'Azúcares por 100 g', 'decimal'], ['sodium_mg', 'Sodio (mg) por 100 g', 'decimal'], ['barcode', 'Código de barras', 'numeric']];
-export function openProductForm(ctx, { draft, thumb, doubtful = new Set(), notes = [], opts, onAI }) {
-  const sheet = openSheet('Revisa el producto');
-  const inputs = {}, errs = {};
-  const fields = FORM.map(([k, label, mode]) => {
+const NUTRI = ['kcal', 'p', 'c', 'f', 'fiber', 'sugar', 'sodium_mg'];
+// manual: captura a mano (valores por 100 g o por porción). draft.id: editar uno de Mis alimentos.
+export function openProductForm(ctx, { draft, thumb, doubtful = new Set(), notes = [], opts, onAI, manual = false }) {
+  const sheet = openSheet(draft.id ? 'Editar alimento' : manual ? 'Capturar alimento' : 'Revisa el producto');
+  const inputs = {}, errs = {}, labels = {};
+  let basis = '100';
+  const fields = FORM.filter(([k]) => !(manual && k === 'barcode')).map(([k, label, mode]) => {
     const input = el('input', { class: `input${doubtful.has(k) ? ' flag' : ''}`, type: 'text', inputmode: mode === 'text' ? 'text' : mode, maxlength: k === 'name' ? 80 : k === 'brand' ? 60 : k === 'serving_name' ? 30 : 14, value: shown(k, draft[k]), 'aria-label': label, 'aria-invalid': doubtful.has(k) ? 'true' : null, 'data-field': k });
     inputs[k] = input; errs[k] = el('p', { class: 'field-err', role: 'alert' });
-    return el('label', { class: `field${doubtful.has(k) ? ' flag-field' : ''}` }, el('span', { text: doubtful.has(k) ? `${label} · revisa este dato` : label }), input, errs[k]);
+    labels[k] = el('span', { text: doubtful.has(k) ? `${label} · revisa este dato` : label });
+    return el('label', { class: `field${doubtful.has(k) ? ' flag-field' : ''}` }, labels[k], input, errs[k]);
   });
+  // A mano: elegir si los valores son por 100 g o por porción (se guardan por 100 g).
+  const basisSeg = manual ? el('div', { class: 'seg', role: 'group', 'aria-label': 'Valores por', 'data-testid': 'manual-basis' }) : null;
+  if (manual) {
+    const paint = () => {
+      [...basisSeg.children].forEach((b) => { const on = b.dataset.b === basis; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      for (const [k, label] of FORM) if (NUTRI.includes(k) && labels[k]) labels[k].textContent = basis === '100' ? label : label.replace('por 100 g', 'por porción');
+      labels.serving_g.textContent = basis === '100' ? 'Porción (g)' : 'Porción (g) · obligatorio';
+    };
+    for (const [b, t] of [['100', 'Por 100 g'], ['porcion', 'Por porción']]) basisSeg.append(el('button', { class: 'seg-btn', type: 'button', 'data-b': b, on: { click: () => { basis = b; paint(); } } }, t));
+    paint();
+  }
   const status = el('p', { class: 'field-err', role: 'alert' });
   const mk = (andLog) => async () => {
-    const v = validateUserFood({ ...Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value])), source: draft.source });
+    const raw = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value]));
     Object.values(errs).forEach((e) => { e.textContent = ''; });
+    if (manual && basis === 'porcion') {
+      const sg = Number(String(raw.serving_g).replace(',', '.'));
+      if (!(sg > 0)) { errs.serving_g.textContent = 'Escribe cuántos gramos pesa la porción.'; status.textContent = 'Corrige los campos marcados.'; return; }
+      for (const k of NUTRI) { const n = Number(String(raw[k] ?? '').replace(',', '.')); if (String(raw[k] ?? '').trim() !== '' && Number.isFinite(n)) raw[k] = String(Math.round((n * 100 / sg) * 10) / 10); }
+    }
+    const v = validateUserFood({ ...raw, barcode: manual ? (draft.barcode || '') : raw.barcode, source: draft.source });
     if (!v.ok) { for (const [k, m] of Object.entries(v.errors)) if (errs[k]) errs[k].textContent = m; status.textContent = 'Corrige los campos marcados.'; return; }
     status.textContent = '';
     try {
-      const list = await ctx.api.listUserFoods(); const same = findByBarcode(list.filter((u) => !u.deleted_at), v.value.barcode);
+      const list = await ctx.api.listUserFoods();
+      const same = (draft.id && list.find((u) => u.id === draft.id)) || findByBarcode(list.filter((u) => !u.deleted_at), v.value.barcode);
       const u = await ctx.api.saveUserFood({ ...(same || {}), ...v.value, id: same?.id || newId() });
-      sheet.close(); toast('Producto guardado en Mis productos');
-      if (andLog) openLogEntry(ctx, { kind: 'user_food', item: u, date: opts.date, slot: opts.slot, onSaved: () => opts.onSaved?.() }); else opts.onSaved?.();
+      sheet.close(); toast(draft.id ? 'Alimento actualizado' : 'Guardado en Mis alimentos');
+      if (andLog) openLogEntry(ctx, { kind: 'user_food', item: u, date: opts.date, slot: opts.slot, onSaved: () => opts.onSaved?.() }); else (opts.onStored || opts.onSaved)?.();
     } catch (e) { console.warn(e?.message); status.textContent = 'No se pudo guardar. Intenta de nuevo.'; }
   };
   put(sheet.body, 
     thumb ? el('div', { class: 'scan-photo' }, thumb) : (draft.image ? el('img', { class: 'scan-thumb', src: draft.image, alt: 'Foto del producto', referrerpolicy: 'no-referrer' }) : null),
     notes.length ? el('ul', { class: 'scan-notes small' }, notes.map((n) => el('li', { text: n }))) : null,
-    ...fields, onAI ? aiButton(ctx, { label: 'Leer con IA', testid: 'read-ai', onClick: onAI }) : null, status,
-    el('div', { class: 'row gap' }, el('button', { class: 'btn grow', type: 'button', on: { click: mk(false) } }, 'Solo guardar'), el('button', { class: 'btn primary grow', type: 'button', 'data-testid': 'product-save', on: { click: mk(true) } }, 'Guardar y registrar')));
+    basisSeg, ...fields, onAI ? aiButton(ctx, { label: 'Leer con IA', testid: 'read-ai', onClick: onAI }) : null, status,
+    el('div', { class: 'row gap' }, el('button', { class: 'btn grow', type: 'button', 'data-testid': 'product-only-save', on: { click: mk(false) } }, 'Solo guardar'), opts.noLog ? null : el('button', { class: 'btn primary grow', type: 'button', 'data-testid': 'product-save', on: { click: mk(true) } }, 'Guardar y registrar')),
+    draft.id ? el('button', { class: 'btn danger-o block', type: 'button', 'data-testid': 'product-delete', on: { click: async () => {
+      if (!(await confirmDialog('¿Eliminar de Mis alimentos?', 'Lo que ya registraste se queda igual.', 'Eliminar', true))) return;
+      try { await ctx.api.deleteUserFood(draft.id); sheet.close(); toast('Eliminado'); (opts.onStored || opts.onSaved)?.(); } catch { status.textContent = 'No se pudo eliminar.'; }
+    } } }, 'Eliminar') : null);
   return sheet;
 }
 
@@ -354,7 +384,7 @@ export async function barcodeFlow(ctx, opts) {
 async function handleCode(ctx, opts, code, sheet) {
   const list = (await ctx.api.listUserFoods()).filter((u) => !u.deleted_at);
   const mine = findByBarcode(list, code);
-  if (mine) { sheet.close(); toast('Ya lo tenías en Mis productos'); return openLogEntry(ctx, { kind: 'user_food', item: mine, date: opts.date, slot: opts.slot, onSaved: () => opts.onSaved?.() }); }
+  if (mine) { sheet.close(); toast('Ya lo tenías en Mis alimentos'); return openLogEntry(ctx, { kind: 'user_food', item: mine, date: opts.date, slot: opts.slot, onSaved: () => opts.onSaved?.() }); }
   const r = await lookupBarcode(code);
   const drop = () => lsSet(PEND_KEY, lsGet(PEND_KEY, []).filter((c) => c !== code));
   if (r.status === 'found') {

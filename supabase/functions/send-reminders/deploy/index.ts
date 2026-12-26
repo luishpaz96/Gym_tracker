@@ -16,6 +16,10 @@ var addDays = (str, n) => fromUTC(toUTC(str) + n * 86400000);
 var weekdayOf = (str) => new Date(toUTC(str)).getUTCDay();
 var weekStart = (str) => addDays(str, -((weekdayOf(str) + 6) % 7));
 
+// js/overload.js
+var UPPER = new Set(["Pecho", "Espalda", "Hombro", "Bíceps", "Tríceps", "Antebrazo", "Trapecio"]);
+var SMALL = new Set(["Bíceps", "Tríceps", "Antebrazo"]);
+
 // js/recommend.js
 function phaseFor(plan, date) {
   return (plan?.phases || []).find((p) => date >= p.from && date <= p.to) || null;

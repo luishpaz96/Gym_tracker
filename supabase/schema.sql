@@ -150,6 +150,10 @@ alter table public.profiles drop constraint if exists profiles_routines_chk;
 alter table public.profiles add column if not exists home_equipment jsonb;
 alter table public.profiles drop constraint if exists profiles_home_equipment_chk;
 alter table public.profiles add constraint profiles_home_equipment_chk check (home_equipment is null or (jsonb_typeof(home_equipment) = 'array' and jsonb_array_length(home_equipment) <= 30));
+-- Ejercicios propios del usuario (los que no están en el catálogo)
+alter table public.profiles add column if not exists custom_exercises jsonb;
+alter table public.profiles drop constraint if exists profiles_custom_exercises_chk;
+alter table public.profiles add constraint profiles_custom_exercises_chk check (custom_exercises is null or (jsonb_typeof(custom_exercises) = 'array' and jsonb_array_length(custom_exercises) <= 80 and pg_column_size(custom_exercises) < 40000));
 alter table public.profiles add constraint profiles_routines_chk check (routines is null or (jsonb_typeof(routines) = 'array' and jsonb_array_length(routines) <= 30 and pg_column_size(routines) < 65000));
 alter table public.profiles drop constraint if exists profiles_rec_feedback_chk;
 alter table public.profiles add constraint profiles_rec_feedback_chk check (rec_feedback is null or (jsonb_typeof(rec_feedback) = 'object' and pg_column_size(rec_feedback) < 16000));

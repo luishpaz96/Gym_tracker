@@ -101,7 +101,7 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   check('barras registrado', /Galleta/.test(await p.locator('.card.meal').first().textContent()));
   // ---- mismo código otra vez → se reutiliza sin consultar OFF ----
   await meal.locator('[data-testid=scan-open]').click(); await p.locator('[data-scan=barras]').click(); await p.fill('[data-testid=barcode-manual]', '7504364837560'); await p.click('[data-testid=barcode-go]');
-  await p.waitForSelector('.modal input[aria-label=Gramos]'); check('código repetido reutiliza Mis productos (sin OFF)', offCalls === 1); await p.click('.modal .icon-btn[aria-label=Cerrar], .modal button:has-text("Cerrar")').catch(() => p.keyboard.press('Escape'));
+  await p.waitForSelector('.modal input[aria-label=Gramos]'); check('código repetido reutiliza Mis alimentos (sin OFF)', offCalls === 1); await p.click('.modal .icon-btn[aria-label=Cerrar], .modal button:has-text("Cerrar")').catch(() => p.keyboard.press('Escape'));
   // ---- no encontrado ----
   offMode = 'notfound'; await meal.locator('[data-testid=scan-open]').click(); await p.locator('[data-scan=barras]').click(); await p.fill('[data-testid=barcode-manual]', '1234567890128'); await p.click('[data-testid=barcode-go]');
   await p.waitForSelector('text=Producto no encontrado'); check('ofrece "Escanear la etiqueta"', (await p.locator('text=Escanear la etiqueta').count()) === 1); await shot('12_no_encontrado'); await p.click('text=Capturar a mano'); await p.waitForSelector('[data-field=name]'); await p.keyboard.press('Escape');
@@ -109,9 +109,9 @@ const OFF_OK = { status: 1, product: { product_name: 'Galleta de prueba <b>x</b>
   await meal.locator('[data-testid=scan-open]').click().catch(() => {});
   if (!(await p.locator('.scan-choice').count())) { await p.keyboard.press('Escape'); await meal.locator('[data-testid=scan-open]').click(); }
   await p.locator('[data-scan=barras]').click(); await p.click('[data-testid=barcode-live]'); await p.waitForSelector('text=Sin permiso para la cámara'); check('permiso denegado: mensaje claro', true); await shot('13_permiso_denegado'); await p.keyboard.press('Escape');
-  // ---- Mis productos ----
-  await p.click('.card.meal >> nth=0 >> text=+ Agregar'); await p.waitForSelector('.sheet'); await p.click('.sheet .seg-btn:has-text("Mis productos")'); await p.waitForTimeout(300);
-  check('Mis productos lista lo guardado', (await p.locator('.sheet .pick').count()) >= 2); await shot('14_mis_productos'); await p.keyboard.press('Escape');
+  // ---- Mis alimentos ----
+  await p.click('.card.meal >> nth=0 >> text=+ Agregar'); await p.waitForSelector('.sheet'); await p.click('.sheet .seg-btn:has-text("Mis alimentos")'); await p.waitForTimeout(300);
+  check('Mis alimentos lista lo guardado', (await p.locator('.sheet .pick').count()) >= 2); await shot('14_mis_productos'); await p.keyboard.press('Escape');
   // ---- sin red ----
   await c.setOffline(true); aiCalls = 0; await meal.locator('[data-testid=scan-open]').click(); await filesFor(() => p.locator('[data-scan=foto]').click(), LABEL);
   await p.waitForSelector('text=Sin conexión'); check('sin red: mensaje y sin llamar a la función', aiCalls === 0); await shot('15_sin_red'); await p.keyboard.press('Escape'); await c.setOffline(false);

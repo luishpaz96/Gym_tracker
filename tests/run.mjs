@@ -1344,3 +1344,37 @@ test('logros: nutrición diaria (macros al 90 %) y disciplina (racha, falla = 0,
   assert.equal(m.streak, 31); assert.equal(m.level, 1); assert.equal(A.LEVELS[m.level], 'Piedra');
 });
 
+
+test('ejercicios propios: validación, grupo del músculo, mancuernas/peso corporal, archivar sin perder historial', async () => {
+  const C = await import('../js/customex.js');
+  const muscles = JSON.parse(readFileSync(new URL('../data/muscles.json', import.meta.url), 'utf8'));
+  const opts = { muscles, catalog: REAL, existing: [] };
+  assert.match(C.makeCustom({ name: 'a', primary: 'pecho' }, opts).error, /nombre/);
+  assert.match(C.makeCustom({ name: 'Press raro', primary: 'nada' }, opts).error, /principal/);
+  assert.match(C.makeCustom({ name: REAL[0].name.toUpperCase(), primary: 'pecho' }, opts).error, /Ya existe/);
+  const r = C.makeCustom({ name: '  Press <b>landmine</b> 🔥 ', primary: 'pecho', secondary: ['triceps', 'pecho', 'x', 'hombro_frontal', 'biceps', 'antebrazo', 'abdomen'], equipment: 'Mancuernas', home: true }, opts);
+  assert.ok(r.ex, r.error);
+  assert.match(r.ex.id, /^cx_[a-z0-9]+$/); assert.ok(r.ex.id.length <= 64);
+  assert.equal(r.ex.name, 'Press blandmine/b'); // sin < > ni emoji
+  assert.ok(!/[<>]/.test(r.ex.name) && !/\p{Extended_Pictographic}/u.test(r.ex.name));
+  assert.equal(r.ex.group, 'Pecho'); assert.deepEqual(r.ex.primary, ['pecho']);
+  assert.equal(r.ex.secondary.length, 4); assert.ok(!r.ex.secondary.includes('pecho') && !r.ex.secondary.includes('x'));
+  assert.equal(r.ex.db, 2); assert.deepEqual(r.ex.where, ['gym', 'casa']);
+  assert.equal(C.makeCustom({ name: 'Curl raro', primary: 'biceps', equipment: 'Mancuernas', oneDumbbell: true }, opts).ex.db, 1);
+  const bw = C.makeCustom({ name: 'Flexión rara', primary: 'pecho', equipment: 'Peso corporal' }, opts).ex;
+  assert.equal(bw.bw, true);
+  assert.equal(C.groupForMuscle('femoral', REAL), 'Femoral y glúteo');
+  // duplicado entre los tuyos
+  assert.match(C.makeCustom({ name: 'flexion RARA', primary: 'pecho' }, { ...opts, existing: [bw] }).error, /Ya tienes/);
+  // aplicar al catálogo en memoria y archivar
+  const exById = Object.fromEntries(REAL.map((e) => [e.id, e]));
+  const ctx = { data: { exById, exercises: REAL, muscles }, profile: { custom_exercises: [r.ex, { ...bw, archived: true }, { id: 'banca', name: 'hack' }, { id: 'cx_<x>', name: 'mal' }] }, api: { saveProfile: async () => {} } };
+  C.applyCustomExercises(ctx);
+  assert.ok(exById[r.ex.id] && exById[bw.id], 'archivado sigue reconocido en historial');
+  assert.notEqual(exById.banca.name, 'hack'); // no pisa el catálogo
+  assert.ok(!Object.keys(exById).some((k) => k.includes('<')));
+  assert.deepEqual(C.activeCustom(ctx.profile, { muscles }).map((e) => e.id), [r.ex.id]);
+  assert.equal(C.allExercises(ctx)[0].id, r.ex.id); assert.equal(C.allExercises(ctx).length, REAL.length + 1);
+  await C.saveCustomList(ctx, []);
+  assert.ok(!exById[r.ex.id] && exById.banca, 'al quitarlo de la lista sale de exById; el catálogo queda');
+});
